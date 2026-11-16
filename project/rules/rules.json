@@ -727,10 +727,43 @@
       "status": "the result's record status"
     },
     {
+      "code": "MISSING_CERTIFICATE",
+      "layer": "check",
+      "level": "MUST",
+      "statement": "Evidence citing a `doi` has a certificate at its place",
+      "status": "`missing`"
+    },
+    {
+      "code": "INVALID_CERTIFICATE",
+      "layer": "check",
+      "level": "MUST",
+      "statement": "The certificate parses; its minor version has a certificate schema or exceeds the checker's; It meets that certificate schema or, if newer, the checker's open variant; Without `media_type`, it has `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any, and no more than `pages`",
+      "status": "`missing`"
+    },
+    {
+      "code": "MISPLACED_CERTIFICATE",
+      "layer": "check",
+      "level": "MUST",
+      "statement": "Its `evidence` hashes to its place's name",
+      "status": "`missing`"
+    },
+    {
       "code": "QUOTE_NOT_FOUND",
       "layer": "evidence",
       "level": "MUST",
-      "statement": "A `quote`'s `exact`, in evidence citing a `doi`, is in that work's text, within the place its `location` gives, if any"
+      "statement": "A `quote` in evidence citing a `doi`, its `prefix`, `exact` and `suffix` joined and normalised, is in that work's normalised text, within the page its `location` gives, if any"
+    },
+    {
+      "code": "PAGE_NOT_FOUND",
+      "layer": "evidence",
+      "level": "MUST",
+      "statement": "The page a `location` gives, in evidence citing a `doi`, is a page of that work"
+    },
+    {
+      "code": "FALSE_CERTIFICATE",
+      "layer": "evidence",
+      "level": "MUST",
+      "statement": "A certificate whose `content_hash` is that of the copy read is true of it, as is every certificate a verifier writes"
     },
     {
       "code": "UNRECORDED_RESULT",
@@ -754,7 +787,7 @@
       "code": "UNCOMMITTED_CHANGES",
       "layer": "runner",
       "level": "MUST",
-      "statement": "Each recipe runs in a commit's checkout changed only by records and recorded results; There, untracked files and submodules count as changes; ignored files don't"
+      "statement": "Each recipe runs in a commit's checkout changed only by records, certificates and recorded results; There, untracked files and submodules count as changes; ignored files don't"
     },
     {
       "code": "WRONG_WORKING_DIRECTORY",

@@ -5,7 +5,8 @@ every layer, every code once, every fixture's rule a parse or schema code in it,
 fixture and a loader error or a place in the schema that enforces it. Its links to the field reference, if any, and
 every YAML or JSON block, once the commit ids, hashes, sizes and URL it shows as placeholders are filled: whole
 documents validated, the snippets of an `astra.yaml` validated over a stub, and those that leave fields out (a line
-`...`) validated over it but for the fields they leave out.
+`...`) validated over it but for the fields they leave out. And the certificate it shows whole, at the place the hash of
+its evidence names.
 """
 
 import hashlib
@@ -21,6 +22,8 @@ from rules import extract_rules
 from .conftest import (
     PARSE_CODES,
     REPO_ROOT,
+    canonical_json,
+    certificate_name,
     fixture_header,
     fixtures,
     load_json,
@@ -32,8 +35,11 @@ from .conftest import (
 SPECIFICATION = REPO_ROOT / "docs" / "specification.md"
 LAYERS = ["parse", "schema", "validator", "check", "evidence", "runner"]
 _REFERENCE_LINK = re.compile(r"\]\(elements/([^)#]+)\.md(?:#[^)]*)?\)")
-EXAMPLE_ROOTS = {"yaml": "Analysis", "json": "ProvenanceRecord"}
-"""The document a whole example in each language is: an `astra.yaml` in YAML, a record in JSON."""
+LANGUAGES = {"yaml", "json"}
+"""The languages of the blocks read as examples: an `astra.yaml` in YAML, a record or a certificate in JSON."""
+
+ROOTS = {"Analysis", "ProvenanceRecord", "EvidenceCertificate"}
+"""The roots of the documents the specification shows whole (`root`)."""
 
 ELISION = re.compile(r"^([ \t]*)\.\.\.[ \t]*$", re.MULTILINE)
 """A line that is `...`: the snippet leaves out what would be there, such as an output's other fields."""
@@ -190,7 +196,7 @@ def examples() -> list[Example]:
     YAML, each line `...` dropped, the map it was in noted."""
     found = []
     for token in _tokens():
-        if token.type != "fence" or _language(token) not in EXAMPLE_ROOTS:
+        if token.type != "fence" or _language(token) not in LANGUAGES:
             continue
         if _language(token) == "json":
             document = load_json(fill_placeholders(token.content))
@@ -215,6 +221,16 @@ def _whole(example: Example) -> bool:
     )
 
 
+def root(example: Example) -> str:
+    """The root of the document an example is: an `astra.yaml` in YAML; in JSON, a certificate if it has `evidence`,
+    else a record."""
+    if example.language == "yaml":
+        return "Analysis"
+    if isinstance(example.document, dict) and "evidence" in example.document:
+        return "EvidenceCertificate"
+    return "ProvenanceRecord"
+
+
 WHOLE_EXAMPLES = [example for example in EXAMPLES if _whole(example)]
 
 SNIPPETS = [example for example in EXAMPLES if not _whole(example)]
@@ -230,7 +246,8 @@ def _id(example: Example) -> str:
 
 
 def test_every_snippet_is_part_of_an_astra_yaml():
-    """A block that isn't a whole document is a YAML map, part of an `astra.yaml`: a record is shown whole."""
+    """A block that isn't a whole document is a YAML map, part of an `astra.yaml`: a record or a certificate is shown
+    whole."""
     assert [
         _id(example)
         for example in SNIPPETS
@@ -239,8 +256,8 @@ def test_every_snippet_is_part_of_an_astra_yaml():
 
 
 def test_specification_has_whole_examples():
-    """Both kinds of document appear whole at least once, so the next test checks something."""
-    assert {example.language for example in WHOLE_EXAMPLES} == set(EXAMPLE_ROOTS)
+    """Each kind of document appears whole at least once, so the next test checks something."""
+    assert {root(example) for example in WHOLE_EXAMPLES} == ROOTS
 
 
 PLACEHOLDER_RECORD = """\
@@ -326,10 +343,34 @@ def test_no_example_keeps_a_placeholder():
 
 @pytest.mark.parametrize("example", WHOLE_EXAMPLES, ids=_id)
 def test_every_whole_example_is_valid(example):
-    v = validator(EXAMPLE_ROOTS[example.language])
+    v = validator(root(example))
     assert [
         f"{list(e.absolute_path)}: {e.message}" for e in v.iter_errors(example.document)
     ] == []
+
+
+def test_canonical_json_orders_names_and_drops_white_space():
+    assert (
+        canonical_json({"version": 2, "doi": "10.5555/12345678"})
+        == b'{"doi":"10.5555/12345678","version":2}'
+    )
+
+
+def test_canonical_json_writes_characters_not_escapes():
+    assert canonical_json({"exact": "a’b é α"}) == '{"exact":"a’b é α"}'.encode("utf-8")
+
+
+def test_canonical_json_escapes_control_characters_in_lowercase():
+    assert canonical_json({"exact": "a\u001fb\n"}) == b'{"exact":"a\\u001fb\\n"}'
+
+
+def test_the_worked_example_is_named_by_its_evidence():
+    """The certificate the specification shows whole is at `.astra/evidence/<hex>.json`, `<hex>` its evidence's name."""
+    (example,) = [e for e in WHOLE_EXAMPLES if root(e) == "EvidenceCertificate"]
+    assert (
+        f".astra/evidence/{certificate_name(example.document['evidence'])}.json"
+        in SPECIFICATION.read_text(encoding="utf-8")
+    )
 
 
 def _over_the_stub(example: Example) -> list:

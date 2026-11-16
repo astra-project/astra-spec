@@ -5,8 +5,10 @@ ASTRA records a research **analysis**, a folder in a git repository with an
 result can be checked against how it was made. Analyses communicate
 natively, sharing inputs, outputs and decisions by address. A **validator**
 checks the files against git, a **runner** builds the results from committed
-files and writes a **record** of how each was made, and a **checker** later
-compares each record with the analysis as it then is.
+files and writes a **record** of how each was made, a **checker** later
+compares each record with the analysis as it then is, and a **verifier**,
+which has a work that evidence cites, writes a **certificate** of what it
+found in it.
 
 ## Elements
 
@@ -390,6 +392,7 @@ folder `analysis/`, and its paths are relative.
       claim: An earlier study found that decision1 changes the result.
       evidence:
         - doi: 10.5555/12345678
+          quote: {exact: the choice of method changed the result}
           location: {value: page=6}
   findings:
     insight1:
@@ -502,15 +505,16 @@ folder `analysis/`, and its paths are relative.
     no case for `a`
 
 - A **runner** builds each planned result by running its output's recipe in
-  a checkout of a commit, with no changes but records and results, and
-  writes the result's bytes and a **record** of how it was made. Results of
-  an analysis declared with a `commit`, and of the analyses it declares,
-  directly or not, are **results from a commit**: never rebuilt, but read
-  through their records, and their bytes (or a stand-in), at their
-  analysis's commit. Driven, such an analysis runs its recipes on exactly
-  its files at its commit. A switch of such an analysis is read with its
-  files at its commit: the result its case gives is a result from a commit
-  or, where the analysis is driven, one built on its files at that commit.
+  a checkout of a commit, with no changes but records, certificates and
+  results, and writes the result's bytes and a **record** of how it was
+  made. Results of an analysis declared with a `commit`, and of the analyses
+  it declares, directly or not, are **results from a commit**: never
+  rebuilt, but read through their records, and their bytes (or a stand-in),
+  at their analysis's commit. Driven, such an analysis runs its recipes on
+  exactly its files at its commit. A switch of such an analysis is read with
+  its files at its commit: the result its case gives is a result from a
+  commit or, where the analysis is driven, one built on its files at that
+  commit.
   - at its commit, `upstream` has an output `output4`, built once, with its
     result and record committed: the runner reads them and runs no recipe
     of `upstream`'s
@@ -582,7 +586,10 @@ folder `analysis/`, and its paths are relative.
   results in the driving analysis's universes or, for a switch, the result
   in each of them of the case it takes there: none means `missing`,
   several the worst status. A check covers a declared analysis's evidence
-  only where it cites a planned result.
+  only where it cites a planned result. Evidence citing a `doi` takes
+  `unchanged` where its certificate (below) is in order, else `missing`. A
+  check covers the driving analysis's evidence citing a `doi`; a declared
+  analysis's is checked when that analysis is.
 
 - A result's **name** is its output's id after the driven declarations
   leading there from the analysis it belongs to (`stage.output3`); two
@@ -604,12 +611,85 @@ folder `analysis/`, and its paths are relative.
   analysis/stage/.astra/records/v1/output3.json    analysis/stage/results/v1/output3.csv
   ```
 
+- A **verifier**, holding a copy it takes to be the work of a `doi` at its
+  `version`, writes a **certificate** for an evidence item citing that `doi`
+  that breaks no evidence rule against the copy: a record of the work, as a
+  record is of a result, so that a checker needs no copy.
+
+- The certificate of an evidence item has one **place**, in the folder of
+  the analysis whose `astra.yaml` holds the item:
+  `.astra/evidence/<hex>.json`, `<hex>` being the lowercase hex SHA-256 of
+  the item's canonical JSON (RFC 8785), the item read as the parse layer
+  reads YAML. Any change to the item, its `prefix` and `suffix` included,
+  gives it another place.
+
+- A certificate is JSON, as a record is, holding the item, the copy read,
+  what was found in it and the verifier, in the fields the
+  [field reference](elements/EvidenceCertificate.md) gives. It holds no text
+  of the work but the item's own quote. The certificate of `insight2`'s
+  evidence, its quote found on page 6 of a PDF of 14 pages:
+
+  ```json
+  {
+    "spec_version": "0.1.0",
+    "evidence": {
+      "doi": "10.5555/12345678",
+      "quote": {"exact": "the choice of method changed the result"},
+      "location": {"value": "page=6"}
+    },
+    "content_hash": "sha256:<hash>",
+    "size": <size>,
+    "pages": 14,
+    "page": 6,
+    "verifier": {"id": "example-verifier", "version": "1.0.0"},
+    "verified": "2026-11-16T10:00:00.000Z"
+  }
+  ```
+
+  Its place is
+  `analysis/.astra/evidence/673cc0b1a699229d07248afb464c579e9dd3a08e3b3558b6aa7ab5c3fef7f2d6.json`.
+
+- A certificate without `media_type` is of a PDF. A certificate of another
+  kind of copy, such as an HTML page, gives its media type and has no
+  `pages` or `page`, as its text is unpaged.
+
+- A certificate vouches that the work was seen; for a `location` that gives
+  a page, `page=N` in a PDF fragment identifier, that the copy is a PDF with
+  a page N; and for a `quote`, that the quote is found (below). A
+  `location`'s other parameters, and other fragment syntaxes, are hashed
+  with the item but not checked.
+
+- **The text of a work** is what a verifier extracts from its copy: a PDF's
+  page by page, in reading order; another copy's whole. Extractors differ,
+  and so may two verifiers on a passage they render differently.
+
+- **Normalisation** is applied alike to the text of a work and to a quote,
+  its `prefix`, `exact` and `suffix` joined as written, with nothing
+  between. It keeps case and, in order:
+  1. applies Unicode NFKC, which undoes ligatures such as `ﬁ`, full-width
+     forms, superscripts and subscripts;
+  2. removes soft hyphens (U+00AD) and zero-width characters (U+200B,
+     U+200C, U+200D, U+FEFF);
+  3. removes a hyphen (U+002D or U+2010) between a letter and a line break
+     followed by a letter, with the line break, joining a word broken across
+     lines; a hyphenated word broken at its hyphen loses it, and a quote can
+     avoid that passage;
+  4. writes typographic single quotes (U+2018, U+2019, U+201A) as `'`,
+     double quotes (U+201C, U+201D, U+201E) as `"`, and dashes (U+2010 to
+     U+2015) and the minus sign (U+2212) as `-`;
+  5. writes each run of white space (Unicode `White_Space`) as one space, and
+     trims both ends.
+
+  A quote is **found** where its joined text, normalised, is in the
+  normalised text of the page its `location` gives, else of the whole work,
+  its pages joined by a line break.
+
 ## Rules
 
 Each rule has a code, a level (MUST or SHOULD, as in BCP 14) and a layer, set
 by what its tool sees: one file (parse, schema), the stack's files and git
-(validator), also records and results (check), also the works evidence cites
-(evidence), or its own runs (runner). The
+(validator), also records, certificates and results (check), also the works
+evidence cites (evidence), or its own runs (runner). The
 driving analysis's **stack** is it and every analysis it declares, directly or
 not. In the first five layers a broken MUST is an error and a broken SHOULD a warning;
 a runner that breaks a MUST doesn't conform. A file is **valid** if it breaks
@@ -691,13 +771,20 @@ after the arrow. Rows that share a code are cases of one rule.
 | `STALE_RESULT` | MUST | Nothing the result is made from has changed since its record's commit → `stale` |
 | `ABSENT_RESULT` | SHOULD | Its recorded bytes are at its default place, bar an unread result from a commit → `absent` |
 | `STALE_EVIDENCE` | MUST | Evidence citing a result cites an unchanged one → the result's record status |
+| `MISSING_CERTIFICATE` | MUST | Evidence citing a `doi` has a certificate at its place → `missing` |
+| `INVALID_CERTIFICATE` | MUST | The certificate parses; its minor version has a certificate schema or exceeds the checker's → `missing` |
+| `INVALID_CERTIFICATE` | MUST | It meets that certificate schema or, if newer, the checker's open variant → `missing` |
+| `INVALID_CERTIFICATE` | MUST | Without `media_type`, it has `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any, and no more than `pages` → `missing` |
+| `MISPLACED_CERTIFICATE` | MUST | Its `evidence` hashes to its place's name → `missing` |
 | **evidence** | | |
-| `QUOTE_NOT_FOUND` | MUST | A `quote`'s `exact`, in evidence citing a `doi`, is in that work's text, within the place its `location` gives, if any |
+| `QUOTE_NOT_FOUND` | MUST | A `quote` in evidence citing a `doi`, its `prefix`, `exact` and `suffix` joined and normalised, is in that work's normalised text, within the page its `location` gives, if any |
+| `PAGE_NOT_FOUND` | MUST | The page a `location` gives, in evidence citing a `doi`, is a page of that work |
+| `FALSE_CERTIFICATE` | MUST | A certificate whose `content_hash` is that of the copy read is true of it, as is every certificate a verifier writes |
 | **runner** | | |
 | `UNRECORDED_RESULT` | MUST | A runner writes each result it makes: a record at each place, bytes at each default place |
 | `FALSE_RECORD` | MUST | Every field of a record a runner writes is true of its run |
 | `UNRECREATABLE_ENVIRONMENT` | MUST | A runner records each recipe's environment as an IRI it can recreate at its version |
-| `UNCOMMITTED_CHANGES` | MUST | Each recipe runs in a commit's checkout changed only by records and recorded results |
+| `UNCOMMITTED_CHANGES` | MUST | Each recipe runs in a commit's checkout changed only by records, certificates and recorded results |
 | `UNCOMMITTED_CHANGES` | MUST | There, untracked files and submodules count as changes; ignored files don't |
 | `WRONG_WORKING_DIRECTORY` | MUST | Each recipe runs in its own analysis's folder, even when driven |
 | `NOT_AT_COMMIT` | MUST | A runner drives an analysis from a commit on exactly its files at that commit |

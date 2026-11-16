@@ -1,7 +1,8 @@
-"""The fixture harness: YAML 1.2 and JSON loading, the generated validators with ECMA-262 patterns, `rules.json` and the
-fixture headers."""
+"""The fixture harness: YAML 1.2 and JSON loading, a certificate's name, the generated validators with ECMA-262 patterns,
+`rules.json` and the fixture headers."""
 
 import functools
+import hashlib
 import json
 import re
 from collections.abc import Iterator
@@ -289,6 +290,28 @@ def load_json(source: Path | str) -> Any:
         )
     except json.JSONDecodeError as error:
         raise JSONError(f"found text that isn't JSON: {error}") from None
+
+
+# --- A certificate's name: the SHA-256 of its evidence's canonical JSON ---
+
+
+def canonical_json(value: Any) -> bytes:
+    """`value`, an evidence item, as RFC 8785 (JSON Canonicalization Scheme) serialises it, in UTF-8.
+
+    For an evidence item, that is `json.dumps` with its names sorted, no white space, and characters written as they
+    are: its names are ASCII, so their order by code point is RFC 8785's order by UTF-16 code unit; its numbers are
+    integers, which both write in decimal; and Python escapes exactly the characters RFC 8785 escapes, `"`, `\\` and
+    the control characters, those without a short escape as lowercase `\\u00xx`.
+    """
+    return json.dumps(
+        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+
+
+def certificate_name(evidence: dict[str, Any]) -> str:
+    """The `<hex>` of the place `.astra/evidence/<hex>.json` of the certificate of `evidence`: the lowercase hex SHA-256
+    of its canonical JSON."""
+    return hashlib.sha256(canonical_json(evidence)).hexdigest()
 
 
 def load_fixture(path: Path) -> Any:

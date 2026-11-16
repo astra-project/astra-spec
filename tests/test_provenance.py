@@ -27,7 +27,7 @@ from .conftest import (
     load_json,
     validator,
 )
-from .test_specification import EXAMPLE_ROOTS, WHOLE_EXAMPLES
+from .test_specification import WHOLE_EXAMPLES, root
 
 SCHEMA = REPO_ROOT / "src" / "astra" / "schema" / "provenance.yaml"
 CONTEXT = PROJECT / "jsonld" / "provenance.context.jsonld"
@@ -217,7 +217,7 @@ def records() -> dict[str, Any]:
         if path.name.startswith("ProvenanceRecord-")
     }
     for example in WHOLE_EXAMPLES:
-        if EXAMPLE_ROOTS[example.language] == "ProvenanceRecord":
+        if root(example) == "ProvenanceRecord":
             found[f"specification-line-{example.line}"] = example.document
     return found
 
