@@ -318,12 +318,14 @@ What was left to the builder, as decided.
   check row: without `media_type`, a certificate has `pages`; with it, no
   `pages` and no `page`. It is three LinkML class rules, as one
   postcondition with two absent fields would mean only "not both".
-- **The `page` row stays in the check layer**, holding only what the schema
-  can't say. It compares values, which JSON Schema can't: `page` with
+- **The `page` row is in the check layer**, holding what `INVALID_PAGES`
+  doesn't. Most of it compares values, which JSON Schema can't: `page` with
   `pages`, and with the page the evidence's `location` gives. Its first
-  clause, `page` exactly when the evidence has a `quote`, could be a class
-  rule on its own, reaching `evidence.quote` through a `range_expression`;
-  it was kept in the row with the rest.
+  clause, `page` exactly when the evidence has a `quote`, could be class
+  rules, which reach `evidence.quote` through a `range_expression`, and the
+  design prefers the schema where LinkML can express a rule. Whether to move
+  it is open until 0.1.0: after that, `tools/check_patch.py` bars a 0.1
+  patch from changing what a valid certificate is.
 - **The check rows' order**: `MISSING_CERTIFICATE`, the three
   `INVALID_CERTIFICATE` rows, then `MISPLACED_CERTIFICATE`. The rows of one
   code are consecutive (`tools/rules.py`), so the `page` row comes before
@@ -353,17 +355,25 @@ What was left to the builder, as decided.
 
 ## Follow-up in astra-tools
 
-- astra-tools' main has no `astra paper verify`. It verifies evidence with
-  `astra validate --verify-evidence`, and quotes with
-  `astra paper verify-quote` and `verify-quotes`. The verifier that writes
-  certificates could be `validate --verify-evidence` or a new `paper`
-  subcommand: that is astra-tools' call. It judges exactly, as specified,
-  and writes or refreshes each certificate it earns; the fuzzy search stays
-  only as a hint for a quote not found. It removes certificates no evidence
-  names.
-- The checker gives evidence citing a `doi` its certificate status. On
-  main, that is `astra status`, which gives each evidence the status of what
-  it cites.
+astra-tools has two lines, and which one this follow-up targets is
+astra-tools' call:
+
+- `main` verifies quotes with `astra validate --verify-evidence` (one with
+  `astra paper verify-quote`, several with `verify-quotes`), and its checker
+  is `astra status`. It has no `astra paper verify` and no `astra check`.
+- `v0.1-rebuild`, not merged, has `astra paper verify` and a checker,
+  `astra check`: the CLI that `docs/cli.md` and `docs/getting-started.md`
+  here describe, and the `astra check` named above.
+
+On either line:
+
+- The verifier judges exactly, as specified, and writes or refreshes each
+  certificate it earns; the fuzzy search stays only as a hint for a quote
+  not found. It removes certificates no evidence names. It could be the
+  rebuild's `astra paper verify` or, on `main`, `validate --verify-evidence`
+  or a new `paper` subcommand.
+- The checker, `astra check` or `astra status`, gives evidence citing a
+  `doi` its certificate status.
 - Re-checking: the verifier, on an item that has a certificate, with a copy
   in the cache: the same hash judges `FALSE_CERTIFICATE`; another hash
   reports the difference and judges the evidence afresh.
