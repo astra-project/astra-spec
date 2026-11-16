@@ -245,11 +245,12 @@ New and changed rows in the codes table of `docs/specification.md`
 | Layer | Code | Level | Rule |
 |---|---|---|---|
 | parse | `INVALID_SYNTAX` | MUST | A record **or certificate** is UTF-8 JSON text, no object repeating a name (an existing row, widened) |
+| schema | `INVALID_PAGES` | MUST | A certificate without `media_type` has `pages`, and one with `media_type` has neither `pages` nor `page` |
 | check | `MISSING_CERTIFICATE` | MUST | Evidence citing a `doi` has a certificate at its place → `missing` |
 | check | `INVALID_CERTIFICATE` | MUST | The certificate parses; its minor version has a certificate schema or exceeds the checker's → `missing` |
 | check | `INVALID_CERTIFICATE` | MUST | It meets that certificate schema or, if newer, the checker's open variant → `missing` |
+| check | `INVALID_CERTIFICATE` | MUST | Without `media_type`, it has `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any, and no more than `pages` → `missing` |
 | check | `MISPLACED_CERTIFICATE` | MUST | Its `evidence` hashes to its place's name → `missing` |
-| check | `INVALID_CERTIFICATE` | MUST | Without `media_type`, it has `pages`, and `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any, and no more than `pages`; with `media_type`, it has neither → `missing` |
 | evidence | `QUOTE_NOT_FOUND` | MUST | A `quote`, in evidence citing a `doi`, normalised, with its `prefix` right before and `suffix` right after, is in that work's normalised text, within the page its `location` gives, if any (#115's row, reworded) |
 | evidence | `PAGE_NOT_FOUND` | MUST | The page a `location` gives, in evidence citing a `doi`, is in that work |
 | evidence | `FALSE_CERTIFICATE` | MUST | A certificate whose `content_hash` is that of the copy read is true of it: its `size`, `pages` and `page` |
@@ -270,8 +271,8 @@ a tool removes it, as nothing reads it.
 ### Schema and files
 
 - `src/astra/schema/certificate.yaml`: a LinkML schema with one tree root,
-  `EvidenceCertificate`, its `evidence` of range `Evidence` (from
-  `insight.yaml`), with a `doi` required.
+  `EvidenceCertificate`, its `evidence` a class of its own,
+  `CertifiedEvidence`, with a `doi` required (below).
 - Generated, as for records: `project/jsonschema/certificate.schema.json` and
   `certificate.open.schema.json` (for a newer minor version), and the new
   rows in `project/rules/rules.json`. The Schema files table in the
@@ -298,32 +299,74 @@ a tool removes it, as nothing reads it.
   - a test that the specification's worked example is named by the hash of
     its evidence, computed as specified.
 
-### Left to the builder
+### The builder's calls
 
-- Field names, matched to `provenance.yaml`'s style. The table above gives
-  meanings; `verifier`/`verified` may become something like `verified_by`
-  if that reads better beside `generated_by`.
-- Where in `docs/specification.md` the certificate passage sits, and its
-  wording, in the specification's style.
-- Whether the `page` consistency row can be a schema rule rather than a check
-  row (prefer the schema where LinkML can express it).
-- Small refinements of the normalisation's character lists, keeping it short
-  and listed in full in the specification.
-- How a `null`-valued optional field in an evidence item is hashed, if the
-  schema lets one through (drop it before hashing).
-- Whether `media_type: application/pdf`, given explicitly, is refused or
-  read as a PDF (prefer one way of writing a PDF's certificate), and the
-  pattern a media type follows.
+What was left to the builder, as decided.
+
+- **Field names** are the table's. `verifier` and `verified` stay:
+  `verifier` is a tool with an `id` and a `version`, as a record's `runner`
+  is, and `verified_by` would read as `generated_by`, which holds a whole
+  run.
+- **`evidence` is a class of its own**, `CertifiedEvidence`, not of range
+  `Evidence`: a `doi`, required, and `version`, `quote` and `location` as
+  `Evidence` has them, but no `artifact`. A certificate whose evidence cites
+  an `artifact` is refused (`UNKNOWN_FIELD`).
+- **A `doi` type.** `Evidence.doi`'s pattern moved to a type `doi` in
+  `types.yaml`, which both classes take, so they check a DOI alike
+  (`INVALID_VALUE`). `analysis.schema.json` keeps its constraints.
+- **`pages` follows `media_type` by a schema rule**, `INVALID_PAGES`, not a
+  check row: without `media_type`, a certificate has `pages`; with it, no
+  `pages` and no `page`. It is three LinkML class rules, as one
+  postcondition with two absent fields would mean only "not both".
+- **The `page` row stays in the check layer**, holding only what the schema
+  can't say. It compares values, which JSON Schema can't: `page` with
+  `pages`, and with the page the evidence's `location` gives. Its first
+  clause, `page` exactly when the evidence has a `quote`, could be a class
+  rule on its own, reaching `evidence.quote` through a `range_expression`;
+  it was kept in the row with the rest.
+- **The check rows' order**: `MISSING_CERTIFICATE`, the three
+  `INVALID_CERTIFICATE` rows, then `MISPLACED_CERTIFICATE`. The rows of one
+  code are consecutive (`tools/rules.py`), so the `page` row comes before
+  `MISPLACED_CERTIFICATE`, as `INVALID_RECORD`'s rows come before
+  `MISPLACED_RECORD`.
+- **`media_type: application/pdf` is refused**: the `media_type` type's
+  pattern excludes it (`INVALID_VALUE`), so a PDF's certificate has one form,
+  without `media_type`. The pattern is RFC 6838's type and subtype, in
+  lowercase, with no parameters.
+- **A `null` field can't reach the hash**: the schema refuses null in every
+  field (`WRONG_TYPE`), so a valid evidence item has none to drop.
+- **The normalisation** is as listed above: no character added or removed.
+- **The passage** sits at the end of `## Results`, after the bullet on a
+  result's name and place, so a certificate's place comes after a result's,
+  which it echoes, and the bullets on results run unbroken. The evidence
+  status bullet points to it with "(below)", and the runner bullet says
+  "records, certificates and results", as the widened
+  `UNCOMMITTED_CHANGES` row does. It is one bullet a point, and gives the
+  fields by a link to the field reference, which the specification doesn't
+  restate. Its example is the certificate of `insight2`'s evidence, which
+  gains a `quote` for it, at the place its hash gives; a test recomputes
+  the hash.
+- **Datamodels and field reference**: the certificate's datamodels
+  (`certificate`, `certificate_pydantic`) are generated with its schema, and
+  its classes are in the field reference under their own heading
+  (`tools/docgen.py` takes `--include` more than once).
 
 ## Follow-up in astra-tools
 
-- `astra paper verify` judges exactly, as specified, and writes or refreshes
-  each certificate it earns; the fuzzy search stays only as a hint for a
-  quote not found. It removes certificates no evidence names.
-- `astra check` gives evidence citing a `doi` its certificate status.
-- Re-checking: `verify` on an item that has a certificate, with a copy in
-  the cache: the same hash judges `FALSE_CERTIFICATE`; another hash reports
-  the difference and judges the evidence afresh.
+- astra-tools' main has no `astra paper verify`. It verifies evidence with
+  `astra validate --verify-evidence`, and quotes with
+  `astra paper verify-quote` and `verify-quotes`. The verifier that writes
+  certificates could be `validate --verify-evidence` or a new `paper`
+  subcommand: that is astra-tools' call. It judges exactly, as specified,
+  and writes or refreshes each certificate it earns; the fuzzy search stays
+  only as a hint for a quote not found. It removes certificates no evidence
+  names.
+- The checker gives evidence citing a `doi` its certificate status. On
+  main, that is `astra status`, which gives each evidence the status of what
+  it cites.
+- Re-checking: the verifier, on an item that has a certificate, with a copy
+  in the cache: the same hash judges `FALSE_CERTIFICATE`; another hash
+  reports the difference and judges the evidence afresh.
 - `EVIDENCE_PAPER_MISSING` applies only to evidence without a certificate in
   order.
 - Then `docs/cli.md` and `docs/getting-started.md` here.
