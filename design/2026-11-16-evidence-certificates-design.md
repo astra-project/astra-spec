@@ -175,7 +175,7 @@ A UTF-8 JSON object, as a record is:
 | `content_hash` | yes | SHA-256 of the copy of the work that was read (one file), `sha256:<hex>`, as a record gives a hash |
 | `size` | yes | That copy's size in bytes |
 | `pages` | for a PDF | That copy's page count; required without `media_type`, absent with it |
-| `page` | for a PDF, with a `quote` | The page the quote was found on, from 1: the one its `location` gives, else the first it is on; absent with `media_type` |
+| `page` | for a PDF, with a `quote` | The page the quote was found on, from 1: the one its `location` gives, if it gives one, else the page that holds the first character of the quote's first occurrence; absent with `media_type` |
 | `verifier` | yes | The tool that wrote it, `id` and `version`, as a record's `runner` |
 | `verified` | yes | When, in UTC to the millisecond, as a record's times |
 
@@ -190,33 +190,34 @@ evidence layer against that copy, and every field it writes is true of that
 copy. By the item's shape, it vouches that:
 
 - **whole work** (`doi` and maybe `version` only): the work was seen;
-- **`location`**: also, where it is a PDF fragment identifier with a
-  `page=N` parameter, that the copy is a PDF and has page N. Other
-  parameters and other fragment syntaxes are hashed with the item but not
-  checked;
+- **`location`**: also, where it has no `conforms_to` (a PDF fragment
+  identifier, RFC 8118) and a `page=N` parameter, that the copy is a PDF and
+  has page N. Other parameters and other fragment syntaxes are hashed with
+  the item but not checked;
 - **`quote`**: also, that the normalised `prefix + exact + suffix`, joined as
   written before normalising (W3C: the prefix is immediately before, the
-  suffix immediately after), occurs in the normalised text of page N where
-  the location gives one, else in the normalised text of the whole work, its
-  pages joined by a line break.
+  suffix immediately after), is non-empty and occurs in the normalised text
+  of page N where the location gives one, else in the normalised text of the
+  whole work: a PDF's pages joined by a line feed, then normalised, so a
+  quote can span pages.
 
-**The text of a work** is the text a verifier extracts from its copy: for a
-PDF, page by page in reading order; for a copy of another media type, its
-whole text, unpaged. The specification can't fix an extractor, and says so:
-two verifiers may disagree on a passage that two extractors render
-differently.
+**The text of a work** is the text a verifier extracts from its copy, each
+line break written as one line feed (U+000A): for a PDF, page by page in
+reading order; for a copy of another media type, its whole text, unpaged.
+The specification can't fix an extractor, and says so: two verifiers may
+disagree on a passage that two extractors render differently.
 
 **Normalisation**, applied the same way to the quote and to the text. Case is
 kept; nothing is transliterated.
 
 1. Unicode NFKC (ligatures such as `ﬁ`, full-width forms, compatibility
    superscripts and subscripts).
-2. Remove soft hyphens (U+00AD) and zero-width characters (U+200B, U+200C,
-   U+200D, U+FEFF).
+2. Remove each soft hyphen (U+00AD), with a line feed right after it, if
+   any, and zero-width characters (U+200B, U+200C, U+200D, U+FEFF).
 3. Join a word broken across lines: a hyphen (U+002D or U+2010) between a
-   letter and a line break that is followed by a letter is removed, with the
-   line break. A word with a real hyphen that falls at a line end loses it;
-   a quote can avoid that passage.
+   letter (Unicode general category L) and a line feed that is followed by
+   a letter is removed, with the line feed. A word with a real hyphen that
+   falls at a line end loses it; a quote can avoid that passage.
 4. Fold typographic quotes (U+2018, U+2019, U+201A to `'`; U+201C, U+201D,
    U+201E to `"`), dashes (U+2010 to U+2015) and the minus sign (U+2212) to
    ASCII `-`.
@@ -233,9 +234,10 @@ A check covers each evidence item citing a `doi` in the driving analysis's
 analysis's evidence only where it cites a planned result: a declared
 analysis's DOI evidence is checked when that analysis is checked.
 
-Such evidence takes the status `unchanged` when its certificate is in order,
-else `missing`. Being check-layer MUSTs, both make an error: `astra check`
-fails on uncertified DOI evidence, with no work in sight.
+Such evidence takes the status `unchanged` when its certificate is in order
+(it breaks no check rule), else `missing`. Being check-layer MUSTs, both
+make an error: `astra check` fails on uncertified DOI evidence, with no work
+in sight.
 
 ### Rules
 
@@ -249,11 +251,12 @@ New and changed rows in the codes table of `docs/specification.md`
 | check | `MISSING_CERTIFICATE` | MUST | Evidence citing a `doi` has a certificate at its place → `missing` |
 | check | `INVALID_CERTIFICATE` | MUST | The certificate parses; its minor version has a certificate schema or exceeds the checker's → `missing` |
 | check | `INVALID_CERTIFICATE` | MUST | It meets that certificate schema or, if newer, the checker's open variant → `missing` |
-| check | `INVALID_CERTIFICATE` | MUST | Without `media_type`, it has `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any, and no more than `pages` → `missing` |
+| check | `INVALID_CERTIFICATE` | MUST | Without `media_type`, it has `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any → `missing` |
+| check | `INVALID_CERTIFICATE` | MUST | Neither its `page` nor the page its evidence's `location` gives is more than `pages`, and with `media_type` its evidence's `location` gives no page → `missing` |
 | check | `MISPLACED_CERTIFICATE` | MUST | Its `evidence` hashes to its place's name → `missing` |
-| evidence | `QUOTE_NOT_FOUND` | MUST | A `quote`, in evidence citing a `doi`, normalised, with its `prefix` right before and `suffix` right after, is in that work's normalised text, within the page its `location` gives, if any (#115's row, reworded) |
-| evidence | `PAGE_NOT_FOUND` | MUST | The page a `location` gives, in evidence citing a `doi`, is in that work |
-| evidence | `FALSE_CERTIFICATE` | MUST | A certificate whose `content_hash` is that of the copy read is true of it: its `size`, `pages` and `page` |
+| evidence | `QUOTE_NOT_FOUND` | MUST | A `quote` in evidence citing a `doi`, its `prefix`, `exact` and `suffix` joined and normalised, is non-empty and in that work's normalised text, within the page its `location` gives, if any (#115's row, reworded) |
+| evidence | `PAGE_NOT_FOUND` | MUST | The page a `location` gives, in evidence citing a `doi`, is a page of that work |
+| evidence | `FALSE_CERTIFICATE` | MUST | A certificate whose `content_hash` is that of the copy read is true of it, as is every certificate a verifier writes |
 | runner | `UNCOMMITTED_CHANGES` | MUST | Each recipe runs in a commit's checkout changed only by records, **certificates** and recorded results (an existing row, widened) |
 
 Why `FALSE_CERTIFICATE` is in the evidence layer: a tool holding the very
@@ -265,8 +268,8 @@ differing hash is information, not an error.
 Why uncommitted certificates may sit in a runner's checkout: a certificate
 can't change any result, so it shouldn't block a run.
 
-No rule covers a certificate that no evidence names (left behind by an edit);
-a tool removes it, as nothing reads it.
+No rule covers a certificate that no evidence names (left behind by an edit):
+nothing reads it, and a verifier may remove it.
 
 ### Schema and files
 
@@ -301,7 +304,8 @@ a tool removes it, as nothing reads it.
 
 ### The builder's calls
 
-What was left to the builder, as decided.
+What was left to the builder, and how it was decided; one question, on the
+`page` rows, stays open.
 
 - **Field names** are the table's. `verifier` and `verified` stay:
   `verifier` is a tool with an `id` and a `version`, as a record's `runner`
@@ -318,17 +322,23 @@ What was left to the builder, as decided.
   check row: without `media_type`, a certificate has `pages`; with it, no
   `pages` and no `page`. It is three LinkML class rules, as one
   postcondition with two absent fields would mean only "not both".
-- **The `page` row is in the check layer**, holding what `INVALID_PAGES`
-  doesn't. Most of it compares values, which JSON Schema can't: `page` with
-  `pages`, and with the page the evidence's `location` gives. Its first
-  clause, `page` exactly when the evidence has a `quote`, could be class
-  rules, which reach `evidence.quote` through a `range_expression`, and the
-  design prefers the schema where LinkML can express a rule. Whether to move
-  it is open until 0.1.0: after that, `tools/check_patch.py` bars a 0.1
-  patch from changing what a valid certificate is.
-- **The check rows' order**: `MISSING_CERTIFICATE`, the three
+- **The `page` rows are in the check layer**, holding what `INVALID_PAGES`
+  doesn't. Most of them compare values, which JSON Schema can't: `page` with
+  `pages`, and with the page the evidence's `location` gives. The first
+  row's first clause, `page` exactly when the evidence has a `quote`, could
+  be class rules, which reach `evidence.quote` through a
+  `range_expression`, and the design prefers the schema where LinkML can
+  express a rule. Whether to move it is open until 0.1.0: after that,
+  `tools/check_patch.py` bars a 0.1 patch from changing what a valid
+  certificate is.
+- **The `page` rows were widened** after the whole-branch review, which
+  found the check layer passing a PDF's certificate whose evidence's
+  `location` gives a page past `pages`, with no `quote`, and one with
+  `media_type` whose evidence's `location` gives a page. A fourth
+  `INVALID_CERTIFICATE` row bars both.
+- **The check rows' order**: `MISSING_CERTIFICATE`, the four
   `INVALID_CERTIFICATE` rows, then `MISPLACED_CERTIFICATE`. The rows of one
-  code are consecutive (`tools/rules.py`), so the `page` row comes before
+  code are consecutive (`tools/rules.py`), so the `page` rows come before
   `MISPLACED_CERTIFICATE`, as `INVALID_RECORD`'s rows come before
   `MISPLACED_RECORD`.
 - **`media_type: application/pdf` is refused**: the `media_type` type's
@@ -337,17 +347,38 @@ What was left to the builder, as decided.
   lowercase, with no parameters.
 - **A `null` field can't reach the hash**: the schema refuses null in every
   field (`WRONG_TYPE`), so a valid evidence item has none to drop.
-- **The normalisation** is as listed above: no character added or removed.
+- **The normalisation** is as listed above, pinned after the whole-branch
+  review so that verifiers implement it one way: a line break is a line
+  feed (U+000A), a verifier writing each one it extracts as one; a letter
+  is a character of Unicode general category L; a whole work's text is its
+  pages' joined by a line feed, then normalised, so a quote can span pages.
+  Step 2 takes a soft hyphen with the line feed right after it: taken
+  alone, a soft hyphen breaking `example` at a line end would leave
+  `exam ple`.
+- **A `location` gives a page** only without `conforms_to`, being then a
+  PDF fragment identifier (RFC 8118); every row that names "the page its
+  `location` gives" reads it so.
+- **An empty quote is never found**: a quote whose joined text, normalised,
+  is empty (white space only, say) would be in any text, so the "found"
+  definition and the `QUOTE_NOT_FOUND` row refuse it.
+- **`prefix` and `suffix` are strict**, as W3C Web Annotation has them: the
+  text right before and after `exact`, spaces included, joined to it with
+  nothing between. A `prefix` without its trailing space gives a quote that
+  isn't found; that is accepted as the W3C's meaning, and the field
+  reference and the briefing say so.
+- **"In order"** means breaking no check rule, and the Rules preamble binds
+  a verifier as it binds a runner, which gives `FALSE_CERTIFICATE`'s second
+  clause its force.
 - **The passage** sits at the end of `## Results`, after the bullet on a
   result's name and place, so a certificate's place comes after a result's,
   which it echoes, and the bullets on results run unbroken. The evidence
   status bullet points to it with "(below)", and the runner bullet says
   "records, certificates and results", as the widened
-  `UNCOMMITTED_CHANGES` row does. It is one bullet a point, and gives the
-  fields by a link to the field reference, which the specification doesn't
-  restate. Its example is the certificate of `insight2`'s evidence, which
-  gains a `quote` for it, at the place its hash gives; a test recomputes
-  the hash.
+  `UNCOMMITTED_CHANGES` row does. It gives each point a bullet of its own,
+  and gives the fields by a link to the field reference, which the
+  specification doesn't restate. Its example is the certificate of
+  `insight2`'s evidence, which gains a `quote` for it, at the place its hash
+  gives; a test recomputes the hash.
 - **Datamodels and field reference**: the certificate's datamodels
   (`certificate`, `certificate_pydantic`) are generated with its schema, and
   its classes are in the field reference under their own heading
@@ -362,16 +393,16 @@ astra-tools' call:
   `astra paper verify-quote`, several with `verify-quotes`), and its checker
   is `astra status`. It has no `astra paper verify` and no `astra check`.
 - `v0.1-rebuild`, not merged, has `astra paper verify` and a checker,
-  `astra check`: the CLI that `docs/cli.md` and `docs/getting-started.md`
-  here describe, and the `astra check` named above.
+  `astra check`, the one named above. Its CLI is the one `docs/cli.md` and
+  `docs/getting-started.md` here describe.
 
 On either line:
 
 - The verifier judges exactly, as specified, and writes or refreshes each
   certificate it earns; the fuzzy search stays only as a hint for a quote
   not found. It removes certificates no evidence names. It could be the
-  rebuild's `astra paper verify` or, on `main`, `validate --verify-evidence`
-  or a new `paper` subcommand.
+  rebuild's `astra paper verify` or, on `main`,
+  `astra validate --verify-evidence` or a new `astra paper` subcommand.
 - The checker, `astra check` or `astra status`, gives evidence citing a
   `doi` its certificate status.
 - Re-checking: the verifier, on an item that has a certificate, with a copy
