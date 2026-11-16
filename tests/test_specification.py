@@ -364,6 +364,12 @@ def test_canonical_json_escapes_control_characters_in_lowercase():
     assert canonical_json({"exact": "a\u001fb\n"}) == b'{"exact":"a\\u001fb\\n"}'
 
 
+def test_canonical_json_writes_a_float_with_no_fraction_as_an_integer():
+    """YAML 1.2 reads `version: 2.0` as a float, which JSON Schema 2019-09's `integer` accepts: RFC 8785 writes it
+    `2`."""
+    assert canonical_json({"version": 2.0}) == b'{"version":2}'
+
+
 def test_the_worked_example_is_named_by_its_evidence():
     """The certificate the specification shows whole is at `.astra/evidence/<hex>.json`, `<hex>` its evidence's name."""
     (example,) = [e for e in WHOLE_EXAMPLES if root(e) == "EvidenceCertificate"]
@@ -371,6 +377,20 @@ def test_the_worked_example_is_named_by_its_evidence():
         f".astra/evidence/{certificate_name(example.document['evidence'])}.json"
         in SPECIFICATION.read_text(encoding="utf-8")
     )
+
+
+def test_the_worked_example_is_of_insight2s_evidence():
+    """The certificate the specification shows whole is of `insight2`'s first evidence item, as its Elements section
+    gives it in YAML."""
+    (certificate,) = [e for e in WHOLE_EXAMPLES if root(e) == "EvidenceCertificate"]
+    (insight2,) = [
+        e.document["prior_insights"]["insight2"]
+        for e in EXAMPLES
+        if e.language == "yaml"
+        and isinstance(e.document, dict)
+        and "insight2" in e.document.get("prior_insights", {})
+    ]
+    assert certificate.document["evidence"] == insight2["evidence"][0]
 
 
 def _over_the_stub(example: Example) -> list:

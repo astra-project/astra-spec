@@ -1,0 +1,18 @@
+{
+  "spec_version": "0.1.0",
+  "evidence": {
+    "doi": "10.5555/87654321",
+    "quote": {
+      "exact": "the forest lost less than one point of accuracy"
+    }
+  },
+  "media_type": "text/html",
+  "content_hash": "sha256:594d99053412e73de62246b7941935360e583c5e2f801c70a87f3c09e983826d",
+  "size": 96301,
+  "page": 6,
+  "verifier": {
+    "id": "astra-tools",
+    "version": "0.3.0"
+  },
+  "verified": "2026-11-16T10:00:00.000Z"
+}

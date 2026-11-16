@@ -295,16 +295,29 @@ def load_json(source: Path | str) -> Any:
 # --- A certificate's name: the SHA-256 of its evidence's canonical JSON ---
 
 
+def _integers(value: Any) -> Any:
+    """`value` with each float that has no fraction, such as `2.0`, made an int, in maps and lists too."""
+    if isinstance(value, dict):
+        return {key: _integers(item) for key, item in value.items()}
+    if isinstance(value, list):
+        return [_integers(item) for item in value]
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return value
+
+
 def canonical_json(value: Any) -> bytes:
     """`value`, an evidence item, as RFC 8785 (JSON Canonicalization Scheme) serialises it, in UTF-8.
 
     For an evidence item, that is `json.dumps` with its names sorted, no white space, and characters written as they
-    are: its names are ASCII, so their order by code point is RFC 8785's order by UTF-16 code unit; its numbers are
-    integers, which both write in decimal; and Python escapes exactly the characters RFC 8785 escapes, `"`, `\\` and
-    the control characters, those without a short escape as lowercase `\\u00xx`.
+    are: its names are ASCII, so their order by code point is RFC 8785's order by UTF-16 code unit; its one number, a
+    `version`, is an integer, which both write in decimal below 2^53, once a float with no fraction is made an int
+    (YAML 1.2 reads `2.0` as a float, which JSON Schema 2019-09's `integer` accepts and RFC 8785 writes `2`); and
+    Python escapes exactly the characters RFC 8785 escapes, `"`, `\\` and the control characters, those without a
+    short escape as lowercase `\\u00xx`.
     """
     return json.dumps(
-        value, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+        _integers(value), sort_keys=True, separators=(",", ":"), ensure_ascii=False
     ).encode("utf-8")
 
 
