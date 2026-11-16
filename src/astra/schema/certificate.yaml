@@ -75,8 +75,9 @@ classes:
         minimum_value: 1
         description: >-
           For a PDF and evidence with a `quote`, the page the quote was found
-          on, counted from 1: the one the evidence's `location` gives, else
-          the first the quote is on. A certificate with a `media_type` has
+          on, counted from 1: the one the evidence's `location` gives, if it
+          gives one, else the page that holds the first character of the
+          quote's first occurrence. A certificate with a `media_type` has
           none.
       verifier:
         range: Verifier
@@ -147,8 +148,8 @@ classes:
         range: TextQuoteSelector
         inlined: true
         description: >-
-          The passage of the cited work the claim rests on. With a `location`,
-          the passage is sought within that place.
+          The passage of the cited work the claim rests on, sought within the
+          page the evidence's `location` gives, if it gives one.
       location:
         range: FragmentSelector
         inlined: true

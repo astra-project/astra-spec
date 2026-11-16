@@ -41,10 +41,16 @@ classes:
         description: The passage, exactly as the cited work or output writes it.
       prefix:
         slot_uri: oa:prefix
-        description: ~20-100 chars before for disambiguation
+        description: >-
+          The text right before `exact`, as the cited work or output writes
+          it, spaces included, joined to `exact` with nothing between: it
+          tells apart a passage written more than once.
       suffix:
         slot_uri: oa:suffix
-        description: ~20-100 chars after for disambiguation
+        description: >-
+          The text right after `exact`, as the cited work or output writes
+          it, spaces included, joined to `exact` with nothing between: it
+          tells apart a passage written more than once.
 
   FragmentSelector:
     description: >-
@@ -106,8 +112,8 @@ classes:
         range: TextQuoteSelector
         inlined: true
         description: >-
-          The passage of the cited work or output the claim rests on. With a
-          `location`, the passage is sought within that place.
+          The passage of the cited work or output the claim rests on, sought
+          within the page the evidence's `location` gives, if it gives one.
       location:
         range: FragmentSelector
         inlined: true

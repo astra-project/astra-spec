@@ -141,9 +141,8 @@ types:
   doi:
     typeof: string
     description: >-
-      The DOI name of the cited work, under the `10` directory: `10.`, the
-      registrant code, `/` and a non-empty suffix, such as
-      `10.5555/12345678`.
+      A DOI name under the `10` directory: `10.`, the registrant code, `/`
+      and a non-empty suffix, such as `10.5555/12345678`.
     pattern: '^10\.[0-9]+(\.[0-9]+)*/(?!$)'
     annotations:
       rule: INVALID_VALUE

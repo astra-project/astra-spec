@@ -137,8 +137,8 @@ class TextQuoteSelector(ConfiguredBaseModel):
          'from_schema': 'https://w3id.org/astra/insight'})
 
     exact: str = Field(default=..., description="""The passage, exactly as the cited work or output writes it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TextQuoteSelector'], 'slot_uri': 'oa:exact'} })
-    prefix: Optional[str] = Field(default=None, description="""~20-100 chars before for disambiguation""", json_schema_extra = { "linkml_meta": {'domain_of': ['TextQuoteSelector'], 'slot_uri': 'oa:prefix'} })
-    suffix: Optional[str] = Field(default=None, description="""~20-100 chars after for disambiguation""", json_schema_extra = { "linkml_meta": {'domain_of': ['TextQuoteSelector'], 'slot_uri': 'oa:suffix'} })
+    prefix: Optional[str] = Field(default=None, description="""The text right before `exact`, as the cited work or output writes it, spaces included, joined to `exact` with nothing between: it tells apart a passage written more than once.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TextQuoteSelector'], 'slot_uri': 'oa:prefix'} })
+    suffix: Optional[str] = Field(default=None, description="""The text right after `exact`, as the cited work or output writes it, spaces included, joined to `exact` with nothing between: it tells apart a passage written more than once.""", json_schema_extra = { "linkml_meta": {'domain_of': ['TextQuoteSelector'], 'slot_uri': 'oa:suffix'} })
 
 
 class FragmentSelector(ConfiguredBaseModel):
@@ -191,7 +191,7 @@ class Evidence(ConfiguredBaseModel):
     doi: Optional[str] = Field(default=None, description="""The DOI name of the cited work, such as `10.5555/12345678`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     artifact: Optional[str] = Field(default=None, description="""A reference to the cited output, written as in an output's `inputs`. It may pin the output to a universe, the one the claim is about, such as `output1#u1`. A switch is cited as the case it takes, and each of its cases names an output other than a switch, or a switch like it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     version: Optional[int] = Field(default=None, description="""The version of the cited work, counted from 1, such as `2` for the second version of an arXiv paper.""", ge=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
-    quote: Optional[TextQuoteSelector] = Field(default=None, description="""The passage of the cited work or output the claim rests on. With a `location`, the passage is sought within that place.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
+    quote: Optional[TextQuoteSelector] = Field(default=None, description="""The passage of the cited work or output the claim rests on, sought within the page the evidence's `location` gives, if it gives one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     location: Optional[FragmentSelector] = Field(default=None, description="""The place in the cited work or output the claim rests on, such as `page=6`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
 
 

@@ -208,7 +208,7 @@
         },
         "quote": {
           "$ref": "#/$defs/TextQuoteSelector",
-          "description": "The passage of the cited work or output the claim rests on. With a `location`, the passage is sought within that place."
+          "description": "The passage of the cited work or output the claim rests on, sought within the page the evidence's `location` gives, if it gives one."
         },
         "version": {
           "description": "The version of the cited work, counted from 1, such as `2` for the second version of an arXiv paper.",
@@ -742,11 +742,11 @@
           "type": "string"
         },
         "prefix": {
-          "description": "~20-100 chars before for disambiguation",
+          "description": "The text right before `exact`, as the cited work or output writes it, spaces included, joined to `exact` with nothing between: it tells apart a passage written more than once.",
           "type": "string"
         },
         "suffix": {
-          "description": "~20-100 chars after for disambiguation",
+          "description": "The text right after `exact`, as the cited work or output writes it, spaces included, joined to `exact` with nothing between: it tells apart a passage written more than once.",
           "type": "string"
         }
       },
