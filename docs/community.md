@@ -47,7 +47,7 @@ The full guide is in [`CONTRIBUTING.md`](https://github.com/astra-project/astra-
 Schema changes follow a small ritual:
 
 ```bash
-# Edit src/astra/schema/{types,analysis,insight,provenance}.yaml
+# Edit src/astra/schema/{types,analysis,insight,provenance,certificate}.yaml
 # For a rule: its row in its section's codes table in docs/specification.md, and,
 # for a schema-layer rule, its code on the constraint (annotations: {rule: CODE})
 

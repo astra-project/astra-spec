@@ -1,17 +1,20 @@
 {#-
   LinkML 1.12.1's index.md.jinja2 (Apache License 2.0), changed so that the
-  classes of the schema given by `--include` (the provenance record) are
-  listed under its own heading, apart from the classes of the analysis
-  document.
+  classes of each schema given by an `--include` (the provenance record, the
+  evidence certificate) are listed under that schema's own heading, in the
+  order given (`gen.includes`, tools/docgen.py), apart from the classes of
+  the analysis document.
 -#}
-{%- set included = gen.include.classes | list if gen.include else [] -%}
-{%- macro class_rows(record) -%}
+{%- set included = gen.includes | map(attribute="classes") | map("list") | sum(start=[]) -%}
+{#- The rows of the classes of `include`, an included schema, or, where it is none, of those of no included schema -#}
+{%- macro class_rows(include) -%}
+{%- set shown = include.classes | list if include else [] -%}
 {% if gen.hierarchical_class_view -%}
-{% for u, v in gen.class_hierarchy_as_tuples() if (v in included) == record -%}
+{% for u, v in gen.class_hierarchy_as_tuples() if (v in shown if include else v not in included) -%}
 | {{ "&nbsp;"|safe*u*8 }}{{ gen.link(schemaview.get_class(v), True) }} | {{ schemaview.get_class(v).description|enshorten }} |
 {% endfor %}
 {% else -%}
-{% for c in gen.all_class_objects()|sort(attribute=sort_by) if (c.name in included) == record -%}
+{% for c in gen.all_class_objects()|sort(attribute=sort_by) if (c.name in shown if include else c.name not in included) -%}
 | {{ gen.link(c, True) }} | {{ c.description|enshorten }} |
 {% endfor %}
 {% endif %}
@@ -37,21 +40,21 @@ Name: {{ schema.name }}
 
 | Class | Description |
 | --- | --- |
-{{ class_rows(false) }}
-{% if included %}
+{{ class_rows(none) }}
+{% for include in gen.includes %}
 
-## {% if gen.include.title %}{{ gen.include.title }}{% else %}{{ gen.include.name }}{% endif %}
+## {% if include.title %}{{ include.title }}{% else %}{{ include.name }}{% endif %}
 
-{% if gen.include.description %}{{ gen.include.description }}{% endif %}
+{% if include.description %}{{ include.description }}{% endif %}
 
-URI: {{ gen.include.id }}
+URI: {{ include.id }}
 
-Name: {{ gen.include.name }}
+Name: {{ include.name }}
 
 | Class | Description |
 | --- | --- |
-{{ class_rows(true) }}
-{% endif %}
+{{ class_rows(include) }}
+{% endfor %}
 
 ## Slots
 

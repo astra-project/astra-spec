@@ -2,7 +2,7 @@
 
 ## Schema and Documentation
 
-The ASTRA schema is defined in LinkML files under `src/astra/schema/`. Their descriptions define the fields: the field reference is generated from them, and the specification doesn't restate them. When modifying any schema file (`types.yaml`, `analysis.yaml`, `insight.yaml`, `provenance.yaml`), you **must** also update the corresponding documentation:
+The ASTRA schema is defined in LinkML files under `src/astra/schema/`. Their descriptions define the fields: the field reference is generated from them, and the specification doesn't restate them. When modifying any schema file (`types.yaml`, `analysis.yaml`, `insight.yaml`, `provenance.yaml`, `certificate.yaml`), you **must** also update the corresponding documentation:
 
 - **`docs/specification.md`** — The specification: update its elements, examples and rules. Its codes table is extracted into `rules.json`, so keep its format.
 - **`docs/index.md`** — Landing page; update the quick "At a glance" example if the change affects it.

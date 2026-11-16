@@ -94,7 +94,7 @@ linkml-templates/  # Templates for the generated field reference and Pydantic mo
 
 The Python CLI and SDK (`astra-tools`) live in a separate repository: [`astra-project/astra-tools`](https://github.com/astra-project/astra-tools). Both packages share the `astra.*` Python namespace via [PEP 420](https://peps.python.org/pep-0420/). The `astra-spec` package ships the LinkML sources and the generated JSON Schemas, JSON-LD context and `rules.json` under `astra.schema` (read them through `importlib.resources`), and the generated Python datamodels under `astra.datamodel`.
 
-The datamodels of the two documents are LinkML's dataclasses (`analysis`, `provenance`) and Pydantic models (`astra_pydantic`, `provenance_pydantic`). They are a typed view of a document the JSON Schema accepted, not a validator: they don't check the patterns of the named types, the class rules or the maps' keys.
+The datamodels of the three documents are LinkML's dataclasses (`analysis`, `provenance`, `certificate`) and Pydantic models (`astra_pydantic`, `provenance_pydantic`, `certificate_pydantic`). They are a typed view of a document the JSON Schema accepted, not a validator: they don't check the patterns of the named types, the class rules or the maps' keys.
 
 ```python
 from astra.datamodel.astra_pydantic import Analysis

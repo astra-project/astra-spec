@@ -201,10 +201,11 @@ release version:
   echo "  - git push --atomic origin HEAD v{{version}}"
   echo "  - the deploy-docs-on-tag workflow will publish the docs automatically"
 
-# Generate md documentation for the schema and add artifacts: both roots, the
-# analysis document and the provenance record, in one run (`--include`), so
-# that the slots the two share get one page each, rather than one run
-# overwriting the other's. The pages use the templates in linkml-templates/
+# Generate md documentation for the schema and add artifacts: the three roots,
+# the analysis document, the provenance record and the evidence certificate, in
+# one run (an `--include` for each of the last two), so that the slots they
+# share get one page each, rather than one run overwriting another's. The
+# pages use the templates in linkml-templates/
 # (`--template-directory`, in config.public.mk). `tools/docgen.py` is `gen-doc`
 # with each range linked to its type and each `<` and `&` of a description
 # shown as written. Each Regex Pattern cell is then written as HTML, every
@@ -213,7 +214,7 @@ release version:
 # Generate the field reference (docs/elements/) and the published schema files
 [group('model development')]
 gen-doc: _stage-versioned _gen-yaml && _add-artifacts
-  uv run python tools/docgen.py {{gen_doc_args}} --include {{staged_schema_dir}}/provenance.yaml -d {{docdir}} {{staged_schema_path}}
+  uv run python tools/docgen.py {{gen_doc_args}} --include {{staged_schema_dir}}/provenance.yaml --include {{staged_schema_dir}}/certificate.yaml -d {{docdir}} {{staged_schema_path}}
   uv run python tools/pattern_cells.py {{docdir}}
 
 # The three roots, the analysis document, the provenance record and the
@@ -234,25 +235,30 @@ gen-python: _stage-versioned
 gen-project: _stage-versioned
   uv run gen-project {{config_yaml}} -d {{dest}} {{staged_schema_path}}
   uv run gen-project {{config_yaml}} -d {{dest}} {{staged_schema_dir}}/provenance.yaml
+  uv run gen-project {{config_yaml}} -d {{dest}} {{staged_schema_dir}}/certificate.yaml
   mv {{dest}}/*.py {{pymodel}}
   cd {{staged_schema_dir}} && uv run gen-pydantic {{gen_pydantic_args}} {{schema_source_file}}.yaml > {{justfile_directory()}}/{{pymodel}}/{{schema_name}}_pydantic.py
   cd {{staged_schema_dir}} && uv run gen-pydantic {{gen_pydantic_args}} provenance.yaml > {{justfile_directory()}}/{{pymodel}}/provenance_pydantic.py
+  cd {{staged_schema_dir}} && uv run gen-pydantic {{gen_pydantic_args}} certificate.yaml > {{justfile_directory()}}/{{pymodel}}/certificate_pydantic.py
 
   @# Some generators ignore config_yaml or cannot create directories, so we run them separately.
   uv run gen-java {{gen_java_args}} --output-directory {{dest}}/java/ {{staged_schema_path}}
   uv run gen-java {{gen_java_args}} --output-directory {{dest}}/java/ {{staged_schema_dir}}/provenance.yaml
+  uv run gen-java {{gen_java_args}} --output-directory {{dest}}/java/ {{staged_schema_dir}}/certificate.yaml
 
   @if [ ! -d "{{dest}}/typescript" ]; then \
     mkdir -p {{dest}}/typescript ; \
   fi
   uv run gen-typescript {{gen_ts_args}} {{staged_schema_path}} > {{dest}}/typescript/{{schema_name}}.ts
   uv run gen-typescript {{gen_ts_args}} {{staged_schema_dir}}/provenance.yaml > {{dest}}/typescript/provenance.ts
+  uv run gen-typescript {{gen_ts_args}} {{staged_schema_dir}}/certificate.yaml > {{dest}}/typescript/certificate.ts
 
   @if [ ! -d "{{dest}}/owl" ]; then \
     mkdir -p {{dest}}/owl ; \
   fi
   uv run gen-owl {{gen_owl_args}} {{staged_schema_path}} > "{{dest}}/owl/{{schema_name}}.owl.ttl"
   uv run gen-owl {{gen_owl_args}} {{staged_schema_dir}}/provenance.yaml > "{{dest}}/owl/provenance.owl.ttl"
+  uv run gen-owl {{gen_owl_args}} {{staged_schema_dir}}/certificate.yaml > "{{dest}}/owl/certificate.owl.ttl"
 
 # ============== Migrations recipes for Copier ==============
 
@@ -314,6 +320,7 @@ _update-linkml:
 _test-schema: _stage-versioned
   uv run gen-project {{config_yaml}} -d tmp {{staged_schema_path}} 2>/dev/null
   uv run gen-project {{config_yaml}} -d tmp {{staged_schema_dir}}/provenance.yaml 2>/dev/null
+  uv run gen-project {{config_yaml}} -d tmp {{staged_schema_dir}}/certificate.yaml 2>/dev/null
 
 # Run Python unit tests with pytest
 _test-python: gen-python
@@ -366,13 +373,15 @@ _stage-versioned:
   done
 
 # Add the merged models to docs/schema, one for each tree root: the analysis
-# document's (`astra.yaml`) and the provenance record's (`provenance.yaml`).
-# A LinkML schema should have at most one tree root (the metamodel's note on
-# `tree_root`), so one model can't hold both.
+# document's (`astra.yaml`), the provenance record's (`provenance.yaml`) and
+# the evidence certificate's (`certificate.yaml`). A LinkML schema should have
+# at most one tree root (the metamodel's note on `tree_root`), so one model
+# can't hold two.
 _gen-yaml:
   -mkdir -p {{distrib_schema_path}}
   uv run gen-yaml {{staged_schema_path}} > {{distrib_schema_path}}/{{schema_name}}.yaml
   uv run gen-yaml {{staged_schema_dir}}/provenance.yaml > {{distrib_schema_path}}/provenance.yaml
+  uv run gen-yaml {{staged_schema_dir}}/certificate.yaml > {{distrib_schema_path}}/certificate.yaml
 
 # Publish the committed contract of `gen-schema` beside the merged models: the
 # JSON Schemas (project/jsonschema/), the record's JSON-LD context

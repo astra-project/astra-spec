@@ -1,8 +1,8 @@
 """LinkML's `gen-doc`, with each description in a table cut at the end of its first sentence or of a word, each range
-linked to its type, each `<` and `&` of a description shown as written, and no two pages whose names differ only in
-case.
+linked to its type, each `<` and `&` of a description shown as written, no two pages whose names differ only in case,
+and any number of included schemas.
 
-`just gen-doc` runs this in place of `gen-doc`, with the same arguments. It changes four things:
+`just gen-doc` runs this in place of `gen-doc`, with the same arguments. It changes five things:
 
 1. A table of the field reference (on the index, a class's slots, a slot's classes) shows each element's description
    cut short. LinkML 1.12.1 cuts it at its first `.`, wherever it is (`the folder of the astra` for `astra.yaml`), and
@@ -21,16 +21,22 @@ case.
    of them. Here such a slot's page takes the suffix `-slot` (`decision-slot.md`), and each link to it follows. The
    class and type pages keep their names, which the specification links to. Pages that would still differ only in
    case fail the run.
+5. `gen-doc` takes one `--include`, a schema outside the imports merged into the view, whose elements get their pages
+   with the rest. Here `--include` can be given more than once: LinkML's generator merges the first, each further one
+   is merged after it the same way, and the index template reads them all, in the order given, as `gen.includes`.
 
 Usage: python tools/docgen.py <gen-doc's arguments>
 """
 
 import re
 from collections import Counter
+from pathlib import Path
 
+import click
 from jinja2 import Environment
 from linkml.generators import docgen
 from linkml_runtime.linkml_model.meta import Definition, DefinitionName
+from linkml_runtime.utils.schemaview import SchemaView
 
 SENTENCE_END = re.compile(r"`[^`]*`|[.?!](?=\s|$)")
 """A code span, or the end of a sentence: a `.`, `?` or `!` followed by white space or the end."""
@@ -89,6 +95,24 @@ def escape(text: str | None) -> str:
 class DocGenerator(docgen.DocGenerator):
     """LinkML's documentation generator, changed as the module's docstring says."""
 
+    def __post_init__(self) -> None:
+        # `include` is one schema, or the schema of each `--include` of the command line, in order. LinkML's
+        # generator merges the first into the view, and each further one is merged after it the same way.
+        given = (
+            self.include if isinstance(self.include, list | tuple) else [self.include]
+        )
+        given = [include for include in given if include]
+        self.include = given[0] if given else None
+        super().__post_init__()
+        self.includes = [self.include] if self.include else []  # in the order given
+        for include in given[1:]:
+            if isinstance(include, str | Path):
+                include = SchemaView(
+                    include, importmap=self.importmap, base_dir=self.base_dir
+                ).schema
+            self.schemaview.merge_schema(include)
+            self.includes.append(include)
+
     def customize_environment(self, env: Environment) -> None:
         super().customize_environment(env)
         if self.truncate_descriptions:
@@ -132,4 +156,10 @@ class DocGenerator(docgen.DocGenerator):
 
 if __name__ == "__main__":
     docgen.DocGenerator = DocGenerator  # the generator `gen-doc`'s command line builds
+    docgen.cli.params = [  # `--include` given any number of times, each kept
+        click.Option(param.opts, multiple=True, help=param.help)
+        if param.name == "include"
+        else param
+        for param in docgen.cli.params
+    ]
     docgen.cli()

@@ -16,8 +16,8 @@ read as Markdown. So another test reads each element's page and compares its Reg
 LinkML sources write. Others check what `tools/docgen.py` and the index template change: each description on the
 index is cut at the end of a sentence or of a word, in at most 80 characters, no two pages' names differ only in case,
 each range links to a class, an enumeration or a type, never a slot of the same name, a description's `<` shows as
-written, and the record's classes are listed apart from the analysis document's; and that the published merged models,
-one for each tree root, hold every class.
+written, and the record's classes and the certificate's are each listed apart from the analysis document's; and that the
+published merged models, one for each tree root, hold every class.
 The tests run in CI after the docs build (`main.yaml`, `test_pages_build.yaml`), and are skipped when there is no
 `site/`.
 """
@@ -314,7 +314,7 @@ def test_element_pages_show_their_patterns():
 
 
 def sources() -> dict[str, dict[str, Any]]:
-    """Each LinkML module, keyed by its file's stem: `analysis`, `insight`, `provenance`, `types`."""
+    """Each LinkML module, keyed by its file's stem: `analysis`, `certificate`, `insight`, `provenance`, `types`."""
     yaml = YAML(typ="safe", pure=True)
     return {
         module.stem: yaml.load(module.read_text(encoding="utf-8"))
@@ -454,9 +454,11 @@ def test_page_names_differ_by_more_than_case():
 
 
 def test_index_lists_the_record_classes_apart():
-    """The field reference's index lists the classes of the analysis document under Classes, and those of the
-    provenance record under the record schema's own heading."""
-    record = sources()["provenance"]
+    """The field reference's index lists the classes of the analysis document under Classes, those of the provenance
+    record under the record schema's own heading, and those of the evidence certificate under the certificate
+    schema's."""
+    modules = sources()
+    record, certificate = modules["provenance"], modules["certificate"]
     tables = {
         heading: {row[0][0] for row in rows}
         for heading, header, rows in index_tables()
@@ -465,6 +467,7 @@ def test_index_lists_the_record_classes_apart():
     assert tables == {
         "Classes": classes_of("analysis", "insight"),
         record.get("title") or record["name"]: classes_of("provenance"),
+        certificate.get("title") or certificate["name"]: classes_of("certificate"),
     }
 
 
@@ -473,12 +476,17 @@ SCHEMA = SITE / "schema"
 
 
 def test_merged_models_hold_every_class():
-    """The site publishes a merged LinkML model for each tree root: `astra.yaml` for the analysis document, with its
-    imports, and `provenance.yaml` for the record, each with its classes and one tree root."""
+    """The site publishes a merged LinkML model for each tree root: `astra.yaml` for the analysis document,
+    `provenance.yaml` for the record and `certificate.yaml` for the certificate, each with its imports, its classes
+    and one tree root."""
     yaml = YAML(typ="safe", pure=True)
     models = {
         "astra.yaml": (classes_of("analysis", "insight"), "Analysis"),
         "provenance.yaml": (classes_of("provenance"), "ProvenanceRecord"),
+        "certificate.yaml": (
+            classes_of("certificate", "insight"),
+            "EvidenceCertificate",
+        ),
     }
     for file, (classes, root) in models.items():
         model = yaml.load((SCHEMA / file).read_text(encoding="utf-8"))
