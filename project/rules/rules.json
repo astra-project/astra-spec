@@ -737,7 +737,7 @@
       "code": "INVALID_CERTIFICATE",
       "layer": "check",
       "level": "MUST",
-      "statement": "The certificate parses; its minor version has a certificate schema or exceeds the checker's; It meets that certificate schema or, if newer, the checker's open variant; Without `media_type`, it has `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any, and no more than `pages`",
+      "statement": "The certificate parses; its minor version has a certificate schema or exceeds the checker's; It meets that certificate schema or, if newer, the checker's open variant; Without `media_type`, it has `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any; Neither its `page` nor the page its evidence's `location` gives is more than `pages`, and with `media_type` its evidence's `location` gives no page",
       "status": "`missing`"
     },
     {
@@ -751,7 +751,7 @@
       "code": "QUOTE_NOT_FOUND",
       "layer": "evidence",
       "level": "MUST",
-      "statement": "A `quote` in evidence citing a `doi`, its `prefix`, `exact` and `suffix` joined and normalised, is in that work's normalised text, within the page its `location` gives, if any"
+      "statement": "A `quote` in evidence citing a `doi`, its `prefix`, `exact` and `suffix` joined and normalised, is non-empty and in that work's normalised text, within the page its `location` gives, if any"
     },
     {
       "code": "PAGE_NOT_FOUND",

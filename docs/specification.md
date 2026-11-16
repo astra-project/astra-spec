@@ -619,12 +619,14 @@ folder `analysis/`, and its paths are relative.
 - The certificate of an evidence item has one **place**, in the folder of
   the analysis whose `astra.yaml` holds the item:
   `.astra/evidence/<hex>.json`, `<hex>` being the lowercase hex SHA-256 of
-  the item's canonical JSON (RFC 8785), the item read as the parse layer
-  reads YAML. Any change to the item, its `prefix` and `suffix` included,
-  gives it another place.
+  the item's canonical JSON (RFC 8785) in UTF-8, the item read as the parse
+  layer reads YAML. Any change to the item, its `prefix` and `suffix`
+  included, gives it another place, and leaves its old certificate behind,
+  which no rule reads and a verifier may remove.
 
-- A certificate is JSON, as a record is, holding the item, the copy read,
-  what was found in it and the verifier, in the fields the
+- A certificate is JSON, as a record is, holding the item; the hash, size,
+  and pages or media type of the copy read; what was found in it; and the
+  verifier, in the fields the
   [field reference](elements/EvidenceCertificate.md) gives. It holds no text
   of the work but the item's own quote. The certificate of `insight2`'s
   evidence, its quote found on page 6 of a PDF of 14 pages:
@@ -653,27 +655,34 @@ folder `analysis/`, and its paths are relative.
   kind of copy, such as an HTML page, gives its media type and has no
   `pages` or `page`, as its text is unpaged.
 
-- A certificate vouches that the work was seen; for a `location` that gives
-  a page, `page=N` in a PDF fragment identifier, that the copy is a PDF with
-  a page N; and for a `quote`, that the quote is found (below). A
-  `location`'s other parameters, and other fragment syntaxes, are hashed
-  with the item but not checked.
+- The certificate of an evidence item is **in order** if it breaks no check
+  rule (below): the item's place holds it; it parses and meets its schema;
+  its `media_type`, `pages` and `page` agree with each other and with its
+  `evidence`; and its `evidence` hashes to its place's name.
 
-- **The text of a work** is what a verifier extracts from its copy: a PDF's
-  page by page, in reading order; another copy's whole. Extractors differ,
-  and so may two verifiers on a passage they render differently.
+- A `location` without `conforms_to` is a PDF fragment identifier
+  (RFC 8118), and **gives a page**, N, if its `value` has `page=N`. A
+  certificate vouches that the work was seen; for a `location` that gives a
+  page N, that the copy is a PDF with a page N; and for a `quote`, that the
+  quote is found (below). A `location`'s other parameters, and other
+  fragment syntaxes, are hashed with the item but not checked.
+
+- **The text of a work** is what a verifier extracts from its copy, each
+  line break written as one line feed (U+000A): a PDF's page by page, in
+  reading order; another copy's whole. Extractors differ, and so may two
+  verifiers on a passage they render differently.
 
 - **Normalisation** is applied alike to the text of a work and to a quote,
   its `prefix`, `exact` and `suffix` joined as written, with nothing
   between. It keeps case and, in order:
   1. applies Unicode NFKC, which undoes ligatures such as `ﬁ`, full-width
      forms, superscripts and subscripts;
-  2. removes soft hyphens (U+00AD) and zero-width characters (U+200B,
-     U+200C, U+200D, U+FEFF);
-  3. removes a hyphen (U+002D or U+2010) between a letter and a line break
-     followed by a letter, with the line break, joining a word broken across
-     lines; a hyphenated word broken at its hyphen loses it, and a quote can
-     avoid that passage;
+  2. removes each soft hyphen (U+00AD), with a line feed right after it,
+     if any, and zero-width characters (U+200B, U+200C, U+200D, U+FEFF);
+  3. removes a hyphen (U+002D or U+2010) between a letter (a character of
+     Unicode general category L) and a line feed followed by a letter, with
+     the line feed, joining a word broken across lines; a hyphenated word
+     broken at its hyphen loses it, and a quote can avoid that passage;
   4. writes typographic single quotes (U+2018, U+2019, U+201A) as `'`,
      double quotes (U+201C, U+201D, U+201E) as `"`, and dashes (U+2010 to
      U+2015) and the minus sign (U+2212) as `-`;
@@ -681,8 +690,10 @@ folder `analysis/`, and its paths are relative.
      trims both ends.
 
   A quote is **found** where its joined text, normalised, is in the
-  normalised text of the page its `location` gives, else of the whole work,
-  its pages joined by a line break.
+  normalised text of the page its `location` gives, if it gives one, else
+  of the whole work, a PDF's being the text of its pages joined by a line
+  feed, then normalised, so that a quote can span pages. A quote whose
+  joined text, normalised, is empty is never found.
 
 ## Rules
 
@@ -692,7 +703,7 @@ by what its tool sees: one file (parse, schema), the stack's files and git
 evidence cites (evidence), or its own runs (runner). The
 driving analysis's **stack** is it and every analysis it declares, directly or
 not. In the first five layers a broken MUST is an error and a broken SHOULD a warning;
-a runner that breaks a MUST doesn't conform. A file is **valid** if it breaks
+a runner or a verifier that breaks a MUST doesn't conform. A file is **valid** if it breaks
 no parse or schema rule, read by the schema of its `spec_version`'s minor
 version (`0.1` for `0.1.2`); an analysis is valid if no analysis of its stack
 breaks a MUST of the first three layers. A broken check rule gives the status
@@ -774,10 +785,11 @@ after the arrow. Rows that share a code are cases of one rule.
 | `MISSING_CERTIFICATE` | MUST | Evidence citing a `doi` has a certificate at its place → `missing` |
 | `INVALID_CERTIFICATE` | MUST | The certificate parses; its minor version has a certificate schema or exceeds the checker's → `missing` |
 | `INVALID_CERTIFICATE` | MUST | It meets that certificate schema or, if newer, the checker's open variant → `missing` |
-| `INVALID_CERTIFICATE` | MUST | Without `media_type`, it has `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any, and no more than `pages` → `missing` |
+| `INVALID_CERTIFICATE` | MUST | Without `media_type`, it has `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any → `missing` |
+| `INVALID_CERTIFICATE` | MUST | Neither its `page` nor the page its evidence's `location` gives is more than `pages`, and with `media_type` its evidence's `location` gives no page → `missing` |
 | `MISPLACED_CERTIFICATE` | MUST | Its `evidence` hashes to its place's name → `missing` |
 | **evidence** | | |
-| `QUOTE_NOT_FOUND` | MUST | A `quote` in evidence citing a `doi`, its `prefix`, `exact` and `suffix` joined and normalised, is in that work's normalised text, within the page its `location` gives, if any |
+| `QUOTE_NOT_FOUND` | MUST | A `quote` in evidence citing a `doi`, its `prefix`, `exact` and `suffix` joined and normalised, is non-empty and in that work's normalised text, within the page its `location` gives, if any |
 | `PAGE_NOT_FOUND` | MUST | The page a `location` gives, in evidence citing a `doi`, is a page of that work |
 | `FALSE_CERTIFICATE` | MUST | A certificate whose `content_hash` is that of the copy read is true of it, as is every certificate a verifier writes |
 | **runner** | | |
