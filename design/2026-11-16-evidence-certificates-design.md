@@ -1,0 +1,329 @@
+# Evidence certificates: design
+
+2026-11-16. Branch `evidence-certificates`, based on PR #115
+(`quote-must-be-found`), which adds the evidence layer and `QUOTE_NOT_FOUND`.
+This design goes in a separate PR stacked on #115, so #115 can merge first.
+
+## Intent
+
+Evidence that cites a work by `doi` can only be checked by someone who has the
+work, and works are often paywalled and can't be redistributed. A
+**certificate** is a record of a work, as a record is of a result: someone
+who had the work checked the evidence once, and wrote down, as hashes, what
+they saw, into `.astra/evidence/`. From then on a checker trusts the
+certificate, as it trusts a result's record without pulling its bytes, and
+nobody needs the work again unless the evidence changes.
+
+The DOI (and `version`) is the work's provenance: it says which work. It
+doesn't fix bytes: an arXiv DOI names every version, a journal's download is
+often stamped per reader, an open-access copy is often the accepted
+manuscript with other pages, and a PDF can be re-issued under the same DOI.
+So the certificate records which copy was seen, and the quote is what carries
+over to another copy.
+
+## Goals
+
+- Every evidence item citing a `doi` can be certified: a whole work, a
+  `location`, or a `quote`.
+- A checker judges such evidence from its certificate alone, with no work and
+  no network, and gives it a status, as it does evidence citing a result.
+- What a certificate vouches for is defined by the specification, closely
+  enough that any tool holding a copy reaches the same verdict, bar
+  differences in how text is extracted from a PDF.
+- A certificate holds nothing of the work beyond what `astra.yaml` already
+  quotes.
+- Later tooling can re-check a certificate against any copy of the work.
+
+## Non-goals
+
+- Storing, fetching or redistributing works, or promising one can be got.
+- Proving that a copy is the DOI's work (no Crossref or title check): that
+  rests on the verifier's word, as a record rests on its runner's.
+- Signing certificates (in-toto, Sigstore). RFC 0005 left signing out for
+  records, and this leaves it out for certificates.
+- A JSON-LD context for certificates. Records have one (PROV-O); a
+  certificate could later map onto Web Annotation.
+- astra-tools: writing certificates, checking them, re-checking them. That is
+  a follow-up (below). `docs/cli.md` and `docs/getting-started.md` change
+  with it, not here.
+- Conformance analysis cases for the check layer: none exist yet for any
+  check rule.
+- Evidence citing an `artifact`: unchanged.
+- Works of several files (a dataset record, say): the copy is the one file
+  the verifier read, and nothing in the evidence says which file is meant.
+  A known limit for now.
+- Promoting works other than PDFs: the specification's prose and examples,
+  and astra-tools, are about PDFs. The schema only leaves room for others
+  (decision 6).
+
+## Anti-goals
+
+- A certificate earned by a near miss. Fuzzy matching never certifies.
+- Reordering evidence, or moving it to another insight, forcing a new
+  verification, which would need the work again.
+- Any text of a work in the repository beyond the quote its author wrote.
+
+## Decisions made with Tom
+
+1. **Exact, not fuzzy.** A quote is verified when it is found exactly, after a
+   normalisation the specification defines. astra-tools' fuzzy match
+   (RapidFuzz `partial_ratio` ≥ 70) may remain as a hint ("closest passage on
+   page 7"), never as a verdict.
+2. **A certificate is about the work, and a quote is a bonus.** Its core
+   claim is that the work was seen; a `location` or `quote` adds what was
+   found in it. Every evidence item citing a `doi` needs one, a whole-work
+   citation included.
+3. **One certificate per evidence item**, in `.astra/evidence/`, like a
+   record per result.
+4. **Named by content hash** (approach A below).
+5. **The DOI is provenance**, naming the work, not bytes.
+6. **PDFs are the path; other works are possible behind the scenes.** A
+   certificate has an optional `media_type`: without it the copy is a PDF,
+   as a `location` without `conforms_to` is a PDF fragment identifier. A
+   PDF's certificate never shows it; another kind of copy names its type,
+   so the 0.1 schema needn't change to certify one later. (Tom leaned to
+   recording what the copy was, kept out of sight for PDFs; this reading of
+   it is Claude's.)
+
+## Approaches
+
+**How an evidence item names its certificate.** Evidence has no id (RFC 0008
+removed `Evidence.id`, since "nothing refers to one item of an insight's
+evidence"; a certificate is the first thing that does).
+
+- **A. By content hash** (chosen):
+  `.astra/evidence/<sha256 of the evidence item>.json`. Reordering or moving
+  evidence keeps its certificate; editing it gives a new name, so it is
+  `missing` until verified again, with no comparison. Evidence cited by two
+  insights shares a certificate. Costs: unreadable names; the specification
+  must define the hashed form (RFC 8785); an edited item leaves its old
+  certificate behind for a tool to remove.
+- **B. By position**: `.astra/evidence/findings/insight1/0.json`. Readable,
+  placed as records are. Inserting or reordering evidence shifts every later
+  certificate, which must then be verified again, with the work: what this
+  design exists to avoid.
+- **C. Evidence ids again**: `.astra/evidence/insight1/smith2020.json`.
+  Readable and stable under reordering. Reverses RFC 0008, changes
+  `astra.yaml`'s schema, makes every author name every item, and a rename
+  orphans its certificate.
+
+Earlier choices, settled in conversation:
+
+- **Exact or fuzzy**: exact, as above. Fuzzy would make a certificate mean
+  "astra-tools found something close", and at 70 a quote with two digits
+  swapped passes.
+- **One certificate per work, listing what was found in it, or one per
+  evidence item**: per item (Tom), to stay close to records.
+- **Whole-work evidence**: exempt it, warn, or require a quote; superseded by
+  decision 2, as a certificate covers it too.
+- **Works that aren't PDFs** (raised by the builder check). (a) PDF only:
+  simplest, but DOI evidence for a dataset or an HTML-only article could
+  never pass a check, and allowing it later changes required fields, which
+  a 0.1 patch can't (`tools/check_patch.py`). (b) An unpaged work is one
+  page: no new field, but a checker can't tell a PDF, so `pages` can't be
+  required of one. (c) Record the copy's media type: every work can be
+  certified and a PDF keeps its checks. Chosen: (c), with the field
+  optional and meaning PDF when absent (decision 6).
+
+## The design
+
+### The certificate's place
+
+An evidence item citing a `doi` has one place for its certificate, in the
+folder of the analysis whose `astra.yaml` holds it:
+
+```text
+.astra/evidence/<hex>.json
+```
+
+`<hex>` is the lowercase hexadecimal SHA-256 digest of the item's canonical
+JSON: the item as `astra.yaml` gives it, read as the parse layer reads YAML
+1.2 (a `version` is a number, a `doi` a string), serialised by RFC 8785 (JSON
+Canonicalization Scheme), in UTF-8. The schema allows no unknown field in an
+item, so the item is exactly its `doi` and any of `version`, `quote`
+(`exact`, `prefix`, `suffix`) and `location` (`value`, `conforms_to`). Any
+change to any of them, `prefix` and `suffix` included, gives another place.
+`.astra/` is already reserved (`RESERVED_PATH`).
+
+### The certificate's content
+
+A UTF-8 JSON object, as a record is:
+
+```json
+{
+  "spec_version": "0.1.0",
+  "evidence": {
+    "doi": "10.5555/12345678",
+    "version": 2,
+    "quote": {"exact": "the forest lost less than one point of accuracy"},
+    "location": {"value": "page=6"}
+  },
+  "content_hash": "sha256:<hash>",
+  "size": 482113,
+  "pages": 14,
+  "page": 6,
+  "verifier": {"id": "astra-tools", "version": "0.3.0"},
+  "verified": "2026-11-16T10:00:00.000Z"
+}
+```
+
+| Field | Required | Meaning |
+|---|---|---|
+| `spec_version` | yes | The version of the specification it follows; it fixes the normalisation that was applied |
+| `evidence` | yes | The evidence item, as `astra.yaml` gives it; its canonical JSON hashes to the file's name, as a record's `address` gives its place |
+| `media_type` | no | The copy's media type (RFC 6838, such as `text/html`) where it isn't a PDF; without it, the copy is a PDF |
+| `content_hash` | yes | SHA-256 of the copy of the work that was read (one file), `sha256:<hex>`, as a record gives a hash |
+| `size` | yes | That copy's size in bytes |
+| `pages` | for a PDF | That copy's page count; required without `media_type`, absent with it |
+| `page` | for a PDF, with a `quote` | The page the quote was found on, from 1: the one its `location` gives, else the first it is on; absent with `media_type` |
+| `verifier` | yes | The tool that wrote it, `id` and `version`, as a record's `runner` |
+| `verified` | yes | When, in UTC to the millisecond, as a record's times |
+
+It holds no text of the work. `evidence.quote` is the author's own quote,
+already in `astra.yaml`.
+
+### What a certificate vouches for
+
+A **verifier** holds a copy it takes to be the work of `doi` at `version`.
+It writes a certificate only for an evidence item that breaks no rule of the
+evidence layer against that copy, and every field it writes is true of that
+copy. By the item's shape, it vouches that:
+
+- **whole work** (`doi` and maybe `version` only): the work was seen;
+- **`location`**: also, where it is a PDF fragment identifier with a
+  `page=N` parameter, that the copy is a PDF and has page N. Other
+  parameters and other fragment syntaxes are hashed with the item but not
+  checked;
+- **`quote`**: also, that the normalised `prefix + exact + suffix`, joined as
+  written before normalising (W3C: the prefix is immediately before, the
+  suffix immediately after), occurs in the normalised text of page N where
+  the location gives one, else in the normalised text of the whole work, its
+  pages joined by a line break.
+
+**The text of a work** is the text a verifier extracts from its copy: for a
+PDF, page by page in reading order; for a copy of another media type, its
+whole text, unpaged. The specification can't fix an extractor, and says so:
+two verifiers may disagree on a passage that two extractors render
+differently.
+
+**Normalisation**, applied the same way to the quote and to the text. Case is
+kept; nothing is transliterated.
+
+1. Unicode NFKC (ligatures such as `ﬁ`, full-width forms, compatibility
+   superscripts and subscripts).
+2. Remove soft hyphens (U+00AD) and zero-width characters (U+200B, U+200C,
+   U+200D, U+FEFF).
+3. Join a word broken across lines: a hyphen (U+002D or U+2010) between a
+   letter and a line break that is followed by a letter is removed, with the
+   line break. A word with a real hyphen that falls at a line end loses it;
+   a quote can avoid that passage.
+4. Fold typographic quotes (U+2018, U+2019, U+201A to `'`; U+201C, U+201D,
+   U+201E to `"`), dashes (U+2010 to U+2015) and the minus sign (U+2212) to
+   ASCII `-`.
+5. Replace every run of whitespace (Unicode `White_Space`) with one space,
+   and trim both ends.
+
+### How a checker uses certificates
+
+The check layer now sees certificates too ("also records, certificates and
+results").
+
+A check covers each evidence item citing a `doi` in the driving analysis's
+`prior_insights` and `findings`. As now, a check covers a declared
+analysis's evidence only where it cites a planned result: a declared
+analysis's DOI evidence is checked when that analysis is checked.
+
+Such evidence takes the status `unchanged` when its certificate is in order,
+else `missing`. Being check-layer MUSTs, both make an error: `astra check`
+fails on uncertified DOI evidence, with no work in sight.
+
+### Rules
+
+New and changed rows in the codes table of `docs/specification.md`
+(`rules.json` follows from it).
+
+| Layer | Code | Level | Rule |
+|---|---|---|---|
+| parse | `INVALID_SYNTAX` | MUST | A record **or certificate** is UTF-8 JSON text, no object repeating a name (an existing row, widened) |
+| check | `MISSING_CERTIFICATE` | MUST | Evidence citing a `doi` has a certificate at its place → `missing` |
+| check | `INVALID_CERTIFICATE` | MUST | The certificate parses; its minor version has a certificate schema or exceeds the checker's → `missing` |
+| check | `INVALID_CERTIFICATE` | MUST | It meets that certificate schema or, if newer, the checker's open variant → `missing` |
+| check | `MISPLACED_CERTIFICATE` | MUST | Its `evidence` hashes to its place's name → `missing` |
+| check | `INVALID_CERTIFICATE` | MUST | Without `media_type`, it has `pages`, and `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any, and no more than `pages`; with `media_type`, it has neither → `missing` |
+| evidence | `QUOTE_NOT_FOUND` | MUST | A `quote`, in evidence citing a `doi`, normalised, with its `prefix` right before and `suffix` right after, is in that work's normalised text, within the page its `location` gives, if any (#115's row, reworded) |
+| evidence | `PAGE_NOT_FOUND` | MUST | The page a `location` gives, in evidence citing a `doi`, is in that work |
+| evidence | `FALSE_CERTIFICATE` | MUST | A certificate whose `content_hash` is that of the copy read is true of it: its `size`, `pages` and `page` |
+| runner | `UNCOMMITTED_CHANGES` | MUST | Each recipe runs in a commit's checkout changed only by records, **certificates** and recorded results (an existing row, widened) |
+
+Why `FALSE_CERTIFICATE` is in the evidence layer: a tool holding the very
+copy a certificate names can check it, so the verifier's word is checkable by
+anyone with that copy. A tool holding another copy (another hash) can't, and
+judges the evidence afresh by `QUOTE_NOT_FOUND` and `PAGE_NOT_FOUND`; the
+differing hash is information, not an error.
+
+Why uncommitted certificates may sit in a runner's checkout: a certificate
+can't change any result, so it shouldn't block a run.
+
+No rule covers a certificate that no evidence names (left behind by an edit);
+a tool removes it, as nothing reads it.
+
+### Schema and files
+
+- `src/astra/schema/certificate.yaml`: a LinkML schema with one tree root,
+  `EvidenceCertificate`, its `evidence` of range `Evidence` (from
+  `insight.yaml`), with a `doi` required.
+- Generated, as for records: `project/jsonschema/certificate.schema.json` and
+  `certificate.open.schema.json` (for a newer minor version), and the new
+  rows in `project/rules/rules.json`. The Schema files table in the
+  specification gains the two files. No JSON-LD context.
+- `tools/check_patch.py`: its `SCHEMAS` gains the two certificate schemas, so
+  a 0.1 patch can't change what a valid certificate is.
+- `docs/specification.md`:
+  - the opening paragraph names the verifier and the certificate beside the
+    validator, runner, record and checker;
+  - a passage on certificates (place, content, what it vouches for,
+    normalisation, statuses) with a whole JSON example, near records;
+  - the evidence status passage covers evidence citing a `doi`;
+  - the rows above, and the layer sentence ("also records, certificates and
+    results").
+- `docs/llms.txt`, `docs/index.md`, `README.md`: updated where they describe
+  records, `.astra/` or evidence verification (CLAUDE.md requires it).
+- Tests:
+  - documents `tests/data/valid/EvidenceCertificate-<nnn>-<what>.json` and
+    `tests/data/invalid/…` with their `.header` files, a case for each
+    schema-level rule;
+  - `tests/test_specification.py` assumes one JSON root (`EXAMPLE_ROOTS`
+    maps `json` to `ProvenanceRecord`): it must tell a certificate example
+    from a record example;
+  - a test that the specification's worked example is named by the hash of
+    its evidence, computed as specified.
+
+### Left to the builder
+
+- Field names, matched to `provenance.yaml`'s style. The table above gives
+  meanings; `verifier`/`verified` may become something like `verified_by`
+  if that reads better beside `generated_by`.
+- Where in `docs/specification.md` the certificate passage sits, and its
+  wording, in the specification's style.
+- Whether the `page` consistency row can be a schema rule rather than a check
+  row (prefer the schema where LinkML can express it).
+- Small refinements of the normalisation's character lists, keeping it short
+  and listed in full in the specification.
+- How a `null`-valued optional field in an evidence item is hashed, if the
+  schema lets one through (drop it before hashing).
+- Whether `media_type: application/pdf`, given explicitly, is refused or
+  read as a PDF (prefer one way of writing a PDF's certificate), and the
+  pattern a media type follows.
+
+## Follow-up in astra-tools
+
+- `astra paper verify` judges exactly, as specified, and writes or refreshes
+  each certificate it earns; the fuzzy search stays only as a hint for a
+  quote not found. It removes certificates no evidence names.
+- `astra check` gives evidence citing a `doi` its certificate status.
+- Re-checking: `verify` on an item that has a certificate, with a copy in
+  the cache: the same hash judges `FALSE_CERTIFICATE`; another hash reports
+  the difference and judges the evidence afresh.
+- `EVIDENCE_PAPER_MISSING` applies only to evidence without a certificate in
+  order.
+- Then `docs/cli.md` and `docs/getting-started.md` here.
