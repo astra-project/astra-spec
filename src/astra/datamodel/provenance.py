@@ -144,6 +144,14 @@ class Iri(String):
     type_model_uri = ASTRA.Iri
 
 
+class Doi(String):
+    """ The DOI name of the cited work, under the `10` directory: `10.`, the registrant code, `/` and a non-empty suffix, such as `10.5555/12345678`. """
+    type_class_uri = XSD["string"]
+    type_class_curie = "xsd:string"
+    type_name = "doi"
+    type_model_uri = ASTRA.Doi
+
+
 # Class references
 class EnvironmentIri(Iri):
     pass

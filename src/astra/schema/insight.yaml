@@ -85,13 +85,9 @@ classes:
       `version` only with a `doi`.
     attributes:
       doi:
-        pattern: '^10\.[0-9]+(\.[0-9]+)*/(?!$)'
-        annotations:
-          rule: INVALID_VALUE
+        range: doi
         description: >-
-          The DOI name of the cited work, under the `10` directory: `10.`, the
-          registrant code, `/` and a non-empty suffix, such as
-          `10.5555/12345678`.
+          The DOI name of the cited work, such as `10.5555/12345678`.
       artifact:
         range: reference
         description: >-

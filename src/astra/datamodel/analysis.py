@@ -145,6 +145,14 @@ class Iri(String):
     type_model_uri = ASTRA.Iri
 
 
+class Doi(String):
+    """ The DOI name of the cited work, under the `10` directory: `10.`, the registrant code, `/` and a non-empty suffix, such as `10.5555/12345678`. """
+    type_class_uri = XSD["string"]
+    type_class_curie = "xsd:string"
+    type_name = "doi"
+    type_model_uri = ASTRA.Doi
+
+
 # Class references
 class InputId(Id):
     pass
@@ -736,15 +744,15 @@ class Evidence(YAMLRoot):
     class_name: ClassVar[str] = "Evidence"
     class_model_uri: ClassVar[URIRef] = ASTRA.Evidence
 
-    doi: Optional[str] = None
+    doi: Optional[Union[str, Doi]] = None
     artifact: Optional[Union[str, Reference]] = None
     version: Optional[int] = None
     quote: Optional[Union[dict, TextQuoteSelector]] = None
     location: Optional[Union[dict, FragmentSelector]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
-        if self.doi is not None and not isinstance(self.doi, str):
-            self.doi = str(self.doi)
+        if self.doi is not None and not isinstance(self.doi, Doi):
+            self.doi = Doi(self.doi)
 
         if self.artifact is not None and not isinstance(self.artifact, Reference):
             self.artifact = Reference(self.artifact)
@@ -1055,8 +1063,7 @@ slots.fragmentSelector__conforms_to = Slot(uri=DCTERMS.conformsTo, name="fragmen
                    model_uri=ASTRA.fragmentSelector__conforms_to, domain=None, range=Optional[Union[str, Iri]])
 
 slots.evidence__doi = Slot(uri=ASTRA.doi, name="evidence__doi", curie=ASTRA.curie('doi'),
-                   model_uri=ASTRA.evidence__doi, domain=None, range=Optional[str],
-                   pattern=re.compile(r'^10\.[0-9]+(\.[0-9]+)*/(?!$)'))
+                   model_uri=ASTRA.evidence__doi, domain=None, range=Optional[Union[str, Doi]])
 
 slots.evidence__artifact = Slot(uri=ASTRA.artifact, name="evidence__artifact", curie=ASTRA.curie('artifact'),
                    model_uri=ASTRA.evidence__artifact, domain=None, range=Optional[Union[str, Reference]])

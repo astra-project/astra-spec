@@ -49,3 +49,6 @@ classes:
       iri:
         description: An IRI.
         range: iri
+      doi:
+        description: A DOI name.
+        range: doi

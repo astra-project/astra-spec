@@ -202,6 +202,7 @@ TYPED = {
     ("Universe", "universe"): "id",
     ("DecisionSelection", "option"): "id",
     ("AnalysisDeclaration", "commit"): "commit_id",
+    ("Evidence", "doi"): "doi",
     ("Evidence", "artifact"): "reference",
     ("FragmentSelector", "conforms_to"): "iri",
     ("ProvenanceRecord", "spec_version"): "spec_version",

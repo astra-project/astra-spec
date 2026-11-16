@@ -4,7 +4,7 @@ name: types
 description: |-
   The named types of ASTRA: the ids, addresses and references the format is
   built from, and the forms of commit ids, content hashes, specification
-  versions, timestamps and IRIs.
+  versions, timestamps, IRIs and DOI names.
 # Placeholder version. The real version is injected at build time: the tag at
 # HEAD, else `dev` (or RELEASE_VERSION) — see `_stage-versioned` in the justfile.
 version: 0.0.0
@@ -135,5 +135,15 @@ types:
       character U+200E, U+200F or U+202A–U+202E, and `%` comes only before
       two hex digits.
     pattern: '^[A-Za-z][A-Za-z0-9+.-]*:([^\x00-\x20\x7f-\x9f<>\x22{}|\\^`%#\u200e\u200f\u202a-\u202e]|%[0-9A-Fa-f]{2})+(#([^\x00-\x20\x7f-\x9f<>\x22{}|\\^`%#\u200e\u200f\u202a-\u202e]|%[0-9A-Fa-f]{2})*)?$'
+    annotations:
+      rule: INVALID_VALUE
+
+  doi:
+    typeof: string
+    description: >-
+      The DOI name of the cited work, under the `10` directory: `10.`, the
+      registrant code, `/` and a non-empty suffix, such as
+      `10.5555/12345678`.
+    pattern: '^10\.[0-9]+(\.[0-9]+)*/(?!$)'
     annotations:
       rule: INVALID_VALUE

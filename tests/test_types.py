@@ -15,7 +15,8 @@ HEX_40 = "0123456789abcdef0123456789abcdef01234567"
 HEX_64 = "0123456789abcdef" * 4
 
 # Each type: the values it accepts, then the values it rejects. Each type rejects a
-# valid value plus a final "\n", as ECMA-262 reads the pattern's `$`.
+# valid value plus a final "\n", as ECMA-262 reads the pattern's `$`, but `doi`, whose
+# pattern doesn't end at `$`: it accepts one, and "10.1234/\n" by the same reading.
 TABLE = {
     "id": (
         ["a", "f1_score", "seed_42", "a_"],
@@ -90,6 +91,35 @@ TABLE = {
             "urn:a" + chr(0x202E) + "b",
             "urn:a" + chr(0x85) + "b",
             "http://tools.ietf.org/rfc/rfc7111\n",
+        ],
+    ),
+    "doi": (
+        [
+            "10.48550/arXiv.1706.03762",
+            "10.5555/12345678",
+            "10.1/x",
+            "10.978.8889637/173",
+            "10.3929/ethz-a- 007549606",
+            "10.1234/a\u3000b",
+            "10.1234/ x",
+            "10.1234/x ",
+            "10.1234/a\tb",
+            "10.1234/a\x85b",
+            "10.1234/x\n",
+            "10.1234/\n",
+            "10.1234//",
+        ],
+        [
+            "11.1234/x",
+            "1.1234/x",
+            "10/x",
+            "10./x",
+            "10.12a/x",
+            "10.1234.",
+            "10.1234",
+            "10.1234/",
+            "doi:10.1234/x",
+            "https://doi.org/10.1234/x",
         ],
     ),
 }

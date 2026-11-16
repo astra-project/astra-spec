@@ -188,25 +188,11 @@ class Evidence(ConfiguredBaseModel):
                     'preconditions': {'slot_conditions': {'doi': {'name': 'doi',
                                                                   'value_presence': 'ABSENT'}}}}]})
 
-    doi: Optional[str] = Field(default=None, description="""The DOI name of the cited work, under the `10` directory: `10.`, the registrant code, `/` and a non-empty suffix, such as `10.5555/12345678`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
-         'domain_of': ['Evidence']} })
+    doi: Optional[str] = Field(default=None, description="""The DOI name of the cited work, such as `10.5555/12345678`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     artifact: Optional[str] = Field(default=None, description="""A reference to the cited output, written as in an output's `inputs`. It may pin the output to a universe, the one the claim is about, such as `output1#u1`. A switch is cited as the case it takes, and each of its cases names an output other than a switch, or a switch like it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     version: Optional[int] = Field(default=None, description="""The version of the cited work, counted from 1, such as `2` for the second version of an arXiv paper.""", ge=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     quote: Optional[TextQuoteSelector] = Field(default=None, description="""The passage of the cited work or output the claim rests on. With a `location`, the passage is sought within that place.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     location: Optional[FragmentSelector] = Field(default=None, description="""The place in the cited work or output the claim rests on, such as `page=6`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
-
-    @field_validator('doi')
-    def pattern_doi(cls, v):
-        pattern=re.compile(r"^10\.[0-9]+(\.[0-9]+)*/(?!$)")
-        if isinstance(v, list):
-            for element in v:
-                if isinstance(element, str) and not pattern.search(element):
-                    err_msg = f"Invalid doi format: {element}"
-                    raise ValueError(err_msg)
-        elif isinstance(v, str) and not pattern.search(v):
-            err_msg = f"Invalid doi format: {v}"
-            raise ValueError(err_msg)
-        return v
 
 
 class Insight(ConfiguredBaseModel):
