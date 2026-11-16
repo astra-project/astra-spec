@@ -12,7 +12,7 @@ Core concepts:
 - **Switch** — an output with a `switch` (a decision) and `cases` (from options to references) in place of `type`, `format`, `inputs`, `decisions` and `recipe`: `{switch: decision1, cases: {a: output1, b: stage.output3}}`. In each universe, reading it reads the case of the option selected there; where that option has no case, the switch isn't built, nor is anything that reads it without a pin.
 - **Decision** — a methodological choice point with an optional `label` and `rationale`, and a map of `options`; there is no default option. Options may declare `requires` / `incompatible_with` constraints (form `decision_id.option_id`), supporting `insights`, or `excluded: <reason>`, which excludes the option. Any string is a reason: under YAML 1.2, `excluded: no` or `off` is the reason `no` or `off` and excludes the option, while `excluded: true` fails.
 - **Universe** — one selection of options, one for each decision it uses, as an entry of `universes` in `astra.yaml`: `decisions: {decision_id: option_id}` (a declared analysis's decision by address, `stage.decision2: b`), optional `derived_from` (start from another universe's selection and set only what changes), `label` and `description`. An entry `{analysis: stage, universe: v1}` instead imports a declared analysis's universe, to pin to it.
-- **Insight / Evidence** — `prior_insights` (imported claims motivating choices) and `findings` (claims produced by the analysis) share one model: `claim` and `evidence[]` where each item has exactly one of `doi` (literature) or `artifact` (a reference to an output), plus optional `quote.exact` for verifiable citations.
+- **Insight / Evidence** — `prior_insights` (imported claims motivating choices) and `findings` (claims produced by the analysis) share one model: `claim` and `evidence[]` where each item has exactly one of `doi` (literature) or `artifact` (a reference to an output), plus optional `quote.exact` for verifiable citations. Evidence citing a `doi` is judged from a verifier's **certificate** of it (see adding evidence below).
 
 Minimal valid `astra.yaml`:
 
@@ -52,7 +52,7 @@ universes:
     decisions: { fit_method: robust_linear }
 ```
 
-Typical project layout (`astra.yaml` at the root is the source of truth; `results/` and `.astra/` are where a runner puts each result and its record, and no input may lie inside them; the rest is convention):
+Typical project layout (`astra.yaml` at the root is the source of truth; `results/` and `.astra/` are where a runner puts each result and its record, and a verifier each certificate; no input may lie inside them; the rest is convention):
 
 ```text
 my-analysis/
@@ -61,7 +61,8 @@ my-analysis/
 ├── data/                   # input files referenced by Input.path, tracked in git
 ├── results/                # results built by the runner,
 │   └── baseline/           #   one subdirectory per universe
-└── .astra/records/         # the runner's record of each result, likewise
+├── .astra/records/         # the runner's record of each result, likewise
+└── .astra/evidence/        # a verifier's certificate of each evidence item citing a doi
 ```
 
 Large projects split sub-analyses into their own directories via `path:` (e.g. `analyses: {catalog_cleaning: {path: stages/catalog_cleaning}}`); each such directory is itself a valid ASTRA analysis with its own `astra.yaml`, whose elements the parent reads by address (`catalog_cleaning.clean_catalog`). The parent's universes set its decisions by address too (`catalog_cleaning.cut: strict`), and once one universe does, every universe must set the ones it uses.
@@ -91,6 +92,7 @@ Adding evidence — the auditable chain is option → insight → evidence → D
 1. Author a `prior_insight` whose evidence names the `doi` of the source paper and quotes the exact supporting text (`quote.exact`, verbatim, 1–3 sentences; optional `prefix`/`suffix` disambiguate repeated text, `location: {value: page=6}` locates it with a fragment identifier; `version` gives the work's version as a number, such as `2` for an arXiv paper's second version). Link the insight to the option it justifies via `Option.insights`.
 2. Record post-hoc claims as `findings` with `evidence.artifact` naming an output, pinned (`fit_params#robust`) to say which universe's result the claim is about; optionally quote the exact text or value the artifact should contain.
 3. Evidence is designed for mechanical verification, which is why quotes must be verbatim: a literature quote can be checked to exist in the cited source, and artifact evidence becomes checkable once the artifact is materialised. Write every quote as if a machine will look for it — because one will.
+4. A verifier with the paper checks each item citing a `doi` once and, if it breaks no evidence rule (its quote is found, the page its `location` gives exists), writes its **certificate** at `.astra/evidence/<hex>.json`, `<hex>` being the SHA-256 of the item's canonical JSON (RFC 8785). A checker then judges the quote from the certificate, with no paper; evidence citing a `doi` without a certificate in order is `missing`. Editing the item's quote (`exact`, `prefix`, `suffix`), `location`, `doi` or `version` gives it another hash, so it needs a new certificate.
 
 Evidence added to the minimal example above (the `robust_linear` option gains literature support; a finding cites the produced artifact):
 
