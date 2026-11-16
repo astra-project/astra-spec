@@ -622,24 +622,26 @@ after the arrow. Rows that share a code are cases of one rule.
 |---|---|---|
 | **parse** | | |
 | `INVALID_SYNTAX` | MUST | An `astra.yaml` is a YAML 1.2 document holding a map |
-| `INVALID_SYNTAX` | MUST | A record is UTF-8 JSON text, no object repeating a name |
+| `INVALID_SYNTAX` | MUST | A record or a certificate is UTF-8 JSON text, no object repeating a name |
 | **schema** | | |
 | `MISSING_FIELD` | MUST | `astra.yaml` has `spec_version`; an output other than a switch, `type`, `format` and `recipe.command` |
 | `MISSING_FIELD` | MUST | An input has `path`; a decision, `options`; an insight, `claim`, `evidence`; `quote`, `exact`; `location`, `value` |
 | `MISSING_FIELD` | MUST | A record has every field but `started`, `finished` and `inputs` |
+| `MISSING_FIELD` | MUST | A certificate has every field but `media_type`, `pages` and `page`, and its `evidence` a `doi` |
 | `UNKNOWN_FIELD` | MUST | Every field is one the schema defines |
 | `WRONG_TYPE` | MUST | Every value has its field's JSON type, never null (leave an optional field out) |
 | `EMPTY_COLLECTION` | MUST | `options`, `cases`, `evidence` and every list of strings in `astra.yaml` are non-empty |
 | `DUPLICATE_ENTRY` | MUST | No list of strings holds one entry twice |
 | `INVALID_VALUE` | MUST | `type` is `metric`, `figure`, `table`, `data` or `report`; `format` matches `^[a-z0-9][a-z0-9_.+-]*$` |
-| `INVALID_VALUE` | MUST | Every `spec_version`, hash, IRI, time, `doi`, `url` and location `value` has its form |
-| `INVALID_VALUE` | MUST | `size` ≥ 0, evidence `version` ≥ 1, `resources.cpus` ≥ 0, `resources.gpus` ≥ 1 |
+| `INVALID_VALUE` | MUST | Every `spec_version`, hash, IRI, time, `doi`, `url`, location `value` and media type has its form |
+| `INVALID_VALUE` | MUST | `size` ≥ 0, evidence `version` ≥ 1, `pages` and `page` ≥ 1, `resources.cpus` ≥ 0, `resources.gpus` ≥ 1 |
 | `INVALID_ID` | MUST | Map keys and id-typed values are ids; a universe's `decisions` keys are addresses |
 | `INVALID_REFERENCE` | MUST | Every address, reference and option reference, bar universe keys, matches its grammar |
 | `INVALID_PATH` | MUST | Every input's and declaration's `path` is non-empty and doesn't start with `/` |
 | `INVALID_IMPORT` | MUST | A `universes` entry with `analysis` or `universe` has both, and no `decisions` or `derived_from` |
 | `INVALID_SWITCH` | MUST | An `outputs` entry with `switch` or `cases` has both, and no `type`, `format`, `inputs`, `decisions` or `recipe` |
 | `INVALID_EVIDENCE_SOURCE` | MUST | Evidence has exactly one of `doi` and `artifact`, and `version` only with `doi` |
+| `INVALID_PAGES` | MUST | A certificate without `media_type` has `pages`, and one with `media_type` has neither `pages` nor `page` |
 | `INVALID_DECLARATION_SOURCE` | MUST | A declaration has exactly one of `path` and `url` |
 | `URL_WITHOUT_COMMIT` | MUST | A declaration with a `url` has a `commit` |
 | `INVALID_COMMIT` | MUST | Every `commit` is a full commit id: 40 or 64 lowercase hex digits |
@@ -725,6 +727,8 @@ every patch of that minor version:
 | `analysis.schema.json` | the JSON Schema (2019-09) of `astra.yaml` |
 | `provenance.schema.json` | the JSON Schema of a record |
 | `provenance.open.schema.json` | the same, but allowing fields it doesn't define, for records of a newer minor version |
+| `certificate.schema.json` | the JSON Schema of a certificate |
+| `certificate.open.schema.json` | the same, but allowing fields it doesn't define, for certificates of a newer minor version |
 | `provenance.context.jsonld` | the JSON-LD context that reads a record as W3C PROV-O |
 | `rules.json` | every rule's code, layer, level and statement, and the code of each schema keyword whose error can fail a file |
 

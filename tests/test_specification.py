@@ -55,7 +55,7 @@ FRAGMENT_STUB = {
 
 SCHEMA_MODULES = [
     REPO_ROOT / "src" / "astra" / "schema" / f"{name}.yaml"
-    for name in ("types", "analysis", "insight", "provenance")
+    for name in ("types", "analysis", "insight", "provenance", "certificate")
 ]
 
 

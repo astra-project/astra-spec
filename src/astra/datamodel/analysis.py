@@ -153,6 +153,14 @@ class Doi(String):
     type_model_uri = ASTRA.Doi
 
 
+class MediaType(String):
+    """ A media type (RFC 6838) without parameters: its type and subtype, joined by `/`, such as `text/html`. Each is a lowercase ASCII letter or digit, then any number of lowercase ASCII letters, digits and `!`, `#`, `$`, `&`, `^`, `_`, `.`, `+` and `-`. It is never `application/pdf`: a PDF's certificate leaves its media type out. """
+    type_class_uri = XSD["string"]
+    type_class_curie = "xsd:string"
+    type_name = "media_type"
+    type_model_uri = ASTRA.MediaType
+
+
 # Class references
 class InputId(Id):
     pass

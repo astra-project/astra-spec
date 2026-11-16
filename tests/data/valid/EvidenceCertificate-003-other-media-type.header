@@ -1,0 +1,2 @@
+# A copy that isn't a PDF names its media type, and has no `pages` or `page`,
+# even with a `quote`.

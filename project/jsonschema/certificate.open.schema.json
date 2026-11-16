@@ -1,0 +1,240 @@
+{
+  "$comment": "certificate schema version dev",
+  "$defs": {
+    "CertifiedEvidence": {
+      "additionalProperties": true,
+      "description": "The evidence item a certificate is of: evidence citing a `doi`, exactly as `astra.yaml` gives it.",
+      "properties": {
+        "doi": {
+          "description": "The DOI name of the cited work, such as `10.5555/12345678`.",
+          "pattern": "^10\\.[0-9]+(\\.[0-9]+)*/(?!$)",
+          "type": "string"
+        },
+        "location": {
+          "$ref": "#/$defs/FragmentSelector",
+          "description": "The place in the cited work the claim rests on, such as `page=6`."
+        },
+        "quote": {
+          "$ref": "#/$defs/TextQuoteSelector",
+          "description": "The passage of the cited work the claim rests on. With a `location`, the passage is sought within that place."
+        },
+        "version": {
+          "description": "The version of the cited work, counted from 1, such as `2` for the second version of an arXiv paper.",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "doi"
+      ],
+      "title": "CertifiedEvidence",
+      "type": "object"
+    },
+    "FragmentSelector": {
+      "additionalProperties": true,
+      "description": "A place in the cited work or output, given as a fragment identifier in the syntax `conforms_to` names, such as `row=5-7` in a CSV (RFC 7111). Without `conforms_to`, it is a PDF fragment identifier (RFC 8118 \u00a73), such as `page=6`, with pages counted from 1.",
+      "properties": {
+        "conforms_to": {
+          "description": "The IRI of the specification of the fragment syntax `value` follows, as W3C Web Annotation gives it, such as `http://tools.ietf.org/rfc/rfc7111` for a CSV. Without it, `value` is a PDF fragment identifier (RFC 8118).",
+          "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})+(#([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})*)?$",
+          "type": "string"
+        },
+        "value": {
+          "description": "The fragment identifier, without the leading `#`, such as `page=6`. It is non-empty, holds no ASCII space or control character and none of `\"`, `#`, `<`, `>`, `[`, the backslash, `]`, `^`, the backtick, `{`, `|` and `}`, and has `%` only before two hex digits.",
+          "pattern": "^([^\\x00-\\x20\\x7f\\x22#%<>\\[\\\\\\]^`{|}]|%[0-9A-Fa-f]{2})+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value"
+      ],
+      "title": "FragmentSelector",
+      "type": "object"
+    },
+    "TextQuoteSelector": {
+      "additionalProperties": true,
+      "description": "W3C TextQuoteSelector for locating text in a document. The authoritative anchor for verification.",
+      "properties": {
+        "exact": {
+          "description": "The passage, exactly as the cited work or output writes it.",
+          "type": "string"
+        },
+        "prefix": {
+          "description": "~20-100 chars before for disambiguation",
+          "type": "string"
+        },
+        "suffix": {
+          "description": "~20-100 chars after for disambiguation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "exact"
+      ],
+      "title": "TextQuoteSelector",
+      "type": "object"
+    },
+    "Verifier": {
+      "additionalProperties": true,
+      "description": "The software that checked the evidence against a copy of the work and wrote the certificate.",
+      "properties": {
+        "id": {
+          "description": "The verifier's name, such as `astra-tools`.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The verifier's version, such as `0.3.0`.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "title": "Verifier",
+      "type": "object"
+    }
+  },
+  "$id": "https://w3id.org/astra/dev/certificate.open.schema.json",
+  "$schema": "https://json-schema.org/draft/2019-09/schema",
+  "additionalProperties": true,
+  "allOf": [
+    {
+      "if": {
+        "not": {
+          "properties": {
+            "media_type": {}
+          },
+          "required": [
+            "media_type"
+          ]
+        },
+        "properties": {
+          "media_type": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "pages": {}
+        },
+        "required": [
+          "pages"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "media_type": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "media_type"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "not": {
+          "properties": {
+            "pages": {}
+          },
+          "required": [
+            "pages"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "media_type": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "media_type"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "not": {
+          "properties": {
+            "page": {}
+          },
+          "required": [
+            "page"
+          ]
+        }
+      }
+    }
+  ],
+  "description": "The certificate of one evidence item citing a `doi`, which the verifier that checked it writes as JSON: the item, the copy of the work it read, and what it found there. It holds no text of the work but the item's own quote.",
+  "properties": {
+    "content_hash": {
+      "description": "The SHA-256 digest of the copy of the work the verifier read, one file, never of something standing in for it.",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "evidence": {
+      "$ref": "#/$defs/CertifiedEvidence",
+      "description": "The evidence item, as `astra.yaml` gives it. Its canonical JSON hashes to the name of the certificate's file."
+    },
+    "media_type": {
+      "description": "The media type of the copy the verifier read, such as `text/html`, where it isn't a PDF. Without it, the copy is a PDF.",
+      "pattern": "^(?!application/pdf$)[a-z0-9][a-z0-9!#$&^_.+-]*/[a-z0-9][a-z0-9!#$&^_.+-]*$",
+      "type": "string"
+    },
+    "page": {
+      "description": "For a PDF and evidence with a `quote`, the page the quote was found on, counted from 1: the one the evidence's `location` gives, else the first the quote is on. A certificate with a `media_type` has none.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "pages": {
+      "description": "The number of pages of the copy the verifier read, a PDF. A certificate has it exactly when it has no `media_type`.",
+      "minimum": 1,
+      "type": "integer"
+    },
+    "size": {
+      "description": "The size in bytes of the copy the verifier read, never of something standing in for it.",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "spec_version": {
+      "description": "The version of the ASTRA specification the certificate follows, such as `0.1.0`, which fixes how the quote and the text of the work were normalised.",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
+      "type": "string"
+    },
+    "verified": {
+      "description": "When the verifier checked the evidence, in UTC to the millisecond, such as `2026-11-16T10:00:00.000Z`.",
+      "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$",
+      "type": "string"
+    },
+    "verifier": {
+      "$ref": "#/$defs/Verifier",
+      "description": "The verifier that checked the evidence and wrote the certificate."
+    }
+  },
+  "required": [
+    "spec_version",
+    "evidence",
+    "content_hash",
+    "size",
+    "verifier",
+    "verified"
+  ],
+  "title": "certificate",
+  "type": "object"
+}

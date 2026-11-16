@@ -34,10 +34,12 @@ ROOTS = {
     "analysis.schema.json": "Analysis",
     "provenance.schema.json": "ProvenanceRecord",
     "provenance.open.schema.json": "ProvenanceRecord",
+    "certificate.schema.json": "EvidenceCertificate",
+    "certificate.open.schema.json": "EvidenceCertificate",
 }
 """Each generated JSON Schema, with the class it is rooted at."""
 
-CLOSED = ["analysis.schema.json", "provenance.schema.json"]
+CLOSED = ["analysis.schema.json", "provenance.schema.json", "certificate.schema.json"]
 
 NAMESPACE = "https://w3id.org/astra/"
 """Where every artefact is published, under the series of its version and its own file name."""
@@ -51,6 +53,7 @@ STAMP = re.compile(rf".* version ({VERSION})")
 MINIMAL = {
     "Analysis": DATA / "valid" / "Analysis-001-minimal.yaml",
     "ProvenanceRecord": DATA / "valid" / "ProvenanceRecord-003-minimal.json",
+    "EvidenceCertificate": DATA / "valid" / "EvidenceCertificate-002-whole-work.json",
 }
 """A minimal valid document of each root."""
 
@@ -118,7 +121,7 @@ def fields(schema: dict) -> Iterator[tuple[str, str, dict]]:
 def source_classes() -> dict[str, dict]:
     """Every class of the LinkML sources, by name, as written (each class declares its own slots)."""
     classes = {}
-    for module in ("types", "analysis", "insight", "provenance"):
+    for module in ("types", "analysis", "insight", "provenance", "certificate"):
         classes.update(load_yaml(SOURCES / f"{module}.yaml").get("classes") or {})
     return classes
 
@@ -214,6 +217,11 @@ TYPED = {
     ("RecordedInput", "entry"): "reference",
     ("RecordedInput", "content_hash"): "content_hash",
     ("Environment", "iri"): "iri",
+    ("EvidenceCertificate", "spec_version"): "spec_version",
+    ("EvidenceCertificate", "media_type"): "media_type",
+    ("EvidenceCertificate", "content_hash"): "content_hash",
+    ("EvidenceCertificate", "verified"): "timestamp",
+    ("CertifiedEvidence", "doi"): "doi",
 }
 """The named type of each slot that takes one, a map's key aside (the field reference), written by hand."""
 
@@ -545,12 +553,13 @@ def test_every_def_is_reachable_from_the_root(name):
 
 @pytest.mark.parametrize("name", ROOTS)
 def test_lists_of_strings_hold_no_entry_twice(name):
-    """`uniqueItems` on every list of scalars, and on no list of objects (`DUPLICATE_ENTRY`)."""
+    """`uniqueItems` on every list of scalars, and on no list of objects (`DUPLICATE_ENTRY`). A certificate has no
+    list."""
     schema = load(name)
     found = {
         pointer: node.get("uniqueItems") is True for pointer, node in lists(schema)
     }
-    assert found
+    assert bool(found) == (ROOTS[name] != "EvidenceCertificate")
     expected = {
         pointer: item_type(node["items"], schema["$defs"]) != "object"
         for pointer, node in lists(schema)

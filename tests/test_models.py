@@ -1,6 +1,7 @@
-"""The generated Python datamodels of `src/astra/datamodel/`: LinkML's dataclasses (`analysis.py`, `provenance.py`) and
-Pydantic models (`astra_pydantic.py`, `provenance_pydantic.py`). Each compiles cleanly, and reads every valid document
-as it is written; in the Pydantic models, each entry of a map keyed by `id` takes its key as its `id`.
+"""The generated Python datamodels of `src/astra/datamodel/`: LinkML's dataclasses (`analysis.py`, `provenance.py`,
+`certificate.py`) and Pydantic models (`astra_pydantic.py`, `provenance_pydantic.py`, `certificate_pydantic.py`). Each
+compiles cleanly, and reads every valid document as it is written; in the Pydantic models, each entry of a map keyed by
+`id` takes its key as its `id`.
 
 The models are a typed view of a document the JSON Schema accepted, never a validator: they don't check the named
 types' patterns, the class rules or the maps' keys, so they accept documents the JSON Schema refuses.
@@ -11,7 +12,14 @@ import warnings
 import pytest
 from pydantic import BaseModel
 
-from astra.datamodel import analysis, astra_pydantic, provenance, provenance_pydantic
+from astra.datamodel import (
+    analysis,
+    astra_pydantic,
+    certificate,
+    certificate_pydantic,
+    provenance,
+    provenance_pydantic,
+)
 
 from .conftest import REPO_ROOT, fixtures, load_fixture
 
@@ -19,10 +27,12 @@ DATAMODEL = REPO_ROOT / "src" / "astra" / "datamodel"
 MODELS = {
     "Analysis": astra_pydantic.Analysis,
     "ProvenanceRecord": provenance_pydantic.ProvenanceRecord,
+    "EvidenceCertificate": certificate_pydantic.EvidenceCertificate,
 }
 DATACLASSES = {
     "Analysis": analysis.Analysis,
     "ProvenanceRecord": provenance.ProvenanceRecord,
+    "EvidenceCertificate": certificate.EvidenceCertificate,
 }
 EXAMPLES = sorted((REPO_ROOT / "examples").glob("**/astra.yaml"))
 DOCUMENTS = [*fixtures("valid"), *EXAMPLES]
@@ -34,7 +44,9 @@ def _name(path):
 
 
 def _root(path) -> str:
-    return "ProvenanceRecord" if path.suffix == ".json" else "Analysis"
+    """The class a document is rooted at: `Analysis` for an `astra.yaml`, a fixture or an example's, else the class its
+    file name starts with, up to the first `-`."""
+    return "Analysis" if path.suffix == ".yaml" else path.name.split("-")[0]
 
 
 def _model(path) -> BaseModel:
@@ -60,7 +72,14 @@ def _entries(model: BaseModel):
 
 @pytest.mark.parametrize(
     "name",
-    ["analysis.py", "provenance.py", "astra_pydantic.py", "provenance_pydantic.py"],
+    [
+        "analysis.py",
+        "provenance.py",
+        "certificate.py",
+        "astra_pydantic.py",
+        "provenance_pydantic.py",
+        "certificate_pydantic.py",
+    ],
 )
 def test_model_compiles_without_warnings(name):
     """LinkML writes each pattern and description as a Python string, which a `"` in a pattern or a backslash in a

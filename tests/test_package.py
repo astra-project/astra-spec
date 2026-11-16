@@ -19,9 +19,12 @@ ARTEFACTS = frozenset(
         "astra/schema/analysis.yaml",
         "astra/schema/insight.yaml",
         "astra/schema/provenance.yaml",
+        "astra/schema/certificate.yaml",
         "astra/schema/jsonschema/analysis.schema.json",
         "astra/schema/jsonschema/provenance.schema.json",
         "astra/schema/jsonschema/provenance.open.schema.json",
+        "astra/schema/jsonschema/certificate.schema.json",
+        "astra/schema/jsonschema/certificate.open.schema.json",
         "astra/schema/jsonld/provenance.context.jsonld",
         "astra/schema/rules/rules.json",
         "astra/datamodel/__init__.py",
@@ -29,6 +32,8 @@ ARTEFACTS = frozenset(
         "astra/datamodel/astra_pydantic.py",
         "astra/datamodel/provenance.py",
         "astra/datamodel/provenance_pydantic.py",
+        "astra/datamodel/certificate.py",
+        "astra/datamodel/certificate_pydantic.py",
         "astra/docs/llms.txt",
     }
 )

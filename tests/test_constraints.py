@@ -37,8 +37,11 @@ BASES = {
     "insights": "Analysis-006-insights.yaml",
     "quoted-keys": "Analysis-009-quoted-keys-and-escapes.yaml",
     "full": "ProvenanceRecord-001-full.json",
+    "certificate": "EvidenceCertificate-001-full.json",
+    "certificate-html": "EvidenceCertificate-003-other-media-type.json",
 }
-"""The valid fixtures the cases edit, by a short name. Only `quoted-keys` has a recipe's `resources`."""
+"""The valid fixtures the cases edit, by a short name. Only `quoted-keys` has a recipe's `resources`, and only
+`certificate-html` a `media_type`."""
 
 
 class _Delete:
@@ -97,6 +100,10 @@ LOCATION = PUBLISHED + "/location"
 RECORDED = "/generated_by/inputs/0"
 ENVIRONMENT = "/generated_by/environment"
 RUNNER = "/generated_by/runner"
+CERTIFIED = "/evidence"
+CERTIFIED_QUOTE = CERTIFIED + "/quote"
+CERTIFIED_LOCATION = CERTIFIED + "/location"
+VERIFIER = "/verifier"
 
 NEGATIVE = [
     # --- An astra.yaml (`Analysis`) ---
@@ -479,6 +486,81 @@ NEGATIVE = [
     Case("full", RUNNER + "/version", DELETE, "MISSING_FIELD"),
     Case("full", RUNNER + "/id", 1, "WRONG_TYPE"),
     Case("full", RUNNER + "/version", 1.2, "WRONG_TYPE"),
+    # --- A certificate (`EvidenceCertificate`) ---
+    Case("certificate", "", [], "WRONG_TYPE"),
+    Case("certificate", "/spec_version", DELETE, "MISSING_FIELD"),
+    Case("certificate", "/evidence", DELETE, "MISSING_FIELD"),
+    Case("certificate", "/content_hash", DELETE, "MISSING_FIELD"),
+    Case("certificate", "/size", DELETE, "MISSING_FIELD"),
+    Case("certificate", "/verifier", DELETE, "MISSING_FIELD"),
+    Case("certificate", "/verified", DELETE, "MISSING_FIELD"),
+    Case("certificate", "/title", "Random forests", "UNKNOWN_FIELD", "(root)"),
+    Case("certificate", "/spec_version", 0.1, "WRONG_TYPE"),
+    Case("certificate", "/spec_version", "0.1", "INVALID_VALUE"),
+    Case("certificate-html", "/media_type", 1, "WRONG_TYPE"),
+    Case(
+        "certificate-html", "/media_type", "text/html; charset=utf-8", "INVALID_VALUE"
+    ),
+    Case("certificate", "/content_hash", 1, "WRONG_TYPE"),
+    Case("certificate", "/content_hash", "md5:" + HEX_64[:32], "INVALID_VALUE"),
+    Case("certificate", "/size", 482113.5, "WRONG_TYPE"),
+    Case("certificate", "/size", -1, "INVALID_VALUE"),
+    Case("certificate", "/pages", 14.5, "WRONG_TYPE"),
+    Case("certificate", "/pages", 0, "INVALID_VALUE"),
+    Case("certificate", "/page", 6.5, "WRONG_TYPE"),
+    Case("certificate", "/page", 0, "INVALID_VALUE"),
+    Case("certificate", "/verified", 1, "WRONG_TYPE"),
+    Case("certificate", "/verified", "2026-11-16T10:00:00Z", "INVALID_VALUE"),
+    # A PDF's certificate has `pages`; another's has neither `pages` nor `page`
+    Case("certificate", "/pages", DELETE, "INVALID_PAGES"),
+    Case("certificate", "/media_type", "text/html", "INVALID_PAGES", "(root)"),
+    Case("certificate-html", "/pages", 14, "INVALID_PAGES", "(root)"),
+    Case("certificate-html", "/page", 6, "INVALID_PAGES", "(root)"),
+    # --- CertifiedEvidence, and its selectors ---
+    Case("certificate", CERTIFIED, "10.5555/12345678", "WRONG_TYPE"),
+    Case("certificate", CERTIFIED + "/artifact", "output1", "UNKNOWN_FIELD", CERTIFIED),
+    Case("certificate", CERTIFIED + "/doi", DELETE, "MISSING_FIELD"),
+    Case("certificate", CERTIFIED + "/doi", 10.5555, "WRONG_TYPE"),
+    Case("certificate", CERTIFIED + "/doi", "doi:10.5555/12345678", "INVALID_VALUE"),
+    Case("certificate", CERTIFIED + "/version", 2.5, "WRONG_TYPE"),
+    Case("certificate", CERTIFIED + "/version", 0, "INVALID_VALUE"),
+    Case("certificate", CERTIFIED_QUOTE, "the forest lost", "WRONG_TYPE"),
+    Case(
+        "certificate",
+        CERTIFIED_QUOTE + "/type",
+        "TextQuoteSelector",
+        "UNKNOWN_FIELD",
+        CERTIFIED_QUOTE,
+    ),
+    Case("certificate", CERTIFIED_QUOTE + "/exact", DELETE, "MISSING_FIELD"),
+    Case("certificate", CERTIFIED_QUOTE + "/exact", 1, "WRONG_TYPE"),
+    Case("certificate", CERTIFIED_QUOTE + "/prefix", 1, "WRONG_TYPE"),
+    Case("certificate", CERTIFIED_QUOTE + "/suffix", 1, "WRONG_TYPE"),
+    Case("certificate", CERTIFIED_LOCATION, "page=6", "WRONG_TYPE"),
+    Case(
+        "certificate",
+        CERTIFIED_LOCATION + "/type",
+        "FragmentSelector",
+        "UNKNOWN_FIELD",
+        CERTIFIED_LOCATION,
+    ),
+    Case("certificate", CERTIFIED_LOCATION + "/value", DELETE, "MISSING_FIELD"),
+    Case("certificate", CERTIFIED_LOCATION + "/value", 6, "WRONG_TYPE"),
+    Case("certificate", CERTIFIED_LOCATION + "/value", "page 6", "INVALID_VALUE"),
+    Case("certificate", CERTIFIED_LOCATION + "/conforms_to", 7111, "WRONG_TYPE"),
+    Case(
+        "certificate",
+        CERTIFIED_LOCATION + "/conforms_to",
+        "rfc7111",
+        "INVALID_VALUE",
+    ),
+    # --- Verifier ---
+    Case("certificate", VERIFIER, "astra-tools", "WRONG_TYPE"),
+    Case("certificate", VERIFIER + "/name", "astra-tools", "UNKNOWN_FIELD", VERIFIER),
+    Case("certificate", VERIFIER + "/id", DELETE, "MISSING_FIELD"),
+    Case("certificate", VERIFIER + "/version", DELETE, "MISSING_FIELD"),
+    Case("certificate", VERIFIER + "/id", 1, "WRONG_TYPE"),
+    Case("certificate", VERIFIER + "/version", 0.3, "WRONG_TYPE"),
 ]
 """The negative cases: each breaks one constraint of a valid fixture, and every keyword of the error map is reached by
 one. Where an integer is expected, the value of the wrong type is a fraction, which a number would take."""
@@ -696,6 +778,9 @@ assert len({case_id(case) for case in NEGATIVE}) == len(NEGATIVE), (
 )
 
 RECORD_CASES = [case for case in NEGATIVE if root_of(case) == "ProvenanceRecord"]
+CERTIFICATE_CASES = [
+    case for case in NEGATIVE if root_of(case) == "EvidenceCertificate"
+]
 
 
 def codes(case: Case) -> dict[str, set[str]]:
@@ -708,9 +793,10 @@ def test_negative_case(case):
     check_schema_errors(root_of(case), edited(case), codes(case))
 
 
-@pytest.mark.parametrize("case", RECORD_CASES, ids=case_id)
-def test_negative_record_case_in_the_open_variant(case):
-    """The open variant checks every field it knows as the closed schema does, and takes a field it doesn't know."""
+@pytest.mark.parametrize("case", [*RECORD_CASES, *CERTIFICATE_CASES], ids=case_id)
+def test_negative_case_in_the_open_variant(case):
+    """The open variant of a record's or a certificate's schema checks every field it knows as the closed schema does,
+    and takes a field it doesn't know."""
     document = edited(case)
     if case.code == "UNKNOWN_FIELD":
         assert errors(validator(root_of(case), closed=False), document) == set()
@@ -724,6 +810,8 @@ SCHEMAS = {
     "analysis.schema.json": ("Analysis", True),
     "provenance.schema.json": ("ProvenanceRecord", True),
     "provenance.open.schema.json": ("ProvenanceRecord", False),
+    "certificate.schema.json": ("EvidenceCertificate", True),
+    "certificate.open.schema.json": ("EvidenceCertificate", False),
 }
 """Each generated JSON Schema, with the class it is rooted at and whether it is closed."""
 

@@ -27,7 +27,11 @@ RULES_JSON = PROJECT / "rules" / "rules.json"
 """The committed rule catalogue of `just gen-schema`."""
 DATA = REPO_ROOT / "tests" / "data"
 
-_SCHEMA_NAMES = {"Analysis": "analysis", "ProvenanceRecord": "provenance"}
+_SCHEMA_NAMES = {
+    "Analysis": "analysis",
+    "ProvenanceRecord": "provenance",
+    "EvidenceCertificate": "certificate",
+}
 """Each fixture root, with the name of its generated schema."""
 
 _RULE_LINE = re.compile(r"# rule: ([A-Z][A-Z0-9_]*)")
@@ -43,11 +47,11 @@ class YAMLError(ValueError):
 
 
 class JSONError(ValueError):
-    """A record's text that breaks a parse rule, as `load_json` reads it."""
+    """A record's or a certificate's text that breaks a parse rule, as `load_json` reads it."""
 
 
 class DuplicateNameError(JSONError):
-    """An object of a record with a name written twice."""
+    """An object of a record or a certificate with a name written twice."""
 
 
 PARSE_ERRORS = (YAMLError, JSONError)
@@ -243,16 +247,17 @@ def load_yaml(source: Path | str) -> Any:
     return None if root is None else _json_value(root, [])
 
 
-# --- A record: JSON, with distinct names ---
+# --- A record or a certificate: JSON, with distinct names ---
 
 
 def _json_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
-    """An object of a record, from its names and values in order; a name written twice raises `DuplicateNameError`."""
+    """An object of a record or a certificate, from its names and values in order; a name written twice raises
+    `DuplicateNameError`."""
     found: dict[str, Any] = {}
     for name, value in pairs:
         if name in found:
             raise DuplicateNameError(
-                f"found the name {name!r} twice in one object: a record's names are distinct"
+                f"found the name {name!r} twice in one object: its names are distinct"
             )
         found[name] = value
     return found
@@ -264,8 +269,8 @@ def _json_constant(text: str) -> Any:
 
 
 def load_json(source: Path | str) -> Any:
-    """The record in `source`, a file or a text, read as JSON text (RFC 8259) in UTF-8, with distinct names; raises a
-    `JSONError` if it isn't one.
+    """The record or certificate in `source`, a file or a text, read as JSON text (RFC 8259) in UTF-8, with distinct
+    names; raises a `JSONError` if it isn't one.
 
     A file's bytes are decoded as UTF-8, strictly. The text is read by `json.loads`, which takes only JSON's forms but
     for `NaN`, `Infinity` and `-Infinity`, which a hook refuses (`parse_constant`). A name written twice in one object,
@@ -287,7 +292,8 @@ def load_json(source: Path | str) -> Any:
 
 
 def load_fixture(path: Path) -> Any:
-    """The document of the fixture at `path`: a record (`.json`) by `load_json`, an `astra.yaml` by `load_yaml`."""
+    """The document of the fixture at `path`: a record or a certificate (`.json`) by `load_json`, an `astra.yaml` by
+    `load_yaml`."""
     return load_json(path) if path.suffix == ".json" else load_yaml(path)
 
 
@@ -444,8 +450,8 @@ def error_pointers(v: Validator, doc: Any) -> set[str]:
 
 
 def header_file(path: Path) -> Path:
-    """The file holding the header of the fixture at `path`: the fixture itself, or for a record (`.json`), which can't
-    hold a comment, its sidecar `<stem>.header`."""
+    """The file holding the header of the fixture at `path`: the fixture itself, or for a record or a certificate
+    (`.json`), which can't hold a comment, its sidecar `<stem>.header`."""
     return path.with_suffix(".header") if path.suffix == ".json" else path
 
 
@@ -484,5 +490,6 @@ def fixture_header(path: Path) -> tuple[str, str, tuple[str, str] | None]:
 
 
 def fixtures(kind: str) -> list[Path]:
-    """The fixtures of `kind` (`valid` or `invalid`), sorted: each `astra.yaml` (`.yaml`) and record (`.json`)."""
+    """The fixtures of `kind` (`valid` or `invalid`), sorted: each `astra.yaml` (`.yaml`), record and certificate
+    (`.json`)."""
     return sorted([*(DATA / kind).glob("*.yaml"), *(DATA / kind).glob("*.json")])

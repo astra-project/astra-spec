@@ -4,7 +4,7 @@ name: types
 description: |-
   The named types of ASTRA: the ids, addresses and references the format is
   built from, and the forms of commit ids, content hashes, specification
-  versions, timestamps, IRIs and DOI names.
+  versions, timestamps, IRIs, DOI names and media types.
 # Placeholder version. The real version is injected at build time: the tag at
 # HEAD, else `dev` (or RELEASE_VERSION) — see `_stage-versioned` in the justfile.
 version: 0.0.0
@@ -145,5 +145,17 @@ types:
       registrant code, `/` and a non-empty suffix, such as
       `10.5555/12345678`.
     pattern: '^10\.[0-9]+(\.[0-9]+)*/(?!$)'
+    annotations:
+      rule: INVALID_VALUE
+
+  media_type:
+    typeof: string
+    description: >-
+      A media type (RFC 6838) without parameters: its type and subtype,
+      joined by `/`, such as `text/html`. Each is a lowercase ASCII letter or
+      digit, then any number of lowercase ASCII letters, digits and `!`, `#`,
+      `$`, `&`, `^`, `_`, `.`, `+` and `-`. It is never `application/pdf`: a
+      PDF's certificate leaves its media type out.
+    pattern: '^(?!application/pdf$)[a-z0-9][a-z0-9!#$&^_.+-]*/[a-z0-9][a-z0-9!#$&^_.+-]*$'
     annotations:
       rule: INVALID_VALUE

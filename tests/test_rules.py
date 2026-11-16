@@ -2,7 +2,7 @@
 derived from the schema.
 
 The extractor is strict, so it is tested on small specifications, one per way the codes table can be malformed. The
-committed `rules.json` holds every rule of the specification in order, and a code for every keyword of the three JSON
+committed `rules.json` holds every rule of the specification in order, and a code for every keyword of the JSON
 Schemas whose error can make an instance fail, each a schema-layer code. `absolute_keyword_location` is checked where
 `jsonschema`'s paths need resolving.
 """
@@ -45,6 +45,8 @@ SCHEMAS = {
     "analysis.schema.json": "analysis",
     "provenance.schema.json": "provenance",
     "provenance.open.schema.json": "provenance",
+    "certificate.schema.json": "certificate",
+    "certificate.open.schema.json": "certificate",
 }
 """Each generated JSON Schema, with the LinkML module it is generated from."""
 
@@ -56,6 +58,8 @@ def load(name: str) -> dict[str, Any]:
 ANALYSIS = load("analysis.schema.json")["$id"] + "#"
 RECORD = load("provenance.schema.json")["$id"] + "#"
 OPEN = load("provenance.open.schema.json")["$id"] + "#"
+CERTIFICATE = load("certificate.schema.json")["$id"] + "#"
+CERTIFICATE_OPEN = load("certificate.open.schema.json")["$id"] + "#"
 """Where the error map's keys start for each schema: its committed `$id`, which names its series, and `#`."""
 
 VERSION = r"[0-9]+\.[0-9]+\.[0-9]+(?:(?:a|b|rc)[0-9]+)?|dev"
@@ -603,13 +607,12 @@ def locations(prefix: str) -> dict[str, str]:
 
 @pytest.mark.parametrize("name", SCHEMAS)
 def test_every_keyword_that_can_fail_has_one_code(name):
-    """The error map holds exactly the keywords of the three schemas whose error can make an instance fail, each
-    once."""
+    """The error map holds exactly the keywords of the schemas whose error can make an instance fail, each once."""
     schema = load(name)
     assert sorted(locations(schema["$id"] + "#")) == sorted(reporting_keywords(schema))
 
 
-def test_error_map_covers_only_the_three_schemas():
+def test_error_map_covers_only_the_schemas():
     ids = tuple(load(name)["$id"] + "#" for name in SCHEMAS)
     assert [
         location
@@ -630,14 +633,22 @@ def test_every_code_in_the_error_map_is_a_schema_code():
     }
 
 
-def test_open_variant_has_the_closed_constraints_but_unknown_fields():
-    closed = {
+OPEN_VARIANTS = {
+    "provenance": (RECORD, OPEN),
+    "certificate": (CERTIFICATE, CERTIFICATE_OPEN),
+}
+"""Each schema with an open variant: the error map's prefixes of its closed schema and of its open variant."""
+
+
+@pytest.mark.parametrize("closed, open_", OPEN_VARIANTS.values(), ids=OPEN_VARIANTS)
+def test_open_variant_has_the_closed_constraints_but_unknown_fields(closed, open_):
+    constraints = {
         location: code
-        for location, code in locations(RECORD).items()
+        for location, code in locations(closed).items()
         if code != "UNKNOWN_FIELD"
     }
-    assert locations(OPEN) == closed
-    assert "UNKNOWN_FIELD" in locations(RECORD).values()
+    assert locations(open_) == constraints
+    assert "UNKNOWN_FIELD" in locations(closed).values()
 
 
 @pytest.mark.parametrize("name", SCHEMAS)
@@ -676,6 +687,8 @@ CODES = {
     RECORD + "/$defs/Generation/properties/started/pattern": "INVALID_VALUE",
     RECORD + "/$defs/Generation/properties/commit/pattern": "INVALID_COMMIT",
     RECORD + "/properties/address/pattern": "INVALID_REFERENCE",
+    CERTIFICATE + "/properties/media_type/pattern": "INVALID_VALUE",
+    CERTIFICATE + "/$defs/CertifiedEvidence/properties/doi/pattern": "INVALID_VALUE",
     # Map keys, whatever their key's type
     ANALYSIS + "/properties/outputs/propertyNames": "INVALID_ID",
     ANALYSIS + "/properties/outputs/propertyNames/pattern": "INVALID_ID",
@@ -695,6 +708,8 @@ CODES = {
     ANALYSIS + DECLARATION + "/properties/url/pattern": "INVALID_VALUE",
     RECORD + "/$defs/Environment/properties/iri/pattern": "INVALID_VALUE",
     OPEN + "/$defs/Environment/properties/iri/pattern": "INVALID_VALUE",
+    CERTIFICATE_OPEN
+    + "/$defs/FragmentSelector/properties/value/pattern": "INVALID_VALUE",
     # Class rules and exactly-one-of, each a guarded member of `allOf`: the exactly-one-of first, then the rule
     ANALYSIS + DECLARATION + "/allOf/0/if": "INVALID_DECLARATION_SOURCE",
     ANALYSIS + DECLARATION + "/allOf/0/then/oneOf": "INVALID_DECLARATION_SOURCE",
@@ -714,6 +729,9 @@ CODES = {
     + "/$defs/Output__identifier_optional/allOf/0/then/required": "MISSING_FIELD",
     ANALYSIS + "/$defs/Output__identifier_optional/allOf/1/if": "INVALID_SWITCH",
     ANALYSIS + "/$defs/Output__identifier_optional/allOf/3/then/not": "INVALID_SWITCH",
+    CERTIFICATE + "/allOf/0/if": "INVALID_PAGES",
+    CERTIFICATE + "/allOf/0/then/required": "INVALID_PAGES",
+    CERTIFICATE_OPEN + "/allOf/2/then/not": "INVALID_PAGES",
     # Defaults
     ANALYSIS + "/required": "MISSING_FIELD",
     ANALYSIS + "/additionalProperties": "UNKNOWN_FIELD",
@@ -727,6 +745,8 @@ CODES = {
     ANALYSIS + "/$defs/OutputType/enum": "INVALID_VALUE",
     ANALYSIS + "/$defs/Resources/properties/gpus/minimum": "INVALID_VALUE",
     RECORD + "/properties/size/minimum": "INVALID_VALUE",
+    CERTIFICATE + "/properties/page/minimum": "INVALID_VALUE",
+    CERTIFICATE + "/$defs/Verifier/additionalProperties": "UNKNOWN_FIELD",
 }
 """A code for each kind of constraint: patterns by type and by slot, map keys, class rules, and the defaults."""
 
@@ -736,8 +756,11 @@ def test_each_kind_of_constraint_has_its_code():
     assert {location: error_map.get(location) for location in CODES} == CODES
 
 
-def test_open_variant_has_no_unknown_fields():
-    assert OPEN + "/additionalProperties" not in rules_catalogue()["errors"]
+@pytest.mark.parametrize(
+    "open_", [open_ for _, open_ in OPEN_VARIANTS.values()], ids=OPEN_VARIANTS
+)
+def test_open_variant_has_no_unknown_fields(open_):
+    assert open_ + "/additionalProperties" not in rules_catalogue()["errors"]
 
 
 def test_every_map_key_is_an_id():
@@ -1136,6 +1159,7 @@ listed there, and reports that keyword."""
 OUTPUT_SCHEMAS = {
     "Analysis": "analysis.schema.json",
     "ProvenanceRecord": "provenance.schema.json",
+    "EvidenceCertificate": "certificate.schema.json",
 }
 """The committed schema of the documents rooted at each class."""
 

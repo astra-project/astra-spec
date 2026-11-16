@@ -21,11 +21,13 @@ case is a git repository, judged by a validator.
 
 ## Documents
 
-A document is an `astra.yaml`, named `Analysis-<nnn>-<what>.yaml`, or a
-record, named `ProvenanceRecord-<nnn>-<what>.json`. It is read as the parse
-layer of [Rules](../docs/specification.md#rules) says, and checked against
-`analysis.schema.json` or `provenance.schema.json`, each error given its code
-as [Schema files](../docs/specification.md#schema-files) says.
+A document is an `astra.yaml`, named `Analysis-<nnn>-<what>.yaml`, a
+record, named `ProvenanceRecord-<nnn>-<what>.json`, or a certificate, named
+`EvidenceCertificate-<nnn>-<what>.json`. It is read as the parse layer of
+[Rules](../docs/specification.md#rules) says, and checked against
+`analysis.schema.json`, `provenance.schema.json` or `certificate.schema.json`,
+each error given its code as
+[Schema files](../docs/specification.md#schema-files) says.
 
 An invalid document starts with two comment lines, and a third where its one
 break also brings an error somewhere else:
@@ -37,10 +39,10 @@ break also brings an error somewhere else:
 ```
 
 `<location>` is a JSON Pointer, `(root)` for the whole document, or `parse`,
-and `<pointer>` a JSON Pointer or `(root)`. A record can't hold a comment, so
-its lines are in a file beside it with the same name and `.header` in place
-of `.json`. A comment at the start of a valid document, or a valid record's
-`.header`, is a note.
+and `<pointer>` a JSON Pointer or `(root)`. A record or a certificate can't
+hold a comment, so its lines are in a file beside it with the same name and
+`.header` in place of `.json`. A comment at the start of a valid document, or
+a valid record's or certificate's `.header`, is a note.
 
 An implementation gives each document a set of pairs of a code and a pointer,
 over the parse and schema layers. A valid document gives none. An invalid one

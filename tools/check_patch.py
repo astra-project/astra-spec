@@ -4,7 +4,7 @@ A patch release never changes what is valid, so `just release` runs this before 
 version already has a release, against that minor version's greatest release `<tag>`. The regenerated files in
 `project/` must match the tag's:
 
-- each of the three JSON Schemas of `jsonschema/`, once every string-valued `description`, `title` and `$comment` is
+- each of the JSON Schemas of `jsonschema/`, once every string-valued `description`, `title` and `$comment` is
   dropped;
 - `rules/rules.json`'s `errors`, keys and codes.
 
@@ -25,6 +25,8 @@ SCHEMAS = (
     "analysis.schema.json",
     "provenance.schema.json",
     "provenance.open.schema.json",
+    "certificate.schema.json",
+    "certificate.open.schema.json",
 )
 """The JSON Schemas compared, by file name."""
 

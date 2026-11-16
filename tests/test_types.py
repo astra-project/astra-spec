@@ -122,6 +122,18 @@ TABLE = {
             "https://doi.org/10.1234/x",
         ],
     ),
+    "media_type": (
+        ["text/html", "text/plain", "application/epub+zip", "application/vnd.ms-excel"],
+        [
+            "application/pdf",
+            "Text/HTML",
+            "text",
+            "text/",
+            "/html",
+            "text/html; charset=utf-8",
+            "text/html\n",
+        ],
+    ),
 }
 
 CASES = [

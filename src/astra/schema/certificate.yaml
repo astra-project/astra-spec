@@ -1,0 +1,169 @@
+---
+id: https://w3id.org/astra/certificate
+name: certificate
+description: |-
+  The evidence certificate: what a verifier writes for an evidence item
+  citing a `doi`, once it has checked the item against a copy of the work,
+  saying which copy it read and what it found in it.
+# Placeholder version. The real version is injected at build time: the tag at
+# HEAD, else `dev` (or RELEASE_VERSION) — see `_stage-versioned` in the justfile.
+version: 0.0.0
+license: https://creativecommons.org/licenses/by/4.0/
+
+prefixes:
+  astra: https://w3id.org/astra/
+  linkml: https://w3id.org/linkml/
+
+default_prefix: astra
+default_range: string
+
+imports:
+  - linkml:types
+  - types
+  - insight
+
+classes:
+
+  EvidenceCertificate:
+    tree_root: true
+    description: >-
+      The certificate of one evidence item citing a `doi`, which the verifier
+      that checked it writes as JSON: the item, the copy of the work it read,
+      and what it found there. It holds no text of the work but the item's
+      own quote.
+    attributes:
+      spec_version:
+        range: spec_version
+        required: true
+        description: >-
+          The version of the ASTRA specification the certificate follows, such
+          as `0.1.0`, which fixes how the quote and the text of the work were
+          normalised.
+      evidence:
+        range: CertifiedEvidence
+        inlined: true
+        required: true
+        description: >-
+          The evidence item, as `astra.yaml` gives it. Its canonical JSON
+          hashes to the name of the certificate's file.
+      media_type:
+        range: media_type
+        description: >-
+          The media type of the copy the verifier read, such as `text/html`,
+          where it isn't a PDF. Without it, the copy is a PDF.
+      content_hash:
+        range: content_hash
+        required: true
+        description: >-
+          The SHA-256 digest of the copy of the work the verifier read, one
+          file, never of something standing in for it.
+      size:
+        range: integer
+        minimum_value: 0
+        required: true
+        description: >-
+          The size in bytes of the copy the verifier read, never of something
+          standing in for it.
+      pages:
+        range: integer
+        minimum_value: 1
+        description: >-
+          The number of pages of the copy the verifier read, a PDF. A
+          certificate has it exactly when it has no `media_type`.
+      page:
+        range: integer
+        minimum_value: 1
+        description: >-
+          For a PDF and evidence with a `quote`, the page the quote was found
+          on, counted from 1: the one the evidence's `location` gives, else
+          the first the quote is on. A certificate with a `media_type` has
+          none.
+      verifier:
+        range: Verifier
+        inlined: true
+        required: true
+        description: >-
+          The verifier that checked the evidence and wrote the certificate.
+      verified:
+        range: timestamp
+        required: true
+        description: >-
+          When the verifier checked the evidence, in UTC to the millisecond,
+          such as `2026-11-16T10:00:00.000Z`.
+    # Each absent field has a rule of its own: LinkML writes two absent
+    # fields in one postcondition as "not both".
+    rules:
+      - description: A certificate without a `media_type`, a PDF's, has `pages`.
+        annotations:
+          rule: INVALID_PAGES
+        preconditions:
+          slot_conditions:
+            media_type:
+              value_presence: ABSENT
+        postconditions:
+          slot_conditions:
+            pages:
+              value_presence: PRESENT
+      - description: A certificate with a `media_type` has no `pages`.
+        annotations:
+          rule: INVALID_PAGES
+        preconditions:
+          slot_conditions:
+            media_type:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            pages:
+              value_presence: ABSENT
+      - description: A certificate with a `media_type` has no `page`.
+        annotations:
+          rule: INVALID_PAGES
+        preconditions:
+          slot_conditions:
+            media_type:
+              value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            page:
+              value_presence: ABSENT
+
+  CertifiedEvidence:
+    description: >-
+      The evidence item a certificate is of: evidence citing a `doi`, exactly
+      as `astra.yaml` gives it.
+    attributes:
+      doi:
+        range: doi
+        required: true
+        description: >-
+          The DOI name of the cited work, such as `10.5555/12345678`.
+      version:
+        range: integer
+        minimum_value: 1
+        description: >-
+          The version of the cited work, counted from 1, such as `2` for the
+          second version of an arXiv paper.
+      quote:
+        range: TextQuoteSelector
+        inlined: true
+        description: >-
+          The passage of the cited work the claim rests on. With a `location`,
+          the passage is sought within that place.
+      location:
+        range: FragmentSelector
+        inlined: true
+        description: >-
+          The place in the cited work the claim rests on, such as `page=6`.
+
+  Verifier:
+    description: >-
+      The software that checked the evidence against a copy of the work and
+      wrote the certificate.
+    attributes:
+      id:
+        required: true
+        description: >-
+          The verifier's name, such as `astra-tools`.
+      version:
+        required: true
+        description: The verifier's version, such as `0.3.0`.

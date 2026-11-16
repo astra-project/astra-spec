@@ -17,15 +17,16 @@ generated_files := dest / "jsonschema" + " " + dest / "jsonld" + " " + dest / "r
 
 # Generate the contract from the staged (versioned) schema, each file in the
 # folder of its LinkML generator under `dest` (project/): the JSON Schemas of
-# the analysis document and the provenance record (closed, and open for fields
-# it doesn't know) in jsonschema/, the record's JSON-LD context (LinkML's, with
-# every IRI in full and no term a prefix) in jsonld/, and the rule catalogue
-# in rules/. Each JSON Schema's `$id` is the URI of its own file under its
-# series (`{series}`, filled in by the generator: `0.1` for every 0.1.x, a
-# pre-release's whole version, or `dev`), so the closed and open record
-# schemas are distinct, and so are two minor versions. `rules.json` holds the
-# rules extracted from the codes table of the specification's Rules section,
-# and the code of each JSON Schema keyword that can fail.
+# the analysis document, and of the provenance record and the evidence
+# certificate (each closed, and open for fields it doesn't know) in
+# jsonschema/, the record's JSON-LD context (LinkML's, with every IRI in full
+# and no term a prefix) in jsonld/, and the rule catalogue in rules/. Each JSON
+# Schema's `$id` is the URI of its own file under its series (`{series}`,
+# filled in by the generator: `0.1` for every 0.1.x, a pre-release's whole
+# version, or `dev`), so the closed and open schemas are distinct, and so are
+# two minor versions. `rules.json` holds the rules extracted from the codes
+# table of the specification's Rules section, and the code of each JSON Schema
+# keyword that can fail.
 # Generate the contract: the JSON Schemas, JSON-LD context and rules.json
 [group('model development')]
 gen-schema: _stage-versioned
@@ -33,8 +34,10 @@ gen-schema: _stage-versioned
   uv run python tools/jsonschema_generator.py --id {{schema_namespace}}{series}/analysis.schema.json {{staged_schema_dir}}/analysis.yaml > {{dest}}/jsonschema/analysis.schema.json
   uv run python tools/jsonschema_generator.py --id {{schema_namespace}}{series}/provenance.schema.json {{staged_schema_dir}}/provenance.yaml > {{dest}}/jsonschema/provenance.schema.json
   uv run python tools/jsonschema_generator.py --not-closed --id {{schema_namespace}}{series}/provenance.open.schema.json {{staged_schema_dir}}/provenance.yaml > {{dest}}/jsonschema/provenance.open.schema.json
+  uv run python tools/jsonschema_generator.py --id {{schema_namespace}}{series}/certificate.schema.json {{staged_schema_dir}}/certificate.yaml > {{dest}}/jsonschema/certificate.schema.json
+  uv run python tools/jsonschema_generator.py --not-closed --id {{schema_namespace}}{series}/certificate.open.schema.json {{staged_schema_dir}}/certificate.yaml > {{dest}}/jsonschema/certificate.open.schema.json
   uv run python tools/jsonld_context.py {{staged_schema_dir}}/provenance.yaml > {{dest}}/jsonld/provenance.context.jsonld
-  uv run python tools/rules.py docs/specification.md {{staged_schema_dir}}/analysis.yaml {{staged_schema_dir}}/provenance.yaml --schemas {{dest}}/jsonschema/analysis.schema.json {{dest}}/jsonschema/provenance.schema.json {{dest}}/jsonschema/provenance.open.schema.json > {{dest}}/rules/rules.json
+  uv run python tools/rules.py docs/specification.md {{staged_schema_dir}}/analysis.yaml {{staged_schema_dir}}/provenance.yaml {{staged_schema_dir}}/certificate.yaml --schemas {{dest}}/jsonschema/analysis.schema.json {{dest}}/jsonschema/provenance.schema.json {{dest}}/jsonschema/provenance.open.schema.json {{dest}}/jsonschema/certificate.schema.json {{dest}}/jsonschema/certificate.open.schema.json > {{dest}}/rules/rules.json
 
 # Check that the committed generated files, the contract (`gen-schema`) and the
 # Python datamodels (`gen-python`), are what the two make now: both run again

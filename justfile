@@ -216,16 +216,18 @@ gen-doc: _stage-versioned _gen-yaml && _add-artifacts
   uv run python tools/docgen.py {{gen_doc_args}} --include {{staged_schema_dir}}/provenance.yaml -d {{docdir}} {{staged_schema_path}}
   uv run python tools/pattern_cells.py {{docdir}}
 
-# Both roots, the analysis document and the provenance record, each get
-# LinkML's dataclasses and its Pydantic models.
+# The three roots, the analysis document, the provenance record and the
+# evidence certificate, each get LinkML's dataclasses and its Pydantic models.
 # Generate the Python data models (dataclasses & pydantic)
 gen-python: _stage-versioned
   uv run gen-project -d  {{pymodel}} -I python {{staged_schema_path}}
   uv run gen-project -d  {{pymodel}} -I python {{staged_schema_dir}}/provenance.yaml
+  uv run gen-project -d  {{pymodel}} -I python {{staged_schema_dir}}/certificate.yaml
   @# Run gen-pydantic from the staged dir so the recorded source_file is just
   @# the bare filename (e.g. "analysis.yaml") rather than the tmp/ build path.
   cd {{staged_schema_dir}} && uv run gen-pydantic {{gen_pydantic_args}} {{schema_source_file}}.yaml > {{justfile_directory()}}/{{pymodel}}/{{schema_name}}_pydantic.py
   cd {{staged_schema_dir}} && uv run gen-pydantic {{gen_pydantic_args}} provenance.yaml > {{justfile_directory()}}/{{pymodel}}/provenance_pydantic.py
+  cd {{staged_schema_dir}} && uv run gen-pydantic {{gen_pydantic_args}} certificate.yaml > {{justfile_directory()}}/{{pymodel}}/certificate_pydantic.py
 
 # Generate project files including Python data model
 [group('model development')]

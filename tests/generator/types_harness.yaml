@@ -52,3 +52,6 @@ classes:
       doi:
         description: A DOI name.
         range: doi
+      media_type:
+        description: A media type.
+        range: media_type

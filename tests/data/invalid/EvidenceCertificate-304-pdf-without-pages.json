@@ -1,0 +1,22 @@
+{
+  "spec_version": "0.1.0",
+  "evidence": {
+    "doi": "10.5555/12345678",
+    "version": 2,
+    "quote": {
+      "prefix": "In every experiment, ",
+      "exact": "the forest lost less than one point of accuracy"
+    },
+    "location": {
+      "value": "page=6"
+    }
+  },
+  "content_hash": "sha256:b26afefa9d6dbfffd588c528704266892b5a3341e8fa7f2f58d507ce40103270",
+  "size": 482113,
+  "page": 6,
+  "verifier": {
+    "id": "astra-tools",
+    "version": "0.3.0"
+  },
+  "verified": "2026-11-16T10:00:00.000Z"
+}

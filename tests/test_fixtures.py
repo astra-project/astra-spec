@@ -38,10 +38,10 @@ def layer_of(code: str) -> str | None:
 def check_invalid_fixture(path: Path) -> None:
     """Assert that the fixture at `path` fails exactly as its header says.
 
-    A record (`.json`) is read by `load_json`, and its header is in its sidecar (`header_file`). A parse fixture's
-    loader error has its rule's code (`parse_code`), and the fixture has no `# also:` line. A schema fixture's errors
-    are reported at `fails at`, where `rules.json` gives them its rule, and nowhere else but at the pointer of its
-    `# also:` line, if it has one, where they must be reported too, with that line's code.
+    A record or a certificate (`.json`) is read by `load_json`, and its header is in its sidecar (`header_file`). A
+    parse fixture's loader error has its rule's code (`parse_code`), and the fixture has no `# also:` line. A schema
+    fixture's errors are reported at `fails at`, where `rules.json` gives them its rule, and nowhere else but at the
+    pointer of its `# also:` line, if it has one, where they must be reported too, with that line's code.
     """
     rule, fails_at, also = fixture_header(path)
     if fails_at == "parse":
@@ -132,19 +132,24 @@ def test_a_file_without_spec_version_reports_every_schema_error():
     } == {("(root)", "MISSING_FIELD"), ("(root)", "UNKNOWN_FIELD")}
 
 
-SUFFIXES = {"Analysis": ".yaml", "ProvenanceRecord": ".json"}
-"""The file suffix of each fixture root: an `astra.yaml` is YAML, a record JSON."""
+SUFFIXES = {
+    "Analysis": ".yaml",
+    "ProvenanceRecord": ".json",
+    "EvidenceCertificate": ".json",
+}
+"""The file suffix of each fixture root: an `astra.yaml` is YAML, a record and a certificate JSON."""
 
 
 def test_every_fixture_is_written_as_its_kind_of_file():
-    """Every file in the fixture folders, the template's `.gitkeep` aside, is an `astra.yaml` (`.yaml`), a record
-    (`.json`), or a record's header sidecar (`.header`) beside its record, and every invalid record has one."""
+    """Every file in the fixture folders, the template's `.gitkeep` aside, is an `astra.yaml` (`.yaml`), a record or a
+    certificate (`.json`), or a header sidecar (`.header`) beside its record or certificate, and every invalid one has
+    one."""
     problems = []
     for kind in ("valid", "invalid"):
         for path in sorted(path for path in (DATA / kind).iterdir() if path.name != ".gitkeep"):
             if path.suffix == ".header":
                 if not path.with_suffix(".json").is_file():
-                    problems.append(f"{kind}/{path.name}: no record beside it")
+                    problems.append(f"{kind}/{path.name}: no JSON document beside it")
             elif SUFFIXES.get(root_of(path)) != path.suffix:
                 problems.append(f"{kind}/{path.name}: not a {root_of(path)} fixture")
             elif kind == "invalid" and not header_file(path).is_file():
