@@ -369,9 +369,12 @@ What was left to the builder, and how it was decided.
 - **A `location` gives a page** only as a PDF fragment identifier
   (RFC 8118): one with no `conforms_to`, or with
   `http://tools.ietf.org/rfc/rfc8118` or `http://tools.ietf.org/rfc/rfc3778`
-  (W3C Web Annotation's IRI for PDF). Without the two IRIs, a `location`
-  that writes its PDF syntax out in `conforms_to` would escape the page
-  checks. Every row that names "the page its `location` gives" reads it so.
+  (W3C Web Annotation's IRI for PDF). Every row that names "the page its
+  `location` gives" reads it so. Were the two IRIs not listed, a `location`
+  that names its PDF syntax in `conforms_to` would escape the page checks.
+  The IRIs are matched exactly as written: any other IRI, even another
+  spelling for RFC 8118 such as `https://www.rfc-editor.org/rfc/rfc8118`,
+  is another syntax, hashed but unchecked.
 - **An empty quote is never found**: a quote whose joined text, normalised,
   is empty (white space only, say) would be in any text, so the "found"
   definition and the `QUOTE_NOT_FOUND` row refuse it.
