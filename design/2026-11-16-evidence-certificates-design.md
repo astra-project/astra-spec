@@ -186,13 +186,86 @@ The 21 quotes still not found are the author's errors, or the maths':
 Were only `exact` checked, with `prefix` and `suffix` only telling repeated
 passages apart, as in W3C Web Annotation, 54 of the 66 would be found.
 
-Tom agreed on 2026-11-17 to change the normalisation to remove white space
-and each hyphen between letters. The specification doesn't say so yet.
-Still open: how a quote carries maths, which research quotes need in LaTeX
-to render. The candidate is to match prose exactly, and each maths span by
-the characters its LaTeX produces, in any order, in the paper's text between
-the neighbouring prose. How `prefix` and `suffix` are checked waits on that
-choice.
+Tom agreed on 2026-11-17 to change the normalisation to remove white space,
+and each hyphen between letters in prose. The specification doesn't say so
+yet. Maths in quotes is covered next. Two questions are still open:
+
+- **How `prefix` and `suffix` are checked.** Claude suggests keeping the
+  strict join, since maths in quotes removes the main reason authors broke
+  it.
+- **A person's sign-off for a quote no rule can match.** Tom (2026-11-17)
+  wants this as a last resort, attributed to a person, possibly through the
+  attribution RFC's `reviewed_by`.
+
+### Maths in quotes, tested (2026-11-17)
+
+Research quotes carry maths, and a quote keeps it in LaTeX so that it
+renders (Tom). A PDF's text keeps an equation's symbols but not its layout.
+pypdf gives `\xi_\pm^{E/B}(\theta)` as "ξE/B±(θ)", `C_\ell` as "Cl" and
+`H_0` as "H0". No normalisation makes LaTeX equal to that text, so maths is
+matched differently from prose. The rule tested:
+
+- **Marking maths.** A quote marks inline maths as MyST does, with `$…$`.
+- **Prose.** Outside maths, prose is normalised as agreed above and matched
+  exactly, piece by piece, in order.
+- **What a maths span shows.** Each span is turned into the characters it
+  shows, through a table of about 150 standard LaTeX commands:
+  - Greek letters, operators and relations;
+  - accents as combining marks;
+  - `\frac` as its numerator, then its denominator;
+  - `_`, `^`, braces and spacing commands dropped.
+
+  About nine folds apply to both sides, where PDFs vary, such as ′ to ' and
+  ǫ to ε.
+- **Order.** Those characters must be the paper's text between the
+  neighbouring pieces of prose, in the order TeX sets them:
+  - a base, then its superscript, then its subscript, whichever order the
+    LaTeX writes them in;
+  - an accent's mark before its letter;
+  - a negated relation's stroke before its relation.
+
+  No other reordering is allowed. Tom ruled out matching the characters in
+  any order, which would let a/b pass for b/a.
+- **The minus sign.** Maths is compared in the paper's text before the
+  hyphen rule, so a minus sign between two letters (a−b) counts. A hyphen
+  where prose meets maths belongs to the prose if the quote has one there
+  (`pseudo-$C_\ell$`, `$N$-body`), and otherwise to the maths (`$-b$`).
+- **Extraction order.** Text is extracted in the order the PDF draws it, as
+  pypdf and PyMuPDF do by default. With text sorted by its position on the
+  page, only 114 of the 345 quotes were found, even with maths unchecked.
+
+The test took 345 sentences with inline maths from the arXiv LaTeX sources
+of 23 of the 24 works above, 15 from each, keeping those whose maths uses
+only standard commands. Each sentence was altered in the ways below, and
+every version was matched against the text of both extractors.
+
+| Matching | Found, pypdf / PyMuPDF | A digit, letter or operator changed, rejected | Order changed, rejected | A minus sign added or removed, rejected | "not" inserted, rejected |
+|---|---|---|---|---|---|
+| In TeX's order (the rule above) | 314 / 321 | 477 of 477 | 154 of 154 | 146 of 146 | 210 of 210 |
+| In any order | 314 / 321 | 477 of 477 | 2 of 154 | 146 of 146 | 210 of 210 |
+| Maths unchecked | 327 / 327 | 0 of 502 | 0 of 164 | 0 of 154 | 220 of 220 |
+| astra-tools' fuzzy matching | 331 / 332 | 1 of 505 | 0 of 166 | 0 of 156 | 2 of 227 |
+
+The order changes are operands swapped (a−b to b−a), a subscript swapped
+with a superscript (x_a^b to x_b^a), and two adjacent characters swapped
+(67.4 to 76.4). A row's rejected counts are of the altered versions of the
+quotes it found with pypdf.
+
+- **TeX's order costs nothing over any order.** Both extractors always give
+  a superscript before its subscript. About 5% of maths spans need that
+  rule, because their LaTeX writes the subscript first (`x_i^2`). Allowing
+  either order was never needed, and would let x_a^b pass for x_b^a.
+- **The 13 quotes that only unchecked maths finds come from how the PDFs'
+  fonts extract** (with pypdf). TeX's large-symbol font comes out as
+  letters: √ as "q", ∑ as "P", large brackets as "D" and "E". In a further
+  test, quotes with large operators with limits were found in 3 of 27
+  cases, and quotes with ≠ in 1 of 6. There a verifier can say "maths
+  unreadable in this copy" rather than "not found".
+- **One work's fonts defeat pypdf**, whose commas and full stops come out as
+  control characters. PyMuPDF reads it.
+- **Authors' own macros** appear in 13% of these sources' sentences with
+  maths. A quote has to spell them out in standard LaTeX.
+- **Display maths** (`$$…$$`) wasn't tested.
 
 ## The design
 
