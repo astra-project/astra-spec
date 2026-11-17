@@ -58,9 +58,9 @@ over to another copy.
 
 ## Anti-goals
 
-- A certificate earned by a near miss. Fuzzy matching never certifies; only
-  a person's sign-off, recorded as one, stands in for a match (proposed
-  below).
+- A certificate earned by a near miss. Fuzzy matching never certifies. A
+  person's sign-off, recorded as one, may later stand in for a match (left
+  to an issue, below).
 - Reordering evidence, or moving it to another insight, forcing a new
   verification, which would need the work again.
 - Any text of a work in the repository beyond the quote its author wrote.
@@ -195,8 +195,8 @@ yet. Maths in quotes is covered next. Two questions are still open:
 - **How `prefix` and `suffix` are checked.** Claude suggests keeping the
   strict join, since maths in quotes removes the main reason authors broke
   it.
-- **A person's sign-off for a quote no rule can match.** Proposed below,
-  through the attribution RFC (#122).
+- **A person's sign-off for a quote no rule can match.** Left to an issue,
+  building on the attribution RFC (#122) if it's accepted (below).
 
 ### Maths in quotes, tested (2026-11-17)
 
@@ -268,12 +268,22 @@ quotes it found with pypdf.
   maths. A quote has to spell them out in standard LaTeX.
 - **Display maths** (`$$…$$`) wasn't tested.
 
-### A person's sign-off (proposed, 2026-11-17)
+### A person's sign-off, left to an issue (2026-11-17)
 
 Some quotes no rule will match, such as maths a PDF's fonts garble. Then a
-person can compare the quote with the work, side by side, and sign it off.
-Tom wants this as a last resort, not a way round the check. The proposal
-goes through the attribution RFC (#122):
+person could compare the quote with the work, side by side, and sign it off.
+Tom wants this as a last resort, not a way round the check.
+
+It isn't part of this change (Tom, 2026-11-17). This change stays strict
+and stands alone, without waiting on #122. An issue sets out the problem and
+the fix below, to build on #122 if it's accepted. Until then, a quote no rule
+matches stays uncertified. Its author can quote another passage, or keep the
+evidence with its `location` alone, whose certificate vouches that the work
+was seen and has that page. Loosening the matching instead would let changed
+values through: with maths unchecked, no quote with a changed digit, letter
+or operator was rejected.
+
+The fix the issue proposes goes through the attribution RFC (#122):
 
 - **Evidence items join the elements that carry `proposed_by` and
   `reviewed_by`.** #122 lists decisions, options, universes and insights.
@@ -300,10 +310,8 @@ goes through the attribution RFC (#122):
   its hash. The work is read again, and a quote signed off needs signing
   off again.
 
-Open: if #122 isn't in 0.1.0, certificates either ship without sign-offs or
-wait for it. Adding sign-offs after 0.1.0 needs 0.2, since
-`tools/check_patch.py` freezes the certificate schema and the rules in a
-patch release.
+Adding sign-offs after 0.1.0 needs 0.2, since `tools/check_patch.py` freezes
+the certificate schema and the rules in a patch release.
 
 ## The design
 
