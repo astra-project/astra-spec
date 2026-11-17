@@ -679,12 +679,13 @@ folder `analysis/`, and its paths are relative.
   between. It keeps case and, in order:
   1. applies Unicode NFKC, which undoes ligatures such as `ﬁ`, full-width
      forms, superscripts and subscripts;
-  2. removes each soft hyphen (U+00AD), with a line feed right after it,
+  2. removes each soft hyphen (U+00AD), with the line feeds right after it,
      if any, and zero-width characters (U+200B, U+200C, U+200D, U+FEFF);
   3. removes a hyphen (U+002D or U+2010) between a letter (a character of
-     Unicode general category L) and a line feed followed by a letter, with
-     the line feed, joining a word broken across lines; a hyphenated word
-     broken at its hyphen loses it, and a quote can avoid that passage;
+     Unicode general category L) and one or more line feeds followed by a
+     letter, with the line feeds, joining a word broken across lines or
+     pages; a hyphenated word broken at its hyphen loses it, and a quote can
+     avoid that passage;
   4. writes typographic single quotes (U+2018, U+2019, U+201A) as `'`,
      double quotes (U+201C, U+201D, U+201E) as `"`, and dashes (U+2010 to
      U+2015) and the minus sign (U+2212) as `-`;

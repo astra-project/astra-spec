@@ -213,12 +213,13 @@ kept; nothing is transliterated.
 
 1. Unicode NFKC (ligatures such as `ﬁ`, full-width forms, compatibility
    superscripts and subscripts).
-2. Remove each soft hyphen (U+00AD), with a line feed right after it, if
+2. Remove each soft hyphen (U+00AD), with the line feeds right after it, if
    any, and zero-width characters (U+200B, U+200C, U+200D, U+FEFF).
-3. Join a word broken across lines: a hyphen (U+002D or U+2010) between a
-   letter (Unicode general category L) and a line feed that is followed by
-   a letter is removed, with the line feed. A word with a real hyphen that
-   falls at a line end loses it; a quote can avoid that passage.
+3. Join a word broken across lines or pages: a hyphen (U+002D or U+2010)
+   between a letter (Unicode general category L) and one or more line feeds
+   that are followed by a letter is removed, with the line feeds. A word
+   with a real hyphen that falls at a line end loses it; a quote can avoid
+   that passage.
 4. Fold typographic quotes (U+2018, U+2019, U+201A to `'`; U+201C, U+201D,
    U+201E to `"`), dashes (U+2010 to U+2015) and the minus sign (U+2212) to
    ASCII `-`.
@@ -351,11 +352,13 @@ What was left to the builder, and how it was decided; one question, on the
 - **The normalisation** is as listed above, pinned after the whole-branch
   review so that verifiers implement it one way: a line break is a line
   feed (U+000A), a verifier writing each one it extracts as one; a letter
-  is a character of Unicode general category L; a whole work's text is its
-  pages' joined by a line feed, then normalised, so a quote can span pages.
-  Step 2 takes a soft hyphen with the line feed right after it: taken
-  alone, a soft hyphen breaking `example` at a line end would leave
-  `exam ple`.
+  is a character of Unicode general category L; a whole work's text is the
+  text of its pages joined by a line feed, then normalised, so a quote can
+  span pages. Step 2 takes a soft hyphen with the line feeds right after
+  it: taken alone, a soft hyphen breaking `example` at a line end would
+  leave `exam ple`. Steps 2 and 3 take any number of line feeds, so a word
+  broken across pages rejoins even where the extractor ends each page with
+  a line feed.
 - **A `location` gives a page** only as a PDF fragment identifier
   (RFC 8118): one with no `conforms_to`, or with
   `http://tools.ietf.org/rfc/rfc8118` or `http://tools.ietf.org/rfc/rfc3778`
