@@ -58,7 +58,9 @@ over to another copy.
 
 ## Anti-goals
 
-- A certificate earned by a near miss. Fuzzy matching never certifies.
+- A certificate earned by a near miss. Fuzzy matching never certifies; only
+  a person's sign-off, recorded as one, stands in for a match (proposed
+  below).
 - Reordering evidence, or moving it to another insight, forcing a new
   verification, which would need the work again.
 - Any text of a work in the repository beyond the quote its author wrote.
@@ -193,9 +195,8 @@ yet. Maths in quotes is covered next. Two questions are still open:
 - **How `prefix` and `suffix` are checked.** Claude suggests keeping the
   strict join, since maths in quotes removes the main reason authors broke
   it.
-- **A person's sign-off for a quote no rule can match.** Tom (2026-11-17)
-  wants this as a last resort, attributed to a person, possibly through the
-  attribution RFC's `reviewed_by`.
+- **A person's sign-off for a quote no rule can match.** Proposed below,
+  through the attribution RFC (#122).
 
 ### Maths in quotes, tested (2026-11-17)
 
@@ -266,6 +267,43 @@ quotes it found with pypdf.
 - **Authors' own macros** appear in 13% of these sources' sentences with
   maths. A quote has to spell them out in standard LaTeX.
 - **Display maths** (`$$…$$`) wasn't tested.
+
+### A person's sign-off (proposed, 2026-11-17)
+
+Some quotes no rule will match, such as maths a PDF's fonts garble. Then a
+person can compare the quote with the work, side by side, and sign it off.
+Tom wants this as a last resort, not a way round the check. The proposal
+goes through the attribution RFC (#122):
+
+- **Evidence items join the elements that carry `proposed_by` and
+  `reviewed_by`.** #122 lists decisions, options, universes and insights.
+  On an evidence item, `reviewed_by` is who checked it against its work; for
+  a quote, who compared it with the passage. An insight's `reviewed_by`
+  signs off its claim, not each quote, so it can't serve.
+- **A certificate records that its quote was accepted by review.** Such a
+  certificate is in order only if its evidence's `reviewed_by` names a
+  person, not an agent. `QUOTE_NOT_FOUND` and `FALSE_CERTIFICATE` gain the
+  same exception. With another copy of the work, a tool judges the quote
+  afresh.
+- **A sign-off covers one exact evidence item.** A certificate is named by
+  its evidence item's hash, so editing the quote, or who signed it off,
+  needs a new review.
+- **Tooling keeps it a last resort** (astra-tools, not the specification):
+  - a verifier offers a review only after the automatic check fails, and
+    says why ("maths unreadable in this copy" or "not found");
+  - it shows the rendered quote beside the closest passage, with fuzzy
+    matching as a pointer (decision 1), and the PDF's page;
+  - it writes a review into a certificate only from that comparison;
+  - `astra status` reports quotes accepted by review apart from those
+    found.
+- **One consequence:** attribution added later to an evidence item changes
+  its hash. The work is read again, and a quote signed off needs signing
+  off again.
+
+Open: if #122 isn't in 0.1.0, certificates either ship without sign-offs or
+wait for it. Adding sign-offs after 0.1.0 needs 0.2, since
+`tools/check_patch.py` freezes the certificate schema and the rules in a
+patch release.
 
 ## The design
 
