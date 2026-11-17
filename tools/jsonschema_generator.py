@@ -303,7 +303,8 @@ def _declare_required(node: Any) -> Any:
     Ajv's `strictRequired` (on under `strict: true`) wants each field a `required` names defined in the same subschema
     or a parent, and LinkML writes a field that must be absent with its `properties` beside the `not`, not inside it.
     An empty `{}` there checks nothing, so a field that isn't required in the same subschema loses it. A multivalued
-    field's `ANY_ARRAY` is read as `{}`.
+    field's `ANY_ARRAY` is read as `{}`. The levels include each field's own subschema, where a check reads a field of
+    the field's value (a `range_expression`).
     """
     if isinstance(node, list):
         return [_declare_required(sub) for sub in node]
@@ -318,8 +319,7 @@ def _declare_required(node: Any) -> Any:
     required = result.get("required", [])
     properties = {}
     for prop, sub in result.pop("properties", {}).items():
-        if sub == ANY_ARRAY:
-            sub = {}
+        sub = {} if sub == ANY_ARRAY else _declare_required(sub)
         if sub or prop in required:
             properties[prop] = sub
     properties.update({prop: {} for prop in required if prop not in properties})
