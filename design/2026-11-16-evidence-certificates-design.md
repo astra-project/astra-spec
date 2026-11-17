@@ -111,7 +111,8 @@ Earlier choices, settled in conversation:
 
 - **Exact or fuzzy**: exact, as above. Fuzzy would make a certificate mean
   "astra-tools found something close", and at 70 a quote with two digits
-  swapped passes.
+  swapped passes. Tested on real quotes below: fuzzy matching passed every
+  quote turned into its negation.
 - **One certificate per work, listing what was found in it, or one per
   evidence item**: per item (Tom), to stay close to records.
 - **Whole-work evidence**: exempt it, warn, or require a quote; superseded by
@@ -124,6 +125,74 @@ Earlier choices, settled in conversation:
   required of one. (c) Record the copy's media type: every work can be
   certified and a PDF keeps its checks. Chosen: (c), with the field
   optional and meaning PDF when absent (decision 6).
+
+### Quote matching, tested on real evidence (2026-11-17)
+
+The test took the 66 evidence items that cite a `doi` with a `quote` in
+`unions-bmodes-mystra`, an ASTRA project reproducing UNIONS-3500 Paper II.
+They cite 24 works. astra-tools main's `astra paper add` fetched each work's
+arXiv version. Most items cite the journal's DOI, but of the 46 quotes found
+anywhere in the arXiv versions, 45 were on the page the item gives, so the
+quotes were likely taken from those versions. Every matcher read the same
+text, extracted by pypdf as astra-tools does. Each quote was also altered in
+two ways that change its meaning. An altered quote should not be found.
+
+- **"not" inserted**: after the first of *is, are, was, were, can, do,
+  does, will, would, should, could, has, have* in `exact`; 46 items have
+  one.
+- **A digit changed**: the first digit in `exact`, d to d + 1 (mod 10); 9
+  items have one.
+
+| Matching | Real quotes found | "not" inserted, rejected | A digit changed, rejected |
+|---|---|---|---|
+| astra-tools today: fuzzy, `partial_ratio` ≥ 70 on a page | 63, and 3 more on another page | 0 of 46 | 0 of 9 |
+| The specification as written | 30 | 46 of 46 | 9 of 9 |
+| As written, but removing white space | 42 | 46 of 46 | 9 of 9 |
+| As written, but removing white space and each hyphen between letters | 45 | 46 of 46 | 9 of 9 |
+
+Neither fuzzy matching nor the specification as written found a quote taken
+from another of the 24 works (66 of 66 rejected by each). Fuzzy matching
+refuses unrelated text, then, but can't tell a passage from its negation or
+from a changed number.
+
+The specification as written misses most quotes for three reasons, none of
+them the author's error:
+
+- **pypdf glues words together or splits them**: "Amongvarious approaches
+  toobtainingthecovariance", "alwa ys".
+- **A `prefix` or `suffix` without the space between it and `exact`**:
+  joined as written, "it." and "The" give "it.The".
+- **A hyphenated word broken at its own hyphen**: "B-" at a line's end and
+  "modes" on the next give "Bmodes".
+
+Removing white space settles the first two, and removing each hyphen
+between letters settles the third. It also replaces normalisation step 3,
+and matches a `--` typed for a dash, as in "positions -- a common
+situation". A second extractor, PyMuPDF, reached a different verdict from
+pypdf on 7 of the 66 quotes under the specification as written. It reached
+the same verdict on all 66 once white space is removed.
+
+The 21 quotes still not found are the author's errors, or the maths':
+
+- **10: a `prefix` or `suffix` not next to `exact`**. In at least 5, the
+  author left out a maths symbol between them, as in a `suffix` of "-mode
+  power spectra." whose "B" is missing.
+- **7: maths typed in TeX**, such as `H_0`, `Ω_m` and `$C_\ell$`, where the
+  PDF's text has "H0", "Ωm" and "Cl".
+- **3: wording that differs from the arXiv version**: "Gaussian errors" for
+  "Gaussian noise". This may be a paraphrase, or the journal's version.
+- **1: on another page.**
+
+Were only `exact` checked, with `prefix` and `suffix` only telling repeated
+passages apart, as in W3C Web Annotation, 54 of the 66 would be found.
+
+Tom agreed on 2026-11-17 to change the normalisation to remove white space
+and each hyphen between letters. The specification doesn't say so yet.
+Still open: how a quote carries maths, which research quotes need in LaTeX
+to render. The candidate is to match prose exactly, and each maths span by
+the characters its LaTeX produces, in any order, in the paper's text between
+the neighbouring prose. How `prefix` and `suffix` are checked waits on that
+choice.
 
 ## The design
 
