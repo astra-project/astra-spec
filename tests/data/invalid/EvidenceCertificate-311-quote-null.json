@@ -1,0 +1,15 @@
+{
+  "spec_version": "0.1.0",
+  "evidence": {
+    "doi": "10.978.8889637/173",
+    "quote": null
+  },
+  "content_hash": "sha256:eae008d9df46e7d176dc915658197903f219d6f9a276cbe9ca152df210bf6f79",
+  "size": 1048576,
+  "pages": 212,
+  "verifier": {
+    "id": "astra-tools",
+    "version": "0.3.0"
+  },
+  "verified": "2026-11-16T10:00:00.000Z"
+}

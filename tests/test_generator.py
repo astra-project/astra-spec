@@ -168,7 +168,7 @@ def test_cli_writes_the_same_schema():
         assert result.stdout == json.dumps(generate(SCHEMA, **options), indent=2) + "\n"
 
 
-# --- Class-level checks (step 5), on a scratch schema with an exactly_one_of and three class rules ---
+# --- Class-level checks (step 5), on a scratch schema with an exactly_one_of and five class rules ---
 
 CHECKS = REPO_ROOT / "tests" / "generator" / "checks.yaml"
 
@@ -182,6 +182,10 @@ SOURCE_FIELDS = {
     "details": ({"note": "n"}, "x"),
 }
 """Each field of the scratch `Source`, with a value of its type and one of another type."""
+
+VALUES = {"details": [{}, {"note": 5}, {"note": None}]}
+"""More values of a `Source` field's type, for the checks that read a field of its value: `details` without a `note`,
+with one of another type, and with a null one."""
 
 
 @pytest.fixture(scope="module")
@@ -205,19 +209,21 @@ def source_errors(validator, source):
 
 
 def sources() -> list:
-    """Every combination of each `Source` field absent, of its type, of another type or null; and non-objects."""
+    """Every combination of each `Source` field absent, of its type (each of `VALUES` too), of another type or null;
+    and non-objects."""
     combinations = [{}]
     for field, (good, bad) in SOURCE_FIELDS.items():
         combinations = [
             {**combination, field: value}
             for combination in combinations
-            for value in (good, bad, None)
+            for value in (good, *VALUES.get(field, []), bad, None)
         ] + combinations
     return [*combinations, "a", 5, None, ["a"]]
 
 
 def test_each_check_is_a_guarded_member_of_all_of(checks_schema):
-    """No check is left at the class level: the exactly_one_of, then each rule, guarded by the types of what it reads."""
+    """No check is left at the class level: the exactly_one_of, then each rule, guarded by the types of what it reads,
+    the fields of a field's value included."""
     source = checks_schema["$defs"]["Source"]
     assert not {"oneOf", "if", "then", "else", "anyOf", "not"} & source.keys()
     assert [member["if"] for member in source["allOf"]] == [
@@ -240,6 +246,32 @@ def test_each_check_is_a_guarded_member_of_all_of(checks_schema):
             "properties": {"details": {"type": "object"}, "kind": {"type": "string"}},
             "required": ["kind"],
         },
+        {
+            "type": "object",
+            "properties": {
+                "commit": {"type": "string"},
+                "details": {
+                    "type": "object",
+                    "properties": {"note": {"type": "string"}},
+                    "allOf": [{"properties": {"note": {}}, "required": ["note"]}],
+                },
+            },
+            "required": ["details"],
+        },
+        {
+            "type": "object",
+            "properties": {
+                "details": {
+                    "type": "object",
+                    "properties": {"note": {"type": "string"}},
+                    "allOf": [
+                        {"not": {"properties": {"note": {}}, "required": ["note"]}}
+                    ],
+                },
+                "doi": {"type": "string"},
+            },
+            "required": ["details"],
+        },
     ]
     assert [member["then"] for member in source["allOf"]] == [
         {
@@ -251,6 +283,8 @@ def test_each_check_is_a_guarded_member_of_all_of(checks_schema):
         {"properties": {"commit": {}}, "required": ["commit"]},
         {"not": {"properties": {"version": {}}, "required": ["version"]}},
         {"properties": {"details": {}}, "required": ["details"]},
+        {"properties": {"commit": {}}, "required": ["commit"]},
+        {"not": {"properties": {"doi": {}}, "required": ["doi"]}},
     ]
 
 
@@ -291,6 +325,12 @@ def test_a_check_on_whether_a_map_or_a_list_is_there_reads_no_value(
         ({"path": "a", "version": None}, "/sources/0/version"),
         ({"path": "a", "doi": 5, "version": 2}, "/sources/0/doi"),
         ({"path": "a", "kind": "a", "details": "x"}, "/sources/0/details"),
+        ({"path": "a", "details": {"note": 5}}, "/sources/0/details/note"),
+        ({"path": "a", "details": {"note": None}}, "/sources/0/details/note"),
+        (
+            {"path": "a", "doi": "10.1/a", "details": {"note": 5}},
+            "/sources/0/details/note",
+        ),
     ],
 )
 def test_a_value_of_the_wrong_type_fails_by_its_type_alone(checks, source, pointer):
@@ -313,6 +353,8 @@ def test_an_enum_value_of_the_wrong_type_fails_by_its_type_and_its_enum_alone(ch
         ({"url": "u"}, {"required"}),
         ({"path": "a", "version": 2}, {"not"}),
         ({"path": "a", "kind": "a"}, {"required"}),
+        ({"path": "a", "details": {"note": "n"}}, {"required"}),
+        ({"path": "a", "doi": "10.1/a", "details": {}}, {"not"}),
     ],
 )
 def test_the_checks_hold_for_values_of_their_type(checks, source, keywords):
@@ -372,6 +414,14 @@ UNGUARDABLE = {
             "    exactly_one_of:\n"
         ),
         r"Source: a class-level 'anyOf'",
+    ),
+    "a field of a list's items": (
+        "            notes:\n              value_presence: PRESENT\n",
+        (
+            "            sources:\n              range_expression:\n                slot_conditions:\n"
+            "                  path:\n                    value_presence: PRESENT\n"
+        ),
+        r"\(root\)\.sources: a class-level check reads fields of its items",
     ),
 }
 

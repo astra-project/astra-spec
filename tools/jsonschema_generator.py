@@ -27,13 +27,18 @@ It also:
    …}}``, and ``{if: G + the rule's if, then: the rule's then}``, where ``G`` is
    ``{type: object, properties: {f: {type: <f's JSON type>}}}`` over the fields
    ``f`` the check reads (for a field written as a ``$ref``, the JSON type of
-   its range: ``string`` for an enum, ``object`` for an inlined class). Stock
+   its range: ``string`` for an enum, ``object`` for an inlined class). Where
+   a check reads fields of a field's value (a class rule's
+   ``range_expression``), ``G`` types them too, inside ``f``'s ``properties``,
+   from the ``$defs`` entry of ``f``'s class, and so on down. Stock
    LinkML's checks only test whether a key is there, so a value that isn't an object, or a field that is null or of
    another type, breaks them too; guarded, a check is skipped exactly when a
    ``type`` keyword already fails, so no verdict changes and a value of the
-   wrong type is reported once, by its ``type``. Each ``required`` in a check
-   also gets its fields in a ``properties`` beside it, inside a ``not`` too (an
-   empty ``{}`` elsewhere goes), so that Ajv compiles the schema under
+   wrong type is reported once, by its ``type``. The generator fails on a
+   check that reads fields of a list's items, which it can't guard. Each
+   ``required`` in a check also gets its fields in a ``properties`` beside it,
+   inside a ``not`` and a field's subschema too (an empty ``{}`` elsewhere
+   goes), so that Ajv compiles the schema under
    ``strict: true``. A check on whether a multivalued field is there reads no
    value, so the array of anything LinkML writes for it, ``{type: array,
    items: {}}``, which a map, an object, would fail, becomes ``{}``.
@@ -42,7 +47,9 @@ Each step runs in one of the lifecycle hooks LinkML's JSON Schema generator
 offers for changing what it generates (``LifecycleMixin``), never in an
 override of its own methods: steps 1 to 3 in ``after_generate_class_slot``, on
 each field of a class, step 5 in ``after_generate_class``, and step 4, with the
-keys step 2 drops from the entries' definitions, in ``after_generate_schema``.
+keys step 2 drops from the entries' definitions and step 5's types for the
+fields of a field's value, which need every class's ``$defs`` entry, in
+``after_generate_schema``.
 
 Through :func:`generate`, optional fields also reject null (``include_null=False``),
 and the schema's ``$id`` can be set, so that each generated file is identified
@@ -125,6 +132,15 @@ class AstraJsonSchemaGenerator(JsonSchemaGenerator):
         """LinkML's schema, with the keys dropped from map entries, unreachable `$defs` pruned, the top level standard."""
         schema = super().after_generate_schema(schema, sv)
         top = schema.schema_
+        for owner, definition in {"(root)": top, **top["$defs"]}.items():
+            for member in definition.get("allOf", []):
+                _guard_values(
+                    member["if"],
+                    [member["if"], member["then"]],
+                    definition,
+                    top["$defs"],
+                    owner,
+                )
         for name, key in self._entry_keys.items():
             entry = top["$defs"][name]
             del entry["properties"][key]
@@ -295,6 +311,68 @@ def _guarded(
         else:
             guard[keyword] = value
     return {"if": guard, "then": then}
+
+
+def _guard_values(
+    guard: dict, checks: list[dict], definition: dict, defs: dict, name: str
+) -> None:
+    """Step 5 for the fields of a field's value that a check reads (a class rule's `range_expression`).
+
+    `guard` is a check's `if`, or the part of it for a field's value, and `checks` the subschemas of the check that
+    apply to the same object, an instance of the `$defs` entry `definition`. Where they read fields of a field's value,
+    `guard` gives each of those fields its JSON type, from the `$defs` entry of the field's class, and so on down. So
+    the `if` fails, and the check is skipped, where such a field has the wrong type too.
+    """
+    for prop in sorted(set().union(set(), *map(_fields_read, checks))):
+        values = [value for check in checks for value in _value_checks(check, prop)]
+        if any(_fields_read(value.get("items")) for value in values):
+            raise ValueError(
+                f"{name}.{prop}: a class-level check reads fields of its items, which the generator can't guard"
+            )
+        read = set().union(set(), *map(_fields_read, values))
+        if not read:
+            continue
+        ref = definition["properties"][prop].get("$ref", "")
+        target = (
+            defs.get(ref.removeprefix(DEF_PREFIX))
+            if ref.startswith(DEF_PREFIX)
+            else None
+        )
+        if target is None or target.get("type") != "object":
+            raise ValueError(
+                f"{name}.{prop}: a class-level check reads fields of its value, which isn't an object"
+            )
+        typed = guard["properties"][prop].setdefault("properties", {})
+        for inner in sorted(read):
+            json_type = _json_type(target.get("properties", {}).get(inner, {}), defs)
+            if json_type not in JSON_TYPES:
+                raise ValueError(
+                    f"{name}.{prop}.{inner}: a class-level check reads it, but it has no JSON type to guard on"
+                )
+            typed[inner] = {**typed.get(inner, {}), "type": json_type}
+        _guard_values(guard["properties"][prop], values, target, defs, f"{name}.{prop}")
+
+
+def _value_checks(node: Any, prop: str) -> list[dict]:
+    """The subschemas in `node`, part of a check, that apply to the value of the field `prop` of the object `node`
+    reads: each `properties` entry for it, at every level."""
+    if not isinstance(node, dict):
+        return []
+    found = [node["properties"][prop]] if prop in node.get("properties", {}) else []
+    for keyword in SUBSCHEMAS:
+        found += _value_checks(node.get(keyword), prop)
+    for keyword in SUBSCHEMA_LISTS:
+        for sub in node.get(keyword, []):
+            found += _value_checks(sub, prop)
+    return found
+
+
+def _json_type(sub: dict, defs: dict) -> Any:
+    """The JSON type of a field whose subschema is `sub`: its `type`, or, for a field written as a `$ref`, the `type` of
+    the `$defs` entry it points to (`string` for an enum, `object` for a class)."""
+    if "type" not in sub and sub.get("$ref", "").startswith(DEF_PREFIX):
+        return defs.get(sub["$ref"].removeprefix(DEF_PREFIX), {}).get("type")
+    return sub.get("type")
 
 
 def _declare_required(node: Any) -> Any:

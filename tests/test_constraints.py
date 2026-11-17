@@ -38,10 +38,11 @@ BASES = {
     "quoted-keys": "Analysis-009-quoted-keys-and-escapes.yaml",
     "full": "ProvenanceRecord-001-full.json",
     "certificate": "EvidenceCertificate-001-full.json",
+    "certificate-whole": "EvidenceCertificate-002-whole-work.json",
     "certificate-html": "EvidenceCertificate-003-other-media-type.json",
 }
-"""The valid fixtures the cases edit, by a short name. Only `quoted-keys` has a recipe's `resources`, and only
-`certificate-html` a `media_type`."""
+"""The valid fixtures the cases edit, by a short name. Only `quoted-keys` has a recipe's `resources`, only
+`certificate-html` a `media_type`, and only `certificate-whole`, a PDF's certificate, no `page`."""
 
 
 class _Delete:
@@ -528,6 +529,8 @@ NEGATIVE = [
     Case("certificate", CERTIFIED + "/version", 2.5, "WRONG_TYPE"),
     Case("certificate", CERTIFIED + "/version", 0, "INVALID_VALUE"),
     Case("certificate", CERTIFIED_QUOTE, "the forest lost", "WRONG_TYPE"),
+    # A `quote` of the wrong type, where a PDF's certificate has no `page`, is reported by its type alone
+    Case("certificate-whole", CERTIFIED_QUOTE, "the forest lost", "WRONG_TYPE"),
     Case(
         "certificate",
         CERTIFIED_QUOTE + "/type",

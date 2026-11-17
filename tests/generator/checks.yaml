@@ -3,10 +3,10 @@ id: https://example.org/checks
 name: checks
 description: |-
   A scratch schema, not ASTRA, for testing the JSON Schema generator
-  extension on class-level checks: an exactly_one_of and three class rules,
+  extension on class-level checks: an exactly_one_of and five class rules,
   one of which reads fields written as a `$ref`, to an enum and to an
-  inlined class, on a source; and a class rule on the document that reads a
-  map and a list.
+  inlined class, and two a field of a field's value, on a source; and a class
+  rule on the document that reads a map and a list.
 version: 0.0.0
 
 prefixes:
@@ -48,7 +48,8 @@ classes:
   Source:
     description: >-
       A source with exactly one of `path` and `url`, a `commit` with a `url`,
-      a `version` only with a `doi`, and `details` with a `kind`.
+      a `version` only with a `doi`, `details` with a `kind`, a `commit` where
+      its `details` have a `note`, and no `doi` where they have none.
     attributes:
       path:
         description: A path.
@@ -103,6 +104,30 @@ classes:
           slot_conditions:
             details:
               value_presence: PRESENT
+      - description: A source whose `details` have a `note` has a `commit`.
+        preconditions:
+          slot_conditions:
+            details:
+              range_expression:
+                slot_conditions:
+                  note:
+                    value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            commit:
+              value_presence: PRESENT
+      - description: A source whose `details` have no `note` has no `doi`.
+        preconditions:
+          slot_conditions:
+            details:
+              range_expression:
+                slot_conditions:
+                  note:
+                    value_presence: ABSENT
+        postconditions:
+          slot_conditions:
+            doi:
+              value_presence: ABSENT
 
   Details:
     description: Details of a source.

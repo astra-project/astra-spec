@@ -605,9 +605,47 @@ def json_type(schema: dict, sub: dict) -> Any:
     return sub.get("type")
 
 
+def value_checks(node: Any, field: str) -> list[dict]:
+    """The subschemas in a check's subschema `node` that apply to the value of the field `field` of the object `node`
+    reads: each `properties` entry for it, at every level."""
+    if not isinstance(node, dict):
+        return []
+    found = [node["properties"][field]] if field in node.get("properties", {}) else []
+    for keyword in ("not", "if", "then", "else"):
+        found += value_checks(node.get(keyword), field)
+    for keyword in ("oneOf", "anyOf", "allOf"):
+        for sub in node.get(keyword, []):
+            found += value_checks(sub, field)
+    return found
+
+
+def guard_types(schema: dict, definition: dict, checks: list[dict]) -> dict:
+    """The type a guard gives each field that `checks`, subschemas that apply to an object of `definition`, read, and,
+    where they read fields of its value, those fields' types, from the `$defs` entry of its class, and so on down."""
+    types = {}
+    for field in set().union(set(), *map(fields_read, checks)):
+        sub = definition["properties"][field]
+        types[field] = {"type": json_type(schema, sub)}
+        values = [value for check in checks for value in value_checks(check, field)]
+        if set().union(set(), *map(fields_read, values)):
+            target = schema["$defs"][sub["$ref"].removeprefix(DEF_PREFIX)]
+            types[field]["properties"] = guard_types(schema, target, values)
+    return types
+
+
+def guarded_types(guard: dict) -> dict:
+    """The type a guard gives each field it types, and each field of that field's value, and so on down."""
+    return {
+        field: {"type": sub.get("type")}
+        | ({"properties": guarded_types(sub)} if "properties" in sub else {})
+        for field, sub in guard.get("properties", {}).items()
+    }
+
+
 @pytest.mark.parametrize("name", ROOTS)
 def test_every_class_check_is_guarded_by_the_types_it_reads(name):
-    """Each class-level check is an `allOf` member whose `if` requires an object and the type of each field it reads.
+    """Each class-level check is an `allOf` member whose `if` requires an object and the type of each field it reads,
+    and of each field of a field's value it reads.
 
     So a value of the wrong type is reported by its `type` alone, and no check adds a second code for it.
     """
@@ -623,18 +661,10 @@ def test_every_class_check_is_guarded_by_the_types_it_reads(name):
     for owner, definition in classes.items():
         for index, member in enumerate(definition.get("allOf", [])):
             guard = member.get("if", {})
-            expected = {
-                field: {"type": json_type(schema, definition["properties"][field])}
-                for field in fields_read(member)
-            }
-            typed = {
-                field: {"type": sub.get("type")}
-                for field, sub in guard.get("properties", {}).items()
-            }
             if (
                 set(member) != {"if", "then"}
                 or guard.get("type") != "object"
-                or typed != expected
+                or guarded_types(guard) != guard_types(schema, definition, [member])
             ):
                 wrong.append(f"{owner}/allOf/{index}")
     assert wrong == []

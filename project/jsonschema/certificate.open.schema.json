@@ -202,6 +202,11 @@
                 ]
               }
             ],
+            "properties": {
+              "quote": {
+                "type": "object"
+              }
+            },
             "type": "object"
           },
           "media_type": {
@@ -241,6 +246,11 @@
                 }
               }
             ],
+            "properties": {
+              "quote": {
+                "type": "object"
+              }
+            },
             "type": "object"
           },
           "page": {

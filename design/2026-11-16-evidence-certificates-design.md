@@ -334,10 +334,12 @@ What was left to the builder, and how it was decided.
   no `page`. So any JSON Schema validator catches it, as the design prefers
   the schema where LinkML can express a rule. The move was free before
   0.1.0: after that, `tools/check_patch.py` bars a 0.1 patch from changing
-  what a valid certificate is. For these rules, the generator writes the
-  `quote`'s `properties` beside each `required` that names it, as it does
-  for a field of the certificate itself, so that Ajv compiles the schema
-  under `strict: true`. The `page` rows left in the check layer compare
+  what a valid certificate is. For these rules, the generator does for the
+  `quote` what it does for a field of the certificate itself. Each rule's
+  guard gives the `quote` its type, so that a `quote` of the wrong type is
+  reported by its type alone. Each `required` that names it has its
+  `properties` beside it, so that Ajv compiles the schema under
+  `strict: true`. The `page` rows left in the check layer compare
   values, which JSON Schema can't: `page` with `pages`, and with the page
   the evidence's `location` gives.
 - **The `page` rows were widened** after the whole-branch review, which
