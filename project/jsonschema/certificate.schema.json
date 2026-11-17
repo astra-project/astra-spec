@@ -16,7 +16,7 @@
         },
         "quote": {
           "$ref": "#/$defs/TextQuoteSelector",
-          "description": "The passage of the cited work the claim rests on, sought within the page the evidence's `location` gives, if it gives one."
+          "description": "The passage of the cited work the claim rests on, sought within the page the evidence's `location` gives, if it gives one, else in the whole work."
         },
         "version": {
           "description": "The version of the cited work, counted from 1, such as `2` for the second version of an arXiv paper.",
@@ -179,6 +179,89 @@
           ]
         }
       }
+    },
+    {
+      "if": {
+        "not": {
+          "properties": {
+            "media_type": {}
+          },
+          "required": [
+            "media_type"
+          ]
+        },
+        "properties": {
+          "evidence": {
+            "allOf": [
+              {
+                "properties": {
+                  "quote": {}
+                },
+                "required": [
+                  "quote"
+                ]
+              }
+            ],
+            "type": "object"
+          },
+          "media_type": {
+            "type": "string"
+          },
+          "page": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "properties": {
+          "page": {}
+        },
+        "required": [
+          "page"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "evidence": {
+            "allOf": [
+              {
+                "not": {
+                  "properties": {
+                    "quote": {}
+                  },
+                  "required": [
+                    "quote"
+                  ]
+                }
+              }
+            ],
+            "type": "object"
+          },
+          "page": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "then": {
+        "not": {
+          "properties": {
+            "page": {}
+          },
+          "required": [
+            "page"
+          ]
+        }
+      }
     }
   ],
   "description": "The certificate of one evidence item citing a `doi`, which the verifier that checked it writes as JSON: the item, the copy of the work it read, and what it found there. It holds no text of the work but the item's own quote.",
@@ -198,7 +281,7 @@
       "type": "string"
     },
     "page": {
-      "description": "For a PDF and evidence with a `quote`, the page the quote was found on, counted from 1: the one the evidence's `location` gives, if it gives one, else the page that holds the first character of the quote's first occurrence. A certificate with a `media_type` has none.",
+      "description": "The page the evidence's `quote` was found on, counted from 1: the one the evidence's `location` gives, if it gives one, else the page that holds the first character of the quote's first occurrence. A certificate has it exactly when it has no `media_type` and its evidence has a `quote`.",
       "minimum": 1,
       "type": "integer"
     },

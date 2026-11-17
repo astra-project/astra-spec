@@ -735,7 +735,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `INVALID_IMPORT` | MUST | A `universes` entry with `analysis` or `universe` has both, and no `decisions` or `derived_from` |
 | `INVALID_SWITCH` | MUST | An `outputs` entry with `switch` or `cases` has both, and no `type`, `format`, `inputs`, `decisions` or `recipe` |
 | `INVALID_EVIDENCE_SOURCE` | MUST | Evidence has exactly one of `doi` and `artifact`, and `version` only with `doi` |
-| `INVALID_PAGES` | MUST | A certificate without `media_type` has `pages`, and one with `media_type` has neither `pages` nor `page` |
+| `INVALID_PAGES` | MUST | A certificate without `media_type` has `pages`, and `page` exactly when its evidence has a `quote`; one with `media_type` has neither `pages` nor `page` |
 | `INVALID_DECLARATION_SOURCE` | MUST | A declaration has exactly one of `path` and `url` |
 | `URL_WITHOUT_COMMIT` | MUST | A declaration with a `url` has a `commit` |
 | `INVALID_COMMIT` | MUST | Every `commit` is a full commit id: 40 or 64 lowercase hex digits |
@@ -788,7 +788,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `MISSING_CERTIFICATE` | MUST | Evidence citing a `doi` has a certificate at its place → `missing` |
 | `INVALID_CERTIFICATE` | MUST | The certificate parses; its minor version has a certificate schema or exceeds the checker's → `missing` |
 | `INVALID_CERTIFICATE` | MUST | It meets that certificate schema or, if newer, the checker's open variant → `missing` |
-| `INVALID_CERTIFICATE` | MUST | Without `media_type`, it has `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any → `missing` |
+| `INVALID_CERTIFICATE` | MUST | Where it has a `page` and its evidence's `location` gives a page, the two are the same → `missing` |
 | `INVALID_CERTIFICATE` | MUST | Neither its `page` nor the page its evidence's `location` gives is more than `pages`, and with `media_type` its evidence's `location` gives no page → `missing` |
 | `MISPLACED_CERTIFICATE` | MUST | Its `evidence` hashes to its place's name → `missing` |
 | **evidence** | | |

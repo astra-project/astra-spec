@@ -207,7 +207,25 @@ class EvidenceCertificate(ConfiguredBaseModel):
                     'postconditions': {'slot_conditions': {'page': {'name': 'page',
                                                                     'value_presence': 'ABSENT'}}},
                     'preconditions': {'slot_conditions': {'media_type': {'name': 'media_type',
-                                                                         'value_presence': 'PRESENT'}}}}],
+                                                                         'value_presence': 'PRESENT'}}}},
+                   {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_PAGES'}},
+                    'description': 'A certificate without a `media_type` whose '
+                                   'evidence has a `quote` has a `page`.',
+                    'postconditions': {'slot_conditions': {'page': {'name': 'page',
+                                                                    'value_presence': 'PRESENT'}}},
+                    'preconditions': {'slot_conditions': {'evidence': {'name': 'evidence',
+                                                                       'range_expression': {'slot_conditions': {'quote': {'name': 'quote',
+                                                                                                                          'value_presence': 'PRESENT'}}}},
+                                                          'media_type': {'name': 'media_type',
+                                                                         'value_presence': 'ABSENT'}}}},
+                   {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_PAGES'}},
+                    'description': 'A certificate whose evidence has no `quote` has no '
+                                   '`page`.',
+                    'postconditions': {'slot_conditions': {'page': {'name': 'page',
+                                                                    'value_presence': 'ABSENT'}}},
+                    'preconditions': {'slot_conditions': {'evidence': {'name': 'evidence',
+                                                                       'range_expression': {'slot_conditions': {'quote': {'name': 'quote',
+                                                                                                                          'value_presence': 'ABSENT'}}}}}}}],
          'tree_root': True})
 
     spec_version: str = Field(default=..., description="""The version of the ASTRA specification the certificate follows, such as `0.1.0`, which fixes how the quote and the text of the work were normalised.""", json_schema_extra = { "linkml_meta": {'domain_of': ['EvidenceCertificate']} })
@@ -216,7 +234,7 @@ class EvidenceCertificate(ConfiguredBaseModel):
     content_hash: str = Field(default=..., description="""The SHA-256 digest of the copy of the work the verifier read, one file, never of something standing in for it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['EvidenceCertificate']} })
     size: int = Field(default=..., description="""The size in bytes of the copy the verifier read, never of something standing in for it.""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['EvidenceCertificate']} })
     pages: Optional[int] = Field(default=None, description="""The number of pages of the copy the verifier read, a PDF. A certificate has it exactly when it has no `media_type`.""", ge=1, json_schema_extra = { "linkml_meta": {'domain_of': ['EvidenceCertificate']} })
-    page: Optional[int] = Field(default=None, description="""For a PDF and evidence with a `quote`, the page the quote was found on, counted from 1: the one the evidence's `location` gives, if it gives one, else the page that holds the first character of the quote's first occurrence. A certificate with a `media_type` has none.""", ge=1, json_schema_extra = { "linkml_meta": {'domain_of': ['EvidenceCertificate']} })
+    page: Optional[int] = Field(default=None, description="""The page the evidence's `quote` was found on, counted from 1: the one the evidence's `location` gives, if it gives one, else the page that holds the first character of the quote's first occurrence. A certificate has it exactly when it has no `media_type` and its evidence has a `quote`.""", ge=1, json_schema_extra = { "linkml_meta": {'domain_of': ['EvidenceCertificate']} })
     verifier: Verifier = Field(default=..., description="""The verifier that checked the evidence and wrote the certificate.""", json_schema_extra = { "linkml_meta": {'domain_of': ['EvidenceCertificate']} })
     verified: str = Field(default=..., description="""When the verifier checked the evidence, in UTC to the millisecond, such as `2026-11-16T10:00:00.000Z`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['EvidenceCertificate']} })
 
@@ -229,7 +247,7 @@ class CertifiedEvidence(ConfiguredBaseModel):
 
     doi: str = Field(default=..., description="""The DOI name of the cited work, such as `10.5555/12345678`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence', 'CertifiedEvidence']} })
     version: Optional[int] = Field(default=None, description="""The version of the cited work, counted from 1, such as `2` for the second version of an arXiv paper.""", ge=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence', 'CertifiedEvidence', 'Verifier']} })
-    quote: Optional[TextQuoteSelector] = Field(default=None, description="""The passage of the cited work the claim rests on, sought within the page the evidence's `location` gives, if it gives one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence', 'CertifiedEvidence']} })
+    quote: Optional[TextQuoteSelector] = Field(default=None, description="""The passage of the cited work the claim rests on, sought within the page the evidence's `location` gives, if it gives one, else in the whole work.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence', 'CertifiedEvidence']} })
     location: Optional[FragmentSelector] = Field(default=None, description="""The place in the cited work the claim rests on, such as `page=6`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence', 'CertifiedEvidence']} })
 
 

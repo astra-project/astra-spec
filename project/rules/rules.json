@@ -248,6 +248,10 @@
     "https://w3id.org/astra/dev/certificate.open.schema.json#/allOf/1/then/not": "INVALID_PAGES",
     "https://w3id.org/astra/dev/certificate.open.schema.json#/allOf/2/if": "INVALID_PAGES",
     "https://w3id.org/astra/dev/certificate.open.schema.json#/allOf/2/then/not": "INVALID_PAGES",
+    "https://w3id.org/astra/dev/certificate.open.schema.json#/allOf/3/if": "INVALID_PAGES",
+    "https://w3id.org/astra/dev/certificate.open.schema.json#/allOf/3/then/required": "INVALID_PAGES",
+    "https://w3id.org/astra/dev/certificate.open.schema.json#/allOf/4/if": "INVALID_PAGES",
+    "https://w3id.org/astra/dev/certificate.open.schema.json#/allOf/4/then/not": "INVALID_PAGES",
     "https://w3id.org/astra/dev/certificate.open.schema.json#/properties/content_hash/pattern": "INVALID_VALUE",
     "https://w3id.org/astra/dev/certificate.open.schema.json#/properties/content_hash/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/certificate.open.schema.json#/properties/media_type/pattern": "INVALID_VALUE",
@@ -296,6 +300,10 @@
     "https://w3id.org/astra/dev/certificate.schema.json#/allOf/1/then/not": "INVALID_PAGES",
     "https://w3id.org/astra/dev/certificate.schema.json#/allOf/2/if": "INVALID_PAGES",
     "https://w3id.org/astra/dev/certificate.schema.json#/allOf/2/then/not": "INVALID_PAGES",
+    "https://w3id.org/astra/dev/certificate.schema.json#/allOf/3/if": "INVALID_PAGES",
+    "https://w3id.org/astra/dev/certificate.schema.json#/allOf/3/then/required": "INVALID_PAGES",
+    "https://w3id.org/astra/dev/certificate.schema.json#/allOf/4/if": "INVALID_PAGES",
+    "https://w3id.org/astra/dev/certificate.schema.json#/allOf/4/then/not": "INVALID_PAGES",
     "https://w3id.org/astra/dev/certificate.schema.json#/properties/content_hash/pattern": "INVALID_VALUE",
     "https://w3id.org/astra/dev/certificate.schema.json#/properties/content_hash/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/certificate.schema.json#/properties/media_type/pattern": "INVALID_VALUE",
@@ -471,7 +479,7 @@
       "code": "INVALID_PAGES",
       "layer": "schema",
       "level": "MUST",
-      "statement": "A certificate without `media_type` has `pages`, and one with `media_type` has neither `pages` nor `page`"
+      "statement": "A certificate without `media_type` has `pages`, and `page` exactly when its evidence has a `quote`; one with `media_type` has neither `pages` nor `page`"
     },
     {
       "code": "INVALID_DECLARATION_SOURCE",
@@ -737,7 +745,7 @@
       "code": "INVALID_CERTIFICATE",
       "layer": "check",
       "level": "MUST",
-      "statement": "The certificate parses; its minor version has a certificate schema or exceeds the checker's; It meets that certificate schema or, if newer, the checker's open variant; Without `media_type`, it has `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any; Neither its `page` nor the page its evidence's `location` gives is more than `pages`, and with `media_type` its evidence's `location` gives no page",
+      "statement": "The certificate parses; its minor version has a certificate schema or exceeds the checker's; It meets that certificate schema or, if newer, the checker's open variant; Where it has a `page` and its evidence's `location` gives a page, the two are the same; Neither its `page` nor the page its evidence's `location` gives is more than `pages`, and with `media_type` its evidence's `location` gives no page",
       "status": "`missing`"
     },
     {

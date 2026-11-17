@@ -511,8 +511,11 @@ NEGATIVE = [
     Case("certificate", "/page", 0, "INVALID_VALUE"),
     Case("certificate", "/verified", 1, "WRONG_TYPE"),
     Case("certificate", "/verified", "2026-11-16T10:00:00Z", "INVALID_VALUE"),
-    # A PDF's certificate has `pages`; another's has neither `pages` nor `page`
+    # A PDF's certificate has `pages`, and `page` exactly when its evidence has a `quote`; another's has neither
+    # `pages` nor `page`
     Case("certificate", "/pages", DELETE, "INVALID_PAGES"),
+    Case("certificate", "/page", DELETE, "INVALID_PAGES"),
+    Case("certificate", CERTIFIED_QUOTE, DELETE, "INVALID_PAGES", "(root)"),
     Case("certificate", "/media_type", "text/html", "INVALID_PAGES", "(root)"),
     Case("certificate-html", "/pages", 14, "INVALID_PAGES", "(root)"),
     Case("certificate-html", "/page", 6, "INVALID_PAGES", "(root)"),

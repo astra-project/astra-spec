@@ -249,11 +249,11 @@ New and changed rows in the codes table of `docs/specification.md`
 | Layer | Code | Level | Rule |
 |---|---|---|---|
 | parse | `INVALID_SYNTAX` | MUST | A record **or certificate** is UTF-8 JSON text, no object repeating a name (an existing row, widened) |
-| schema | `INVALID_PAGES` | MUST | A certificate without `media_type` has `pages`, and one with `media_type` has neither `pages` nor `page` |
+| schema | `INVALID_PAGES` | MUST | A certificate without `media_type` has `pages`, and `page` exactly when its evidence has a `quote`; one with `media_type` has neither `pages` nor `page` |
 | check | `MISSING_CERTIFICATE` | MUST | Evidence citing a `doi` has a certificate at its place → `missing` |
 | check | `INVALID_CERTIFICATE` | MUST | The certificate parses; its minor version has a certificate schema or exceeds the checker's → `missing` |
 | check | `INVALID_CERTIFICATE` | MUST | It meets that certificate schema or, if newer, the checker's open variant → `missing` |
-| check | `INVALID_CERTIFICATE` | MUST | Without `media_type`, it has `page` exactly when its evidence has a `quote`, that page being the one its `location` gives, if any → `missing` |
+| check | `INVALID_CERTIFICATE` | MUST | Where it has a `page` and its evidence's `location` gives a page, the two are the same → `missing` |
 | check | `INVALID_CERTIFICATE` | MUST | Neither its `page` nor the page its evidence's `location` gives is more than `pages`, and with `media_type` its evidence's `location` gives no page → `missing` |
 | check | `MISPLACED_CERTIFICATE` | MUST | Its `evidence` hashes to its place's name → `missing` |
 | evidence | `QUOTE_NOT_FOUND` | MUST | A `quote` in evidence citing a `doi`, its `prefix`, `exact` and `suffix` joined and normalised, is non-empty and in that work's normalised text, within the page its `location` gives, if any (#115's row, reworded) |
@@ -306,8 +306,7 @@ nothing reads it, and a verifier may remove it.
 
 ### The builder's calls
 
-What was left to the builder, and how it was decided; one question, on the
-`page` rows, stays open.
+What was left to the builder, and how it was decided.
 
 - **Field names** are the table's. `verifier` and `verified` stay:
   `verifier` is a tool with an `id` and a `version`, as a record's `runner`
@@ -322,17 +321,25 @@ What was left to the builder, and how it was decided; one question, on the
   (`INVALID_VALUE`). `analysis.schema.json` keeps its constraints.
 - **`pages` follows `media_type` by a schema rule**, `INVALID_PAGES`, not a
   check row: without `media_type`, a certificate has `pages`; with it, no
-  `pages` and no `page`. It is three LinkML class rules, as one
-  postcondition with two absent fields would mean only "not both".
-- **The `page` rows are in the check layer**, holding what `INVALID_PAGES`
-  doesn't. Most of them compare values, which JSON Schema can't: `page` with
-  `pages`, and with the page the evidence's `location` gives. The first
-  row's first clause, `page` exactly when the evidence has a `quote`, could
-  be class rules, which reach `evidence.quote` through a
-  `range_expression`, and the design prefers the schema where LinkML can
-  express a rule. Whether to move it is open until 0.1.0: after that,
-  `tools/check_patch.py` bars a 0.1 patch from changing what a valid
-  certificate is.
+  `pages` and no `page`. With the two rules of the next bullet,
+  `INVALID_PAGES` is five LinkML class rules. Each absent field has a rule
+  of its own, as one postcondition with two absent fields would mean only
+  "not both".
+- **`page` follows the evidence's `quote` by a schema rule too.** The
+  first `page` row's first clause, `page` exactly when the evidence has a
+  `quote`, was a check row. On Tom's call of 2026-11-17 it moved into the
+  schema, as two `INVALID_PAGES` class rules that reach `evidence.quote`
+  through a `range_expression`: without `media_type`, a certificate whose
+  evidence has a `quote` has a `page`; one whose evidence has no `quote` has
+  no `page`. So any JSON Schema validator catches it, as the design prefers
+  the schema where LinkML can express a rule. The move was free before
+  0.1.0: after that, `tools/check_patch.py` bars a 0.1 patch from changing
+  what a valid certificate is. For these rules, the generator writes the
+  `quote`'s `properties` beside each `required` that names it, as it does
+  for a field of the certificate itself, so that Ajv compiles the schema
+  under `strict: true`. The `page` rows left in the check layer compare
+  values, which JSON Schema can't: `page` with `pages`, and with the page
+  the evidence's `location` gives.
 - **The `page` rows were widened** after the whole-branch review, which
   found the check layer passing a PDF's certificate whose evidence's
   `location` gives a page past `pages`, with no `quote`, and one with

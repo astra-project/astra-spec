@@ -74,11 +74,11 @@ classes:
         range: integer
         minimum_value: 1
         description: >-
-          For a PDF and evidence with a `quote`, the page the quote was found
-          on, counted from 1: the one the evidence's `location` gives, if it
-          gives one, else the page that holds the first character of the
-          quote's first occurrence. A certificate with a `media_type` has
-          none.
+          The page the evidence's `quote` was found on, counted from 1: the
+          one the evidence's `location` gives, if it gives one, else the page
+          that holds the first character of the quote's first occurrence. A
+          certificate has it exactly when it has no `media_type` and its
+          evidence has a `quote`.
       verifier:
         range: Verifier
         inlined: true
@@ -127,6 +127,38 @@ classes:
           slot_conditions:
             page:
               value_presence: ABSENT
+      - description: >-
+          A certificate without a `media_type` whose evidence has a `quote` has
+          a `page`.
+        annotations:
+          rule: INVALID_PAGES
+        preconditions:
+          slot_conditions:
+            media_type:
+              value_presence: ABSENT
+            evidence:
+              range_expression:
+                slot_conditions:
+                  quote:
+                    value_presence: PRESENT
+        postconditions:
+          slot_conditions:
+            page:
+              value_presence: PRESENT
+      - description: A certificate whose evidence has no `quote` has no `page`.
+        annotations:
+          rule: INVALID_PAGES
+        preconditions:
+          slot_conditions:
+            evidence:
+              range_expression:
+                slot_conditions:
+                  quote:
+                    value_presence: ABSENT
+        postconditions:
+          slot_conditions:
+            page:
+              value_presence: ABSENT
 
   CertifiedEvidence:
     description: >-
@@ -149,7 +181,8 @@ classes:
         inlined: true
         description: >-
           The passage of the cited work the claim rests on, sought within the
-          page the evidence's `location` gives, if it gives one.
+          page the evidence's `location` gives, if it gives one, else in the
+          whole work.
       location:
         range: FragmentSelector
         inlined: true
