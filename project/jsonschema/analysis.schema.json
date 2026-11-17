@@ -208,7 +208,7 @@
         },
         "quote": {
           "$ref": "#/$defs/TextQuoteSelector",
-          "description": "The passage of the cited work or output the claim rests on, sought within the page the evidence's `location` gives, if it gives one."
+          "description": "The passage of the cited work or output the claim rests on. With a `location`, the passage is within that place; in a work cited by `doi`, it is sought within the page the `location` gives, if it gives one, else in the whole work."
         },
         "version": {
           "description": "The version of the cited work, counted from 1, such as `2` for the second version of an arXiv paper.",
