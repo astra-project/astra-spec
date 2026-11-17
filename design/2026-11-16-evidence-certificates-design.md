@@ -236,7 +236,7 @@ analysis's DOI evidence is checked when that analysis is checked.
 
 Such evidence takes the status `unchanged` when its certificate is in order
 (it breaks no check rule), else `missing`. Being check-layer MUSTs, both
-make an error: `astra check` fails on uncertified DOI evidence, with no work
+make an error: `astra status` fails on uncertified DOI evidence, with no work
 in sight.
 
 ### Rules
@@ -386,25 +386,16 @@ What was left to the builder, and how it was decided; one question, on the
 
 ## Follow-up in astra-tools
 
-astra-tools has two lines, and which one this follow-up targets is
-astra-tools' call:
-
-- `main` verifies quotes with `astra validate --verify-evidence` (one with
-  `astra paper verify-quote`, several with `verify-quotes`), and its checker
-  is `astra status`. It has no `astra paper verify` and no `astra check`.
-- `v0.1-rebuild`, not merged, has `astra paper verify` and a checker,
-  `astra check`, the one named above. Its CLI is the one `docs/cli.md` and
-  `docs/getting-started.md` here describe.
-
-On either line:
+The follow-up targets astra-tools `main`, which took in the `v0.1-rebuild`
+line. It verifies quotes with `astra validate --verify-evidence` (one with
+`astra paper verify-quote`, several with `verify-quotes`), and its checker is
+`astra status`. It has no `astra paper verify` and no `astra check`.
 
 - The verifier judges exactly, as specified, and writes or refreshes each
   certificate it earns; the fuzzy search stays only as a hint for a quote
-  not found. It removes certificates no evidence names. It could be the
-  rebuild's `astra paper verify` or, on `main`,
+  not found. It removes certificates no evidence names. It could be
   `astra validate --verify-evidence` or a new `astra paper` subcommand.
-- The checker, `astra check` or `astra status`, gives evidence citing a
-  `doi` its certificate status.
+- `astra status` gives evidence citing a `doi` its certificate status.
 - Re-checking: the verifier, on an item that has a certificate, with a copy
   in the cache: the same hash judges `FALSE_CERTIFICATE`; another hash
   reports the difference and judges the evidence afresh.
