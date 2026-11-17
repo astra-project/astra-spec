@@ -56,8 +56,10 @@ classes:
     description: >-
       A place in the cited work or output, given as a fragment identifier in
       the syntax `conforms_to` names, such as `row=5-7` in a CSV (RFC 7111).
-      Without `conforms_to`, it is a PDF fragment identifier (RFC 8118 §3),
-      such as `page=6`, with pages counted from 1.
+      Without `conforms_to`, or with `http://tools.ietf.org/rfc/rfc8118` or
+      W3C Web Annotation's `http://tools.ietf.org/rfc/rfc3778`, it is a PDF
+      fragment identifier (RFC 8118 §3), such as `page=6`, with pages counted
+      from 1.
     class_uri: oa:FragmentSelector
     attributes:
       value:
@@ -78,7 +80,9 @@ classes:
           The IRI of the specification of the fragment syntax `value` follows,
           as W3C Web Annotation gives it, such as
           `http://tools.ietf.org/rfc/rfc7111` for a CSV. Without it, `value` is
-          a PDF fragment identifier (RFC 8118).
+          a PDF fragment identifier (RFC 8118), as it is with
+          `http://tools.ietf.org/rfc/rfc8118` or
+          `http://tools.ietf.org/rfc/rfc3778`, W3C Web Annotation's IRI for PDF.
 
   # ==========================================================================
   # Evidence and Insights

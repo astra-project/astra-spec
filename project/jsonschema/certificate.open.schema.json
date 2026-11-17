@@ -32,10 +32,10 @@
     },
     "FragmentSelector": {
       "additionalProperties": true,
-      "description": "A place in the cited work or output, given as a fragment identifier in the syntax `conforms_to` names, such as `row=5-7` in a CSV (RFC 7111). Without `conforms_to`, it is a PDF fragment identifier (RFC 8118 \u00a73), such as `page=6`, with pages counted from 1.",
+      "description": "A place in the cited work or output, given as a fragment identifier in the syntax `conforms_to` names, such as `row=5-7` in a CSV (RFC 7111). Without `conforms_to`, or with `http://tools.ietf.org/rfc/rfc8118` or W3C Web Annotation's `http://tools.ietf.org/rfc/rfc3778`, it is a PDF fragment identifier (RFC 8118 \u00a73), such as `page=6`, with pages counted from 1.",
       "properties": {
         "conforms_to": {
-          "description": "The IRI of the specification of the fragment syntax `value` follows, as W3C Web Annotation gives it, such as `http://tools.ietf.org/rfc/rfc7111` for a CSV. Without it, `value` is a PDF fragment identifier (RFC 8118).",
+          "description": "The IRI of the specification of the fragment syntax `value` follows, as W3C Web Annotation gives it, such as `http://tools.ietf.org/rfc/rfc7111` for a CSV. Without it, `value` is a PDF fragment identifier (RFC 8118), as it is with `http://tools.ietf.org/rfc/rfc8118` or `http://tools.ietf.org/rfc/rfc3778`, W3C Web Annotation's IRI for PDF.",
           "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})+(#([^\\x00-\\x20\\x7f-\\x9f<>\\x22{}|\\\\^`%#\\u200e\\u200f\\u202a-\\u202e]|%[0-9A-Fa-f]{2})*)?$",
           "type": "string"
         },

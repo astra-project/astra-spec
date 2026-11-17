@@ -117,7 +117,7 @@ class TextQuoteSelector(ConfiguredBaseModel):
 
 class FragmentSelector(ConfiguredBaseModel):
     """
-    A place in the cited work or output, given as a fragment identifier in the syntax `conforms_to` names, such as `row=5-7` in a CSV (RFC 7111). Without `conforms_to`, it is a PDF fragment identifier (RFC 8118 §3), such as `page=6`, with pages counted from 1.
+    A place in the cited work or output, given as a fragment identifier in the syntax `conforms_to` names, such as `row=5-7` in a CSV (RFC 7111). Without `conforms_to`, or with `http://tools.ietf.org/rfc/rfc8118` or W3C Web Annotation's `http://tools.ietf.org/rfc/rfc3778`, it is a PDF fragment identifier (RFC 8118 §3), such as `page=6`, with pages counted from 1.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'oa:FragmentSelector',
          'from_schema': 'https://w3id.org/astra/insight'})
@@ -125,7 +125,7 @@ class FragmentSelector(ConfiguredBaseModel):
     value: str = Field(default=..., description="""The fragment identifier, without the leading `#`, such as `page=6`. It is non-empty, holds no ASCII space or control character and none of `\"`, `#`, `<`, `>`, `[`, the backslash, `]`, `^`, the backtick, `{`, `|` and `}`, and has `%` only before two hex digits.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
          'domain_of': ['FragmentSelector'],
          'slot_uri': 'rdf:value'} })
-    conforms_to: Optional[str] = Field(default=None, description="""The IRI of the specification of the fragment syntax `value` follows, as W3C Web Annotation gives it, such as `http://tools.ietf.org/rfc/rfc7111` for a CSV. Without it, `value` is a PDF fragment identifier (RFC 8118).""", json_schema_extra = { "linkml_meta": {'domain_of': ['FragmentSelector'], 'slot_uri': 'dcterms:conformsTo'} })
+    conforms_to: Optional[str] = Field(default=None, description="""The IRI of the specification of the fragment syntax `value` follows, as W3C Web Annotation gives it, such as `http://tools.ietf.org/rfc/rfc7111` for a CSV. Without it, `value` is a PDF fragment identifier (RFC 8118), as it is with `http://tools.ietf.org/rfc/rfc8118` or `http://tools.ietf.org/rfc/rfc3778`, W3C Web Annotation's IRI for PDF.""", json_schema_extra = { "linkml_meta": {'domain_of': ['FragmentSelector'], 'slot_uri': 'dcterms:conformsTo'} })
 
     @field_validator('value')
     def pattern_value(cls, v):

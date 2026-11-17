@@ -660,8 +660,10 @@ folder `analysis/`, and its paths are relative.
   its `media_type`, `pages` and `page` agree with each other and with its
   `evidence`; and its `evidence` hashes to its place's name.
 
-- A `location` without `conforms_to` is a PDF fragment identifier
-  (RFC 8118), and **gives a page**, N, if its `value` has `page=N`. A
+- A `location` is a PDF fragment identifier (RFC 8118) when it has no
+  `conforms_to`, or has `http://tools.ietf.org/rfc/rfc8118` or
+  `http://tools.ietf.org/rfc/rfc3778` (W3C Web Annotation's IRI for PDF);
+  such a `location` **gives a page**, N, if its `value` has `page=N`. A
   certificate vouches that the work was seen; for a `location` that gives a
   page N, that the copy is a PDF with a page N; and for a `quote`, that the
   quote is found (below). A `location`'s other parameters, and other

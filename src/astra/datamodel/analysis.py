@@ -714,8 +714,9 @@ class TextQuoteSelector(YAMLRoot):
 class FragmentSelector(YAMLRoot):
     """
     A place in the cited work or output, given as a fragment identifier in the syntax `conforms_to` names, such as
-    `row=5-7` in a CSV (RFC 7111). Without `conforms_to`, it is a PDF fragment identifier (RFC 8118 §3), such as
-    `page=6`, with pages counted from 1.
+    `row=5-7` in a CSV (RFC 7111). Without `conforms_to`, or with `http://tools.ietf.org/rfc/rfc8118` or W3C Web
+    Annotation's `http://tools.ietf.org/rfc/rfc3778`, it is a PDF fragment identifier (RFC 8118 §3), such as `page=6`,
+    with pages counted from 1.
     """
     _inherited_slots: ClassVar[list[str]] = []
 

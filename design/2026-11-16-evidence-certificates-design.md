@@ -190,10 +190,11 @@ evidence layer against that copy, and every field it writes is true of that
 copy. By the item's shape, it vouches that:
 
 - **whole work** (`doi` and maybe `version` only): the work was seen;
-- **`location`**: also, where it has no `conforms_to` (a PDF fragment
-  identifier, RFC 8118) and a `page=N` parameter, that the copy is a PDF and
-  has page N. Other parameters and other fragment syntaxes are hashed with
-  the item but not checked;
+- **`location`**: also, where it is a PDF fragment identifier (RFC 8118: no
+  `conforms_to`, or `http://tools.ietf.org/rfc/rfc8118` or
+  `http://tools.ietf.org/rfc/rfc3778`) with a `page=N` parameter, that the
+  copy is a PDF and has page N. Other parameters and other fragment
+  syntaxes are hashed with the item but not checked;
 - **`quote`**: also, that the normalised `prefix + exact + suffix`, joined as
   written before normalising (W3C: the prefix is immediately before, the
   suffix immediately after), is non-empty and occurs in the normalised text
@@ -355,9 +356,12 @@ What was left to the builder, and how it was decided; one question, on the
   Step 2 takes a soft hyphen with the line feed right after it: taken
   alone, a soft hyphen breaking `example` at a line end would leave
   `exam ple`.
-- **A `location` gives a page** only without `conforms_to`, being then a
-  PDF fragment identifier (RFC 8118); every row that names "the page its
-  `location` gives" reads it so.
+- **A `location` gives a page** only as a PDF fragment identifier
+  (RFC 8118): one with no `conforms_to`, or with
+  `http://tools.ietf.org/rfc/rfc8118` or `http://tools.ietf.org/rfc/rfc3778`
+  (W3C Web Annotation's IRI for PDF). Without the two IRIs, a `location`
+  that writes its PDF syntax out in `conforms_to` would escape the page
+  checks. Every row that names "the page its `location` gives" reads it so.
 - **An empty quote is never found**: a quote whose joined text, normalised,
   is empty (white space only, say) would be in any text, so the "found"
   definition and the `QUOTE_NOT_FOUND` row refuse it.
