@@ -30,8 +30,6 @@ git -C "$lib" commit --quiet --message lib
 # P1 pins the submodule. Its working tree is then removed.
 git submodule add --quiet "file://$lib" lib
 cat >> astra.yaml <<'EOF'
-analyses:
-  lib: {path: lib}
 outputs:
   result:
     type: data

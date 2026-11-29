@@ -213,7 +213,7 @@ classes:
         minimum_cardinality: 1
         description: >-
           What the output is made from, in order: references to inputs and
-          outputs of the analysis or of analyses it declares, a switch read
+          outputs by address, a switch read
           as the case it takes. A reference can be pinned to a universe with
           `#`.
       decisions:
@@ -468,15 +468,14 @@ classes:
         description: >-
           The options the universe selects, as `<decision>: <option>`, one
           key per decision. A key is a local decision ID or an address
-          such as `stage.decision1`. Its chain stays in this repository and
-          revision, crosses no gitlink or explicit commit, and visits each
-          analysis at most once.
+          such as `stage.decision1`. Resolve keys before checking for duplicate
+          decisions or overriding inherited selections. Each key stays in
+          this repository and revision, crossing no gitlink or explicit commit.
       analysis:
         range: address
         description: >-
-          For an import, the address of the declaration that leads to the
-          analysis whose universe it imports, through as many declarations as
-          lead to it, such as `subanalysis` or `stage.inner`.
+          For an import, the folder or alias address of the repository root
+          that defines the universe, such as `upstream` or `vendor.upstream`.
       universe:
         range: id
         description: >-
@@ -555,9 +554,8 @@ classes:
 
   AnalysisDeclaration:
     description: >-
-      An analysis that this analysis uses, found by exactly one of `path`
-      and `url`. Its elements are addressed through the declaration's id, as
-      `<declaration>.<element>`.
+      An alias scoped to this file for an analysis reached by `path` or
+      `url`. Its id can stand for the target folder in an address.
     attributes:
       id:
         key: true
@@ -671,8 +669,8 @@ classes:
         multivalued: true
         inlined: true
         description: >-
-          The analyses this analysis uses, keyed by the id it addresses them
-          by.
+          Optional aliases for analysis folders or snapshots, keyed by their
+          local names. Child folders can be addressed directly by name.
       universes:
         range: Universe
         multivalued: true

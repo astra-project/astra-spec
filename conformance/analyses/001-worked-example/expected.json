@@ -1,4 +1,4 @@
 {
-  "about": "The worked example: an analysis that declares stage by path, and upstream by a URL and a commit.",
+  "about": "The worked example reads a local stage by folder name and a snapshot by URL and commit.",
   "valid": true
 }

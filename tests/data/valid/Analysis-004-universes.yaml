@@ -1,10 +1,11 @@
 # `svm_standard` is `rf_standard` with one decision changed, the flat key
-# `stage.method` drives the decision `method` of the declared analysis `stage`,
-# and `stage_alone` imports `stage`'s own universe `alone`.
+# `stage.method` selects a decision in the local stage folder, and
+# `stage_alone` imports the universe `alone` from a published snapshot.
 spec_version: "0.1.0"
 analyses:
-  stage:
-    path: stage
+  published:
+    path: .
+    commit: 0123456789abcdef0123456789abcdef01234567
 outputs:
   accuracy:
     type: metric
@@ -37,5 +38,5 @@ universes:
       model: svm
   stage_alone:
     label: The stage on its own
-    analysis: stage
+    analysis: published
     universe: alone

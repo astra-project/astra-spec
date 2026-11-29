@@ -62,7 +62,7 @@
           }
         }
       ],
-      "description": "An analysis that this analysis uses, found by exactly one of `path` and `url`. Its elements are addressed through the declaration's id, as `<declaration>.<element>`.",
+      "description": "An alias scoped to this file for an analysis reached by `path` or `url`. Its id can stand for the target folder in an address.",
       "properties": {
         "commit": {
           "description": "The full commit ID to read. A `url` requires one. With a `path`, this is a commit of the declaring repository, whose tree supplies any gitlinks on the path. Analyses read at a commit are read-only.",
@@ -645,7 +645,7 @@
           "type": "string"
         },
         "inputs": {
-          "description": "What the output is made from, in order: references to inputs and outputs of the analysis or of analyses it declares, a switch read as the case it takes. A reference can be pinned to a universe with `#`.",
+          "description": "What the output is made from, in order: references to inputs and outputs by address, a switch read as the case it takes. A reference can be pinned to a universe with `#`.",
           "items": {
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
             "type": "string"
@@ -863,7 +863,7 @@
       "description": "A root `universes` entry either selects one option for each decision it uses in its repository or imports another analysis's universe for use in pins. With `derived_from`, the selection starts with the inherited options and replaces those set in `decisions`.",
       "properties": {
         "analysis": {
-          "description": "For an import, the address of the declaration that leads to the analysis whose universe it imports, through as many declarations as lead to it, such as `subanalysis` or `stage.inner`.",
+          "description": "For an import, the folder or alias address of the repository root that defines the universe, such as `upstream` or `vendor.upstream`.",
           "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
           "type": "string"
         },
@@ -873,7 +873,7 @@
             "pattern": "^[a-z][a-z0-9_]*$",
             "type": "string"
           },
-          "description": "The options the universe selects, as `<decision>: <option>`, one key per decision. A key is a local decision ID or an address such as `stage.decision1`. Its chain stays in this repository and revision, crosses no gitlink or explicit commit, and visits each analysis at most once.",
+          "description": "The options the universe selects, as `<decision>: <option>`, one key per decision. A key is a local decision ID or an address such as `stage.decision1`. Resolve keys before checking for duplicate decisions or overriding inherited selections. Each key stays in this repository and revision, crossing no gitlink or explicit commit.",
           "propertyNames": {
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
           },
@@ -920,7 +920,7 @@
       "additionalProperties": {
         "$ref": "#/$defs/AnalysisDeclaration__identifier_optional"
       },
-      "description": "The analyses this analysis uses, keyed by the id it addresses them by.",
+      "description": "Optional aliases for analysis folders or snapshots, keyed by their local names. Child folders can be addressed directly by name.",
       "propertyNames": {
         "pattern": "^[a-z][a-z0-9_]*$"
       },

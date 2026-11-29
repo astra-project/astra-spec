@@ -1,0 +1,10 @@
+spec_version: "0.1.0"
+outputs:
+  summary:
+    type: table
+    format: csv
+    inputs: [analysis.result]
+    recipe:
+      command: cat {inputs} > '{output}'
+universes:
+  v1: {decisions: {other.decision1: a}}

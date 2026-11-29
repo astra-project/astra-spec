@@ -1,0 +1,12 @@
+spec_version: "0.1.0"
+outputs:
+  sample:
+    type: data
+    format: txt
+    decisions: [method]
+    recipe:
+      command: echo '{decisions.method}' > '{output}'
+decisions:
+  method: {options: {a: {}, b: {}}}
+universes:
+  baseline: {decisions: {method: a}}

@@ -1,0 +1,5 @@
+{
+  "about": "A snapshot's universe selects the decision of a local stage addressed by folder name.",
+  "valid": true,
+  "must_not_report": ["KEY_THROUGH_COMMIT", "UNIVERSES_IN_SUB_ANALYSIS", "DECLARED_ANALYSIS_INVALID"]
+}

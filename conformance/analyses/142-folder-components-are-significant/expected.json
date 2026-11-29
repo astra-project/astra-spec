@@ -1,0 +1,8 @@
+{
+  "about": "A short address cannot skip a grouping folder, and the grouping folder itself cannot supply an element.",
+  "valid": false,
+  "must_report": [
+    {"code": "UNRESOLVED_ADDRESS", "file": "astra.yaml"},
+    {"code": "UNRESOLVED_ADDRESS", "file": "report/astra.yaml"}
+  ]
+}

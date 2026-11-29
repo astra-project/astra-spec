@@ -398,13 +398,13 @@
       "code": "NOT_IN_REPOSITORY",
       "layer": "validator",
       "level": "MUST",
-      "statement": "The driving analysis is in a git repository's working tree"
+      "statement": "The file being validated is in a git repository's working tree"
     },
     {
       "code": "MISSING_TOP_ANALYSIS",
       "layer": "validator",
       "level": "MUST",
-      "statement": "The top of the driving analysis's repository holds an `astra.yaml` file (no symlink or folder)"
+      "statement": "The top of each analysis's repository holds an `astra.yaml` file (no symlink or folder)"
     },
     {
       "code": "MISSING_INPUT_FILE",
@@ -428,7 +428,7 @@
       "code": "RESERVED_PATH",
       "layer": "validator",
       "level": "MUST",
-      "statement": "No input or declaration `path` is, or lies inside, a stack analysis's `results/` or `.astra/` in its tree"
+      "statement": "Input paths, analysis paths and address lookups stay outside each analysis's reserved `results/` and `.astra/` directories"
     },
     {
       "code": "MISSING_DECLARED_ANALYSIS",
@@ -440,7 +440,7 @@
       "code": "DECLARATION_OUTSIDE_REPOSITORY",
       "layer": "validator",
       "level": "MUST",
-      "statement": "A declaration's `path` stays within the repository of the declaring file except where a committed gitlink leads into a submodule at its recorded revision"
+      "statement": "Folder names and declaration `path` values stay within their repository except where a committed gitlink leads into a submodule at its recorded revision"
     },
     {
       "code": "COMMIT_NOT_FOUND",
@@ -452,7 +452,7 @@
       "code": "DECLARED_ANALYSIS_INVALID",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An analysis from a commit, including one selected by a gitlink, is valid there with all it declares"
+      "statement": "An analysis from a commit, including one selected by a gitlink, is valid in its stack there"
     },
     {
       "code": "UNRESOLVED_ADDRESS",
@@ -464,7 +464,7 @@
       "code": "AMBIGUOUS_ID",
       "layer": "validator",
       "level": "MUST",
-      "statement": "No input and output of one analysis share an id"
+      "statement": "No input and output of one analysis share an id; An alias sharing a name with an addressable child directory resolves to the same folder and working tree or snapshot"
     },
     {
       "code": "UNKNOWN_OPTION",
@@ -524,7 +524,7 @@
       "code": "MISSING_DECISION",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An effective selection sets every decision its universe uses, of its analysis and of those its universes drive"
+      "statement": "An effective selection sets every decision its universe uses, in its repository and revision"
     },
     {
       "code": "MISSING_REQUIRED_OPTION",
@@ -548,13 +548,7 @@
       "code": "DUPLICATE_ELEMENT",
       "layer": "validator",
       "level": "MUST",
-      "statement": "No two keys of a universe's own `decisions` name one decision; A universe sets an inherited decision only under the key it inherits"
-    },
-    {
-      "code": "LOOPING_KEY",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "No universe key goes through a declaration that leads back"
+      "statement": "No two keys of a universe's own `decisions` name one decision"
     },
     {
       "code": "KEY_THROUGH_COMMIT",
@@ -566,25 +560,19 @@
       "code": "UNKNOWN_PIN_UNIVERSE",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Every pin names a universe: its analysis's entry or, lacking one, that of the analysis whose element its reference names"
+      "statement": "Every pin names a universe of the referring repository root or, lacking one there, of the producing root at its resolved revision"
     },
     {
       "code": "PIN_NOT_BUILT",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Every pinned output is built in the universe it is pinned to; Where a reached pin names a universe of an analysis other than the driving analysis, that universe sets each decision, of its analysis or one its universes drive, that what is reached through the pin uses there and it doesn't use itself"
+      "statement": "Every pinned output is built in the universe it is pinned to; A universe from a commit selects every additional decision used there by what a reached pin reads"
     },
     {
       "code": "NOT_BUILT_IN_UNIVERSE",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Something reached reads another analysis's output built per universe, or its switch, or uses one of its decisions, only in a universe where that analysis is built"
-    },
-    {
-      "code": "UNDRIVEN_DECLARATION",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "In the file of a universe's analysis, every address by which something reached reads another analysis's output built per universe, or its switch, in that universe, or uses one of its decisions there, has a driven chain"
+      "statement": "A reached per-universe output, switch or decision from a commit is used only in a universe of its producing repository at that revision"
     },
     {
       "code": "MISSING_RECORD",

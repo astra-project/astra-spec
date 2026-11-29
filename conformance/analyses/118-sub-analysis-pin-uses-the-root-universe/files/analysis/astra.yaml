@@ -1,0 +1,10 @@
+spec_version: "0.1.0"
+analyses:
+  source: {path: ../other}
+outputs:
+  result:
+    type: metric
+    format: json
+    inputs: [source.output1#v1]
+    recipe:
+      command: python make.py '{inputs.source.output1#v1}' '{output}'

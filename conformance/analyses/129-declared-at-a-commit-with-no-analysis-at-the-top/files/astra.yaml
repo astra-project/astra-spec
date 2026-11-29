@@ -1,6 +1,6 @@
 spec_version: "0.1.0"
 analyses:
-  stage:
+  previous_stage:
     path: stage
     commit: "@commit:C1@"
 outputs:

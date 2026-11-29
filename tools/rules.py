@@ -10,8 +10,8 @@
     from that heading to the next ``#`` or ``##`` heading, whose header's first cell is ``Code``. No table elsewhere has
     that first cell. Its columns are Code, Level and Rule, in that order. Other tables, such as the recommendations,
     are not read.
-  - **Layer rows.** A row whose Code cell is text in strong emphasis (``**parse**``, ``***validator, in each universe
-    the driving analysis reaches***``), and whose Level and Rule cells are empty, sets the layer of the rows below it,
+  - **Layer rows.** A row whose Code cell is text in strong emphasis (such as ``**validator**``),
+    and whose Level and Rule cells are empty, sets the layer of the rows below it,
     up to the next layer row: its first word, ``parse``, ``schema``, ``validator``, ``check`` or ``runner``. The table
     starts with one.
   - **Rule rows.** Every other row is a case of a rule, with one cell per column (counted on its source line,

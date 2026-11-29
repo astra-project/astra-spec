@@ -1,12 +1,12 @@
 spec_version: "0.1.0"
 analyses:
-  lib:
+  original:
     path: lib
     commit: "@commit:C@"
 outputs:
   summary:
     type: metric
     format: json
-    inputs: [lib.result]
+    inputs: [original.result]
     recipe:
-      command: python make.py '{inputs.lib.result}' '{output}'
+      command: python make.py '{inputs.original.result}' '{output}'

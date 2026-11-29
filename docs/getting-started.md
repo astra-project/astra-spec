@@ -139,9 +139,9 @@ Once the analysis has universes (next section), `astra info` lists them, and [`a
 
 ## Define universes
 
-A *universe* is one complete set of decision selections — one option per decision it uses, of the analysis and of the analyses it drives. Each universe yields one set of results; the same analysis can carry many of them.
+A *universe* selects one option for every decision its results use, including decisions in local sub-analyses. A repository can define several universes, each with its own results.
 
-Universes are written in `astra.yaml`, under `universes:`: there is no default universe or option ([Elements](specification.md#elements)).
+Define universes under `universes` in the repository root's `astra.yaml`. Each used decision needs an explicit or inherited selection. [Elements](specification.md#elements)
 
 ```yaml
 universes:
@@ -168,14 +168,11 @@ astra validate .              # full validation, universes included
 astra view alt                # the selection alt makes, and the results it builds
 ```
 
-Universe validation enforces three rules, among others: every decision the universe uses, of the analysis and of the analyses it drives, has a selection; each selection names an option that exists on its decision; and no `requires:` / `incompatible_with:` constraint among the decisions it uses is violated. If the analysis says `model.svm requires scaling.standard`, a universe selecting `svm` must also select `standard` — the validator points to the offending pair.
+The validator checks that each used decision has a selection, that the option exists, and that the selections satisfy their `requires` and `incompatible_with` constraints. For example, if `model.svm` requires `scaling.standard`, a universe selecting `svm` must also select `standard`.
 
-For declared analyses, the universe sets their decisions by address ([Elements](specification.md#elements)):
+The root can select a decision in `feature_extraction/astra.yaml` by its folder address.
 
 ```yaml
-analyses:
-  feature_extraction:
-    path: feature_extraction
 universes:
   baseline:
     decisions:

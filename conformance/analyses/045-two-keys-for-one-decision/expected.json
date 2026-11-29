@@ -1,5 +1,5 @@
 {
-  "about": "A universe sets one decision under two keys, through two declarations of one folder whose paths are written differently.",
+  "about": "A universe selects the same decision by folder name and by an alias with a normalized path.",
   "valid": false,
   "must_report": [
     {"code": "DUPLICATE_ELEMENT", "file": "astra.yaml"}

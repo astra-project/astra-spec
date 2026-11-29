@@ -1,4 +1,4 @@
 {
-  "about": "The example iris_pipeline: three analyses that declare one another, the root driving the two stages.",
+  "about": "The Iris pipeline uses folder names for its stages and a parent alias for shared inputs and decisions.",
   "valid": true
 }

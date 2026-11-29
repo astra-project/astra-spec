@@ -1,0 +1,5 @@
+{
+  "about": "A local output uses a root decision, and a decision used only by an unreached output needs no selection.",
+  "valid": true,
+  "must_not_report": ["MISSING_DECISION"]
+}
