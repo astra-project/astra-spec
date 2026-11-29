@@ -1,7 +1,5 @@
 {
-  "about": "A universe selects a switch case and leaves a decision of the output in that case unset.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ]
+  "about": "A missing choice in the selected switch case leaves this optional result undefined.",
+  "valid": true,
+  "must_not_report": ["MISSING_DECISION"]
 }

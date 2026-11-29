@@ -1,7 +1,5 @@
 {
-  "about": "A root universe reads a stage's switch and leaves its decision unset.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ]
+  "about": "A missing choice in a stage leaves the dependent root output undefined in this universe.",
+  "valid": true,
+  "must_not_report": ["MISSING_DECISION"]
 }

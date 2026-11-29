@@ -1,8 +1,4 @@
 {
-  "about": "A root universe sets a nested decision that none of its outputs uses.",
-  "valid": false,
-  "must_report": [
-    {"code": "UNUSED_DECISION", "file": "astra.yaml"}
-  ],
-  "must_not_report": ["INACTIVE_DECISION"]
+  "about": "A root universe selects the decision of a nested output for a direct build.",
+  "valid": true
 }

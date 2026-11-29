@@ -1,0 +1,17 @@
+spec_version: "0.1.0"
+decisions:
+  palette: {options: {blue: {}, red: {}}}
+outputs:
+  plot:
+    type: figure
+    format: svg
+    recipe: {command: "python plot.py '{output}'"}
+  selected_plot:
+    switch: palette
+    cases: {blue: plot}
+universes:
+  baseline: {decisions: {palette: red}}
+findings:
+  color:
+    claim: The plot shows the blue sample.
+    evidence: [{artifact: selected_plot}]

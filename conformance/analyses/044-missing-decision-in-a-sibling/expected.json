@@ -1,7 +1,5 @@
 {
-  "about": "A stage reads a sibling's per-universe output and the root leaves its decision unset.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ]
+  "about": "The sibling output is undefined in the partial universe, which is valid.",
+  "valid": true,
+  "must_not_report": ["MISSING_DECISION"]
 }

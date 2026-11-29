@@ -33,12 +33,6 @@ Only the root defines or imports universes. In the Iris pipeline, the
 classification stage declares the available classifiers, and the root's
 `baseline` universe selects `logistic` through `classification.classifier`.
 
-The build plan starts from the root's outputs, switches and evidence and
-follows their dependencies into sub-analyses. In each universe, a local
-decision needs a selection when a planned result uses it or a reached
-switch depends on it. A missing selection is `MISSING_DECISION`.
-[Specification](../docs/specification.md#results)
-
 ### 2. Addresses and aliases
 
 Dotted addresses start in the referring manifest's folder. For an output
@@ -54,7 +48,7 @@ declaring file's folder and can point to a parent or sibling in the same
 repository. Inside `stages/cleaning/`, `root: {path: ../..}` lets the stage
 refer to the root's elements and to other stages through the root.
 
-Validation and build planning use the resolved element. A derived universe
+Both spellings resolve to one element. A derived universe
 can therefore use an alias to override a decision that its base universe
 selected by folder address. Listing both spellings in a single universe's
 own `decisions` map sets the same decision twice and breaks
@@ -202,13 +196,10 @@ filename. Both layouts use `spec_version: "0.1.0"`.
 
 ## Questions or objections
 
-**Can a build target any output directly?** An explicit target could start
-a build at any level, including for an output outside the root's build
-plan. Defining this behavior requires a planning rule for explicit targets
-and a rule for universe selections used solely by those targets. The
-current `UNUSED_DECISION` rule rejects selections that no branch of the
-root plan uses.
-[Specification](../docs/specification.md#rules) · [Case 092](../conformance/analyses/092-unused-nested-decision/)
+**Can a build target a sub-analysis output directly?** The producer's folder
+and the root universe give the output its result address. RFC 0011 covers
+when that result is defined and leaves target selection to the runner.
+[RFC 0011](0011-output-validity.md)
 
 ## References
 

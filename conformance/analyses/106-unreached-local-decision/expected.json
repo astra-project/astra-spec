@@ -1,5 +1,5 @@
 {
-  "about": "A local output uses a root decision, and a decision used only by an unreached output needs no selection.",
+  "about": "A sub-analysis may declare two outputs while a universe supplies the choices for just one.",
   "valid": true,
   "must_not_report": ["MISSING_DECISION"]
 }

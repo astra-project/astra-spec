@@ -1,7 +1,5 @@
 {
-  "about": "A universe whose outer switch takes the inner switch leaves the inner switch's decision unset.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ]
+  "about": "A switch can select a nested switch that is undefined in this universe.",
+  "valid": true,
+  "must_not_report": ["MISSING_DECISION"]
 }

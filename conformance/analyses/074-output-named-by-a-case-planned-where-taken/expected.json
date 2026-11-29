@@ -1,5 +1,5 @@
 {
-  "about": "An output that only a switch's case names is planned only where the switch takes it, so a universe where it takes the other case leaves that output's decision unset.",
+  "about": "A universe can omit the decision of the output in an unselected switch case.",
   "valid": true,
   "must_not_report": ["MISSING_DECISION"]
 }

@@ -63,7 +63,7 @@ universes:
     decisions: { scaling: standard, model: random_forest }
 ```
 
-A *universe* picks one option per decision it uses (e.g. `{ scaling: standard, model: svm }`). The same analysis can carry many universes; each one yields one set of results.
+A *universe* selects options for decisions (for example, `{ scaling: standard, model: svm }`). You can request any output whose decisions and inputs resolve in that universe, including one declared in a sub-analysis.
 
 ## Install and try it
 

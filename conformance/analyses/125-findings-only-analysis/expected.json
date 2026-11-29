@@ -1,5 +1,5 @@
 {
   "about": "A root with findings as its only deliverables selects the decisions of the stage output its evidence cites.",
   "valid": true,
-  "must_not_report": ["UNUSED_DECISION", "MISSING_DECISION"]
+  "must_not_report": ["MISSING_DECISION"]
 }

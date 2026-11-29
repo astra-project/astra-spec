@@ -1,8 +1,5 @@
 {
-  "about": "A base universe sets the decision of the declared analysis whose output only its derived universe takes, which is a warning.",
+  "about": "A derived universe inherits the decision for a stage that its base universe can also address directly.",
   "valid": true,
-  "must_report": [
-    {"code": "INACTIVE_DECISION", "file": "astra.yaml"}
-  ],
-  "must_not_report": ["UNUSED_DECISION", "MISSING_DECISION"]
+  "must_not_report": ["MISSING_DECISION"]
 }

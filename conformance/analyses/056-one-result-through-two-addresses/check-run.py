@@ -1,4 +1,4 @@
-"""Run in the case's working folder after a runner has built its results."""
+"""Request comparison from the repository root."""
 
 import hashlib
 import json

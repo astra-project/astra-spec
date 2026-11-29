@@ -1,0 +1,5 @@
+{
+  "about": "An unpinned citation requires a matching switch case in each local universe.",
+  "valid": false,
+  "must_report": [{"code": "UNDEFINED_ARTIFACT", "file": "astra.yaml"}]
+}

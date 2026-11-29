@@ -1,5 +1,8 @@
 {
-  "about": "A local sub-analysis pins a remote switch whose decision is unset, but no root output or finding reaches that pin.",
-  "valid": true,
-  "must_not_report": ["PIN_NOT_BUILT", "MISSING_DECISION"]
+  "about": "A declared sub-analysis pins an undefined remote switch, even though the root does not consume the output.",
+  "valid": false,
+  "must_not_report": ["MISSING_DECISION"],
+  "must_report": [
+    {"code": "PIN_NOT_BUILT", "file": "sub/astra.yaml"}
+  ]
 }

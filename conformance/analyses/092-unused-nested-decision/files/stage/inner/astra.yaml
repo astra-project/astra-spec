@@ -8,4 +8,4 @@ outputs:
     format: json
     decisions: [decision4]
     recipe:
-      command: python make.py '{decisions.decision4}' '{output}'
+      command: echo '"{decisions.decision4}"' > '{output}'

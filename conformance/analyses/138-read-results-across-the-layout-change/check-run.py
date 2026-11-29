@@ -1,4 +1,4 @@
-"""Both pinned results supplied the recorded sample."""
+"""Request replay from the repository root after running setup.sh."""
 import hashlib
 import json
 from pathlib import Path

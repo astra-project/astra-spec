@@ -508,7 +508,7 @@ class Decision(ConfiguredBaseModel):
 
 class Universe(ConfiguredBaseModel):
     """
-    A root `universes` entry either selects one option for each decision it uses in its repository or imports another analysis's universe for use in pins. With `derived_from`, the selection starts with the inherited options and replaces those set in `decisions`.
+    A root `universes` entry either selects options for decisions in its repository or imports another analysis's universe for use in pins. With `derived_from`, the selection starts with the inherited options and replaces those set in `decisions`.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis',
          'rules': [{'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_IMPORT'}},
