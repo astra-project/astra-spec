@@ -198,7 +198,7 @@ TYPED = {
     ("Option", "requires"): "option_reference",
     ("Option", "incompatible_with"): "option_reference",
     ("Universe", "derived_from"): "id",
-    ("Universe", "analysis"): "analysis_address",
+    ("Universe", "analysis"): "address",
     ("Universe", "universe"): "id",
     ("DecisionSelection", "option"): "id",
     ("AnalysisDeclaration", "commit"): "commit_id",
@@ -215,12 +215,6 @@ TYPED = {
     ("Environment", "iri"): "iri",
 }
 """The named type of each slot that takes one, a map's key aside (the field reference), written by hand."""
-
-KEY_TYPES = {
-    ("Analysis", "analyses"): "analysis_name",
-    ("Universe", "decisions"): "address",
-}
-"""Key types for maps that accept analysis names or decision addresses."""
 
 
 @functools.cache
@@ -325,24 +319,12 @@ def test_every_map_key_uses_its_types_pattern_and_reports_invalid_id(name):
         if is_map(sub)
     }
     assert sorted(pointer for pointer, _ in maps(schema)) == sorted(keys)
-    found = {
-        pointer: (
-            sub["propertyNames"],
-            {
-                error_map.get(prefix + pointer + "/propertyNames" + keyword)
-                for keyword in ("", "/pattern")
-            },
-        )
-        for pointer, (_, sub) in keys.items()
-    }
-    expected = {
-        pointer: (
-            {"pattern": type_patterns()[KEY_TYPES.get(slot, "id")]},
-            {"INVALID_ID"},
-        )
-        for pointer, (slot, _) in keys.items()
-    }
-    assert found == expected
+    for pointer, (slot, sub) in keys.items():
+        key_type = "address" if slot == ("Universe", "decisions") else "id"
+        assert sub["propertyNames"] == {"pattern": type_patterns()[key_type]}, pointer
+        key_location = prefix + pointer + "/propertyNames"
+        assert error_map[key_location] == "INVALID_ID"
+        assert error_map[key_location + "/pattern"] == "INVALID_ID"
 
 
 @pytest.mark.parametrize("name", ROOTS)

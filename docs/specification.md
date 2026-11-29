@@ -11,11 +11,11 @@ from committed files and writes a **record** of how each was made, and a
 
 ## Elements
 
-An `astra.yaml` (YAML 1.2) gives its `spec_version` (`"0.1.0"`) and describes
-its **elements** in maps. An element's key is its **id**, which matches
-`[a-z][a-z0-9_]*`. The snippets below are parts of `analysis/astra.yaml`,
-the file of the analysis in the folder `analysis/`, the top of its
-repository, and its paths are relative.
+An `astra.yaml` (YAML 1.2) gives its `spec_version` (`"0.1.0"`) and maps of
+**elements**, each keyed by its **id**. Every id uses the same snake_case
+grammar, `^[a-z][a-z0-9_]*$`, including aliases, options and universe ids.
+The examples below are parts of `analysis/astra.yaml` at the repository
+root, and their paths are relative.
 
 - A **sub-analysis** groups part of the work in a folder of the same Git
   repository. It has its own `astra.yaml` for its inputs, decisions, outputs,
@@ -28,12 +28,10 @@ repository, and its paths are relative.
   Suppose `stages/cleaning/astra.yaml` declares an output called `catalog`.
   Its **address** is `catalog` in that file and `stages.cleaning.catalog`
   at the root. The ordinary `stages/` folder contributes its name even
-  without an `astra.yaml` of its own.
-
-  Folder names and aliases in an address match `[a-z][a-z0-9_-]*`. For
-  example, `data-stages.clean-fit.catalog` reads `catalog` from
-  `data-stages/clean-fit/astra.yaml`. A hyphen and an underscore are
-  distinct characters in a name.
+  without an `astra.yaml` of its own. Each folder on that path must have
+  a snake_case name, even when the stage is used only through an alias or
+  is never referenced. A checkout named `Survey-2026/` or an input
+  directory named `Raw-Data/` contributes no component to that address.
 
   The optional `analyses` map gives an analysis a local alias, much like
   `import stages.cleaning as clean` in Python.
@@ -582,9 +580,18 @@ Include the targets of explicit declarations and folders traversed by addresses,
 including in switch cases and constraints. Include the `astra.yaml` files
 along each target's physical path from its repository root and follow their
 declarations and addresses in turn. Check each file once per working tree or
-snapshot. Unreferenced sibling folders need no discovery. Implicit folder
-names refer to real directories or committed gitlinks. An element's address
-resolves only if a regular `astra.yaml` in the target folder declares it.
+snapshot. Implicit folder names refer to real directories or committed
+gitlinks. An element's address resolves only if a regular `astra.yaml` in
+the target folder declares it.
+
+For the folder-name check, inspect the paths of all regular `astra.yaml`
+files in each working tree or snapshot in the stack, including unreferenced
+files. Skip symlinks, Git metadata, each analysis's reserved directories and
+the contents of nested repositories. When an address or declaration crosses
+a gitlink, check its mount path in the containing repository and use the
+submodule's recorded tree for the paths inside it. Only manifests in the
+stack need their contents validated.
+
 In the first four layers a broken MUST is an error and a broken SHOULD a warning;
 a runner that breaks a MUST doesn't conform. A file is **valid** if it breaks
 no parse or schema rule, read by the schema of its `spec_version`'s minor
@@ -608,7 +615,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `INVALID_VALUE` | MUST | `type` is `metric`, `figure`, `table`, `data` or `report`; `format` matches `^[a-z0-9][a-z0-9_.+-]*$` |
 | `INVALID_VALUE` | MUST | Every `spec_version`, hash, IRI, time, `doi`, `url` and location `value` has its form |
 | `INVALID_VALUE` | MUST | `size` ≥ 0, evidence `version` ≥ 1, `resources.cpus` ≥ 0, `resources.gpus` ≥ 1 |
-| `INVALID_ID` | MUST | The keys of `analyses` are analysis names, the keys of a universe's `decisions` are decision addresses, and other map keys and id-typed values are ids |
+| `INVALID_ID` | MUST | Map keys and id-typed values match the id grammar except that a universe's `decisions` keys are decision addresses |
 | `INVALID_REFERENCE` | MUST | Every address, reference and option reference, bar universe keys, matches its grammar |
 | `INVALID_PATH` | MUST | Every input's and declaration's `path` is non-empty and doesn't start with `/` |
 | `INVALID_IMPORT` | MUST | A `universes` entry with `analysis` or `universe` has both, and no `decisions` or `derived_from` |
@@ -620,6 +627,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | **validator** | | |
 | `NOT_IN_REPOSITORY` | MUST | The file being validated is in a git repository's working tree |
 | `MISSING_TOP_ANALYSIS` | MUST | The top of each analysis's repository holds an `astra.yaml` file (no symlink or folder) |
+| `INVALID_ANALYSIS_FOLDER` | MUST | Each directory in a repository-relative path to an analysis, including grouping folders and the mount point of a submodule used as an analysis, has a name matching the id grammar |
 | `MISSING_INPUT_FILE` | MUST | An input's `path` names a file (no symlink, folder or gitlink) or a stand-in |
 | `INPUT_NOT_TRACKED` | MUST | An input's file or stand-in is tracked in its analysis's repository |
 | `INPUT_IN_ANOTHER_ANALYSIS` | MUST | An input's file is in its analysis's folder, in no **nested analysis** (a folder below with an `astra.yaml`) |

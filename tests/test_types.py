@@ -19,60 +19,40 @@ HEX_64 = "0123456789abcdef" * 4
 TABLE = {
     "id": (
         ["a", "f1_score", "seed_42", "a_"],
-        ["A", "1a", "_a", "rf-standard", "a.b", "", "séed", "a\n"],
-    ),
-    "analysis_name": (
-        ["stage", "clean-fit", "clean_fit", "clean-fit_v2"],
-        ["-stage", "_stage", "2stage", "Stage", "a.b", "a#u", "clean-fit\n"],
-    ),
-    "analysis_address": (
-        ["clean-fit", "clean_fit", "data-stages.clean-fit_v2"],
-        ["data-stages.", "data..clean-fit", "data.-fit", "fit#u", "clean-fit\n"],
+        ["A", "modelFit", "1a", "_a", "rf-standard", "a.b", "", "séed", "a\n"],
     ),
     "address": (
-        ["a", "iris.random_seed", "a.b.c", "data-stages.clean-fit.cut"],
+        ["a", "iris.random_seed", "data_stages.model_fit.cut"],
         [
             "a.",
             ".a",
             "a..b",
             "a#u",
             "A.b",
-            "clean-fit",
-            "a.fit-cut",
+            "data-stages.model_fit",
             "iris.random_seed\n",
         ],
     ),
     "reference": (
-        [
-            "f1_score",
-            "f1_score#rf_standard",
-            "classification.accuracy#baseline",
-            "clean-fit.f1_score#u",
-        ],
+        ["f1_score", "f1_score#rf_standard", "model_fit.f1_score#held_out"],
         [
             "a#",
             "#u",
             "a#u#v",
             "a#U",
             "a.b#u.v",
-            "a.f1-score#u",
-            "a#rf-standard",
+            "a.b#held-out",
+            "a.f1-score",
             "f1_score#rf_standard\n",
         ],
     ),
     "option_reference": (
-        [
-            "scaling.standard",
-            "iris.random_seed.seed_42",
-            "data-stages.clean-fit.random_seed.seed_42",
-        ],
+        ["scaling.standard", "iris.random_seed.seed_42"],
         [
             "scaling",
             "~scaling.standard",
             "a.b#u",
-            "fit-mode.fast",
-            "a.fit-mode.fast",
-            "a.mode.fast-fit",
+            "model.fit.fast-fit",
             "scaling.standard\n",
         ],
     ),

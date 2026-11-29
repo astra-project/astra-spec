@@ -344,7 +344,7 @@
       "code": "INVALID_ID",
       "layer": "schema",
       "level": "MUST",
-      "statement": "The keys of `analyses` are analysis names, the keys of a universe's `decisions` are decision addresses, and other map keys and id-typed values are ids"
+      "statement": "Map keys and id-typed values match the id grammar except that a universe's `decisions` keys are decision addresses"
     },
     {
       "code": "INVALID_REFERENCE",
@@ -405,6 +405,12 @@
       "layer": "validator",
       "level": "MUST",
       "statement": "The top of each analysis's repository holds an `astra.yaml` file (no symlink or folder)"
+    },
+    {
+      "code": "INVALID_ANALYSIS_FOLDER",
+      "layer": "validator",
+      "level": "MUST",
+      "statement": "Each directory in a repository-relative path to an analysis, including grouping folders and the mount point of a submodule used as an analysis, has a name matching the id grammar"
     },
     {
       "code": "MISSING_INPUT_FILE",

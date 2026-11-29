@@ -1,0 +1,5 @@
+# rule: INVALID_ID
+# fails at: /analyses
+spec_version: "0.1.0"
+analyses:
+  model-fit: {path: model_fit}

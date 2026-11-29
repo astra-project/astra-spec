@@ -57,13 +57,12 @@ each universe, however a reader spells its address. [Tagged rc2 specification](h
 - **Folders give elements their addresses.** The dotted paths used in
   reports and analysis files now follow the directory tree. A directory
   without an `astra.yaml` can supply an intermediate name, like a Python
-  namespace package. An optional `analyses` entry gives a folder a name
-  local to the declaring file. In `data-stages.clean-fit.catalog`, the
-  hyphens belong to the names. Dots separate names and `#` introduces a
-  universe pin. `clean-fit` and `clean_fit` can name different stages.
-  If an alias repeats an addressable child folder's name, it must
-  identify that child in the same revision or working tree.
-  Resolving the address first gives validation and planning one
+  namespace package. Each component is an ordinary snake_case id, so
+  `data_stages/model_fit/astra.yaml` gives the stage the canonical address
+  `data_stages.model_fit`. An optional `analyses` entry gives a folder a
+  name local to the declaring file. If an alias repeats an addressable child
+  folder's name, it must identify that child in the same revision or working
+  tree. Resolving the address first gives validation and planning one
   decision or output however it is spelled. [RFC 0002 §2](0002-decouple-reports.md) · [RFC 0004 §2](0004-composition.md)
 - **Pins use repository roots.** For an output reference ending in `#u`,
   first look for `u` at the root of the repository containing the reference,
@@ -125,8 +124,11 @@ options agree.
   repository root, qualify the decision keys and update pins to the chosen
   universe names. A stage that needs independent universes can have its own
   repository. Declarations that merely repeat a child folder's name can be
-  removed. Give an alias a distinct name if it hides a different folder or
-  revision.
+  removed. Rename a stage or grouping folder such as `data-stages/` to
+  `data_stages/` and update paths that use it, including any alias's
+  `path`. If a pinned tree has such a folder, publish the rename
+  in its repository and update the pin. Give an alias a distinct name if
+  it hides a different folder or revision.
 - A validator can compare resolved elements directly. A missing selection
   for a used local decision is `MISSING_DECISION` at the root. The
   driven-chain and looping-key checks (`UNDRIVEN_DECLARATION`, `LOOPING_KEY`)
@@ -140,17 +142,17 @@ options agree.
   address is `accuracy#baseline`. At a pinned commit, read the per-universe
   record in the producer's folder first. If that record is absent, use the
   record and byte locations from the producing revision, including any alias
-  that formed part of the filename. Published history remains readable.
+  that formed part of the filename.
   Both layouts use `spec_version: "0.1.0"`. [Case 138](../conformance/analyses/138-read-results-across-the-layout-change/)
 
 ## Questions or objections
 
-**Does an implicit namespace require scanning or building every stage?**
-Validation follows explicit declarations and the addresses used in the
-files it reaches. It includes manifests along those physical paths. An
-unreferenced sibling can stay outside that traversal. The root plans builds
-from its outputs, switches and evidence, following the dependencies they
-actually use. [Specification](../docs/specification.md#rules)
+**How much of the tree does validation inspect?** A validator checks the
+folder names leading to every local `astra.yaml`, including an unreferenced
+stage. That check needs only the path. It reads manifest contents along
+the paths reached from the root and the starting file by declarations and
+addresses. The root plans builds from its outputs, switches and evidence,
+following their dependencies. [Specification](../docs/specification.md#rules)
 
 ## References
 

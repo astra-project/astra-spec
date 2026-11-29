@@ -164,7 +164,7 @@ classes:
       id:
         required: true
         description: >-
-          The runner's name, such as `example-runner`.
+          The software's own name, a free-form string such as `example-runner`.
       version:
         required: true
         slot_uri: schema:softwareVersion

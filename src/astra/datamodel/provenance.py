@@ -73,31 +73,15 @@ DEFAULT_ = ASTRA
 
 # Types
 class Id(String):
-    """ An id: a lowercase ASCII letter, then any number of lowercase ASCII letters, ASCII digits (`0`–`9`) and underscores, such as `input1`. """
+    """ A snake_case name such as `input1` or `model_fit`. It starts with a lowercase ASCII letter and continues with lowercase ASCII letters, digits (`0`–`9`) or underscores. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "id"
     type_model_uri = ASTRA.Id
 
 
-class AnalysisName(String):
-    """ A folder name or alias in an analysis address. It starts with a lowercase ASCII letter and can then contain lowercase ASCII letters, digits, underscores and hyphens. """
-    type_class_uri = XSD["string"]
-    type_class_curie = "xsd:string"
-    type_name = "analysis_name"
-    type_model_uri = ASTRA.AnalysisName
-
-
-class AnalysisAddress(String):
-    """ Analysis folder names or aliases joined by dots, as in `vendor.model-fit`. Intermediate folders can be ordinary directories. """
-    type_class_uri = XSD["string"]
-    type_class_curie = "xsd:string"
-    type_name = "analysis_address"
-    type_model_uri = ASTRA.AnalysisAddress
-
-
 class Address(String):
-    """ An element's id, optionally preceded by its analysis address and a dot, as in `data-stages.clean-fit.cut`. """
+    """ One or more ids joined by dots. Folder names and aliases locate an analysis, as in `data_stages.model_fit`. Appending an element's id names that element, as in `data_stages.model_fit.score`. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "address"

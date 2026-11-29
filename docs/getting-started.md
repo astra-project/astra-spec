@@ -171,6 +171,7 @@ astra view alt                # the selection alt makes, and the results it buil
 The validator checks that each used decision has a selection, that the option exists, and that the selections satisfy their `requires` and `incompatible_with` constraints. For example, if `model.svm` requires `scaling.standard`, a universe selecting `svm` must also select `standard`.
 
 The root can select a decision in `feature_extraction/astra.yaml` by its folder address.
+Use snake_case for the stage folder and for any grouping folders above it inside the repository.
 
 ```yaml
 universes:

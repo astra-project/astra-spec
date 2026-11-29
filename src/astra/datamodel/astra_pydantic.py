@@ -596,14 +596,14 @@ class AnalysisDeclaration(ConfiguredBaseModel):
                     'preconditions': {'slot_conditions': {'url': {'name': 'url',
                                                                   'value_presence': 'PRESENT'}}}}]})
 
-    id: str = Field(default=..., description="""The local alias for the declared analysis, written as its key in `analyses`, such as `model-fit`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+    id: str = Field(default=..., description="""The local alias for the declared analysis, written as its key in `analyses`, such as `model_fit`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
                        'Option',
                        'Decision',
                        'Universe',
                        'AnalysisDeclaration']} })
-    path: Optional[str] = Field(default=None, description="""The directory of the declared analysis's `astra.yaml`, relative to the folder of this file, within its repository. Crossing a git submodule reads it at its gitlink's commit, including any further path inside it.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_PATH'}},
+    path: Optional[str] = Field(default=None, description="""The directory of the declared analysis's `astra.yaml`, relative to the folder of this file, within its repository. Each folder in the target's path from the repository root must have an id as its name. Crossing a git submodule reads it at its gitlink's commit, including any further path inside it.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_PATH'}},
          'domain_of': ['Input', 'AnalysisDeclaration']} })
     url: Optional[str] = Field(default=None, description="""Where git fetches another repository from, as a remote with no ASCII space or control character, in one of two forms: `scheme://` and at least one character, where the scheme is an ASCII letter followed by any ASCII letters, digits, `+`, `.` and `-`, such as `https://example.org/remote.git` or `file:///srv/remote.git`; or scp-like, `[user@]host:path`, where `host`, `path` and any `user` are non-empty, `user` and `host` hold no `/`, `@` or `:`, and the value doesn't start with a scheme and `://`, such as `git@example.org:remote.git`. The declared analysis is the one at the top level of that repository, at `commit`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
          'domain_of': ['AnalysisDeclaration']} })

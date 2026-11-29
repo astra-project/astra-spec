@@ -25,12 +25,6 @@ classes:
       id:
         description: An id.
         range: id
-      analysis_name:
-        description: A folder name or alias.
-        range: analysis_name
-      analysis_address:
-        description: A dotted address of an analysis.
-        range: analysis_address
       address:
         description: An address.
         range: address

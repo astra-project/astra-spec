@@ -164,7 +164,7 @@ class Runner(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'class_uri': 'prov:SoftwareAgent',
          'from_schema': 'https://w3id.org/astra/provenance'})
 
-    id: str = Field(default=..., description="""The runner's name, such as `example-runner`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Runner']} })
+    id: str = Field(default=..., description="""The software's own name, a free-form string such as `example-runner`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Runner']} })
     version: str = Field(default=..., description="""The runner's version, such as `1.2.0`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Runner'], 'slot_uri': 'schema:softwareVersion'} })
 
 

@@ -471,7 +471,7 @@ classes:
           decisions or overriding inherited selections. Each key stays in
           this repository and revision, crossing no gitlink or explicit commit.
       analysis:
-        range: analysis_address
+        range: address
         description: >-
           For an import, the folder or alias address of the repository root
           that defines the universe, such as `upstream` or `vendor.upstream`.
@@ -558,19 +558,20 @@ classes:
     attributes:
       id:
         key: true
-        range: analysis_name
+        range: id
         description: >-
           The local alias for the declared analysis, written as its key
-          in `analyses`, such as `model-fit`.
+          in `analyses`, such as `model_fit`.
       path:
         pattern: '^[^/]'
         annotations:
           rule: INVALID_PATH
         description: >-
           The directory of the declared analysis's `astra.yaml`, relative to
-          the folder of this file, within its repository. Crossing a git
-          submodule reads it at its gitlink's commit, including any further
-          path inside it.
+          the folder of this file, within its repository. Each folder in
+          the target's path from the repository root must have an id as
+          its name. Crossing a git submodule reads it at its gitlink's
+          commit, including any further path inside it.
       url:
         pattern: '^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\x00-\x20\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\x00-\x20\x7f/@:]+@)?[^\x00-\x20\x7f/@:]+:[^\x00-\x20\x7f]+)$'
         annotations:
