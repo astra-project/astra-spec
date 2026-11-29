@@ -464,7 +464,7 @@
       "code": "AMBIGUOUS_ID",
       "layer": "validator",
       "level": "MUST",
-      "statement": "No input and output of one analysis share an id; An alias sharing a name with an addressable child directory resolves to the same folder and working tree or snapshot"
+      "statement": "An analysis's inputs and outputs have distinct ids, and an alias sharing an addressable child folder's name identifies that folder in the same working tree or snapshot"
     },
     {
       "code": "UNKNOWN_OPTION",
@@ -566,7 +566,7 @@
       "code": "PIN_NOT_BUILT",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Every pinned output is built in the universe it is pinned to; A universe from a commit selects every additional decision used there by what a reached pin reads"
+      "statement": "Every pinned output is built in its named universe, and a universe from a commit selects any additional decisions a reached pin uses there"
     },
     {
       "code": "NOT_BUILT_IN_UNIVERSE",

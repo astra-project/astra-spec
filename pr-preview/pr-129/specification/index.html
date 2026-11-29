@@ -982,43 +982,23 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
   can define the options for a decision made in <code>stage</code>, and a universe in
   <code>analysis/astra.yaml</code> selects one of them.</li>
 </ul>
-<p>An element's <strong>address</strong> starts in the folder of the file that uses it.
-  The last component is the id of the kind of element the field expects.
-  Each preceding id names a child folder or an alias in the current
-  folder's <code>astra.yaml</code>. For example, the root
-  can read <code>stage.output3</code> directly. With <code>stages/cleaning/astra.yaml</code>,
-  it can read <code>stages.cleaning.catalog</code> even when <code>stages/</code> has no
-  <code>astra.yaml</code>. Such a folder serves as a namespace. Follow the named
-  components in order. Only real directories and committed gitlinks take
-  part in folder lookup. A bare <code>catalog</code> names an element of the current
-  file. A folder's <code>astra.yaml</code> must be a regular file. If a component is
-  missing, or the final folder lacks a file declaring the requested element,
-  the address breaks <code>UNRESOLVED_ADDRESS</code>.</p>
-<p>The optional <code>analyses</code> map gives another analysis a name in this file:</p>
+<p>Analysis folders form nested <strong>namespaces</strong>, like packages in Python.
+  Suppose <code>stages/cleaning/astra.yaml</code> declares an output called <code>catalog</code>.
+  Its <strong>address</strong> is <code>catalog</code> in that file and <code>stages.cleaning.catalog</code>
+  at the root. The ordinary <code>stages/</code> folder contributes its name even
+  without an <code>astra.yaml</code> of its own.</p>
+<p>The optional <code>analyses</code> map gives an analysis a local alias, much like
+  <code>import stages.cleaning as clean</code> in Python.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># analysis/astra.yaml</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">analyses</span><span class="p">:</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">clean</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">stages/cleaning</span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
-<p>Here <code>clean.catalog</code> and <code>stages.cleaning.catalog</code> name the same output.
-  Resolve each alias's <code>path</code> from its declaring folder, tidying <code>.</code> and
-  <code>..</code>. A path can name a sibling or parent in the same repository, or
-  pass through folders whose names are outside the id grammar, such as
-  <code>data-stages/cleaning</code>. For example, <code>parent: {path: ..}</code> in
-  <code>stage/astra.yaml</code> gives the stage access to the root's elements.
-  In a universe import's <code>analysis</code> field every component names a folder
-  or alias, including the last one. The target is the root defining the
-  imported universe.
-  An alias with a child folder's name must resolve to that same folder in
-  the same working tree or snapshot. Thus <code>stage: {path: stage}</code> is valid.</p>
-<p>The resolved target is the element id and its folder's path from the
-  repository root, in the working tree or the specified Git snapshot.
-  Use this target to compare decisions, follow dependencies, and locate
-  results. For instance, <code>stage.parent.decision1</code> and <code>decision1</code> identify
-  the same root decision through the parent alias above. Input entries
-  keep their written spellings in recipe placeholders and provenance.
-  Two different entries that resolve to the same result read it in both
-  positions and each get an item in the consumer's record.
-  Working-tree lookups read local files. Builds use committed files.</p>
+<p>During validation, aliases resolve to canonical addresses from the
+  repository root. Here <code>clean.catalog</code> resolves to <code>stages.cleaning.catalog</code>.</p>
+<p>A <code>path</code> is relative to the folder of the declaring file. It can also
+  name a sibling or parent in the same repository. For example,
+  <code>parent: {path: ..}</code> in <code>stage/astra.yaml</code> lets the stage read
+  <code>parent.decision1</code> from the root.</p>
 <p>The same map can declare a version fixed by Git.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Further declarations in analysis/astra.yaml</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">analyses</span><span class="p">:</span>
@@ -1276,7 +1256,9 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
 <p><code>previous</code> has a <code>u1</code> too, but <code>#u1</code> in <code>analysis/astra.yaml</code> still
   names <code>analysis</code>'s. To read <code>previous</code>'s own <code>u1</code> it must be <strong>imported</strong>
   under another id and pinned to that. An import gives the producing
-  universe a local name.</p>
+  universe a local name. Its <code>analysis</code> field addresses the repository
+  root that defines the universe, for example <code>vendor.upstream</code> for a
+  submodule at <code>vendor/upstream/</code>.</p>
 </li>
 </ul>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">universes</span><span class="p">:</span>
@@ -1476,16 +1458,11 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
     output had at the record's commit;</li>
 <li>else <strong>stale</strong> if anything it is <strong>made from</strong> has changed since the
     record's commit;</li>
-<li>else <strong>unchanged</strong>.</li>
-</ul>
-<p>Match each recorded input's literal <code>entry</code> against the output at the
-  record's commit. To compare dependencies over time, resolve the addresses
-  in each version using that version's folders and aliases. For example,
-  a recipe using <code>{inputs}</code> can switch from <code>inner.output8</code> to
-  <code>stage.inner.output8</code> and read the same result. Retargeting <code>inner</code> to
-  a different producer changes the dependency even if the text stays the same.</p>
-<ul>
-<li>A result is <strong>made from</strong> its output's command, inputs in order, decisions
+<li>
+<p>else <strong>unchanged</strong>.</p>
+</li>
+<li>
+<p>A result is <strong>made from</strong> its output's command, inputs in order, decisions
   and format; the options those decisions select in its universe; for each
   switch it reads through, the decision it switches on, the option selected
   for it where it is read and the case it takes; its inputs' content, never
@@ -1496,7 +1473,8 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
   hash it recorded. A record otherwise in order leaves its result stale if
   its commit can't be read (squashed or rebased away) or its output is gone
   at that commit, where <code>MISSING_RECORD_INPUTS</code> isn't judged, or if an input
-  is behind a stand-in that gives no hash. In the example:</li>
+  is behind a stand-in that gives no hash. In the example:</p>
+</li>
 </ul>
 <table>
 <thead>
@@ -1606,16 +1584,9 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
   it through <code>switch1</code>. Both read the same CSV. Its record says
   <code>output3#u1</code>. A checker consults <code>stage/astra.yaml</code> for <code>output3</code> and
   the root <code>astra.yaml</code> for <code>u1</code>, both at <code>generated_by.commit</code>.</p>
-<p>When reading a per-universe sub-analysis result at a pinned commit, the
-  local record takes precedence, including when it is invalid, stale or its
-  bytes are absent. If the record is absent, use the
-  <a href="https://github.com/astra-project/astra-spec/blob/v0.1.0rc2/docs/specification.md#results">0.1.0rc2 locations and checks</a>
-  in the pinned repository. Use the producer's declarations at that
-  revision to find the historical name. For example, if it called
-  <code>stage/</code> <code>calibration</code>, the rc2 record
-  <code>.astra/records/u1/calibration.output3.json</code> names
-  <code>calibration.output3#u1</code> and goes with <code>results/u1/calibration.output3.csv</code>.
-  New records and bytes go in the output's folder.</p>
+<p>For a per-universe sub-analysis result read at a pinned commit, the
+  record in the output's folder takes precedence. If it is absent, use the
+  record and byte locations the producer used at that revision.</p>
 <h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
 <p>Each rule has a code, a level (MUST or SHOULD, as in BCP 14) and a layer, set
 by what its tool sees: one file (parse, schema), the stack's files and git
@@ -1625,7 +1596,9 @@ Include the targets of explicit declarations and folders traversed by addresses,
 including in switch cases and constraints. Include the <code>astra.yaml</code> files
 along each target's physical path from its repository root and follow their
 declarations and addresses in turn. Check each file once per working tree or
-snapshot. Unreferenced sibling folders need no discovery.
+snapshot. Unreferenced sibling folders need no discovery. Implicit folder
+names refer to real directories or committed gitlinks. An element's address
+resolves only if a regular <code>astra.yaml</code> in the target folder declares it.
 In the first four layers a broken MUST is an error and a broken SHOULD a warning;
 a runner that breaks a MUST doesn't conform. A file is <strong>valid</strong> if it breaks
 no parse or schema rule, read by the schema of its <code>spec_version</code>'s minor
@@ -1824,12 +1797,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>AMBIGUOUS_ID</code></td>
 <td>MUST</td>
-<td>No input and output of one analysis share an id</td>
-</tr>
-<tr>
-<td><code>AMBIGUOUS_ID</code></td>
-<td>MUST</td>
-<td>An alias sharing a name with an addressable child directory resolves to the same folder and working tree or snapshot</td>
+<td>An analysis's inputs and outputs have distinct ids, and an alias sharing an addressable child folder's name identifies that folder in the same working tree or snapshot</td>
 </tr>
 <tr>
 <td><code>UNKNOWN_OPTION</code></td>
@@ -1919,12 +1887,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>PIN_NOT_BUILT</code></td>
 <td>MUST</td>
-<td>Every pinned output is built in the universe it is pinned to</td>
-</tr>
-<tr>
-<td><code>PIN_NOT_BUILT</code></td>
-<td>MUST</td>
-<td>A universe from a commit selects every additional decision used there by what a reached pin reads</td>
+<td>Every pinned output is built in its named universe, and a universe from a commit selects any additional decisions a reached pin uses there</td>
 </tr>
 <tr>
 <td><code>NOT_BUILT_IN_UNIVERSE</code></td>
