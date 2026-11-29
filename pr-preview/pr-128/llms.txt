@@ -59,12 +59,12 @@ my-analysis/
 ├── astra.yaml              # analysis specification, universes included
 ├── src/                    # analysis code invoked by recipe commands
 ├── data/                   # input files referenced by Input.path, tracked in git
-├── results/                # results built by the runner,
-│   └── baseline/fit.csv    # local output ID and format
-└── .astra/records/baseline/fit.json
+├── results/
+│   └── baseline/fit_params.csv
+└── .astra/records/baseline/fit_params.json
 ```
 
-Large projects split sub-analyses into their own directories via `path:` (e.g. `analyses: {catalog_cleaning: {path: stages/catalog_cleaning}}`); each such directory is itself a valid ASTRA analysis with its own `astra.yaml`, whose elements the parent reads by address (`catalog_cleaning.clean_catalog`). The universes of the analysis at the top set its decisions by address too (`catalog_cleaning.cut: strict`), and once one universe does, every universe must set the ones it uses. A sub-analysis has none of its own: an analysis that needs them goes in its own repository, read by `url` and `commit`.
+A repository root can declare a local sub-analysis with `catalog_cleaning: {path: stages/cleaning}` under `analyses`. A root output can read `catalog_cleaning.clean_catalog`, and the root's `baseline` universe can select `catalog_cleaning.cut: strict`. If `clean_catalog` is a CSV built with `cut`, its recipe runs in `stages/cleaning/` and writes `results/baseline/clean_catalog.csv` there. An analysis that defines its own universes belongs in its own repository. The parent can read it through a Git submodule or a pinned URL.
 
 Authoring workflow:
 
