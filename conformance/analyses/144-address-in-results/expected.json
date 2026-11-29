@@ -1,5 +1,5 @@
 {
-  "about": "A folder under reserved results cannot be reached by an implicit address.",
+  "about": "The address traverses Results, a case variant of the analysis's reserved results directory.",
   "valid": false,
   "must_report": [
     {"code": "RESERVED_PATH", "file": "astra.yaml"}

@@ -1,5 +1,5 @@
 {
-  "about": "An input and an output share an id.",
+  "about": "The input Result and output result collide across the two maps.",
   "valid": false,
   "must_report": [
     {"code": "AMBIGUOUS_ID", "file": "astra.yaml"}

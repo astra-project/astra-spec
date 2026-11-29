@@ -171,9 +171,10 @@ astra view alt                # the selection alt makes, and the results it buil
 The validator checks that each used decision has a selection, that the option exists, and that the selections satisfy their `requires` and `incompatible_with` constraints. For example, if `model.svm` requires `scaling.standard`, a universe selecting `svm` must also select `standard`.
 
 The root can select a decision in `feature_extraction/astra.yaml` by its folder address.
-Snake_case is the recommended style for elements and folders. Existing names such as
-`2MASS/model-fit/` work too. Use their exact spelling in addresses, as in
-`2MASS.model-fit.method`.
+Snake_case is the recommended style for elements and folders. ASCII letters,
+digits, underscores and hyphens work directly in a URL path. Use the exact
+spelling in addresses, as in `2MASS.model-fit.method`. For scientific notation,
+give the output an ID such as `chi2` and the label `χ²`.
 
 ```yaml
 universes:

@@ -1,0 +1,5 @@
+{
+  "about": "An input is tracked under .ASTRA, a case variant of the analysis's reserved metadata directory.",
+  "valid": false,
+  "must_report": [{"code": "RESERVED_PATH", "file": "astra.yaml"}]
+}

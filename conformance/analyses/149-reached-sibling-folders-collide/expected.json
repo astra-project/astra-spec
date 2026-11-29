@@ -1,0 +1,8 @@
+{
+  "about": "Two stages in a pinned Git tree are reached under the sibling grouping folders Fit and fit.",
+  "valid": false,
+  "must_report": [
+    {"code": "DECLARED_ANALYSIS_INVALID", "file": "astra.yaml"},
+    {"code": "AMBIGUOUS_ID"}
+  ]
+}

@@ -3,6 +3,6 @@ outputs:
   result:
     type: data
     format: txt
-    inputs: [results.stage.value]
+    inputs: [Results.stage.value]
     recipe:
       command: cat {inputs} > '{output}'

@@ -1,0 +1,4 @@
+spec_version: "0.1.0"
+analyses:
+  first: {path: stages/Fit/one}
+  second: {path: stages/fit/two}

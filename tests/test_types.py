@@ -1,8 +1,11 @@
 """The named types of types.yaml, through a harness with one field per type."""
 
+import string
 from pathlib import Path
+from urllib.parse import quote
 
 import pytest
+from jsonschema import Draft201909Validator
 
 from jsonschema_generator import generate
 
@@ -26,16 +29,24 @@ TABLE = {
             "42",
             "2MASS",
             "rf-standard",
-            "χ²",
-            "séed",
-            "g+",
             "-",
         ],
         [
             "",
-            # Every ASCII punctuation character but `_`, `-` and `+` is reserved.
-            *(f"a{c}b" for c in "!\"#$%&'()*,./:;<=>?@[\\]^`{|}~"),
-            "~",
+            "a.b",
+            "a#b",
+            "a/b",
+            "a\\b",
+            "a{b",
+            "a}b",
+            "g+",
+            "a%20b",
+            "χ²",
+            "séed",
+            "\u200b",
+            "\u202e",
+            "\ud800",
+            "🌌",
             "a\x00b",
             "a\x1bb",  # A C0 control.
             "a\x7fb",  # DELETE.
@@ -51,7 +62,7 @@ TABLE = {
         ],
     ),
     "address": (
-        ["a", "iris.random_seed", "2MASS.model-fit.χ²"],
+        ["a", "iris.random_seed", "2MASS.model-fit.chi2"],
         [
             "a.",
             ".a",
@@ -63,13 +74,14 @@ TABLE = {
         ],
     ),
     "reference": (
-        ["f1_score", "f1_score#rf_standard", "2MASS.model-fit.χ²#DR-2"],
+        ["f1_score", "f1_score#rf_standard", "2MASS.model-fit.chi2#DR-2"],
         [
             "a#",
             "#u",
             "a#u#v",
             "a#U ",
             "a.b#u.v",
+            "2MASS.chi2#DR+2",
             "a.b#{held-out}",
             "a.f1\\score",
             "f1_score#rf_standard\n",
@@ -79,12 +91,13 @@ TABLE = {
         [
             "scaling.standard",
             "iris.random_seed.seed_42",
-            "2MASS.Fit-Mode.χ²+",
+            "2MASS.Fit-Mode.fast-fit",
         ],
         [
             "scaling",
             "~scaling.standard",
             ".scaling.standard",
+            "2MASS.Fit-Mode.χ²",
             "a.b#u",
             "model.fit.fast}fit",
             "scaling.standard\n",
@@ -177,3 +190,16 @@ def failures(validator, instance):
 @pytest.mark.parametrize("type_, value, valid", CASES)
 def test_named_type(validator, type_, value, valid):
     assert failures(validator, {type_: value}) == (set() if valid else {f"/{type_}"})
+
+
+def test_ascii_id_characters_stay_literal_in_url_paths(validator):
+    accepted = "".join(chr(i) for i in range(128) if validator.is_valid({"id": chr(i)}))
+    assert set(accepted) == set(string.ascii_letters + string.digits + "_-")
+    assert quote(accepted, safe="") == accepted
+
+
+def test_names_reject_a_final_line_feed_with_pythons_regex_engine(validator):
+    native = Draft201909Validator(validator.schema)
+    for field in ("id", "address", "reference", "option_reference"):
+        name = TABLE[field][0][0]
+        assert not native.is_valid({field: name + "\n"}), field

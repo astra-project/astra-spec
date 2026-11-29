@@ -1,4 +1,5 @@
 {
-  "about": "The root reads the output χ² by its address through the folders data-stages and 2MASS.",
-  "valid": true
+  "about": "The root reads data-stages.2MASS.chi2#DR-2 while an unrelated, tracked draft stays outside the stack.",
+  "valid": true,
+  "must_not_report": ["INVALID_ANALYSIS_FOLDER", "UNKNOWN_FIELD"]
 }

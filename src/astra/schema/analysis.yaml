@@ -200,7 +200,8 @@ classes:
           The kind of artefact the output is. Every output but a switch has
           one.
       format:
-        pattern: '^[a-z0-9][a-z0-9_.+-]*$'
+        # Keep a final line feed out of the filename with Python's regexes too.
+        pattern: '^[a-z0-9][a-z0-9_.+-]*$(?!\n)'
         annotations:
           rule: INVALID_VALUE
         description: >-

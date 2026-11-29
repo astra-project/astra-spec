@@ -1,4 +1,4 @@
 {
-  "about": "A root universe selects a decision by folder name and reads the per-universe output through an alias.",
+  "about": "The root selects a decision by the folder name subanalysis and reads its output through the explicit same-target alias SubAnalysis.",
   "valid": true
 }

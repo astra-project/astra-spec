@@ -1,7 +1,12 @@
 spec_version: "0.1.0"
+decisions:
+  dof:
+    options: {"1": {}, "2": {}}
 outputs:
-  χ²:
-    type: data
+  chi2:
+    label: χ²
+    type: metric
     format: txt
+    decisions: [dof]
     recipe:
-      command: echo sample > '{output}'
+      command: echo '{decisions.dof}' > '{output}'

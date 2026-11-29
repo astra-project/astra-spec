@@ -1,0 +1,6 @@
+spec_version: "0.1.0"
+outputs:
+  score:
+    type: metric
+    format: txt
+    recipe: {command: "echo 1 > '{output}'"}

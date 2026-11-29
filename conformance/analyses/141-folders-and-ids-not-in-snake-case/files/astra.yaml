@@ -3,6 +3,8 @@ outputs:
   comparison:
     type: report
     format: txt
-    inputs: [data-stages.2MASS.χ²]
+    inputs: [data-stages.2MASS.chi2#DR-2]
     recipe:
-      command: cat '{inputs.data-stages.2MASS.χ²}' > '{output}'
+      command: cat '{inputs.data-stages.2MASS.chi2#DR-2}' > '{output}'
+universes:
+  DR-2: {decisions: {data-stages.2MASS.dof: "1"}}

@@ -1,7 +1,8 @@
 {
-  "about": "An alias would hide the physical stages folder and give its address a second meaning.",
+  "about": "The alias Stages would hide the grouping folder stages, whose nested manifest is outside the stack.",
   "valid": false,
   "must_report": [
     {"code": "AMBIGUOUS_ID", "file": "astra.yaml"}
-  ]
+  ],
+  "must_not_report": ["UNKNOWN_FIELD"]
 }

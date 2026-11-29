@@ -26,24 +26,21 @@ imports:
 # Each pattern names the rule it enforces, a code of the specification's codes
 # table, in a `rule` annotation: `rules.json` maps its errors to that code.
 settings:
-  # An ASCII letter, digit, `_`, `+` or `-`, or a character above U+00A0 that
-  # isn't whitespace. ECMA-262 whitespace is spelled out so the same pattern
-  # works in other regex engines.
-  id: '(?:[A-Za-z0-9_+-]|[^\x00-\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff])+'
+  id: '[A-Za-z0-9_-]+'
+  # ECMA-262's $ is absolute. Python also matches it before a final line feed.
+  end: '$(?!\n)'
 
 types:
 
   id:
     typeof: string
     description: >-
-      A nonempty, case-sensitive name made of ASCII letters and digits, `_`,
-      `-`, `+`, and non-ASCII characters other than whitespace and control
-      characters. The other ASCII punctuation is reserved, since ASTRA, YAML
-      or a POSIX shell gives it a meaning. Use snake_case by convention.
-      Other spellings such as `2MASS`, `model-fit` and `χ²` are valid. Two
-      ids keyed in one map differ in more than case.
+      A nonempty, case-sensitive name made of ASCII letters, digits,
+      underscores and hyphens. Each character can appear literally in a URL
+      path. Use snake_case by convention. Names such as `2MASS` and
+      `model-fit` are valid. Keys in one map are unique ignoring ASCII case.
     structured_pattern:
-      syntax: '^{id}$'
+      syntax: '^{id}{end}'
       interpolated: true
       partial_match: true
     annotations:
@@ -56,7 +53,7 @@ types:
       analysis, as in `data_stages.model_fit`. Appending an element's id
       names that element, as in `data_stages.model_fit.score`.
     structured_pattern:
-      syntax: '^{id}(\.{id})*$'
+      syntax: '^{id}(\.{id})*{end}'
       interpolated: true
       partial_match: true
     annotations:
@@ -70,7 +67,7 @@ types:
       `output1#u1`. Look up the universe at the referring repository root,
       then at the producing repository root at the referenced revision.
     structured_pattern:
-      syntax: '^{id}(\.{id})*(#{id})?$'
+      syntax: '^{id}(\.{id})*(#{id})?{end}'
       interpolated: true
       partial_match: true
     annotations:
@@ -84,7 +81,7 @@ types:
       `subanalysis.decision1.a` is the option `a` of the decision
       `decision1` in `subanalysis`.
     structured_pattern:
-      syntax: '^{id}(\.{id})+$'
+      syntax: '^{id}(\.{id})+{end}'
       interpolated: true
       partial_match: true
     annotations:

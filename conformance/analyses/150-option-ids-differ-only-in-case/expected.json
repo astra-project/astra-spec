@@ -1,0 +1,5 @@
+{
+  "about": "The option IDs mV and MV collide even though options have no result paths of their own.",
+  "valid": false,
+  "must_report": [{"code": "AMBIGUOUS_ID", "file": "astra.yaml"}]
+}

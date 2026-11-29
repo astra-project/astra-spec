@@ -16,6 +16,7 @@ from collections.abc import Iterator
 from typing import Any, NamedTuple
 
 import pytest
+from jsonschema import Draft201909Validator
 
 from .conftest import (
     DATA,
@@ -863,6 +864,12 @@ def test_facet(slot, value, valid):
         assert errors(validator(root_of(case)), edited(case)) == set()
     else:
         check_schema_errors(root_of(case), edited(case), {pointer: {code}})
+
+
+def test_python_validator_rejects_a_line_feed_in_a_result_extension():
+    native = Draft201909Validator(validator("Analysis").schema)
+    output = {**OUTPUT, "format": "csv\n"}
+    assert not native.is_valid({"spec_version": "0.1.0", "outputs": {"score": output}})
 
 
 def test_every_pattern_a_slot_writes_has_its_facets():

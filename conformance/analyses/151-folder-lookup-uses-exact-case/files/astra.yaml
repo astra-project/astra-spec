@@ -1,0 +1,7 @@
+spec_version: "0.1.0"
+outputs:
+  report:
+    type: report
+    format: txt
+    inputs: [fit.score]
+    recipe: {command: "cat '{inputs.fit.score}' > '{output}'"}

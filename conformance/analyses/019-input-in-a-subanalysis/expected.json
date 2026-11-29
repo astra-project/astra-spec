@@ -1,8 +1,8 @@
 {
-  "about": "An input whose file is in a folder below the analysis that holds an astra.yaml of its own.",
+  "about": "A nested manifest establishes ownership of an input even though its unfinished contents are outside the stack.",
   "valid": false,
   "must_report": [
     {"code": "INPUT_IN_ANOTHER_ANALYSIS", "file": "astra.yaml"}
   ],
-  "must_not_report": ["MISSING_INPUT_FILE", "INPUT_NOT_TRACKED"]
+  "must_not_report": ["MISSING_INPUT_FILE", "INPUT_NOT_TRACKED", "UNKNOWN_FIELD"]
 }

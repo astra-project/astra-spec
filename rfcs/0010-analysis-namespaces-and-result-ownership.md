@@ -60,19 +60,20 @@ each universe, however a reader spells its address. [Tagged rc2 specification](h
   namespace package. Each component is an ordinary ASTRA id, so
   `data_stages/model_fit/astra.yaml` gives the stage the canonical address
   `data_stages.model_fit`. An optional `analyses` entry gives a folder a
-  name local to the declaring file. If an alias repeats an addressable child
-  folder's name, it must identify that child in the same revision or working
-  tree. Resolving the address first gives validation and planning one
+  name local to the declaring file. Reached siblings must have distinct names
+  ignoring ASCII case. An alias matching an addressable child folder by that
+  comparison must identify the same folder in the same working tree or
+  snapshot. Resolving the address first gives validation and planning one
   decision or output however it is spelled. [RFC 0002 §2](0002-decouple-reports.md) · [RFC 0004 §2](0004-composition.md)
 - **One name grammar serves every component.** Use snake_case by convention.
   An existing stage such as `2MASS/model-fit/` can keep its name. The output
-  reference `2MASS.model-fit.χ²#DR-2` uses dots between components and a hash
-  for the universe pin. A name holds ASCII letters and digits, `_`, `-`, `+`
-  and non-ASCII characters other than whitespace and controls. Reserving
-  the other ASCII punctuation keeps names usable verbatim in addresses,
-  placeholders, YAML, shell commands and result paths. Lookups preserve
-  case, but two keys of one map can't differ only by case, so their results
-  never share a path on a file system that ignores case.
+  reference `2MASS.model-fit.chi2#DR-2` uses dots between components and a
+  hash for the universe pin. ASCII letters, digits, underscores and hyphens
+  make the resulting URL path directly usable in HTML, as in
+  `2MASS/model-fit/results/DR-2/chi2.json`. A label can display `χ²`.
+  Lookups match exact spelling. Keys within every map are unique ignoring
+  ASCII case, even for options, where the distinction is for readers. For
+  example, `millivolt` and `megavolt` can carry the labels `mV` and `MV`.
   [Specification](../docs/specification.md#elements) · [Case 141](../conformance/analyses/141-folders-and-ids-not-in-snake-case/) · [Case 148](../conformance/analyses/148-outputs-differ-only-in-case/)
 - **Pins use repository roots.** For an output reference ending in `#u`,
   first look for `u` at the root of the repository containing the reference,
@@ -136,9 +137,11 @@ options agree.
   repository. Declarations that merely repeat a child folder's name can be
   removed. Rename a stage or grouping folder containing a reserved character
   (for example, `data.stages/` to `data_stages/`) and update paths that use
-  it, including any alias's `path`. If a pinned tree has such a folder,
-  publish the rename in its repository and update the pin. Give an alias a
-  distinct name if it hides a different folder or revision.
+  it, including any alias's `path`. For an element named `χ²`, use an id
+  such as `chi2`, keep `χ²` in its label and update references to the id.
+  If a pinned tree has such a folder, publish the rename in its repository
+  and update the pin. Give an alias a distinct name if it hides a different
+  folder or revision.
 - A validator can compare resolved elements directly. A missing selection
   for a used local decision is `MISSING_DECISION` at the root. The
   driven-chain and looping-key checks (`UNDRIVEN_DECLARATION`, `LOOPING_KEY`)
@@ -160,8 +163,10 @@ options agree.
 **How much of the tree does validation inspect?** A validator reads the
 manifests along the paths reached from the root and the starting file by
 declarations and addresses, and checks the folder names on those paths. It
-inspects no other `astra.yaml`, so a package's example under `.venv/` or a
-stage nothing uses yet is left alone. The root plans builds from its outputs, switches and evidence,
+can check whether another manifest exists to determine an input's owner
+or spot an alias that hides a grouping folder. A tracked, unfinished stage
+can stay outside the stack just like a package's example under `.venv/`.
+The root plans builds from its outputs, switches and evidence,
 following their dependencies. [Specification](../docs/specification.md#rules)
 
 ## References

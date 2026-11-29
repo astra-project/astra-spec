@@ -1,14 +1,14 @@
 spec_version: "0.1.0"
 analyses:
-  alias:
+  SubAnalysis:
     path: subanalysis
 outputs:
   output6:
     type: metric
     format: json
-    inputs: [alias.output1]
+    inputs: [SubAnalysis.output1]
     recipe:
-      command: python make.py '{inputs.alias.output1}' '{output}'
+      command: python make.py '{inputs.SubAnalysis.output1}' '{output}'
 universes:
   u1:
     decisions: {subanalysis.decision1: a}

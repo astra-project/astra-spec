@@ -419,7 +419,7 @@ class Output(ConfiguredBaseModel):
 
     @field_validator('format')
     def pattern_format(cls, v):
-        pattern=re.compile(r"^[a-z0-9][a-z0-9_.+-]*$")
+        pattern=re.compile(r"^[a-z0-9][a-z0-9_.+-]*$(?!\n)")
         if isinstance(v, list):
             for element in v:
                 if isinstance(element, str) and not pattern.search(element):

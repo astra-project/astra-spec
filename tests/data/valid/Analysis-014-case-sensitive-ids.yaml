@@ -3,13 +3,14 @@ inputs:
   "42": {path: catalog.csv}
 decisions:
   Band:
-    options: {g+: {}, i: {}}
+    options: {g_plus: {label: g+}, i: {}}
   Fit-Mode:
     options:
-      FAST: {requires: [Band.g+], insights: [Café]}
-      Slow: {incompatible_with: [Band.g+]}
+      FAST: {requires: [Band.g_plus], insights: [Cafe]}
+      Slow: {incompatible_with: [Band.g_plus]}
 outputs:
-  χ²:
+  chi2:
+    label: χ²
     type: metric
     format: json
     inputs: ["42"]
@@ -18,14 +19,15 @@ outputs:
       command: python fit.py '{inputs.42}' '{decisions.Band}' '{output}'
   chosen-fit:
     switch: Fit-Mode
-    cases: {FAST: χ², Slow: "42"}
+    cases: {FAST: chi2, Slow: "42"}
 universes:
-  DR-2: {decisions: {Band: g+, Fit-Mode: FAST}}
+  DR-2: {decisions: {Band: g_plus, Fit-Mode: FAST}}
 prior_insights:
-  Café:
+  Cafe:
+    label: Café
     claim: The g+ band is suitable for the fast fit.
     evidence: [{doi: 10.5555/12345678}]
 findings:
   best-fit:
     claim: The fast fit gives a reduced chi-square near one.
-    evidence: [{artifact: χ²#DR-2}]
+    evidence: [{artifact: chi2#DR-2}]
