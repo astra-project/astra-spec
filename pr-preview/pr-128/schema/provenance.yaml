@@ -301,49 +301,15 @@ types:
       rule:
         tag: rule
         value: INVALID_ID
-    description: "An id: a lowercase ASCII letter, then any number of lowercase ASCII\
-      \ letters, ASCII digits (`0`\u2013`9`) and underscores, such as `input1`."
+    description: "A snake_case name such as `input1` or `model_fit`. It starts with\
+      \ a lowercase ASCII letter and continues with lowercase ASCII letters, digits\
+      \ (`0`\u2013`9`) or underscores."
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
     uri: xsd:string
     structured_pattern:
       syntax: ^{id}$
-      interpolated: true
-      partial_match: true
-  analysis_name:
-    name: analysis_name
-    definition_uri: https://w3id.org/astra/AnalysisName
-    annotations:
-      rule:
-        tag: rule
-        value: INVALID_ID
-    description: A folder name or alias in an analysis address. It starts with a lowercase
-      ASCII letter and can then contain lowercase ASCII letters, digits, underscores
-      and hyphens.
-    from_schema: https://w3id.org/astra/types
-    typeof: string
-    base: str
-    uri: xsd:string
-    structured_pattern:
-      syntax: ^{analysis_name}$
-      interpolated: true
-      partial_match: true
-  analysis_address:
-    name: analysis_address
-    definition_uri: https://w3id.org/astra/AnalysisAddress
-    annotations:
-      rule:
-        tag: rule
-        value: INVALID_REFERENCE
-    description: Analysis folder names or aliases joined by dots, as in `vendor.model-fit`.
-      Intermediate folders can be ordinary directories.
-    from_schema: https://w3id.org/astra/types
-    typeof: string
-    base: str
-    uri: xsd:string
-    structured_pattern:
-      syntax: ^{analysis_name}(\.{analysis_name})*$
       interpolated: true
       partial_match: true
   address:
@@ -353,14 +319,15 @@ types:
       rule:
         tag: rule
         value: INVALID_REFERENCE
-    description: An element's id, optionally preceded by its analysis address and
-      a dot, as in `data-stages.clean-fit.cut`.
+    description: One or more ids joined by dots. Folder names and aliases locate an
+      analysis, as in `data_stages.model_fit`. Appending an element's id names that
+      element, as in `data_stages.model_fit.score`.
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
     uri: xsd:string
     structured_pattern:
-      syntax: ^({analysis_name}\.)*{id}$
+      syntax: ^{id}(\.{id})*$
       interpolated: true
       partial_match: true
   reference:
@@ -379,7 +346,7 @@ types:
     base: str
     uri: xsd:string
     structured_pattern:
-      syntax: ^({analysis_name}\.)*{id}(#{id})?$
+      syntax: ^{id}(\.{id})*(#{id})?$
       interpolated: true
       partial_match: true
   option_reference:
@@ -397,7 +364,7 @@ types:
     base: str
     uri: xsd:string
     structured_pattern:
-      syntax: ^({analysis_name}\.)*{id}\.{id}$
+      syntax: ^{id}(\.{id})+$
       interpolated: true
       partial_match: true
   commit_id:
@@ -682,7 +649,7 @@ slots:
     required: true
   runner__id:
     name: runner__id
-    description: The runner's name, such as `example-runner`.
+    description: The software's own name, a free-form string such as `example-runner`.
     from_schema: https://w3id.org/astra/provenance
     slot_uri: astra:id
     alias: id
@@ -882,7 +849,7 @@ classes:
     attributes:
       id:
         name: id
-        description: The runner's name, such as `example-runner`.
+        description: The software's own name, a free-form string such as `example-runner`.
         required: true
       version:
         name: version
@@ -892,6 +859,6 @@ classes:
     class_uri: prov:SoftwareAgent
 metamodel_version: 1.12.0
 source_file: provenance.yaml
-source_file_date: '2026-11-29T17:18:29'
-source_file_size: 5792
+source_file_date: '2026-11-29T17:45:34'
+source_file_size: 5817
 

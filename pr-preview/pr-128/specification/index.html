@@ -970,11 +970,11 @@ communicate natively, sharing inputs, outputs and decisions by address. A
 from committed files and writes a <strong>record</strong> of how each was made, and a
 <strong>checker</strong> later compares each record with the analysis as it then is.</p>
 <h2 id="elements">Elements<a class="headerlink" href="#elements" title="Permanent link">&para;</a></h2>
-<p>An <code>astra.yaml</code> (YAML 1.2) gives its <code>spec_version</code> (<code>"0.1.0"</code>) and describes
-its <strong>elements</strong> in maps. An element's key is its <strong>id</strong>, which matches
-<code>[a-z][a-z0-9_]*</code>. The snippets below are parts of <code>analysis/astra.yaml</code>,
-the file of the analysis in the folder <code>analysis/</code>, the top of its
-repository, and its paths are relative.</p>
+<p>An <code>astra.yaml</code> (YAML 1.2) gives its <code>spec_version</code> (<code>"0.1.0"</code>) and maps of
+<strong>elements</strong>, each keyed by its <strong>id</strong>. Every id uses the same snake_case
+grammar, <code>^[a-z][a-z0-9_]*$</code>, including aliases, options and universe ids.
+The examples below are parts of <code>analysis/astra.yaml</code> at the repository
+root, and their paths are relative.</p>
 <ul>
 <li>A <strong>sub-analysis</strong> groups part of the work in a folder of the same Git
   repository. It has its own <code>astra.yaml</code> for its inputs, decisions, outputs,
@@ -987,11 +987,10 @@ repository, and its paths are relative.</p>
   Suppose <code>stages/cleaning/astra.yaml</code> declares an output called <code>catalog</code>.
   Its <strong>address</strong> is <code>catalog</code> in that file and <code>stages.cleaning.catalog</code>
   at the root. The ordinary <code>stages/</code> folder contributes its name even
-  without an <code>astra.yaml</code> of its own.</p>
-<p>Folder names and aliases in an address match <code>[a-z][a-z0-9_-]*</code>. For
-  example, <code>data-stages.clean-fit.catalog</code> reads <code>catalog</code> from
-  <code>data-stages/clean-fit/astra.yaml</code>. A hyphen and an underscore are
-  distinct characters in a name.</p>
+  without an <code>astra.yaml</code> of its own. Each folder on that path must have
+  a snake_case name, even when the stage is used only through an alias or
+  is never referenced. A checkout named <code>Survey-2026/</code> or an input
+  directory named <code>Raw-Data/</code> contributes no component to that address.</p>
 <p>The optional <code>analyses</code> map gives an analysis a local alias, much like
   <code>import stages.cleaning as clean</code> in Python.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># analysis/astra.yaml</span>
@@ -1601,10 +1600,17 @@ Include the targets of explicit declarations and folders traversed by addresses,
 including in switch cases and constraints. Include the <code>astra.yaml</code> files
 along each target's physical path from its repository root and follow their
 declarations and addresses in turn. Check each file once per working tree or
-snapshot. Unreferenced sibling folders need no discovery. Implicit folder
-names refer to real directories or committed gitlinks. An element's address
-resolves only if a regular <code>astra.yaml</code> in the target folder declares it.
-In the first four layers a broken MUST is an error and a broken SHOULD a warning;
+snapshot. Implicit folder names refer to real directories or committed
+gitlinks. An element's address resolves only if a regular <code>astra.yaml</code> in
+the target folder declares it.</p>
+<p>For the folder-name check, inspect the paths of all regular <code>astra.yaml</code>
+files in each working tree or snapshot in the stack, including unreferenced
+files. Skip symlinks, Git metadata, each analysis's reserved directories and
+the contents of nested repositories. When an address or declaration crosses
+a gitlink, check its mount path in the containing repository and use the
+submodule's recorded tree for the paths inside it. Only manifests in the
+stack need their contents validated.</p>
+<p>In the first four layers a broken MUST is an error and a broken SHOULD a warning;
 a runner that breaks a MUST doesn't conform. A file is <strong>valid</strong> if it breaks
 no parse or schema rule, read by the schema of its <code>spec_version</code>'s minor
 version (<code>0.1</code> for <code>0.1.2</code>); an analysis is valid if no analysis of its stack
@@ -1692,7 +1698,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>INVALID_ID</code></td>
 <td>MUST</td>
-<td>The keys of <code>analyses</code> are analysis names, the keys of a universe's <code>decisions</code> are decision addresses, and other map keys and id-typed values are ids</td>
+<td>Map keys and id-typed values match the id grammar except that a universe's <code>decisions</code> keys are decision addresses</td>
 </tr>
 <tr>
 <td><code>INVALID_REFERENCE</code></td>
@@ -1748,6 +1754,11 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <td><code>MISSING_TOP_ANALYSIS</code></td>
 <td>MUST</td>
 <td>The top of each analysis's repository holds an <code>astra.yaml</code> file (no symlink or folder)</td>
+</tr>
+<tr>
+<td><code>INVALID_ANALYSIS_FOLDER</code></td>
+<td>MUST</td>
+<td>Each directory in a repository-relative path to an analysis, including grouping folders and the mount point of a submodule used as an analysis, has a name matching the id grammar</td>
 </tr>
 <tr>
 <td><code>MISSING_INPUT_FILE</code></td>

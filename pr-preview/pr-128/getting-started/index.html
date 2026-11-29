@@ -1153,7 +1153,8 @@
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>astra<span class="w"> </span>view<span class="w"> </span>alt<span class="w">                </span><span class="c1"># the selection alt makes, and the results it builds</span>
 </span></code></pre></div>
 <p>The validator checks that each used decision has a selection, that the option exists, and that the selections satisfy their <code>requires</code> and <code>incompatible_with</code> constraints. For example, if <code>model.svm</code> requires <code>scaling.standard</code>, a universe selecting <code>svm</code> must also select <code>standard</code>.</p>
-<p>The root can select a decision in <code>feature_extraction/astra.yaml</code> by its folder address.</p>
+<p>The root can select a decision in <code>feature_extraction/astra.yaml</code> by its folder address.
+Use snake_case for the stage folder and for any grouping folders above it inside the repository.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">universes</span><span class="p">:</span>
 </span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">baseline</span><span class="p">:</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span>

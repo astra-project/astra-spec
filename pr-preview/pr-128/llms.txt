@@ -159,7 +159,8 @@ and the option links back to the insight: `robust_linear: { label: Robust linear
 Format rules (what any conforming validator enforces):
 
 - Recipe placeholders: only `{inputs.<id>}`, `{inputs}`, `{decisions.<id>}`, `{output}`; `{{`/`}}` are literal braces. Every placeholder must name an entry of the output's `inputs` / `decisions` exactly as written there, addresses and pins included (`{inputs.fit_params#robust}`) — undeclared references are rejected.
-- Element and universe IDs match `^[a-z][a-z0-9_]*$`. Analysis folder names and aliases in addresses can also contain hyphens, as in `data-stages.clean-fit.catalog#baseline`.
+- All ASTRA IDs use snake_case (`^[a-z][a-z0-9_]*$`). In `data_stages.model_fit.score#held_out`, each folder, the output and the universe follow that grammar. Aliases follow it too. A provenance record's `runner.id` holds the software's own name as a free-form string.
+- Every folder between the repository root and a sub-analysis, including its own folder, must have a valid ID as its name. A bad name such as `model-fit/` breaks `INVALID_ANALYSIS_FOLDER` even if the stage has a valid alias or is never referenced. A checkout named `Survey-2026/` and a data-only folder named `Raw-Data/` are both fine.
 - `spec_version` is `"0.1.0"`. A `doi` is a bare `10.<registrant>/<suffix>`. A `commit` is a full commit ID of 40 or 64 lowercase hex digits.
 - Required fields: `astra.yaml` must have `spec_version`; an Input, `path`; an Output other than a switch, `type`, `format` and `recipe.command`; a Decision, `options`; an Insight, `claim` and non-empty `evidence`; a `quote`, `exact`; a `location`, `value`.
 - `Output.format` matches `^[a-z0-9][a-z0-9_.+-]*$`.

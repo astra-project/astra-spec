@@ -71,7 +71,7 @@
         },
         "entry": {
           "description": "The entry exactly as the output's `inputs` lists it in the `astra.yaml` files at the record's `commit`, such as `input1`.",
-          "pattern": "^([a-z][a-z0-9_-]*\\.)*[a-z][a-z0-9_]*(#[a-z][a-z0-9_]*)?$",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
           "type": "string"
         },
         "size": {
@@ -93,7 +93,7 @@
       "description": "The software that ran the recipe and wrote the record.",
       "properties": {
         "id": {
-          "description": "The runner's name, such as `example-runner`.",
+          "description": "The software's own name, a free-form string such as `example-runner`.",
           "type": "string"
         },
         "version": {
@@ -116,7 +116,7 @@
   "properties": {
     "address": {
       "description": "The local ID of the output declared in the record's analysis folder. A per-universe result adds `#` and the ID of the universe that built it at the repository root, as in `output1#u1`.",
-      "pattern": "^([a-z][a-z0-9_-]*\\.)*[a-z][a-z0-9_]*(#[a-z][a-z0-9_]*)?$",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
       "type": "string"
     },
     "content_hash": {

@@ -924,7 +924,7 @@
 <tbody>
 <tr>
 <td>Regex Pattern</td>
-<td><code>&#94;&#40;&#91;a&#45;z&#93;&#91;a&#45;z0&#45;9&#95;&#45;&#93;&#42;&#92;&#46;&#41;&#42;&#91;a&#45;z&#93;&#91;a&#45;z0&#45;9&#95;&#93;&#42;&#92;&#46;&#91;a&#45;z&#93;&#91;a&#45;z0&#45;9&#95;&#93;&#42;&#36;</code></td>
+<td><code>&#94;&#91;a&#45;z&#93;&#91;a&#45;z0&#45;9&#95;&#93;&#42;&#40;&#92;&#46;&#91;a&#45;z&#93;&#91;a&#45;z0&#45;9&#95;&#93;&#42;&#41;&#43;&#36;</code></td>
 </tr>
 </tbody>
 </table>
@@ -932,7 +932,7 @@
 <summary>Additional Constraints</summary>
 <p><strong>Structured Pattern:</strong></p>
 <ul>
-<li><strong>Syntax:</strong> <code>^({analysis_name}\.)*{id}\.{id}$</code></li>
+<li><strong>Syntax:</strong> <code>^{id}(\.{id})+$</code></li>
 <li><strong>Interpolated:</strong> True</li>
 <li><strong>Partial Match:</strong> Yes</li>
 </ul>
