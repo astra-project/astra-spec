@@ -24,7 +24,7 @@ outputs:
       command: python make.py {inputs} '{output}'
 universes:
   u1:
-    decisions: {decision1: a, decision2: p}
+    decisions: {decision1: a}
   u2:
     derived_from: u1
     decisions: {decision2: p}

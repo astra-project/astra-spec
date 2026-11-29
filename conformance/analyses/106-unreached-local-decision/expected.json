@@ -1,7 +1,5 @@
 {
-  "about": "A root universe omits the decision used only by an independent output in a local stage.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ]
+  "about": "A local output uses a root decision, and a decision used only by an unreached output needs no selection.",
+  "valid": true,
+  "must_not_report": ["MISSING_DECISION"]
 }

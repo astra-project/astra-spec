@@ -1,7 +1,8 @@
 {
-  "about": "Two selections are incompatible even when one output is outside the selected switch case.",
-  "valid": false,
+  "about": "An option is incompatible with an option of a decision the universe doesn't use, so the constraint holds.",
+  "valid": true,
   "must_report": [
-    {"code": "INCOMPATIBLE_OPTIONS", "file": "astra.yaml"}
-  ]
+    {"code": "INACTIVE_DECISION", "file": "astra.yaml"}
+  ],
+  "must_not_report": ["INCOMPATIBLE_OPTIONS"]
 }

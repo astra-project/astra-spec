@@ -1,5 +1,0 @@
-{
-  "about": "An unpinned citation to a switch requires at least one local universe.",
-  "valid": false,
-  "must_report": [{"code": "UNDEFINED_ARTIFACT", "file": "astra.yaml"}]
-}

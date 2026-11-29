@@ -1,5 +1,5 @@
 {
-  "about": "A universe omits the decision of an output declared in a sibling stage.",
+  "about": "A stage reads a sibling's per-universe output and the root leaves its decision unset.",
   "valid": false,
   "must_report": [
     {"code": "MISSING_DECISION", "file": "astra.yaml"}

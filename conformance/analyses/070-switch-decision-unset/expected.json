@@ -1,5 +1,5 @@
 {
-  "about": "A universe omits the decision named by a switch.",
+  "about": "A universe leaves unset the decision of a switch that an output of the analysis reads, though the switch has no case for one option.",
   "valid": false,
   "must_report": [
     {"code": "MISSING_DECISION", "file": "astra.yaml"}

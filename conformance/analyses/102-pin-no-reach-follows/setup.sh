@@ -1,7 +1,7 @@
 # The remote upstream is a bare repository with one commit, U, which holds
 # upstream's astra.yaml: the decisions decision0 and decision5, the outputs
 # fit and other, built once, switch2 on decision5, switch1 on decision0,
-# and the universe w1, whose selection for switch2 has no matching case.
+# and the universe w1, which sets only decision0.
 upstream=$ASTRA_CASE_REMOTES/upstream
 mkdir "$upstream.work"
 cat > "$upstream.work/astra.yaml" <<'EOF'
@@ -24,13 +24,13 @@ outputs:
       command: python make.py other '{output}'
   switch2:
     switch: decision5
-    cases: {p: fit}
+    cases: {p: fit, q: fit}
   switch1:
     switch: decision0
     cases: {x: switch2, y: other}
 universes:
   w1:
-    decisions: {decision0: y, decision5: q}
+    decisions: {decision0: y}
 EOF
 git -C "$upstream.work" init --quiet
 git -C "$upstream.work" add astra.yaml

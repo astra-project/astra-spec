@@ -487,9 +487,9 @@ class Decision(YAMLRoot):
 @dataclass(repr=False)
 class Universe(YAMLRoot):
     """
-    A root `universes` entry either selects options for every decision used by a recipe or switch in its local
-    analysis tree or imports another analysis's universe for use in pins. With `derived_from`, the selection starts
-    with the inherited options and replaces those set in `decisions`.
+    A root `universes` entry either selects one option for each decision it uses in its repository or imports another
+    analysis's universe for use in pins. With `derived_from`, the selection starts with the inherited options and
+    replaces those set in `decisions`.
     """
     _inherited_slots: ClassVar[list[str]] = []
 

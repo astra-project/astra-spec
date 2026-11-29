@@ -14,7 +14,7 @@ outputs:
     recipe:
       command: cat {inputs} > '{output}'
 universes:
-  baseline: {decisions: {stage.method: a}}
+  baseline: {}
   published: {analysis: previous, universe: baseline}
 EOF
 git add astra.yaml stage

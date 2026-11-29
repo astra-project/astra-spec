@@ -1,5 +1,5 @@
 {
-  "about": "An unselected option in the producer imposes no requirement on the producer universe.",
+  "about": "A constraint alone does not bring a local decision into play in the pinned producer universe.",
   "valid": true,
   "must_not_report": ["NOT_BUILT_IN_UNIVERSE"]
 }

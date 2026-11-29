@@ -48,7 +48,7 @@ declaring file's folder and can point to a parent or sibling in the same
 repository. Inside `stages/cleaning/`, `root: {path: ../..}` lets the stage
 refer to the root's elements and to other stages through the root.
 
-Both spellings resolve to one element. A derived universe
+Both spellings resolve to the same element. A derived universe
 can therefore use an alias to override a decision that its base universe
 selected by folder address. Listing both spellings in a single universe's
 own `decisions` map sets the same decision twice and breaks
@@ -121,9 +121,7 @@ producer's `fit#baseline` result.
 The validation stack includes the root, the starting manifest, the targets
 of declarations and addresses, and manifests along the physical paths to those
 targets. Validation follows references from each manifest once per working tree
-or snapshot and checks folder names on those paths. A root that defines a
-local universe also includes all addressable manifests in its local tree
-to check that universe's selections. A validator can check for
+or snapshot and checks folder names on those paths. A validator can check for
 a manifest's presence to determine input ownership or detect alias collisions
 without adding it to the stack. [Specification](../docs/specification.md#rules)
 
@@ -198,9 +196,10 @@ filename. Both layouts use `spec_version: "0.1.0"`.
 
 ## Questions or objections
 
-**Can a build target a sub-analysis output directly?** The producer's folder
-and the root universe give the output its result address. RFC 0011 covers
-when that result is defined and leaves target selection to the runner.
+**Can a runner target a sub-analysis output directly?** Yes, when its inputs
+and decision selections are available. The Iris feature plot can use the
+features already described in `baseline`, even though no root output reads
+the plot. The universe rules still govern which decisions can be selected.
 [RFC 0011](0011-output-validity.md)
 
 ## References

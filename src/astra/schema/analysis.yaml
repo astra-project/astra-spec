@@ -391,15 +391,16 @@ classes:
         range: option_reference
         minimum_cardinality: 1
         description: >-
-          The options that must also be selected in each effective selection
-          containing this option.
+          The options that are also selected wherever this option is, among
+          the decisions a universe uses: a decision it doesn't use selects
+          none.
       incompatible_with:
         multivalued: true
         range: option_reference
         minimum_cardinality: 1
         description: >-
-          The options that cannot occur together with this option in an
-          effective selection.
+          The options that are never selected together with this option,
+          among the decisions a universe uses.
       excluded:
         description: >-
           Why the option is ruled out. An option with a reason is excluded: no
@@ -436,9 +437,8 @@ classes:
 
   Universe:
     description: >-
-      A root `universes` entry either selects options for every decision
-      used by a recipe or switch in its local analysis tree or imports
-      another analysis's universe for
+      A root `universes` entry either selects one option for each decision
+      it uses in its repository or imports another analysis's universe for
       use in pins. With `derived_from`, the selection starts with the
       inherited options and replaces those set in `decisions`.
     attributes:

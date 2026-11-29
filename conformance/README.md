@@ -174,9 +174,9 @@ An implementation runs the cases of the specification it implements, from a
 checkout of astra-spec at that version's tag. It reads each document and
 compares its pairs, and builds, validates and compares each analysis case,
 each as above. For a case with `check-run.py`, use a fresh copy of the case
-and request the result named in the script’s opening docstring. From that working folder,
-run `python <case>/check-run.py`. Keep the script outside the checkout
-as with `setup.sh`.
+and request the result named in the script’s opening docstring. From that
+working folder, run `python <case>/check-run.py`. Keep the script outside
+the checkout as with `setup.sh`.
 
 ## What isn't in it
 

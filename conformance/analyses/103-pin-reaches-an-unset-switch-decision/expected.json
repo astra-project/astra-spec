@@ -1,9 +1,8 @@
 {
-  "about": "The pinned producer universe omits a decision used by a switch in its tree.",
+  "about": "A consumer pins a snapshot output whose switch uses an additional decision missing from the producer's selection.",
   "valid": false,
   "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"},
-    {"code": "DECLARED_ANALYSIS_INVALID", "file": "astra.yaml"}
+    {"code": "PIN_NOT_BUILT", "file": "astra.yaml"}
   ],
-  "must_not_report": ["PIN_NOT_BUILT"]
+  "must_not_report": ["MISSING_DECISION"]
 }

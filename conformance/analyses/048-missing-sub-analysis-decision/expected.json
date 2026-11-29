@@ -1,5 +1,5 @@
 {
-  "about": "One root universe supplies the stage decision and the other omits it.",
+  "about": "One root universe sets a stage's decision and another that uses it leaves it unset.",
   "valid": false,
   "must_report": [
     {"code": "MISSING_DECISION", "file": "astra.yaml"}

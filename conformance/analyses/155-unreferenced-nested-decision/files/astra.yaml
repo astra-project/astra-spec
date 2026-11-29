@@ -1,8 +1,0 @@
-spec_version: "0.1.0"
-outputs:
-  summary:
-    type: report
-    format: txt
-    recipe: {command: "echo summary > '{output}'"}
-universes:
-  baseline: {}

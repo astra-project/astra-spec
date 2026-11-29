@@ -515,28 +515,34 @@
       "statement": "No chain of `derived_from` loops back to its universe"
     },
     {
+      "code": "UNUSED_DECISION",
+      "layer": "validator",
+      "level": "MUST",
+      "statement": "A universe's own `decisions` set only decisions it uses on some branch"
+    },
+    {
+      "code": "INACTIVE_DECISION",
+      "layer": "validator",
+      "level": "SHOULD",
+      "statement": "Of the decisions it uses on some branch, a universe's own `decisions` set only those it uses"
+    },
+    {
       "code": "MISSING_DECISION",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Each locally defined universe's effective selection covers every local decision listed by a recipe output or named by a switch in its repository's analysis tree at that revision"
-    },
-    {
-      "code": "UNDEFINED_ARTIFACT",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "An unpinned artifact citation to a per-universe output or switch has at least one locally defined universe, and each selected switch option the citation follows there has a matching case"
+      "statement": "An effective selection sets every decision its universe uses, in its repository and revision"
     },
     {
       "code": "MISSING_REQUIRED_OPTION",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An effective selection meets the `requires` of each option it selects"
+      "statement": "An effective selection meets the `requires` of each option it selects for a decision in play"
     },
     {
       "code": "INCOMPATIBLE_OPTIONS",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An effective selection meets the `incompatible_with` of each option it selects"
+      "statement": "An effective selection meets the `incompatible_with` of each option it selects for a decision in play"
     },
     {
       "code": "EXCLUDED_OPTION_SELECTED",
@@ -566,19 +572,19 @@
       "code": "PIN_NOT_BUILT",
       "layer": "validator",
       "level": "MUST",
-      "statement": "In a valid producer universe, each explicitly pinned output or switch is defined there"
+      "statement": "Every pinned output is built in its named universe, and a universe from a commit selects any additional decisions a reached pin uses there"
     },
     {
       "code": "NOT_BUILT_IN_UNIVERSE",
       "layer": "validator",
       "level": "MUST",
-      "statement": "A reference to a per-universe output, switch or decision uses a universe belonging to its producing repository and revision"
+      "statement": "A reached per-universe output, switch or decision is used only in a universe belonging to its own repository and revision"
     },
     {
       "code": "MISSING_RECORD",
       "layer": "check",
       "level": "MUST",
-      "statement": "The record for the result being checked is found by the lookup in Results",
+      "statement": "The record of each result in scope is found by the lookup in Results",
       "status": "`missing`"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "about": "The local universe omits a switch decision in a nested analysis.",
+  "about": "A root universe reads a stage's switch and leaves its decision unset.",
   "valid": false,
   "must_report": [
     {"code": "MISSING_DECISION", "file": "astra.yaml"}
