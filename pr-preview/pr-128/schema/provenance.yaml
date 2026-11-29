@@ -460,7 +460,9 @@ slots:
     name: provenanceRecord__address
     description: The local ID of the output declared in the record's analysis folder.
       A per-universe result adds `#` and the ID of the universe that built it at the
-      repository root, as in `output1#u1`.
+      repository root, as in `output1#u1`. A record that an earlier revision kept
+      at the repository root for a sub-analysis's result holds the output's address
+      from that root instead, as in `stage.output3#u1`.
     from_schema: https://w3id.org/astra/provenance
     slot_uri: astra:address
     alias: address
@@ -698,7 +700,9 @@ classes:
         name: address
         description: The local ID of the output declared in the record's analysis
           folder. A per-universe result adds `#` and the ID of the universe that built
-          it at the repository root, as in `output1#u1`.
+          it at the repository root, as in `output1#u1`. A record that an earlier
+          revision kept at the repository root for a sub-analysis's result holds the
+          output's address from that root instead, as in `stage.output3#u1`.
         range: reference
         required: true
       content_hash:
@@ -859,6 +863,6 @@ classes:
     class_uri: prov:SoftwareAgent
 metamodel_version: 1.12.0
 source_file: provenance.yaml
-source_file_date: '2026-11-29T17:45:34'
-source_file_size: 5817
+source_file_date: '2026-11-29T18:22:08'
+source_file_size: 6014
 

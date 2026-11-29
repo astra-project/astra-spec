@@ -1094,9 +1094,10 @@ slots:
         tag: rule
         value: INVALID_PATH
     description: The directory of the declared analysis's `astra.yaml`, relative to
-      the folder of this file, within its repository. Each folder in the target's
-      path from the repository root must have an id as its name. Crossing a git submodule
-      reads it at its gitlink's commit, including any further path inside it.
+      the folder of this file, with `/` between folders, within its repository. It
+      is non-empty and doesn't start with `/`. Each folder in the target's path from
+      the repository root must have an id as its name. Crossing a git submodule reads
+      it at its gitlink's commit, including any further path inside it.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:path
     alias: path
@@ -2137,7 +2138,8 @@ classes:
             tag: rule
             value: INVALID_PATH
         description: The directory of the declared analysis's `astra.yaml`, relative
-          to the folder of this file, within its repository. Each folder in the target's
+          to the folder of this file, with `/` between folders, within its repository.
+          It is non-empty and doesn't start with `/`. Each folder in the target's
           path from the repository root must have an id as its name. Crossing a git
           submodule reads it at its gitlink's commit, including any further path inside
           it.
@@ -2481,6 +2483,6 @@ classes:
     class_uri: astra:Insight
 metamodel_version: 1.12.0
 source_file: analysis.yaml
-source_file_date: '2026-11-29T17:45:34'
-source_file_size: 24939
+source_file_date: '2026-11-29T18:22:08'
+source_file_size: 25019
 
