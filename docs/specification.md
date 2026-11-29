@@ -587,10 +587,11 @@ the target folder declares it.
 For the folder-name check, inspect the paths of all regular `astra.yaml`
 files in each working tree or snapshot in the stack, including unreferenced
 files. Skip symlinks, Git metadata, each analysis's reserved directories and
-the contents of nested repositories. When an address or declaration crosses
-a gitlink, check its mount path in the containing repository and use the
-submodule's recorded tree for the paths inside it. Only manifests in the
-stack need their contents validated.
+the contents of nested repositories. In a working tree, also skip a file
+outside the stack that Git ignores: an untracked file matched by an ignore
+rule. When an address or declaration crosses a gitlink, check its mount path
+in the containing repository and use the submodule's recorded tree for the
+paths inside it. Only manifests in the stack need their contents validated.
 
 In the first four layers a broken MUST is an error and a broken SHOULD a warning;
 a runner that breaks a MUST doesn't conform. A file is **valid** if it breaks

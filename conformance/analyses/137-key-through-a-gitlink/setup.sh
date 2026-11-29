@@ -1,14 +1,16 @@
 lib=$ASTRA_CASE_REMOTES/lib
-git init --quiet "$lib"
-mkdir "$lib/inner"
-echo 'spec_version: "0.1.0"' > "$lib/astra.yaml"
-cat > "$lib/inner/astra.yaml" <<'EOF'
+git init --quiet "$lib.work"
+mkdir "$lib.work/inner"
+echo 'spec_version: "0.1.0"' > "$lib.work/astra.yaml"
+cat > "$lib.work/inner/astra.yaml" <<'EOF'
 spec_version: "0.1.0"
 decisions:
   method: {options: {a: {}, b: {}}}
 EOF
-git -C "$lib" add astra.yaml inner
-git -C "$lib" commit --quiet --message "inner exists"
+git -C "$lib.work" add astra.yaml inner
+git -C "$lib.work" commit --quiet --message "inner exists"
+git clone --quiet --bare "$lib.work" "$lib"
+rm -rf "$lib.work"
 
 git init --quiet
 git submodule add --quiet "file://$lib" lib

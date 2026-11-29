@@ -149,7 +149,9 @@ options agree.
 
 **How much of the tree does validation inspect?** A validator checks the
 folder names leading to every local `astra.yaml`, including an unreferenced
-stage. That check needs only the path. It reads manifest contents along
+stage. That check needs only the path. In a working tree it skips an
+unreferenced file that Git ignores, such as a package's example under
+`.venv/`. It reads manifest contents along
 the paths reached from the root and the starting file by declarations and
 addresses. The root plans builds from its outputs, switches and evidence,
 following their dependencies. [Specification](../docs/specification.md#rules)

@@ -6,8 +6,8 @@ parent_commit=$(git rev-parse HEAD)
 git clone --quiet --bare . "$ASTRA_CASE_REMOTES/parent"
 
 lib=$ASTRA_CASE_REMOTES/lib
-git init --quiet "$lib"
-cat > "$lib/astra.yaml" <<EOF
+git init --quiet "$lib.work"
+cat > "$lib.work/astra.yaml" <<EOF
 spec_version: "0.1.0"
 analyses:
   parent: {url: "file://$ASTRA_CASE_REMOTES/parent", commit: "$parent_commit"}
@@ -24,8 +24,10 @@ outputs:
 universes:
   original: {decisions: {method: cat}}
 EOF
-git -C "$lib" add astra.yaml
-git -C "$lib" commit --quiet --message lib
+git -C "$lib.work" add astra.yaml
+git -C "$lib.work" commit --quiet --message lib
+git clone --quiet --bare "$lib.work" "$lib"
+rm -rf "$lib.work"
 
 # P1 pins the submodule. Its working tree is then removed.
 git submodule add --quiet "file://$lib" vendor/model_fit

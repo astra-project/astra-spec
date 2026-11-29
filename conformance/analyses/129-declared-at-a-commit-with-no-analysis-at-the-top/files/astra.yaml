@@ -7,6 +7,6 @@ outputs:
   result:
     type: metric
     format: json
-    inputs: [stage.output3]
+    inputs: [previous_stage.output3]
     recipe:
-      command: python make.py '{inputs.stage.output3}' '{output}'
+      command: python make.py '{inputs.previous_stage.output3}' '{output}'

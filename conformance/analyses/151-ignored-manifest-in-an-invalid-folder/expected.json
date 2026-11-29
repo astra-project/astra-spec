@@ -1,0 +1,5 @@
+{
+  "about": "An installed package's example manifest lies under .venv/, which .gitignore ignores, in folders whose names aren't ids.",
+  "valid": true,
+  "must_not_report": ["INVALID_ANALYSIS_FOLDER"]
+}

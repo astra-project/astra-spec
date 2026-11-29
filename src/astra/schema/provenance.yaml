@@ -45,7 +45,10 @@ classes:
         description: >-
           The local ID of the output declared in the record's analysis
           folder. A per-universe result adds `#` and the ID of the universe
-          that built it at the repository root, as in `output1#u1`.
+          that built it at the repository root, as in `output1#u1`. A record
+          that an earlier revision kept at the repository root for a
+          sub-analysis's result holds the output's address from that root
+          instead, as in `stage.output3#u1`.
       content_hash:
         range: content_hash
         required: true

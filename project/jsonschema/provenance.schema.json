@@ -115,7 +115,7 @@
   "description": "The provenance of one result, which the runner that made it writes as JSON: what the result is and the run of the recipe that made it. Read as RDF, its top-level node stands for the result.",
   "properties": {
     "address": {
-      "description": "The local ID of the output declared in the record's analysis folder. A per-universe result adds `#` and the ID of the universe that built it at the repository root, as in `output1#u1`.",
+      "description": "The local ID of the output declared in the record's analysis folder. A per-universe result adds `#` and the ID of the universe that built it at the repository root, as in `output1#u1`. A record that an earlier revision kept at the repository root for a sub-analysis's result holds the output's address from that root instead, as in `stage.output3#u1`.",
       "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
       "type": "string"
     },

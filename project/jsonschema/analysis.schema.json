@@ -70,7 +70,7 @@
           "type": "string"
         },
         "path": {
-          "description": "The directory of the declared analysis's `astra.yaml`, relative to the folder of this file, within its repository. Each folder in the target's path from the repository root must have an id as its name. Crossing a git submodule reads it at its gitlink's commit, including any further path inside it.",
+          "description": "The directory of the declared analysis's `astra.yaml`, relative to the folder of this file, with `/` between folders, within its repository. It is non-empty and doesn't start with `/`. Each folder in the target's path from the repository root must have an id as its name. Crossing a git submodule reads it at its gitlink's commit, including any further path inside it.",
           "pattern": "^[^/]",
           "type": "string"
         },
