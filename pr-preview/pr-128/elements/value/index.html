@@ -1034,7 +1034,7 @@
 <tbody>
 <tr>
 <td>Regex Pattern</td>
-<td><code>&#94;&#40;&#91;&#94;&#92;x00&#45;&#92;x20&#92;x7f&#92;x22&#35;&#37;&#60;&#62;&#92;&#91;&#92;&#92;&#92;&#93;&#94;&#96;&#123;&#124;&#125;&#93;&#124;&#37;&#91;0&#45;9A&#45;Fa&#45;f&#93;&#123;2&#125;&#41;&#43;&#36;</code></td>
+<td><code>&#94;&#40;&#91;&#94;&#92;x00&#45;&#92;x20&#92;x7f&#92;x22&#35;&#37;&#60;&#62;&#92;&#91;&#92;&#92;&#92;&#93;&#94;&#96;&#123;&#124;&#125;&#93;&#124;&#37;&#91;0&#45;9A&#45;Fa&#45;f&#93;&#123;2&#125;&#41;&#43;&#36;&#40;&#63;&#33;&#92;n&#41;</code></td>
 </tr>
 </tbody>
 </table>
@@ -1096,7 +1096,7 @@
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">FragmentSelector</span>
 </span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">string</span>
 </span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^([^\x00-\x20\x7f\x22#%&lt;&gt;\[\\\]^`{|}]|%[0-9A-Fa-f]{2})+$</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="nt">pattern</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">^([^\x00-\x20\x7f\x22#%&lt;&gt;\[\\\]^`{|}]|%[0-9A-Fa-f]{2})+$(?!\n)</span>
 </span></code></pre></div>
 </details>
 </div>

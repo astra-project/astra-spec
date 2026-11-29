@@ -298,9 +298,9 @@ types:
         tag: rule
         value: INVALID_ID
     description: A nonempty, case-sensitive name made of ASCII letters, digits, underscores
-      and hyphens. Each character can appear literally in a URL path. Use snake_case
-      by convention. Names such as `2MASS` and `model-fit` are valid. Keys in one
-      map are unique ignoring ASCII case.
+      and hyphens, not starting with a hyphen. Each character can appear literally
+      in a URL path. Use snake_case by convention. Names such as `2MASS` and `model-fit`
+      are valid. Keys in one map are unique ignoring ASCII case.
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
@@ -377,7 +377,7 @@ types:
     typeof: string
     base: str
     uri: xsd:string
-    pattern: ^([0-9a-f]{40}|[0-9a-f]{64})$
+    pattern: ^([0-9a-f]{40}|[0-9a-f]{64})$(?!\n)
   content_hash:
     name: content_hash
     definition_uri: https://w3id.org/astra/ContentHash
@@ -391,7 +391,7 @@ types:
     typeof: string
     base: str
     uri: xsd:string
-    pattern: ^sha256:[0-9a-f]{64}$
+    pattern: ^sha256:[0-9a-f]{64}$(?!\n)
   spec_version:
     name: spec_version
     definition_uri: https://w3id.org/astra/SpecVersion
@@ -405,7 +405,7 @@ types:
     typeof: string
     base: str
     uri: xsd:string
-    pattern: ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$
+    pattern: ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$(?!\n)
   timestamp:
     name: timestamp
     definition_uri: https://w3id.org/astra/Timestamp
@@ -420,7 +420,7 @@ types:
     typeof: string
     base: str
     uri: xsd:dateTime
-    pattern: ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\.[0-9]{3}Z$
+    pattern: ^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\.[0-9]{3}Z$(?!\n)
   iri:
     name: iri
     definition_uri: https://w3id.org/astra/Iri
@@ -439,7 +439,7 @@ types:
     typeof: string
     base: str
     uri: xsd:string
-    pattern: ^[A-Za-z][A-Za-z0-9+.-]*:([^\x00-\x20\x7f-\x9f<>\x22{}|\\^`%#\u200e\u200f\u202a-\u202e]|%[0-9A-Fa-f]{2})+(#([^\x00-\x20\x7f-\x9f<>\x22{}|\\^`%#\u200e\u200f\u202a-\u202e]|%[0-9A-Fa-f]{2})*)?$
+    pattern: ^[A-Za-z][A-Za-z0-9+.-]*:([^\x00-\x20\x7f-\x9f<>\x22{}|\\^`%#\u200e\u200f\u202a-\u202e]|%[0-9A-Fa-f]{2})+(#([^\x00-\x20\x7f-\x9f<>\x22{}|\\^`%#\u200e\u200f\u202a-\u202e]|%[0-9A-Fa-f]{2})*)?$(?!\n)
 enums:
   OutputType:
     name: OutputType
@@ -693,7 +693,8 @@ slots:
         value: INVALID_VALUE
     description: 'How the output''s artefact is encoded, as a lowercase token: the
       extension of its results'' files, without the leading dot, such as `png`, `csv`
-      or `parquet`. Every output but a switch has one.'
+      or `parquet`. It holds lowercase ASCII letters, digits, `_`, `.` and `-`, and
+      starts with a letter or digit. Every output but a switch has one.'
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:format
     alias: format
@@ -701,7 +702,7 @@ slots:
     domain_of:
     - Output
     range: string
-    pattern: ^[a-z0-9][a-z0-9_.+-]*$(?!\n)
+    pattern: ^[a-z0-9][a-z0-9_.-]*$(?!\n)
   output__inputs:
     name: output__inputs
     description: Ordered references to the inputs and outputs the recipe reads. A
@@ -1128,7 +1129,7 @@ slots:
     domain_of:
     - AnalysisDeclaration
     range: string
-    pattern: ^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\x00-\x20\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\x00-\x20\x7f/@:]+@)?[^\x00-\x20\x7f/@:]+:[^\x00-\x20\x7f]+)$
+    pattern: ^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\x00-\x20\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\x00-\x20\x7f/@:]+@)?[^\x00-\x20\x7f/@:]+:[^\x00-\x20\x7f]+)$(?!\n)
   analysisDeclaration__commit:
     name: analysisDeclaration__commit
     description: The full commit ID to read. A `url` requires one. With a `path`,
@@ -1341,7 +1342,7 @@ slots:
     - FragmentSelector
     range: string
     required: true
-    pattern: ^([^\x00-\x20\x7f\x22#%<>\[\\\]^`{|}]|%[0-9A-Fa-f]{2})+$
+    pattern: ^([^\x00-\x20\x7f\x22#%<>\[\\\]^`{|}]|%[0-9A-Fa-f]{2})+$(?!\n)
   fragmentSelector__conforms_to:
     name: fragmentSelector__conforms_to
     description: The IRI of the specification of the fragment syntax `value` follows,
@@ -1371,7 +1372,7 @@ slots:
     domain_of:
     - Evidence
     range: string
-    pattern: ^10\.[0-9]+(\.[0-9]+)*/(?!$)
+    pattern: ^10\.[0-9]+(\.[0-9]+)*/(?!$(?!\n))
   evidence__artifact:
     name: evidence__artifact
     description: A reference to the cited output, written as in an output's `inputs`.
@@ -1677,8 +1678,9 @@ classes:
             value: INVALID_VALUE
         description: 'How the output''s artefact is encoded, as a lowercase token:
           the extension of its results'' files, without the leading dot, such as `png`,
-          `csv` or `parquet`. Every output but a switch has one.'
-        pattern: ^[a-z0-9][a-z0-9_.+-]*$(?!\n)
+          `csv` or `parquet`. It holds lowercase ASCII letters, digits, `_`, `.` and
+          `-`, and starts with a letter or digit. Every output but a switch has one.'
+        pattern: ^[a-z0-9][a-z0-9_.-]*$(?!\n)
       inputs:
         name: inputs
         description: Ordered references to the inputs and outputs the recipe reads.
@@ -2160,7 +2162,7 @@ classes:
           or `:`, and the value doesn''t start with a scheme and `://`, such as `git@example.org:remote.git`.
           The declared analysis is the one at the top level of that repository, at
           `commit`.'
-        pattern: ^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\x00-\x20\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\x00-\x20\x7f/@:]+@)?[^\x00-\x20\x7f/@:]+:[^\x00-\x20\x7f]+)$
+        pattern: ^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\x00-\x20\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\x00-\x20\x7f/@:]+@)?[^\x00-\x20\x7f/@:]+:[^\x00-\x20\x7f]+)$(?!\n)
       commit:
         name: commit
         description: The full commit ID to read. A `url` requires one. With a `path`,
@@ -2343,7 +2345,7 @@ classes:
           `}`, and has `%` only before two hex digits.
         slot_uri: rdf:value
         required: true
-        pattern: ^([^\x00-\x20\x7f\x22#%<>\[\\\]^`{|}]|%[0-9A-Fa-f]{2})+$
+        pattern: ^([^\x00-\x20\x7f\x22#%<>\[\\\]^`{|}]|%[0-9A-Fa-f]{2})+$(?!\n)
       conforms_to:
         name: conforms_to
         description: The IRI of the specification of the fragment syntax `value` follows,
@@ -2374,7 +2376,7 @@ classes:
             value: INVALID_VALUE
         description: 'The DOI name of the cited work, under the `10` directory: `10.`,
           the registrant code, `/` and a non-empty suffix, such as `10.5555/12345678`.'
-        pattern: ^10\.[0-9]+(\.[0-9]+)*/(?!$)
+        pattern: ^10\.[0-9]+(\.[0-9]+)*/(?!$(?!\n))
       artifact:
         name: artifact
         description: A reference to the cited output, written as in an output's `inputs`.
@@ -2484,6 +2486,6 @@ classes:
     class_uri: astra:Insight
 metamodel_version: 1.12.0
 source_file: analysis.yaml
-source_file_date: '2026-11-29T19:46:16'
-source_file_size: 25105
+source_file_date: '2026-11-29T20:04:49'
+source_file_size: 25215
 

@@ -887,7 +887,7 @@
 
 
 <h1 id="type-id">Type: Id<a class="headerlink" href="#type-id" title="Permanent link">&para;</a></h1>
-<p><em>A nonempty, case-sensitive name made of ASCII letters, digits, underscores and hyphens. Each character can appear literally in a URL path. Use snake_case by convention. Names such as <code>2MASS</code> and <code>model-fit</code> are valid. Keys in one map are unique ignoring ASCII case.</em></p>
+<p><em>A nonempty, case-sensitive name made of ASCII letters, digits, underscores and hyphens, not starting with a hyphen. Each character can appear literally in a URL path. Use snake_case by convention. Names such as <code>2MASS</code> and <code>model-fit</code> are valid. Keys in one map are unique ignoring ASCII case.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a></p>
 <h2 id="type-properties">Type Properties<a class="headerlink" href="#type-properties" title="Permanent link">&para;</a></h2>
@@ -924,7 +924,7 @@
 <tbody>
 <tr>
 <td>Regex Pattern</td>
-<td><code>&#94;&#91;A&#45;Za&#45;z0&#45;9&#95;&#45;&#93;&#43;&#36;&#40;&#63;&#33;&#92;n&#41;</code></td>
+<td><code>&#94;&#91;A&#45;Za&#45;z0&#45;9&#95;&#93;&#91;A&#45;Za&#45;z0&#45;9&#95;&#45;&#93;&#42;&#36;&#40;&#63;&#33;&#92;n&#41;</code></td>
 </tr>
 </tbody>
 </table>
