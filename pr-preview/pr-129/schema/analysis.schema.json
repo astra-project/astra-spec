@@ -645,7 +645,7 @@
           "type": "string"
         },
         "inputs": {
-          "description": "What the output is made from, in order: references to inputs and outputs by address, a switch read as the case it takes. A reference can be pinned to a universe with `#`.",
+          "description": "Ordered references to the inputs and outputs the recipe reads. A switch supplies the case it takes. A reference can be pinned to a universe with `#`.",
           "items": {
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
             "type": "string"

@@ -318,9 +318,9 @@ types:
       rule:
         tag: rule
         value: INVALID_REFERENCE
-    description: An element id preceded by any child-folder names or analysis aliases
-      that lead to its folder, joined by dots, such as `stages.cleaning.cut`. Intermediate
-      folders can be ordinary directories.
+    description: A dotted sequence of ids. Child-folder names and aliases locate an
+      analysis. Append the element's id to address an element, as in `stages.cleaning.cut`.
+      Intermediate folders can be ordinary directories.
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
@@ -858,6 +858,6 @@ classes:
     class_uri: prov:SoftwareAgent
 metamodel_version: 1.12.0
 source_file: provenance.yaml
-source_file_date: '2026-11-29T16:09:48'
+source_file_date: '2026-11-29T16:14:36'
 source_file_size: 5792
 

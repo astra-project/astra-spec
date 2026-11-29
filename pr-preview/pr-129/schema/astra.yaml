@@ -314,9 +314,9 @@ types:
       rule:
         tag: rule
         value: INVALID_REFERENCE
-    description: An element id preceded by any child-folder names or analysis aliases
-      that lead to its folder, joined by dots, such as `stages.cleaning.cut`. Intermediate
-      folders can be ordinary directories.
+    description: A dotted sequence of ids. Child-folder names and aliases locate an
+      analysis. Append the element's id to address an element, as in `stages.cleaning.cut`.
+      Intermediate folders can be ordinary directories.
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
@@ -702,9 +702,9 @@ slots:
     pattern: ^[a-z0-9][a-z0-9_.+-]*$
   output__inputs:
     name: output__inputs
-    description: 'What the output is made from, in order: references to inputs and
-      outputs by address, a switch read as the case it takes. A reference can be pinned
-      to a universe with `#`.'
+    description: Ordered references to the inputs and outputs the recipe reads. A
+      switch supplies the case it takes. A reference can be pinned to a universe with
+      `#`.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:inputs
     alias: inputs
@@ -1677,9 +1677,9 @@ classes:
         pattern: ^[a-z0-9][a-z0-9_.+-]*$
       inputs:
         name: inputs
-        description: 'What the output is made from, in order: references to inputs
-          and outputs by address, a switch read as the case it takes. A reference
-          can be pinned to a universe with `#`.'
+        description: Ordered references to the inputs and outputs the recipe reads.
+          A switch supplies the case it takes. A reference can be pinned to a universe
+          with `#`.
         range: reference
         multivalued: true
         minimum_cardinality: 1
@@ -2477,6 +2477,6 @@ classes:
     class_uri: astra:Insight
 metamodel_version: 1.12.0
 source_file: analysis.yaml
-source_file_date: '2026-11-29T16:09:48'
-source_file_size: 24866
+source_file_date: '2026-11-29T16:14:36'
+source_file_size: 24835
 

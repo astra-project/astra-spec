@@ -434,7 +434,7 @@
       "code": "MISSING_DECLARED_ANALYSIS",
       "layer": "validator",
       "level": "MUST",
-      "statement": "A declared folder holds an `astra.yaml`, reached through no symlink, in its working tree or at its resolved commit"
+      "statement": "A declared folder holds a regular `astra.yaml` file, reached through no symlink, in its working tree or at its resolved commit"
     },
     {
       "code": "DECLARATION_OUTSIDE_REPOSITORY",
@@ -572,7 +572,7 @@
       "code": "NOT_BUILT_IN_UNIVERSE",
       "layer": "validator",
       "level": "MUST",
-      "statement": "A reached per-universe output, switch or decision from a commit is used only in a universe of its producing repository at that revision"
+      "statement": "A reached per-universe output, switch or decision is used only in a universe belonging to its own repository and revision"
     },
     {
       "code": "MISSING_RECORD",
