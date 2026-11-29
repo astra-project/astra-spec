@@ -2,11 +2,11 @@
 
 > ASTRA (Agentic Schema for Transparent Research Analysis) is a YAML specification for scientific analyses. An `astra.yaml` file records an experiment's inputs, outputs, methodological decisions, and evidence, so that agents and humans can validate, reproduce, and extend the work. This file is a self-contained briefing for AI agents: it explains the philosophy of the format and how to author and read ASTRA analyses.
 
-ASTRA describes *what* an analysis does and *why* its authors made each choice. An analysis lives in a Git repository with an `astra.yaml` at its root, written in plain YAML with any editor. A stage of the work can have its own folder and `astra.yaml` in the same repository. This is a **sub-analysis**. For example, catalog cleaning and fitting can each declare the decisions that affect their outputs, and the root can select options for both in one universe. The choice of runner is yours. An agent, a workflow tool, or a human can expand the recipes' shell commands, run them from a commit, and record how each result was made.
+ASTRA describes *what* an analysis does and *why* its authors made each choice. An analysis lives in a Git repository with an `astra.yaml` at its root, written in plain YAML with any editor, and its working tree can also hold sub-analyses, each in its own folder with its own `astra.yaml`. Recipes in each `astra.yaml` declare shell commands that a runner — a compatible workflow tool — expands and runs from a commit, writing a record of how each result was made.
 
 Core concepts:
 
-- **Analysis** — the root object of each `astra.yaml`. It carries `spec_version` (`"0.1.0"`), optional metadata (`label`, `description`, `tags`), and maps of `inputs`, `outputs`, `decisions`, `prior_insights`, and `findings`, each keyed by ID. The repository root can also define or import `universes`. The `analyses` map declares which other folders or repositories this file refers to. A declaration such as `catalog_cleaning: {path: stages/cleaning}` gives the folder a name in this file. The address `catalog_cleaning.clean_catalog` then names the `clean_catalog` output in `stages/cleaning/astra.yaml`.
+- **Analysis** — the root object of each `astra.yaml`. It carries `spec_version`, optional metadata (`label`, `description`, `tags`), and maps of `inputs`, `outputs`, `decisions`, `prior_insights`, and `findings`, each keyed by ID. The repository root analysis can also define `universes`. The `analyses` map declares which other folders or repositories this file refers to: `{path: <folder>}` in the working tree, `{path: <folder>, commit: <id>}` at a commit (`path: .` is the analysis itself), or `{url: <repository>, commit: <id>}`.
 - **Input** — something consumed: one file tracked in git, at a `path` from the analysis's folder (a stand-in, such as a large-file pointer, may take its place). Another analysis's elements are read by address instead, and other data, such as a download, comes in as an output whose recipe gets it.
 - **Output** — an artifact produced: `type` is one of `metric` (a single quantity), `figure` (a plot or other image), `table` (records in rows and columns), `data` (any other data, such as a dataset or a record of several quantities), `report` (prose for people to read), and `format` is the serialization as a lowercase extension token without the dot (`png`, `csv`, `parquet`, `fits`, …; open value space, pattern `^[a-z0-9][a-z0-9_.+-]*$`). Declares its dependency contract: `inputs` (the inputs, outputs and switches it reads, in order: its own by id, another analysis's by address) and `decisions` (the decisions its command uses), plus a `recipe` with its `command`. The recipe runs beside its declaring `astra.yaml` and writes one result there through `{output}`.
 - **Switch** — an output with a `switch` (a decision) and `cases` (from options to references) in place of `type`, `format`, `inputs`, `decisions` and `recipe`: `{switch: decision1, cases: {a: output1, b: stage.output3}}`. In each universe, reading it reads the case of the option selected there; where that option has no case, the switch isn't built, nor is anything that reads it without a pin.
@@ -54,14 +54,14 @@ universes:
 
 ## Project layout
 
-The root `astra.yaml` holds the universe selections for the repository. The runner writes each output's bytes under `results/` and its provenance under `.astra/records/` in the folder that declares the output. Declare inputs outside the reserved `results/` and `.astra/` directories. Names such as `src/` and `data/` are conventions.
+The root `astra.yaml` holds the universe selections for the repository. The runner writes each output's bytes under `results/` and its provenance under `.astra/records/` in the folder that declares the output. Declare inputs outside the reserved `results/` and `.astra/` directories. Names such as `src/` and `data/` are conventions. 
 
 ```text
 my-analysis/
-├── astra.yaml              # analysis specification, universes included
-├── src/                    # analysis code invoked by recipe commands
-├── data/                   # input files referenced by Input.path, tracked in git
-├── results/
+├── astra.yaml              # analysis specification, universes included (required)
+├── src/                    # analysis code invoked by recipe commands (optional)
+├── data/                   # input files referenced by Input.path, tracked in git (optional)
+├── results/                # results generated by this level of the analysis (required)
 │   └── baseline/fit_params.csv
 └── .astra/records/baseline/fit_params.json
 ```
