@@ -1133,7 +1133,7 @@
 </span></code></pre></div>
 <p>Once the analysis has universes (next section), <code>astra info</code> lists them, and <a href="../cli/#astra-view"><code>astra view</code></a> shows the analysis as it is in one of them: the option it selects for each decision, and each output's result with where it goes.</p>
 <h2 id="define-universes">Define universes<a class="headerlink" href="#define-universes" title="Permanent link">&para;</a></h2>
-<p>A <em>universe</em> selects options for every decision used by a recipe or switch anywhere in the local analysis tree, even in a stage the root never references. You can build a sub-analysis output directly when its choices and dependencies resolve in that universe. A repository can define several universes, each with its own results.</p>
+<p>A <em>universe</em> selects one option for every decision its results use, including decisions in local sub-analyses. A repository can define several universes, each with its own results.</p>
 <p>Define universes under <code>universes</code> in the repository root's <code>astra.yaml</code>. Each used decision needs an explicit or inherited selection. <a href="../specification/#elements">Elements</a></p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">universes</span><span class="p">:</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">baseline</span><span class="p">:</span>

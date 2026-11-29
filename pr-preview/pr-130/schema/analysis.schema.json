@@ -331,7 +331,7 @@
           "type": "string"
         },
         "incompatible_with": {
-          "description": "The options that cannot occur together with this option in an effective selection.",
+          "description": "The options that are never selected together with this option, among the decisions a universe uses.",
           "items": {
             "pattern": "^[A-Za-z0-9_][A-Za-z0-9_-]*(\\.[A-Za-z0-9_][A-Za-z0-9_-]*)+$(?!\\n)",
             "type": "string"
@@ -355,7 +355,7 @@
           "type": "string"
         },
         "requires": {
-          "description": "The options that must also be selected in each effective selection containing this option.",
+          "description": "The options that are also selected wherever this option is, among the decisions a universe uses: a decision it doesn't use selects none.",
           "items": {
             "pattern": "^[A-Za-z0-9_][A-Za-z0-9_-]*(\\.[A-Za-z0-9_][A-Za-z0-9_-]*)+$(?!\\n)",
             "type": "string"
@@ -860,7 +860,7 @@
           }
         }
       ],
-      "description": "A root `universes` entry either selects options for every decision used by a recipe or switch in its local analysis tree or imports another analysis's universe for use in pins. With `derived_from`, the selection starts with the inherited options and replaces those set in `decisions`.",
+      "description": "A root `universes` entry either selects one option for each decision it uses in its repository or imports another analysis's universe for use in pins. With `derived_from`, the selection starts with the inherited options and replaces those set in `decisions`.",
       "properties": {
         "analysis": {
           "description": "For an import, the folder or alias address of the repository root that defines the universe, such as `upstream` or `vendor.upstream`.",
