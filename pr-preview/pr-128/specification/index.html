@@ -1332,36 +1332,32 @@ root, and their paths are relative.</p>
   of these or, pinned, something built in its pin's universe.</p>
 </li>
 <li>
-<p>The repository root <strong>plans</strong> from its own outputs other than switches
-  that no case of its own names, its own switches that no <code>inputs</code> entry or
-  case of its own names, and what its evidence cites. It plans their
-  results where they are built, a switch's being those of the case it
-  takes, and every result a planned result reads, by resolved address
-  and through the case each switch takes; nothing else is made. An output that a
-  case names is so planned, as another analysis's is, only where something
-  planned reads it: one that is also a deliverable must be read or cited
-  elsewhere to be built where that case isn't taken.</p>
+<p>Universe validation and provenance checks start with the following
+  elements at the repository root.</p>
 </li>
 <li>
-<p>were <code>switch1</code>'s case for <code>b</code> an output of <code>analysis</code>'s own, that
-    output would be planned only because <code>output6</code> reads it in <code>u1</code>, not
-    for itself</p>
+<p>its recipe outputs that none of its switch cases names,</p>
 </li>
-<li>
-<p>The root <strong>reaches</strong> what it plans from, built or not: an
+<li>its switches that none of its output inputs or switch cases names, and</li>
+<li>the artifacts its evidence cites.</li>
+</ul>
+<p>The <strong>results in scope</strong> are the results of those starting points where
+  they are built, and recursively every result they read. Resolve each
+  address in its applicable universe, following the case each switch takes.</p>
+<ul>
+<li>The root <strong>reaches</strong> those starting points whether or not they are built: an
   output built once, and evidence citing one, once; other pinned evidence
   in its pin's universe; anything else in each of its universes. It
   reaches too whatever something reached reads, there or, pinned, in its
   pin's universe: each entry of an output, and only the case a switch
-  takes.</p>
-</li>
+  takes.</li>
 <li>
 <p>in <code>u2</code>, <code>output6</code> is reached, and so is <code>switch1</code>, which takes no
     case there</p>
 </li>
 <li>
-<p>A universe <strong>uses</strong> each local decision that a result planned in it lists
-  or a switch reached in it switches on. A snapshot's universe is judged
+<p>A universe <strong>uses</strong> each local decision listed by a result in scope there
+  or named by a switch reached there. A snapshot's universe is judged
   from its own root at that revision.</p>
 </li>
 <li>
@@ -1409,7 +1405,7 @@ root, and their paths are relative.</p>
 </span></code></pre></div>
 <p>In <code>u1</code> this command can be run as
   <code>python src/output3.py data/input2.csv b results/u1/output3.csv</code> from
-  <code>analysis/stage/</code>. The full build is shown below.</p>
+  <code>analysis/stage/</code>. The diagram shows the results in scope.</p>
 <div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>┌─ u1 · analysis&#39;s own ────────────────────────────────┐
 </span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>│  input1 ────────────────────────┐                    │
 </span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>│  stage.output3 (decision2 = b) ─┼─► output1          │── #u1 ──┐
@@ -1428,15 +1424,18 @@ root, and their paths are relative.</p>
 </span></code></pre></div>
 <ul>
 <li>
-<p>the planned results are <code>output2</code>, <code>output1</code> in <code>u1</code> and <code>u2</code>,
+<p>the results in scope are <code>output2</code>, <code>output1</code> in <code>u1</code> and <code>u2</code>,
     <code>output6</code> in <code>u1</code>, <code>stage.output3</code> in <code>u1</code> and <code>u2</code>, <code>upstream.output4</code>,
     and <code>upstream.output12</code> in <code>v1</code>; <code>output6</code> isn't built in <code>u2</code>, where
     <code>switch1</code> has no case for <code>a</code></p>
 </li>
 <li>
-<p>A <strong>runner</strong> runs each planned local recipe from a commit's checkout,
-  clean apart from records and recorded results. It writes the result's
-  bytes and a <strong>record</strong> of how it was made. A <strong>result from a commit</strong> is
+<p>A <strong>runner</strong> chooses which local results to produce. It may target a
+  sub-analysis output directly when its inputs resolve and its decisions
+  have selections in the applicable universe. For each recipe it runs,
+  the runner uses a commit's checkout, clean apart from records and
+  recorded results. It writes the result's bytes and a <strong>record</strong> of how
+  it was made. A <strong>result from a commit</strong> is
   one reached through an explicit commit or a gitlink, including through
   further folders, aliases or a switch. The runner reads its record and any
   required bytes (or their stand-in) at the producing repository's fixed
@@ -1475,7 +1474,7 @@ root, and their paths are relative.</p>
 </span></code></pre></div>
 <ul>
 <li>A <strong>checker</strong> later compares each record with the analysis as it then is,
-  and gives each planned result a record status:</li>
+  and gives each result in scope a record status:</li>
 <li><strong>missing</strong> if there is no record, or one that doesn't parse or meet its
     schema, names another address, or doesn't list exactly the inputs its
     output had at the record's commit;</li>
@@ -1548,7 +1547,7 @@ root, and their paths are relative.</p>
   results in the root's universes or, for a switch, the result
   in each of them of the case it takes there: none means <code>missing</code>,
   several the worst status. A check covers another analysis's evidence
-  only where it cites a planned result.</p>
+  only where it cites a result in scope.</p>
 </li>
 <li>
 <p>A result has one <strong>place</strong> for its record and one <strong>default place</strong> for
@@ -1956,7 +1955,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>MISSING_RECORD</code></td>
 <td>MUST</td>
-<td>Each planned result's record is found by the lookup in Results → <code>missing</code></td>
+<td>The record of each result in scope is found by the lookup in Results → <code>missing</code></td>
 </tr>
 <tr>
 <td><code>INVALID_RECORD</code></td>
