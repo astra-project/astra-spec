@@ -8,7 +8,7 @@ outputs:
     recipe:
       command: python make.py '{output}'
 findings:
-  séed:
+  "séed\u00a0fit":
     claim: C
     evidence:
       - artifact: result

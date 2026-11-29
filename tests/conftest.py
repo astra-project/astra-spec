@@ -456,14 +456,14 @@ def fixture_header(path: Path) -> tuple[str, str, tuple[str, str] | None]:
     `# also: <CODE> at <pointer>`: a second error the fixture's one break brings. `also` is that line's
     `(code, pointer)`, or None. A third line that is a comment must be an `# also:` line.
 
-    The lines are the first three that end in LF, read from the bytes as ASCII, so that a fixture that isn't UTF-8,
-    or holds a CR on its own, has a header (a CR LF's CR is dropped).
+    Read the UTF-8 header a line at a time so a pointer preserves its keys and a malformed document can carry a
+    parse error. Split on LF and drop CR from CR LF.
     """
     header = header_file(path)
     if not header.is_file():
         raise ValueError(f"{path.name}: its header file {header.name} is missing")
     lines = [
-        line.removesuffix(b"\r").decode("ascii", "replace")
+        line.removesuffix(b"\r").decode("utf-8", "replace")
         for line in header.read_bytes().split(b"\n")[:3]
     ]
     rule = _RULE_LINE.fullmatch(lines[0]) if lines else None

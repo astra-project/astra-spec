@@ -18,7 +18,7 @@ outputs:
     recipe:
       command: python fit.py '{output}'
   estimator:
-    switch: Method
+    switch: Method#u
     cases:
       neural_net: network
       template: templates

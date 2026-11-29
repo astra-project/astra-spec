@@ -12,8 +12,13 @@ from committed files and writes a **record** of how each was made, and a
 ## Elements
 
 An `astra.yaml` (YAML 1.2) gives its `spec_version` (`"0.1.0"`) and maps of
-**elements**, each keyed by its **id**. Every id uses the same snake_case
-grammar, `^[a-z][a-z0-9_]*$`, including aliases, options and universe ids.
+**elements**, each keyed by its **id**. An id is a nonempty, case-sensitive
+string matching `^[^\s\x00/.#{}\\]+$` (ECMA-262). It can contain any
+character except whitespace, NUL, `/`, `\`, `.`, `#`, `{` and `}`.
+The same rule applies to folder names in addresses, aliases, options and
+universe ids. We recommend snake_case for uniformity. The reference
+`2MASS.model-fit.χ²#DR-2` is also valid. Quote a name such as `"42"` when
+YAML would otherwise read it as a number.
 The examples below are parts of `analysis/astra.yaml` at the repository
 root, and their paths are relative.
 
@@ -29,9 +34,9 @@ root, and their paths are relative.
   Its **address** is `catalog` in that file and `stages.cleaning.catalog`
   at the root. The ordinary `stages/` folder contributes its name even
   without an `astra.yaml` of its own. Each folder on that path must have
-  a snake_case name, even when the stage is used only through an alias or
-  is never referenced. A checkout named `Survey-2026/` or an input
-  directory named `Raw-Data/` contributes no component to that address.
+  a valid id, even when the stage is used only through an alias or is
+  never referenced. A checkout named `Survey.2026/` or a data-only
+  directory named `Raw Data/` contributes no component to that address.
 
   The optional `analyses` map gives an analysis a local alias, much like
   `import stages.cleaning as clean` in Python.
@@ -131,7 +136,10 @@ root, and their paths are relative.
   the folder containing the `astra.yaml` that declares the output. The
   **placeholders** `{inputs}`, `{inputs.<entry>}` and `{output}` give paths
   usable from that folder. `{decisions.<entry>}` gives the selected option.
-  Substitution is verbatim. The one file the command writes is its **result**.
+  Substitution is verbatim, so the command supplies any shell quoting.
+  For example, if an option is named `*`, `'{decisions.method}'` passes the
+  literal asterisk to the recipe's program. The one file the command writes
+  is its **result**.
 
   ```yaml
   outputs:
@@ -548,7 +556,8 @@ root, and their paths are relative.
   and `results/{id}.{format}`. For an output built in universe `u`, the
   record names `id#u`, and the paths are `.astra/records/{u}/{id}.json`
   and `results/{u}/{id}.{format}`. Here `u` is the universe's id in the
-  producing repository.
+  producing repository. Both paths and the record preserve the spelling
+  of the output and universe ids.
 
   The build in the diagram leaves these files, shown relative to `analysis/`.
 
@@ -684,6 +693,7 @@ Recommendations and a permission that no tool checks:
 
 | Who | Level | Recommendation or permission |
 |---|---|---|
+| An author | SHOULD | use snake_case for ids and namespace folders for uniformity |
 | A published analysis | SHOULD | declare only remotes its readers can fetch |
 | Branches that hold records | SHOULD | be merged, not squashed or rebased |
 | A runner | SHOULD | let someone see what an environment it recorded holds |

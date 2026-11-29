@@ -8,4 +8,4 @@ outputs:
     format: json
     inputs: [input1]
     recipe:
-      command: python make.py '{inputs.input2}' '{output}'
+      command: python make.py '{inputs.Input1}' '{output}'

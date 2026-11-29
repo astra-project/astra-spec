@@ -213,7 +213,7 @@ NEGATIVE = [
     Case("quoted-keys", RESOURCES + "/disk", 10, "WRONG_TYPE"),
     # --- A switch: an entry of outputs with switch and cases ---
     Case("core", SWITCH + "/switch", 1, "WRONG_TYPE"),
-    Case("core", SWITCH + "/switch", "Method", "INVALID_REFERENCE"),
+    Case("core", SWITCH + "/switch", "Fit/Method", "INVALID_REFERENCE"),
     Case("core", SWITCH + "/cases", ["estimates"], "WRONG_TYPE"),
     Case("core", SWITCH + "/cases", {}, "EMPTY_COLLECTION"),
     Case(
@@ -291,7 +291,7 @@ NEGATIVE = [
     Case(
         "core",
         SMALL + "/incompatible_with/0",
-        "~method.neural_net",
+        "method.{neural_net}",
         "INVALID_REFERENCE",
     ),
     Case("core", SMALL + "/incompatible_with", [], "EMPTY_COLLECTION"),
@@ -324,7 +324,7 @@ NEGATIVE = [
     Case("universes", SVM + "/decisions/model", "model.svm", "INVALID_ID"),
     Case(
         "universes",
-        SVM + "/decisions/stage.Method",
+        SVM + "/decisions/stage..Method",
         "pca",
         "INVALID_ID",
         SVM + "/decisions",
@@ -343,7 +343,7 @@ NEGATIVE = [
         "universes", IMPORT + "/derived_from", "rf_standard", "INVALID_IMPORT", IMPORT
     ),
     Case("universes", IMPORT + "/analysis", 1, "WRONG_TYPE"),
-    Case("universes", IMPORT + "/analysis", "Stage", "INVALID_REFERENCE"),
+    Case("universes", IMPORT + "/analysis", "Stage#u", "INVALID_REFERENCE"),
     Case("universes", IMPORT + "/universe", 1, "WRONG_TYPE"),
     Case("universes", IMPORT + "/universe", "stage.alone", "INVALID_ID"),
     # --- AnalysisDeclaration ---

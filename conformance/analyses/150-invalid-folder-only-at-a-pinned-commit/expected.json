@@ -1,5 +1,5 @@
 {
-  "about": "The working tree renamed old-stage to old_stage, but its previous alias pins the root before the rename.",
+  "about": "The working tree renamed old.stage to old_stage, and its previous alias pins the root before the rename.",
   "valid": false,
   "must_report": [
     {"code": "DECLARED_ANALYSIS_INVALID", "file": "astra.yaml"},

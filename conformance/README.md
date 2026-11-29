@@ -37,7 +37,9 @@ break also brings an error somewhere else:
 ```
 
 `<location>` is a JSON Pointer, `(root)` for the whole document, or `parse`,
-and `<pointer>` a JSON Pointer or `(root)`. A record can't hold a comment, so
+and `<pointer>` a JSON Pointer or `(root)`. Write the header in UTF-8. For
+example, a universe named `DR~β` appears as `/universes/DR~0β` in a pointer.
+A record can't hold a comment, so
 its lines are in a file beside it with the same name and `.header` in place
 of `.json`. A comment at the start of a valid document, or a valid record's
 `.header`, is a note.

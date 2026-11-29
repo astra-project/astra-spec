@@ -2,7 +2,7 @@
 # fails at: /outputs
 spec_version: "0.1.0"
 outputs:
-  Result:
+  "Result\0":
     type: metric
     format: json
     recipe:

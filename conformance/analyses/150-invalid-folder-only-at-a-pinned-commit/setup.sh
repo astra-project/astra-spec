@@ -3,7 +3,7 @@ git add --all
 git commit --quiet --message original
 original=$(git rev-parse HEAD)
 
-git mv old-stage old_stage
+git mv old.stage old_stage
 cat >> astra.yaml <<EOF
 analyses:
   previous: {path: ., commit: "$original"}

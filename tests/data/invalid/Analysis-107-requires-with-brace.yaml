@@ -11,5 +11,5 @@ decisions:
   d:
     options:
       a:
-        requires: ["~d.b"]
+        requires: ["d.b}"]
       b: {}

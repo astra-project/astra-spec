@@ -1,5 +1,5 @@
 {
-  "about": "An unreferenced stage in drafts/ModelFit was committed before .gitignore named drafts/, so Git still tracks it.",
+  "about": "An unreferenced stage in drafts/Model.Fit was committed before .gitignore named drafts/, so Git still tracks it.",
   "valid": false,
   "must_report": [{"code": "INVALID_ANALYSIS_FOLDER"}]
 }

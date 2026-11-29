@@ -1,5 +1,5 @@
 {
-  "about": "A command names an input that its output doesn't list.",
+  "about": "The command names Input1 in a placeholder and its output lists input1, a different ID.",
   "valid": false,
   "must_report": [
     {"code": "UNDECLARED_TEMPLATE_REF", "file": "astra.yaml"}

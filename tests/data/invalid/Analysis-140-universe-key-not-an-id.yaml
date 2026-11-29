@@ -13,6 +13,6 @@ decisions:
       rf: {}
       svm: {}
 universes:
-  rf-standard:
+  rf#standard:
     decisions:
       model: rf

@@ -1060,12 +1060,12 @@ LOCATED = {
     "a map's propertyNames": (
         {
             **DOCUMENT,
-            "outputs": {"O": {"type": "metric", "format": "csv", "recipe": RECIPE}},
+            "outputs": {"O.v2": {"type": "metric", "format": "csv", "recipe": RECIPE}},
         },
         {("/outputs", ANALYSIS + "/properties/outputs/propertyNames/pattern")},
     ),
     "a map's propertyNames, inside a $ref": (
-        {**DOCUMENT, "universes": {"u": {"decisions": {"A": "b"}}}},
+        {**DOCUMENT, "universes": {"u": {"decisions": {"A#u": "b"}}}},
         {
             (
                 "/universes/u/decisions",
@@ -1075,7 +1075,7 @@ LOCATED = {
         },
     ),
     "a map's additionalProperties, compact form": (
-        {**DOCUMENT, "universes": {"u": {"decisions": {"a": "B"}}}},
+        {**DOCUMENT, "universes": {"u": {"decisions": {"a": "B/b"}}}},
         {
             (
                 "/universes/u/decisions/a",

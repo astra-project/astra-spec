@@ -26,16 +26,17 @@ imports:
 # Each pattern names the rule it enforces, a code of the specification's codes
 # table, in a `rule` annotation: `rules.json` maps its errors to that code.
 settings:
-  id: "[a-z][a-z0-9_]*"
+  # Spell out ECMA-262 whitespace so the same pattern works in other regex engines.
+  id: '[^\x00\x09-\x0d\x20\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff/.#{}\\]+'
 
 types:
 
   id:
     typeof: string
     description: >-
-      A snake_case name such as `input1` or `model_fit`. It starts with a
-      lowercase ASCII letter and continues with lowercase ASCII letters,
-      digits (`0`–`9`) or underscores.
+      A nonempty, case-sensitive name. Whitespace, NUL, slashes (forward
+      and back), dots, hashes and braces are excluded. Use snake_case
+      by convention. Other spellings such as `2MASS` and `model-fit` are valid.
     structured_pattern:
       syntax: '^{id}$'
       interpolated: true

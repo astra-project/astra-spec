@@ -1,5 +1,5 @@
 {
-  "about": "The checkout and an input directory have hyphenated names, every analysis path is snake_case, and an unreferenced draft's contents are outside the stack.",
-  "root": "Survey-Checkout",
+  "about": "The checkout Survey.2026 and the data-only directory Raw Data can keep their names, and an unreferenced draft's contents are outside the stack.",
+  "root": "Survey.2026",
   "valid": true
 }

@@ -1,5 +1,5 @@
 {
-  "about": "A valid alias names an ASTRA submodule whose committed mount path is hyphenated, even with its checkout absent.",
+  "about": "A valid alias names an ASTRA submodule mounted at vendor/model.fit, whose dot breaks the folder-name rule even with its checkout absent.",
   "valid": false,
   "must_report": [{"code": "INVALID_ANALYSIS_FOLDER"}]
 }

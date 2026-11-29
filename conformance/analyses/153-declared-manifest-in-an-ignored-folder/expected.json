@@ -1,5 +1,5 @@
 {
-  "about": "A valid alias declares a stage in scratch/Model-Fit, which .gitignore ignores: a manifest in the stack has its path checked.",
+  "about": "A valid alias declares an ignored stage in scratch/season#1/Model-Fit, so its grouping folder season#1 is checked.",
   "valid": false,
   "must_report": [{"code": "INVALID_ANALYSIS_FOLDER"}]
 }

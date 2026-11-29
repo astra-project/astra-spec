@@ -7,7 +7,7 @@ git clone --quiet --bare "$upstream.work" "$upstream"
 rm -rf "$upstream.work"
 
 git init --quiet
-git submodule add --quiet "file://$upstream" vendor/model-fit
+git submodule add --quiet "file://$upstream" vendor/model.fit
 git add --all
 git commit --quiet --message files
-git submodule deinit --quiet --force vendor/model-fit
+git submodule deinit --quiet --force vendor/model.fit

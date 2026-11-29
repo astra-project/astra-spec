@@ -73,7 +73,7 @@ DEFAULT_ = ASTRA
 
 # Types
 class Id(String):
-    """ A snake_case name such as `input1` or `model_fit`. It starts with a lowercase ASCII letter and continues with lowercase ASCII letters, digits (`0`–`9`) or underscores. """
+    """ A nonempty, case-sensitive name. Whitespace, NUL, slashes (forward and back), dots, hashes and braces are excluded. Use snake_case by convention. Other spellings such as `2MASS` and `model-fit` are valid. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "id"

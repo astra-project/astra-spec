@@ -5,6 +5,6 @@ outputs:
   report:
     type: report
     format: txt
-    inputs: [stages.model-fit.score]
+    inputs: ["stages.model{fit.score"]
     recipe:
       command: cat {inputs} > '{output}'

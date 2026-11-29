@@ -1,3 +1,13 @@
 spec_version: "0.1.0"
 analyses:
-  clean_fit: {path: data-stages/clean_fit}
+  Model-Fit: {path: data-stages/2MASS}
+outputs:
+  comparison:
+    type: report
+    format: txt
+    inputs: [Model-Fit.χ²#DR-2, data-stages.2MASS.χ²#DR-3]
+    recipe:
+      command: cat '{inputs.Model-Fit.χ²#DR-2}' '{inputs.data-stages.2MASS.χ²#DR-3}' > '{output}'
+universes:
+  DR-2: {decisions: {data-stages.2MASS.Fit-Mode: FAST}}
+  DR-3: {derived_from: DR-2, decisions: {Model-Fit.Fit-Mode: fast}}
