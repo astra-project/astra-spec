@@ -1032,10 +1032,6 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
   ID. For example, <code>parent: {url: file:///srv/analysis.git, commit: &lt;commit id&gt;}</code>
   lets the submodule read <code>parent.input1</code> at that commit. A hosted Git URL
   works the same way when the submodule is checked out on its own.</p>
-<p>The folder in its repository at its commit, or in the working tree, is
-  the analysis's <strong>identity</strong>. Two declarations reaching the same folder at
-  the same revision identify one analysis. <strong>Another analysis</strong> is one
-  with another identity.</p>
 <ul>
 <li>An <strong>input</strong> is one file, tracked in git with its analysis, at a <code>path</code>
   from the analysis's folder; a <strong>stand-in</strong>, such as a large-file pointer,
