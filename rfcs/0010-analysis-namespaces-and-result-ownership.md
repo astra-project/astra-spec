@@ -58,9 +58,12 @@ each universe, however a reader spells its address. [Tagged rc2 specification](h
   reports and analysis files now follow the directory tree. A directory
   without an `astra.yaml` can supply an intermediate name, like a Python
   namespace package. An optional `analyses` entry gives a folder a name
-  local to the declaring file. If an alias repeats an addressable child
-  folder's name, it must identify that child in the same revision or working
-  tree. Resolving the address first gives validation and planning one
+  local to the declaring file. In `data-stages.clean-fit.catalog`, the
+  hyphens belong to the names. Dots separate names and `#` introduces a
+  universe pin. `clean-fit` and `clean_fit` can name different stages.
+  If an alias repeats an addressable child folder's name, it must
+  identify that child in the same revision or working tree.
+  Resolving the address first gives validation and planning one
   decision or output however it is spelled. [RFC 0002 §2](0002-decouple-reports.md) · [RFC 0004 §2](0004-composition.md)
 - **Pins use repository roots.** For an output reference ending in `#u`,
   first look for `u` at the root of the repository containing the reference,

@@ -80,8 +80,24 @@ class Id(String):
     type_model_uri = ASTRA.Id
 
 
+class AnalysisName(String):
+    """ A folder name or alias in an analysis address. It starts with a lowercase ASCII letter and can then contain lowercase ASCII letters, digits, underscores and hyphens. """
+    type_class_uri = XSD["string"]
+    type_class_curie = "xsd:string"
+    type_name = "analysis_name"
+    type_model_uri = ASTRA.AnalysisName
+
+
+class AnalysisAddress(String):
+    """ Analysis folder names or aliases joined by dots, as in `vendor.model-fit`. Intermediate folders can be ordinary directories. """
+    type_class_uri = XSD["string"]
+    type_class_curie = "xsd:string"
+    type_name = "analysis_address"
+    type_model_uri = ASTRA.AnalysisAddress
+
+
 class Address(String):
-    """ A dotted sequence of ids. Child-folder names and aliases locate an analysis. Append the element's id to address an element, as in `stages.cleaning.cut`. Intermediate folders can be ordinary directories. """
+    """ An element's id, optionally preceded by its analysis address and a dot, as in `data-stages.clean-fit.cut`. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "address"

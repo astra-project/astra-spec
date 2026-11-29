@@ -471,7 +471,7 @@ classes:
           decisions or overriding inherited selections. Each key stays in
           this repository and revision, crossing no gitlink or explicit commit.
       analysis:
-        range: address
+        range: analysis_address
         description: >-
           For an import, the folder or alias address of the repository root
           that defines the universe, such as `upstream` or `vendor.upstream`.
@@ -558,10 +558,10 @@ classes:
     attributes:
       id:
         key: true
-        range: id
+        range: analysis_name
         description: >-
-          The id this analysis addresses the declared analysis by, written as
-          its key in `analyses`.
+          The local alias for the declared analysis, written as its key
+          in `analyses`, such as `model-fit`.
       path:
         pattern: '^[^/]'
         annotations:

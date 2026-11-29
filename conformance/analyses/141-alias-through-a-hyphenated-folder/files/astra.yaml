@@ -1,10 +1,13 @@
 spec_version: "0.1.0"
 analyses:
-  clean: {path: data-stages/clean}
+  clean-fit: {path: data-stages/clean-fit}
+  clean_fit: {path: data-stages/archived fit}
 outputs:
   result:
     type: data
     format: txt
-    inputs: [clean.value]
+    inputs: [data-stages.clean-fit.value, clean-fit.value, clean_fit.archived]
     recipe:
-      command: cat {inputs} > '{output}'
+      command: >-
+        cat '{inputs.data-stages.clean-fit.value}' '{inputs.clean-fit.value}'
+        '{inputs.clean_fit.archived}' > '{output}'

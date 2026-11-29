@@ -1,7 +1,7 @@
 spec_version: "0.1.0"
 outputs:
-  value:
+  archived:
     type: data
     format: txt
     recipe:
-      command: echo sample > '{output}'
+      command: echo archived > '{output}'

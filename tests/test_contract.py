@@ -198,7 +198,7 @@ TYPED = {
     ("Option", "requires"): "option_reference",
     ("Option", "incompatible_with"): "option_reference",
     ("Universe", "derived_from"): "id",
-    ("Universe", "analysis"): "address",
+    ("Universe", "analysis"): "analysis_address",
     ("Universe", "universe"): "id",
     ("DecisionSelection", "option"): "id",
     ("AnalysisDeclaration", "commit"): "commit_id",
@@ -216,8 +216,11 @@ TYPED = {
 }
 """The named type of each slot that takes one, a map's key aside (the field reference), written by hand."""
 
-KEY_TYPES = {("Universe", "decisions"): "address"}
-"""The type of the keys of each map not keyed by an `id`: `Universe.decisions`, keyed by a decision's address."""
+KEY_TYPES = {
+    ("Analysis", "analyses"): "analysis_name",
+    ("Universe", "decisions"): "address",
+}
+"""Key types for maps that accept analysis names or decision addresses."""
 
 
 @functools.cache
@@ -311,9 +314,8 @@ def test_every_typed_slot_takes_its_types_pattern_and_code(name):
 
 
 @pytest.mark.parametrize("name", ROOTS)
-def test_every_map_key_takes_its_types_pattern_and_is_an_id(name):
-    """Every map's keys take `id`'s pattern, but those of `Universe.decisions`, which take `address`'s, and nothing
-    else, since a key is a string; a bad key is `INVALID_ID` whatever its type."""
+def test_every_map_key_uses_its_types_pattern_and_reports_invalid_id(name):
+    """Each map checks its key type's pattern. A malformed key gives INVALID_ID for every key type."""
     schema = load(name)
     prefix = schema["$id"] + "#"
     error_map = rules_catalogue()["errors"]

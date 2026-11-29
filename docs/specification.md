@@ -11,10 +11,11 @@ from committed files and writes a **record** of how each was made, and a
 
 ## Elements
 
-An `astra.yaml` (YAML 1.2) gives its `spec_version` (`"0.1.0"`) and maps of
-**elements**, each keyed by its **id** (`[a-z][a-z0-9_]*`). The snippets
-below are parts of `analysis/astra.yaml`, the file of the analysis in the
-folder `analysis/`, the top of its repository, and its paths are relative.
+An `astra.yaml` (YAML 1.2) gives its `spec_version` (`"0.1.0"`) and describes
+its **elements** in maps. An element's key is its **id**, which matches
+`[a-z][a-z0-9_]*`. The snippets below are parts of `analysis/astra.yaml`,
+the file of the analysis in the folder `analysis/`, the top of its
+repository, and its paths are relative.
 
 - A **sub-analysis** groups part of the work in a folder of the same Git
   repository. It has its own `astra.yaml` for its inputs, decisions, outputs,
@@ -28,6 +29,11 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   Its **address** is `catalog` in that file and `stages.cleaning.catalog`
   at the root. The ordinary `stages/` folder contributes its name even
   without an `astra.yaml` of its own.
+
+  Folder names and aliases in an address match `[a-z][a-z0-9_-]*`. For
+  example, `data-stages.clean-fit.catalog` reads `catalog` from
+  `data-stages/clean-fit/astra.yaml`. A hyphen and an underscore are
+  distinct characters in a name.
 
   The optional `analyses` map gives an analysis a local alias, much like
   `import stages.cleaning as clean` in Python.
@@ -602,7 +608,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `INVALID_VALUE` | MUST | `type` is `metric`, `figure`, `table`, `data` or `report`; `format` matches `^[a-z0-9][a-z0-9_.+-]*$` |
 | `INVALID_VALUE` | MUST | Every `spec_version`, hash, IRI, time, `doi`, `url` and location `value` has its form |
 | `INVALID_VALUE` | MUST | `size` ≥ 0, evidence `version` ≥ 1, `resources.cpus` ≥ 0, `resources.gpus` ≥ 1 |
-| `INVALID_ID` | MUST | Map keys and id-typed values are ids; a universe's `decisions` keys are addresses |
+| `INVALID_ID` | MUST | The keys of `analyses` are analysis names, the keys of a universe's `decisions` are decision addresses, and other map keys and id-typed values are ids |
 | `INVALID_REFERENCE` | MUST | Every address, reference and option reference, bar universe keys, matches its grammar |
 | `INVALID_PATH` | MUST | Every input's and declaration's `path` is non-empty and doesn't start with `/` |
 | `INVALID_IMPORT` | MUST | A `universes` entry with `analysis` or `universe` has both, and no `decisions` or `derived_from` |

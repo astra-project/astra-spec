@@ -596,7 +596,7 @@ class AnalysisDeclaration(ConfiguredBaseModel):
                     'preconditions': {'slot_conditions': {'url': {'name': 'url',
                                                                   'value_presence': 'PRESENT'}}}}]})
 
-    id: str = Field(default=..., description="""The id this analysis addresses the declared analysis by, written as its key in `analyses`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+    id: str = Field(default=..., description="""The local alias for the declared analysis, written as its key in `analyses`, such as `model-fit`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
                        'Option',

@@ -81,8 +81,24 @@ class Id(String):
     type_model_uri = ASTRA.Id
 
 
+class AnalysisName(String):
+    """ A folder name or alias in an analysis address. It starts with a lowercase ASCII letter and can then contain lowercase ASCII letters, digits, underscores and hyphens. """
+    type_class_uri = XSD["string"]
+    type_class_curie = "xsd:string"
+    type_name = "analysis_name"
+    type_model_uri = ASTRA.AnalysisName
+
+
+class AnalysisAddress(String):
+    """ Analysis folder names or aliases joined by dots, as in `vendor.model-fit`. Intermediate folders can be ordinary directories. """
+    type_class_uri = XSD["string"]
+    type_class_curie = "xsd:string"
+    type_name = "analysis_address"
+    type_model_uri = ASTRA.AnalysisAddress
+
+
 class Address(String):
-    """ A dotted sequence of ids. Child-folder names and aliases locate an analysis. Append the element's id to address an element, as in `stages.cleaning.cut`. Intermediate folders can be ordinary directories. """
+    """ An element's id, optionally preceded by its analysis address and a dot, as in `data-stages.clean-fit.cut`. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "address"
@@ -174,7 +190,7 @@ class DecisionSelectionDecision(Address):
     pass
 
 
-class AnalysisDeclarationId(Id):
+class AnalysisDeclarationId(AnalysisName):
     pass
 
 
@@ -504,7 +520,7 @@ class Universe(YAMLRoot):
     tags: Optional[Union[str, list[str]]] = empty_list()
     derived_from: Optional[Union[str, Id]] = None
     decisions: Optional[Union[dict[Union[str, DecisionSelectionDecision], Union[dict, "DecisionSelection"]], list[Union[dict, "DecisionSelection"]]]] = empty_dict()
-    analysis: Optional[Union[str, Address]] = None
+    analysis: Optional[Union[str, AnalysisAddress]] = None
     universe: Optional[Union[str, Id]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -528,8 +544,8 @@ class Universe(YAMLRoot):
 
         self._normalize_inlined_as_dict(slot_name="decisions", slot_type=DecisionSelection, key_name="decision", keyed=True)
 
-        if self.analysis is not None and not isinstance(self.analysis, Address):
-            self.analysis = Address(self.analysis)
+        if self.analysis is not None and not isinstance(self.analysis, AnalysisAddress):
+            self.analysis = AnalysisAddress(self.analysis)
 
         if self.universe is not None and not isinstance(self.universe, Id):
             self.universe = Id(self.universe)
@@ -980,7 +996,7 @@ slots.universe__decisions = Slot(uri=ASTRA.decisions, name="universe__decisions"
                    model_uri=ASTRA.universe__decisions, domain=None, range=Optional[Union[dict[Union[str, DecisionSelectionDecision], Union[dict, DecisionSelection]], list[Union[dict, DecisionSelection]]]])
 
 slots.universe__analysis = Slot(uri=ASTRA.analysis, name="universe__analysis", curie=ASTRA.curie('analysis'),
-                   model_uri=ASTRA.universe__analysis, domain=None, range=Optional[Union[str, Address]])
+                   model_uri=ASTRA.universe__analysis, domain=None, range=Optional[Union[str, AnalysisAddress]])
 
 slots.universe__universe = Slot(uri=ASTRA.universe, name="universe__universe", curie=ASTRA.curie('universe'),
                    model_uri=ASTRA.universe__universe, domain=None, range=Optional[Union[str, Id]])

@@ -7,7 +7,7 @@
     "commit": "a7d9ea93c409ab6da0d919308f91f51de7c7ec6f",
     "inputs": [
       {
-        "entry": "root.data",
+        "entry": "model-fit.predictions#u1",
         "content_hash": "sha256:549eeec2a96f853c662f95e730265f2e2b6fd840047ef2e5e487892a0ed5757e",
         "size": 10
       }

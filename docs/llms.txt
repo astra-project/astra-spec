@@ -159,7 +159,8 @@ and the option links back to the insight: `robust_linear: { label: Robust linear
 Format rules (what any conforming validator enforces):
 
 - Recipe placeholders: only `{inputs.<id>}`, `{inputs}`, `{decisions.<id>}`, `{output}`; `{{`/`}}` are literal braces. Every placeholder must name an entry of the output's `inputs` / `decisions` exactly as written there, addresses and pins included (`{inputs.fit_params#robust}`) — undeclared references are rejected.
-- IDs: every ID, universe IDs included, matches `^[a-z][a-z0-9_]*$` (snake_case); `spec_version` is `"0.1.0"`; a `doi` is bare, `10.<registrant>/<suffix>`, never a URL; a `commit` is a full commit ID, 40 or 64 lowercase hex digits.
+- Element and universe IDs match `^[a-z][a-z0-9_]*$`. Analysis folder names and aliases in addresses can also contain hyphens, as in `data-stages.clean-fit.catalog#baseline`.
+- `spec_version` is `"0.1.0"`. A `doi` is a bare `10.<registrant>/<suffix>`. A `commit` is a full commit ID of 40 or 64 lowercase hex digits.
 - Required fields: `astra.yaml` must have `spec_version`; an Input, `path`; an Output other than a switch, `type`, `format` and `recipe.command`; a Decision, `options`; an Insight, `claim` and non-empty `evidence`; a `quote`, `exact`; a `location`, `value`.
 - `Output.format` matches `^[a-z0-9][a-z0-9_.+-]*$`.
 - Inputs and outputs (switches included) have distinct IDs in each analysis. An output and a declaration may share an ID. In an `inputs` list, `clean` would read the local output and `clean.catalog` would read an element of the declared analysis.
