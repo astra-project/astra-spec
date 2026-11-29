@@ -11,167 +11,207 @@ superseded-by:
 
 ## Context
 
-In the Iris example, the root chooses a classifier in its `baseline` universe,
-and `classification/astra.yaml` defines the recipe that measures accuracy.
-Earlier RFCs put the result under the analysis that chose the universe. Two
-declarations of the same stage could give the same measurement two names and
-two places on disk. [Iris example](../examples/iris_pipeline/)
-
-The `v0.1.0rc2` release gave the repository root sole responsibility for
-universe names. PR #128 uses that decision to let every stage keep its own
-results. For each output, its folder supplies one place for the result in
-each universe, however a reader spells its address. [Tagged rc2 specification](https://github.com/astra-project/astra-spec/blob/v0.1.0rc2/docs/specification.md) · [PR #128](https://github.com/astra-project/astra-spec/pull/128)
+An analysis can divide its work into stages such as feature extraction and
+classification. Each stage describes its own methods and produces outputs that
+other stages can use. A universe brings those choices together across stages.
+This RFC defines how to refer to a stage, select its options in a universe,
+and find the resulting files and provenance.
+[Issue #126](https://github.com/astra-project/astra-spec/issues/126)
 
 ## Proposal
 
-### What shipped in rc2
+### 1. Analysis tree
 
-- **One set of universes per repository.** RFC 0004 let each analysis in a
-  directory define universes and drive other analyses. RFC 0008 allowed a
-  single declaration both to drive a stage and to read its own universes. In
-  rc2 each repository has a regular `astra.yaml` at its root. Only that file
-  defines or imports universes. Local stages still define decisions and
-  options. The root selects the options its work uses. [RFC 0004 §§1–4](0004-composition.md) · [RFC 0008](0008-settling-the-schema-for-v0.1.md) · [PR #127](https://github.com/astra-project/astra-spec/pull/127)
-- **A commit supplies recorded work.** RFC 0007 §7 allowed a consumer to
-  run another revision's recipes with its own selections. An explicit commit
-  now fixes the producer's inputs, selections and recorded results. A
-  consumer can read tracked inputs, outputs built once and results pinned
-  to a producer universe. To use another selection, build and record it in
-  the producing repository, then reference that revision. This applies to
-  an earlier commit of the same repository as well. [RFC 0007 §§3–7](0007-analyses-in-other-repositories.md) · [PR #127](https://github.com/astra-project/astra-spec/pull/127)
-- **A stand-in can occupy a result's default location.** RFC 0005 envisaged
-  large-file pointers for results, and RFC 0006 described them for inputs.
-  rc2 makes the working-tree check explicit. A pointer for the recorded
-  bytes satisfies the location rule even before the bytes are fetched.
-  Their availability and the provenance record's status are separate
-  questions. [RFC 0005 §§1, 4](0005-result-provenance-and-layout.md) · [RFC 0006 §1](0006-data-inputs.md) · [PR #118](https://github.com/astra-project/astra-spec/pull/118)
-- **Output types describe the payload.** rc2 clarified the existing five
-  types. In particular, a `metric` represents one quantity. In JSON it can
-  be a number, a string or an object with `value` and optional
-  `uncertainty`, `unit` and `label`. A whole fit with several quantities is
-  `data` or, if arranged in rows and columns, a `table`. A plot is a
-  `figure` and prose for a reader is a `report`. [Output type definitions](../src/astra/schema/analysis.yaml) · [PR #121](https://github.com/astra-project/astra-spec/pull/121)
+An analysis repository has a regular `astra.yaml` at its Git root. To add a
+sub-analysis, put a regular `astra.yaml` in a folder in the same repository
+and declare the stage's inputs, decisions, outputs and evidence there.
+Sub-analyses can be siblings or nested inside one another. As with Python
+packages, an intermediate folder can contribute a namespace. A folder used
+only to group stages can omit the manifest.
 
-### What PR #128 adds after rc2
+Only the root defines or imports universes. In the Iris pipeline, the
+classification stage declares the available classifiers, and the root's
+`baseline` universe selects `logistic` through `classification.classifier`.
 
-- **Folders give elements their addresses.** The dotted paths used in
-  reports and analysis files now follow the directory tree. A directory
-  without an `astra.yaml` can supply an intermediate name, like a Python
-  namespace package. Each component is an ordinary ASTRA id, so
-  `data_stages/model_fit/astra.yaml` gives the stage the canonical address
-  `data_stages.model_fit`. An optional `analyses` entry gives a folder a
-  name local to the declaring file. Reached siblings must have distinct names
-  ignoring ASCII case. An alias matching an addressable child folder by that
-  comparison must identify the same folder in the same working tree or
-  snapshot. Resolving the address first gives validation and planning one
-  decision or output however it is spelled. [RFC 0002 §2](0002-decouple-reports.md) · [RFC 0004 §2](0004-composition.md)
-- **One name grammar serves every component.** Use snake_case by convention.
-  An existing stage such as `2MASS/model-fit/` can keep its name. The output
-  reference `2MASS.model-fit.chi2#DR-2` uses dots between components and a
-  hash for the universe pin. ASCII letters, digits, underscores and hyphens
-  make the resulting URL path directly usable in HTML, as in
-  `2MASS/model-fit/results/DR-2/chi2.json`. A name can't start with a
-  hyphen, which YAML or a command could read as syntax. A label can
-  display `χ²`.
-  Lookups match exact spelling. Keys within every map are unique ignoring
-  ASCII case, even for options, where the distinction is for readers. For
-  example, `millivolt` and `megavolt` can carry the labels `mV` and `MV`.
-  [Specification](../docs/specification.md#elements) · [Case 141](../conformance/analyses/141-folders-and-ids-not-in-snake-case/) · [Case 148](../conformance/analyses/148-outputs-differ-only-in-case/)
-- **Pins use repository roots.** For an output reference ending in `#u`,
-  first look for `u` at the root of the repository containing the reference,
-  then at the producer's root at the referenced revision. If both roots define
-  `baseline`, the consumer can name the producer's universe with an import
-  such as `upstream_baseline: {analysis: upstream, universe: baseline}` and
-  read `upstream.fit#upstream_baseline`. The producer's record still says
-  `fit#baseline`. A per-universe output can be read only in a universe
-  belonging to its producing repository and revision. [RFC 0003 §§1–3](0003-cross-universe-artifact-references.md) · [RFC 0008](0008-settling-the-schema-for-v0.1.md)
-- **A Git submodule supplies a read-only snapshot.** Its gitlink is the
-  entry in the containing repository that fixes the submodule revision,
-  including for paths below its root.
-  In a working tree the committed gitlink in `HEAD` supplies that revision.
-  The rule also works with an absent checkout or one at a different commit.
-  Build and commit a changed result in the submodule, then update the
-  containing repository's gitlink. An alias can use `..` to reach a parent
-  or sibling within one repository. At the submodule root that path would
-  leave its repository. To read the containing repository, declare its
-  hosted or `file://` Git URL and a full commit ID. [RFC 0007 §§1–4](0007-analyses-in-other-repositories.md)
-- **Results live beside their recipes.** RFC 0004 already ran each recipe
-  in the folder containing its `astra.yaml`. Paths supplied to the command
-  work from there. The same folder now holds the result under `results/`
-  and its record under `.astra/records/`, using the local output id. A
-  per-universe result adds the producer's universe id as a directory in
-  both places. An output built once omits that directory. [RFC 0004 §5](0004-composition.md) · [RFC 0005 §§1–3](0005-result-provenance-and-layout.md)
+The build plan starts from the root's outputs, switches and evidence and
+follows their dependencies into sub-analyses. In each universe, a local
+decision needs a selection when a planned result uses it or a reached
+switch depends on it. A missing selection is `MISSING_DECISION`.
+[Specification](../docs/specification.md#results)
+
+### 2. Addresses and aliases
+
+Dotted addresses start in the referring manifest's folder. For an output
+`catalog` in `stages/cleaning/astra.yaml`, the root uses
+`stages.cleaning.catalog` and the sub-analysis uses `catalog`. The grouping
+folder `stages/` contributes a component. The final folder's `astra.yaml`
+must declare the element.
+
+Use the optional `analyses` map to give a folder a local name. At the root,
+`clean: {path: stages/cleaning}` lets references spell
+`stages.cleaning.catalog` as `clean.catalog`. The `path` is relative to the
+declaring file's folder and can point to a parent or sibling in the same
+repository. Inside `stages/cleaning/`, `root: {path: ../..}` lets the stage
+refer to the root's elements and to other stages through the root.
+
+Validation and build planning use the resolved element. A derived universe
+can therefore use an alias to override a decision that its base universe
+selected by folder address. Listing both spellings in a single universe's
+own `decisions` map sets the same decision twice and breaks
+`DUPLICATE_ELEMENT`. [Specification](../docs/specification.md#elements)
+
+Ids for folders on analysis paths, elements, aliases, options and universes
+match `^[A-Za-z0-9_][A-Za-z0-9_-]*$`. Snake case is recommended. Lookups use
+exact spelling. Within each map, across an analysis's inputs and outputs,
+and among sibling folders on paths in the validation stack, names must be
+unique ignoring ASCII case. An alias that matches an addressable child folder
+ignoring ASCII case must resolve to that folder in the same working tree or
+snapshot.
+Traversal uses real directories or committed gitlinks and excludes each
+analysis's `results/` and `.astra/`, including ASCII case variants.
+[Specification](../docs/specification.md#rules)
+
+### 3. Results and provenance
+
+The `astra.yaml` that declares an output determines where its recipe runs
+and where its files go. The runner uses that folder as the working directory
+and the base for both paths below. Each analysis keeps its own
+`.astra/records/`, including the root for the outputs it declares.
+
+In the table, `id` is the output's local id and `u` is the universe's id in
+the producing repository. References through aliases and switches lead to
+the same paths as a direct reference to the output.
+
+| Build scope | Default result path | Provenance record path | Record address |
+|---|---|---|---|
+| Built once | `results/{id}.{format}` | `.astra/records/{id}.json` | `id` |
+| Built in universe `u` | `results/{u}/{id}.{format}` | `.astra/records/{u}/{id}.json` | `id#u` |
+
+A grouping folder has no record store of its own. A default result path may
+hold a recognized stand-in for the recorded bytes, such as a Git LFS pointer.
+[Specification](../docs/specification.md#results)
+
+### 4. Git snapshots and universe pins
+
+An `analyses` declaration can fix a `path` at a full Git commit id. A
+declaration with a Git `url` requires a full commit id in that repository.
+
+A path or dotted address can cross into a submodule through a gitlink, the
+Git tree entry that records the submodule's commit. For a working-tree
+reference, read the gitlink from the containing repository's `HEAD`. For a
+snapshot reference, read it from the specified commit. The gitlink also
+fixes the revision for paths below the submodule root, even if the checkout
+is absent or at another revision. From a submodule, reference the containing
+repository by Git URL and full commit id.
+
+A snapshot supplies read-only tracked inputs, results built once and results
+pinned to producer universes. The producer selects its own decisions.
+To update a result, build and commit it with its record in the producing
+repository, then update the consumer's commit or gitlink.
+[Specification](../docs/specification.md#elements)
+
+Append `#u` to a reference to select the result built in universe `u`.
+Look up `u` first in the referring repository's root manifest. If it has no
+entry for `u`, look in the producer's root manifest at the resolved revision.
+The selected universe must belong to the producing repository and revision.
+
+If both roots define `baseline`, the consumer can give the producer's
+universe a distinct local name by adding
+`upstream_baseline: {analysis: upstream, universe: baseline}` to its root's
+`universes` map. The reference `upstream.fit#upstream_baseline` then reads the
+producer's `fit#baseline` result.
+[Specification](../docs/specification.md#elements)
+
+### 5. Validation scope
+
+The validation stack includes the root, the starting manifest, the targets
+of declarations and addresses, and manifests along the physical paths to those
+targets. Validation follows references from each manifest once per working tree
+or snapshot and checks folder names on those paths. A validator can check for
+a manifest's presence to determine input ownership or detect alias collisions
+without adding it to the stack. [Specification](../docs/specification.md#rules)
 
 ## Examples
 
-In this conformance case, `stage/` is an ordinary directory.
-`stage/inner/astra.yaml` defines `output1`, which uses `decision1`. The
-root compares results from two universes. [Case 056](../conformance/analyses/056-one-result-through-two-addresses/)
+### Iris pipeline
 
-```yaml
-spec_version: "0.1.0"
-analyses:
-  inner: {path: stage/inner}
-outputs:
-  comparison:
-    type: report
-    format: txt
-    inputs: [inner.output1#u1, stage.inner.output1#u1, inner.output1#u2]
-    recipe:
-      command: cat {inputs} > '{output}'
-universes:
-  u1: {decisions: {stage.inner.decision1: a}}
-  u2: {derived_from: u1, decisions: {inner.decision1: b}}
+The Iris pipeline has two sibling sub-analyses. Feature extraction produces
+`features`. Classification reads those features and the root's train-test
+split using `iris: {path: ..}`, which gives it the addresses
+`iris.feature_extraction.features` and `iris.split`. The root defines
+`baseline` and `mlp_svm` and compares the classification accuracy in both.
+The tree shows selected files after a build.
+[Iris pipeline](../examples/iris_pipeline/)
+
+```text
+iris_pipeline/
+├── astra.yaml
+├── .astra/records/
+│   ├── comparison.json
+│   └── baseline/summary.json
+├── results/
+│   ├── comparison.json
+│   └── baseline/summary.md
+├── feature_extraction/
+│   ├── astra.yaml
+│   ├── .astra/records/baseline/features.json
+│   └── results/baseline/features.npy
+└── classification/
+    ├── astra.yaml
+    ├── .astra/records/
+    │   ├── baseline/accuracy.json
+    │   └── mlp_svm/accuracy.json
+    └── results/
+        ├── baseline/accuracy.json
+        └── mlp_svm/accuracy.json
 ```
 
-The first two inputs read the same file, `stage/inner/results/u1/output1.txt`.
-The third reads the result made with option `b` in `u2`. The comparison's
-record keeps all three input entries as written. The derived universe can
-override the inherited selection through the alias. Giving both spellings in
-one universe's own `decisions` breaks `DUPLICATE_ELEMENT`, even if the
-options agree.
+From the root, `classification.accuracy#baseline` reads
+`classification/results/baseline/accuracy.json`. The record in
+`classification/.astra/records/baseline/` names `accuracy#baseline`.
+The root's `summary` reads accuracy in the universe where the summary is
+built. The root's `comparison` pins both of its inputs to specific
+universes, so it builds once and its paths omit the universe directory.
+
+### Grouping folders
+
+In this conformance case, `stage/` is a grouping folder and
+`stage/inner/astra.yaml` declares `output1` and `decision1`. The root
+declares `inner: {path: stage/inner}` and selects `stage.inner.decision1: a`
+in `u1`. The derived universe `u2` selects `inner.decision1: b` to override
+that choice.
+
+Both `inner.output1#u1` and `stage.inner.output1#u1` read
+`stage/inner/results/u1/output1.txt`. A recipe that lists both spellings
+keeps both input entries in its provenance.
+[Case 056](../conformance/analyses/056-one-result-through-two-addresses/)
 
 ## Implementation implications & migration
 
-- For an older analysis with universes in a local stage, move them to the
-  repository root, qualify the decision keys and update pins to the chosen
-  universe names. A stage that needs independent universes can have its own
-  repository. Declarations that merely repeat a child folder's name can be
-  removed. Rename a stage or grouping folder containing a reserved character
-  (for example, `data.stages/` to `data_stages/`) and update paths that use
-  it, including any alias's `path`. For an element named `χ²`, use an id
-  such as `chi2`, keep `χ²` in its label and update references to the id.
-  If a pinned tree has such a folder, publish the rename in its repository
-  and update the pin. Give an alias a distinct name if it hides a different
-  folder or revision.
-- A validator can compare resolved elements directly. A missing selection
-  for a used local decision is `MISSING_DECISION` at the root. The
-  driven-chain and looping-key checks (`UNDRIVEN_DECLARATION`, `LOOPING_KEY`)
-  go away. An output that depends on itself still breaks `OUTPUT_CYCLE`.
-  One storage location per result also retires `RESULT_IN_TWO_PLACES` and
-  `CLASHING_RESULT_NAME`.
-- For Iris, the root still reads `classification.accuracy#baseline`. Where
-  rc2 wrote `results/baseline/classification.accuracy.json`, a new build
-  writes `classification/results/baseline/accuracy.json` and
-  `classification/.astra/records/baseline/accuracy.json`. The new record's
-  address is `accuracy#baseline`. At a pinned commit, read the per-universe
-  record in the producer's folder first. If that record is absent, use the
-  record and byte locations from the producing revision, including any alias
-  that formed part of the filename.
-  Both layouts use `spec_version: "0.1.0"`. [Case 138](../conformance/analyses/138-read-results-across-the-layout-change/)
+Move local universe definitions and imports to the root, qualify decision keys
+and update pins. A stage with its own universes needs its own repository.
+Rename invalid folders and ids, update references and alias paths, and rename
+aliases that hide a different folder or revision. For a pinned tree, commit
+the rename in the producing repository and update the pin.
+
+For a per-universe sub-analysis result read at a pinned commit, try the
+record in the declaring folder first. If it is absent, use the record and
+byte locations from the producing revision, including any alias used in the
+filename. Both layouts use `spec_version: "0.1.0"`.
+[Case 138](../conformance/analyses/138-read-results-across-the-layout-change/)
 
 ## Questions or objections
 
-**How much of the tree does validation inspect?** A validator reads the
-manifests along the paths reached from the root and the starting file by
-declarations and addresses, and checks the folder names on those paths. It
-can check whether another manifest exists to determine an input's owner
-or spot an alias that hides a grouping folder. A tracked, unfinished stage
-can stay outside the stack just like a package's example under `.venv/`.
-The root plans builds from its outputs, switches and evidence,
-following their dependencies. [Specification](../docs/specification.md#rules)
+**Can a build target any output directly?** An explicit target could start
+a build at any level, including for an output outside the root's build
+plan. Defining this behavior requires a planning rule for explicit targets
+and a rule for universe selections used solely by those targets. The
+current `UNUSED_DECISION` rule rejects selections that no branch of the
+root plan uses.
+[Specification](../docs/specification.md#rules) · [Case 092](../conformance/analyses/092-unused-nested-decision/)
 
 ## References
 
-- The original composition question and the release decision. [Issue #126](https://github.com/astra-project/astra-spec/issues/126) · [rc1 to rc2](https://github.com/astra-project/astra-spec/compare/v0.1.0rc1...v0.1.0rc2)
-- The producer-local layout, submodule boundary and folder-addressing discussion. [PR #128](https://github.com/astra-project/astra-spec/pull/128) · [PR #129](https://github.com/astra-project/astra-spec/pull/129)
+- Composition and provenance. [RFC 0004](0004-composition.md) · [RFC 0005](0005-result-provenance-and-layout.md)
+- Universe pins and Git snapshots. [RFC 0003](0003-cross-universe-artifact-references.md) · [RFC 0007](0007-analyses-in-other-repositories.md)
+- Result ownership and folder namespaces. [PR #128](https://github.com/astra-project/astra-spec/pull/128) · [PR #129](https://github.com/astra-project/astra-spec/pull/129)
