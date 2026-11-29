@@ -1,0 +1,7 @@
+{
+  "about": "The outputs Fit and fit differ only in case, so their records would share a path on a file system that ignores case.",
+  "valid": false,
+  "must_report": [
+    {"code": "AMBIGUOUS_ID", "file": "astra.yaml"}
+  ]
+}

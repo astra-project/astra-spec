@@ -13,12 +13,24 @@ from committed files and writes a **record** of how each was made, and a
 
 An `astra.yaml` (YAML 1.2) gives its `spec_version` (`"0.1.0"`) and maps of
 **elements**, each keyed by its **id**. An id is a nonempty, case-sensitive
-string matching `^[^\s\x00/.#{}\\]+$` (ECMA-262). It can contain any
-character except whitespace, NUL, `/`, `\`, `.`, `#`, `{` and `}`.
+string of ASCII letters and digits, `_`, `-`, `+`, and non-ASCII characters
+other than whitespace and control characters. It matches
+`^([A-Za-z0-9_+-]|[^\x00-\xa0\s])+$` (ECMA-262). The other ASCII punctuation
+is reserved, since ASTRA, YAML or a POSIX shell gives it a meaning.
 The same rule applies to folder names in addresses, aliases, options and
 universe ids. We recommend snake_case for uniformity. The reference
 `2MASS.model-fit.χ²#DR-2` is also valid. Quote a name such as `"42"` when
 YAML would otherwise read it as a number.
+
+Two ids **collide** if they differ only by case or Unicode normalization.
+Precisely, they are a canonical caseless match in the Unicode Standard:
+`NFD(toCasefold(NFD(x)))` is the same for both. No two keys of one map
+collide, nor do an input and an output of one analysis. So `Fit` and `fit`
+can't both be outputs, and their results never share a path on a file
+system that ignores case. A reference still matches an id only by its
+exact spelling.
+
+
 The examples below are parts of `analysis/astra.yaml` at the repository
 root, and their paths are relative.
 
@@ -34,9 +46,9 @@ root, and their paths are relative.
   Its **address** is `catalog` in that file and `stages.cleaning.catalog`
   at the root. The ordinary `stages/` folder contributes its name even
   without an `astra.yaml` of its own. Each folder on that path must have
-  a valid id, even when the stage is used only through an alias or is
-  never referenced. A checkout named `Survey.2026/` or a data-only
-  directory named `Raw Data/` contributes no component to that address.
+  a valid id, even when the stage is used only through an alias. A
+  checkout named `Survey.2026/` or a data-only directory named `Raw Data/`
+  contributes no component to that address.
 
   The optional `analyses` map gives an analysis a local alias, much like
   `import stages.cleaning as clean` in Python.
@@ -136,10 +148,10 @@ root, and their paths are relative.
   the folder containing the `astra.yaml` that declares the output. The
   **placeholders** `{inputs}`, `{inputs.<entry>}` and `{output}` give paths
   usable from that folder. `{decisions.<entry>}` gives the selected option.
-  Substitution is verbatim, so the command supplies any shell quoting.
-  For example, if an option is named `*`, `'{decisions.method}'` passes the
-  literal asterisk to the recipe's program. The one file the command writes
-  is its **result**.
+  Substitution is verbatim. An id holds no character that a POSIX shell
+  treats specially, so `{decisions.<entry>}` gives one word as it is. A
+  path may need quoting, which the command supplies. The one file the
+  command writes is its **result**.
 
   ```yaml
   outputs:
@@ -593,14 +605,10 @@ snapshot. Implicit folder names refer to real directories or committed
 gitlinks. An element's address resolves only if a regular `astra.yaml` in
 the target folder declares it.
 
-For the folder-name check, inspect the paths of all regular `astra.yaml`
-files in each working tree or snapshot in the stack, including unreferenced
-files. Skip symlinks, Git metadata, each analysis's reserved directories and
-the contents of nested repositories. In a working tree, also skip a file
-outside the stack that Git ignores: an untracked file matched by an ignore
-rule. When an address or declaration crosses a gitlink, check its mount path
-in the containing repository and use the submodule's recorded tree for the
-paths inside it. Only manifests in the stack need their contents validated.
+The folder-name check covers the path of each `astra.yaml` of the stack
+from its repository root. Where an address or declaration crosses a gitlink,
+that is the mount path in the containing repository, then the path inside
+the submodule. An `astra.yaml` outside the stack isn't inspected.
 
 In the first four layers a broken MUST is an error and a broken SHOULD a warning;
 a runner that breaks a MUST doesn't conform. A file is **valid** if it breaks
@@ -637,7 +645,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | **validator** | | |
 | `NOT_IN_REPOSITORY` | MUST | The file being validated is in a git repository's working tree |
 | `MISSING_TOP_ANALYSIS` | MUST | The top of each analysis's repository holds an `astra.yaml` file (no symlink or folder) |
-| `INVALID_ANALYSIS_FOLDER` | MUST | Each directory in a repository-relative path to an analysis, including grouping folders and the mount point of a submodule used as an analysis, has a name matching the id grammar |
+| `INVALID_ANALYSIS_FOLDER` | MUST | Each directory in the repository-relative path to an analysis of the stack, including grouping folders and the mount point of a submodule used as an analysis, has a name matching the id grammar |
 | `MISSING_INPUT_FILE` | MUST | An input's `path` names a file (no symlink, folder or gitlink) or a stand-in |
 | `INPUT_NOT_TRACKED` | MUST | An input's file or stand-in is tracked in its analysis's repository |
 | `INPUT_IN_ANOTHER_ANALYSIS` | MUST | An input's file is in its analysis's folder, in no **nested analysis** (a folder below with an `astra.yaml`) |
@@ -649,6 +657,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these |
 | `UNRESOLVED_ADDRESS` | MUST | In `decisions`, `switch`, universe keys and option references, a decision; in an import, another analysis's universe |
 | `AMBIGUOUS_ID` | MUST | An analysis's inputs and outputs have distinct ids, and an alias sharing an addressable child folder's name identifies that folder in the same working tree or snapshot |
+| `AMBIGUOUS_ID` | MUST | No two keys of one map, nor an input and an output of one analysis, differ only by case or Unicode normalization |
 | `UNKNOWN_OPTION` | MUST | Each option an option reference, selection or key of `cases` names is one of its decision's |
 | `INVALID_INSIGHT_REF` | MUST | An option's `insights` name prior insights of its analysis |
 | `OUTPUT_CYCLE` | MUST | No output reads itself through `inputs` and `cases`, directly or not, pinned or not |

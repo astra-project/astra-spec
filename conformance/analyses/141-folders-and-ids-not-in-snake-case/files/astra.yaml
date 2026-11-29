@@ -1,0 +1,8 @@
+spec_version: "0.1.0"
+outputs:
+  comparison:
+    type: report
+    format: txt
+    inputs: [data-stages.2MASS.χ²]
+    recipe:
+      command: cat '{inputs.data-stages.2MASS.χ²}' > '{output}'

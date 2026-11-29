@@ -410,7 +410,7 @@
       "code": "INVALID_ANALYSIS_FOLDER",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Each directory in a repository-relative path to an analysis, including grouping folders and the mount point of a submodule used as an analysis, has a name matching the id grammar"
+      "statement": "Each directory in the repository-relative path to an analysis of the stack, including grouping folders and the mount point of a submodule used as an analysis, has a name matching the id grammar"
     },
     {
       "code": "MISSING_INPUT_FILE",
@@ -470,7 +470,7 @@
       "code": "AMBIGUOUS_ID",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An analysis's inputs and outputs have distinct ids, and an alias sharing an addressable child folder's name identifies that folder in the same working tree or snapshot"
+      "statement": "An analysis's inputs and outputs have distinct ids, and an alias sharing an addressable child folder's name identifies that folder in the same working tree or snapshot; No two keys of one map, nor an input and an output of one analysis, differ only by case or Unicode normalization"
     },
     {
       "code": "UNKNOWN_OPTION",

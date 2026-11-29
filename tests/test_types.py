@@ -28,19 +28,18 @@ TABLE = {
             "rf-standard",
             "χ²",
             "séed",
-            "~",
-            "v2+[*]:@",
-            "\x85",  # NEXT LINE is outside ECMA-262 whitespace.
+            "g+",
+            "-",
         ],
         [
             "",
-            "a.b",
-            "a#b",
-            "a/b",
-            "a\\b",
-            "a{b",
-            "a}b",
+            # Every ASCII punctuation character but `_`, `-` and `+` is reserved.
+            *(f"a{c}b" for c in "!\"#$%&'()*,./:;<=>?@[\\]^`{|}~"),
+            "~",
             "a\x00b",
+            "a\x1bb",  # A C0 control.
+            "a\x7fb",  # DELETE.
+            "a\x85b",  # NEXT LINE, a C1 control.
             "a b",
             "a\tb",
             "a\n",
@@ -80,11 +79,11 @@ TABLE = {
         [
             "scaling.standard",
             "iris.random_seed.seed_42",
-            "~scaling.standard",
             "2MASS.Fit-Mode.χ²+",
         ],
         [
             "scaling",
+            "~scaling.standard",
             ".scaling.standard",
             "a.b#u",
             "model.fit.fast}fit",

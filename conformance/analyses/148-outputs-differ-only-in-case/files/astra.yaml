@@ -1,0 +1,12 @@
+spec_version: "0.1.0"
+outputs:
+  Fit:
+    type: data
+    format: txt
+    recipe:
+      command: echo sample > '{output}'
+  fit:
+    type: data
+    format: txt
+    recipe:
+      command: echo sample > '{output}'

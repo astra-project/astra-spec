@@ -67,10 +67,13 @@ each universe, however a reader spells its address. [Tagged rc2 specification](h
 - **One name grammar serves every component.** Use snake_case by convention.
   An existing stage such as `2MASS/model-fit/` can keep its name. The output
   reference `2MASS.model-fit.χ²#DR-2` uses dots between components and a hash
-  for the universe pin. Reserving those delimiters, braces for recipe
-  placeholders, both slashes, whitespace and NUL keeps names usable verbatim
-  in addresses, placeholders and result paths. Lookups preserve case.
-  [Specification](../docs/specification.md#elements) · [Case 141](../conformance/analyses/141-alias-through-a-hyphenated-folder/)
+  for the universe pin. A name holds ASCII letters and digits, `_`, `-`, `+`
+  and non-ASCII characters other than whitespace and controls. Reserving
+  the other ASCII punctuation keeps names usable verbatim in addresses,
+  placeholders, YAML, shell commands and result paths. Lookups preserve
+  case, but two keys of one map can't differ only by case, so their results
+  never share a path on a file system that ignores case.
+  [Specification](../docs/specification.md#elements) · [Case 141](../conformance/analyses/141-folders-and-ids-not-in-snake-case/) · [Case 148](../conformance/analyses/148-outputs-differ-only-in-case/)
 - **Pins use repository roots.** For an output reference ending in `#u`,
   first look for `u` at the root of the repository containing the reference,
   then at the producer's root at the referenced revision. If both roots define
@@ -154,13 +157,11 @@ options agree.
 
 ## Questions or objections
 
-**How much of the tree does validation inspect?** A validator checks the
-folder names leading to every local `astra.yaml`, including an unreferenced
-stage. That check needs only the path. In a working tree it skips an
-unreferenced file that Git ignores, such as a package's example under
-`.venv/`. It reads manifest contents along
-the paths reached from the root and the starting file by declarations and
-addresses. The root plans builds from its outputs, switches and evidence,
+**How much of the tree does validation inspect?** A validator reads the
+manifests along the paths reached from the root and the starting file by
+declarations and addresses, and checks the folder names on those paths. It
+inspects no other `astra.yaml`, so a package's example under `.venv/` or a
+stage nothing uses yet is left alone. The root plans builds from its outputs, switches and evidence,
 following their dependencies. [Specification](../docs/specification.md#rules)
 
 ## References

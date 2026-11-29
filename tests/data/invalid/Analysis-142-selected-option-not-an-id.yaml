@@ -1,5 +1,5 @@
 # rule: INVALID_ID
-# fails at: /universes/DR~0β/decisions/model
+# fails at: /universes/u/decisions/model
 spec_version: "0.1.0"
 outputs:
   result:
@@ -13,6 +13,6 @@ decisions:
       rf: {}
       svm: {}
 universes:
-  DR~β:
+  u:
     decisions:
       model: S/V/M

@@ -26,17 +26,22 @@ imports:
 # Each pattern names the rule it enforces, a code of the specification's codes
 # table, in a `rule` annotation: `rules.json` maps its errors to that code.
 settings:
-  # Spell out ECMA-262 whitespace so the same pattern works in other regex engines.
-  id: '[^\x00\x09-\x0d\x20\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff/.#{}\\]+'
+  # An ASCII letter, digit, `_`, `+` or `-`, or a character above U+00A0 that
+  # isn't whitespace. ECMA-262 whitespace is spelled out so the same pattern
+  # works in other regex engines.
+  id: '(?:[A-Za-z0-9_+-]|[^\x00-\xa0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff])+'
 
 types:
 
   id:
     typeof: string
     description: >-
-      A nonempty, case-sensitive name. Whitespace, NUL, slashes (forward
-      and back), dots, hashes and braces are excluded. Use snake_case
-      by convention. Other spellings such as `2MASS` and `model-fit` are valid.
+      A nonempty, case-sensitive name made of ASCII letters and digits, `_`,
+      `-`, `+`, and non-ASCII characters other than whitespace and control
+      characters. The other ASCII punctuation is reserved, since ASTRA, YAML
+      or a POSIX shell gives it a meaning. Use snake_case by convention.
+      Other spellings such as `2MASS`, `model-fit` and `χ²` are valid. Two
+      ids keyed in one map differ in more than case.
     structured_pattern:
       syntax: '^{id}$'
       interpolated: true

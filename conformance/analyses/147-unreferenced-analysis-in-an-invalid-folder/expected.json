@@ -1,5 +1,0 @@
-{
-  "about": "An unreferenced stage in stages/Model.Fit has a dot in its folder name even before its manifest is added to Git.",
-  "valid": false,
-  "must_report": [{"code": "INVALID_ANALYSIS_FOLDER"}]
-}

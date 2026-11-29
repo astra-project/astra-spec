@@ -1,0 +1,5 @@
+{
+  "about": "A valid alias declares the stage in stages/model.fit, whose folder name holds a dot.",
+  "valid": false,
+  "must_report": [{"code": "INVALID_ANALYSIS_FOLDER"}]
+}

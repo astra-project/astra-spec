@@ -7,7 +7,7 @@ decisions:
   Fit-Mode:
     options:
       FAST: {requires: [Band.g+], insights: [Café]}
-      fast: {incompatible_with: [Band.g+]}
+      Slow: {incompatible_with: [Band.g+]}
 outputs:
   χ²:
     type: metric
@@ -18,7 +18,7 @@ outputs:
       command: python fit.py '{inputs.42}' '{decisions.Band}' '{output}'
   chosen-fit:
     switch: Fit-Mode
-    cases: {FAST: χ², fast: "42"}
+    cases: {FAST: χ², Slow: "42"}
 universes:
   DR-2: {decisions: {Band: g+, Fit-Mode: FAST}}
 prior_insights:
