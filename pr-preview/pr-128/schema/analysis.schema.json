@@ -194,7 +194,7 @@
       "properties": {
         "artifact": {
           "description": "A reference to the cited output, written as in an output's `inputs`. It may pin the output to a universe, the one the claim is about, such as `output1#u1`. A switch is cited as the case it takes, and each of its cases names an output other than a switch, or a switch like it.",
-          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
+          "pattern": "^([a-z][a-z0-9_-]*\\.)*[a-z][a-z0-9_]*(#[a-z][a-z0-9_]*)?$",
           "type": "string"
         },
         "doi": {
@@ -333,7 +333,7 @@
         "incompatible_with": {
           "description": "The options that are never selected together with this option, among the decisions a universe uses.",
           "items": {
-            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+            "pattern": "^([a-z][a-z0-9_-]*\\.)*[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$",
             "type": "string"
           },
           "minItems": 1,
@@ -357,7 +357,7 @@
         "requires": {
           "description": "The options that are also selected wherever this option is, among the decisions a universe uses: a decision it doesn't use selects none.",
           "items": {
-            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
+            "pattern": "^([a-z][a-z0-9_-]*\\.)*[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$",
             "type": "string"
           },
           "minItems": 1,
@@ -615,7 +615,7 @@
         "cases": {
           "additionalProperties": {
             "description": "A reference to the input, output or switch the switch is read as where the option is selected, written as an entry of an output's `inputs` is, such as `stage.output3` or `output1#u1`.",
-            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
+            "pattern": "^([a-z][a-z0-9_-]*\\.)*[a-z][a-z0-9_]*(#[a-z][a-z0-9_]*)?$",
             "type": "string"
           },
           "description": "For a switch, what it is read as where its decision selects each option that has a case, as `<option>: <reference>`, such as `b: stage.output3`. There is at least one, and several options can name one reference. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.",
@@ -628,7 +628,7 @@
         "decisions": {
           "description": "The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the universe being built, can give a different result.",
           "items": {
-            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
+            "pattern": "^([a-z][a-z0-9_-]*\\.)*[a-z][a-z0-9_]*$",
             "type": "string"
           },
           "minItems": 1,
@@ -647,7 +647,7 @@
         "inputs": {
           "description": "Ordered references to the inputs and outputs the recipe reads. A switch supplies the case it takes. A reference can be pinned to a universe with `#`.",
           "items": {
-            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
+            "pattern": "^([a-z][a-z0-9_-]*\\.)*[a-z][a-z0-9_]*(#[a-z][a-z0-9_]*)?$",
             "type": "string"
           },
           "minItems": 1,
@@ -664,7 +664,7 @@
         },
         "switch": {
           "description": "For a switch, the address of the decision whose selected option picks the case it takes, such as `decision1` or `stage.decision2`.",
-          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
+          "pattern": "^([a-z][a-z0-9_-]*\\.)*[a-z][a-z0-9_]*$",
           "type": "string"
         },
         "tags": {
@@ -864,7 +864,7 @@
       "properties": {
         "analysis": {
           "description": "For an import, the folder or alias address of the repository root that defines the universe, such as `upstream` or `vendor.upstream`.",
-          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
+          "pattern": "^[a-z][a-z0-9_-]*(\\.[a-z][a-z0-9_-]*)*$",
           "type": "string"
         },
         "decisions": {
@@ -875,7 +875,7 @@
           },
           "description": "The options the universe selects, as `<decision>: <option>`, one key per decision. A key is a local decision ID or an address such as `stage.decision1`. Resolve keys before checking for duplicate decisions or overriding inherited selections. Each key stays in this repository and revision, crossing no gitlink or explicit commit.",
           "propertyNames": {
-            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$"
+            "pattern": "^([a-z][a-z0-9_-]*\\.)*[a-z][a-z0-9_]*$"
           },
           "type": "object"
         },
@@ -922,7 +922,7 @@
       },
       "description": "Optional aliases for analysis folders or snapshots, keyed by their local names. Child folders can be addressed directly by name.",
       "propertyNames": {
-        "pattern": "^[a-z][a-z0-9_]*$"
+        "pattern": "^[a-z][a-z0-9_-]*$"
       },
       "type": "object"
     },

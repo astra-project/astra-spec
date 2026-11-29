@@ -887,7 +887,7 @@
 
 
 <h1 id="type-address">Type: Address<a class="headerlink" href="#type-address" title="Permanent link">&para;</a></h1>
-<p><em>A dotted sequence of ids. Child-folder names and aliases locate an analysis. Append the element's id to address an element, as in <code>stages.cleaning.cut</code>. Intermediate folders can be ordinary directories.</em></p>
+<p><em>An element's id, optionally preceded by its analysis address and a dot, as in <code>data-stages.clean-fit.cut</code>.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a></p>
 <h2 id="type-properties">Type Properties<a class="headerlink" href="#type-properties" title="Permanent link">&para;</a></h2>
@@ -924,7 +924,7 @@
 <tbody>
 <tr>
 <td>Regex Pattern</td>
-<td><code>&#94;&#91;a&#45;z&#93;&#91;a&#45;z0&#45;9&#95;&#93;&#42;&#40;&#92;&#46;&#91;a&#45;z&#93;&#91;a&#45;z0&#45;9&#95;&#93;&#42;&#41;&#42;&#36;</code></td>
+<td><code>&#94;&#40;&#91;a&#45;z&#93;&#91;a&#45;z0&#45;9&#95;&#45;&#93;&#42;&#92;&#46;&#41;&#42;&#91;a&#45;z&#93;&#91;a&#45;z0&#45;9&#95;&#93;&#42;&#36;</code></td>
 </tr>
 </tbody>
 </table>
@@ -932,7 +932,7 @@
 <summary>Additional Constraints</summary>
 <p><strong>Structured Pattern:</strong></p>
 <ul>
-<li><strong>Syntax:</strong> <code>^{id}(\.{id})*$</code></li>
+<li><strong>Syntax:</strong> <code>^({analysis_name}\.)*{id}$</code></li>
 <li><strong>Interpolated:</strong> True</li>
 <li><strong>Partial Match:</strong> Yes</li>
 </ul>

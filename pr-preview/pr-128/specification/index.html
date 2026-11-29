@@ -970,10 +970,11 @@ communicate natively, sharing inputs, outputs and decisions by address. A
 from committed files and writes a <strong>record</strong> of how each was made, and a
 <strong>checker</strong> later compares each record with the analysis as it then is.</p>
 <h2 id="elements">Elements<a class="headerlink" href="#elements" title="Permanent link">&para;</a></h2>
-<p>An <code>astra.yaml</code> (YAML 1.2) gives its <code>spec_version</code> (<code>"0.1.0"</code>) and maps of
-<strong>elements</strong>, each keyed by its <strong>id</strong> (<code>[a-z][a-z0-9_]*</code>). The snippets
-below are parts of <code>analysis/astra.yaml</code>, the file of the analysis in the
-folder <code>analysis/</code>, the top of its repository, and its paths are relative.</p>
+<p>An <code>astra.yaml</code> (YAML 1.2) gives its <code>spec_version</code> (<code>"0.1.0"</code>) and describes
+its <strong>elements</strong> in maps. An element's key is its <strong>id</strong>, which matches
+<code>[a-z][a-z0-9_]*</code>. The snippets below are parts of <code>analysis/astra.yaml</code>,
+the file of the analysis in the folder <code>analysis/</code>, the top of its
+repository, and its paths are relative.</p>
 <ul>
 <li>A <strong>sub-analysis</strong> groups part of the work in a folder of the same Git
   repository. It has its own <code>astra.yaml</code> for its inputs, decisions, outputs,
@@ -987,6 +988,10 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
   Its <strong>address</strong> is <code>catalog</code> in that file and <code>stages.cleaning.catalog</code>
   at the root. The ordinary <code>stages/</code> folder contributes its name even
   without an <code>astra.yaml</code> of its own.</p>
+<p>Folder names and aliases in an address match <code>[a-z][a-z0-9_-]*</code>. For
+  example, <code>data-stages.clean-fit.catalog</code> reads <code>catalog</code> from
+  <code>data-stages/clean-fit/astra.yaml</code>. A hyphen and an underscore are
+  distinct characters in a name.</p>
 <p>The optional <code>analyses</code> map gives an analysis a local alias, much like
   <code>import stages.cleaning as clean</code> in Python.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># analysis/astra.yaml</span>
@@ -1687,7 +1692,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>INVALID_ID</code></td>
 <td>MUST</td>
-<td>Map keys and id-typed values are ids; a universe's <code>decisions</code> keys are addresses</td>
+<td>The keys of <code>analyses</code> are analysis names, the keys of a universe's <code>decisions</code> are decision addresses, and other map keys and id-typed values are ids</td>
 </tr>
 <tr>
 <td><code>INVALID_REFERENCE</code></td>

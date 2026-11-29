@@ -344,7 +344,7 @@
       "code": "INVALID_ID",
       "layer": "schema",
       "level": "MUST",
-      "statement": "Map keys and id-typed values are ids; a universe's `decisions` keys are addresses"
+      "statement": "The keys of `analyses` are analysis names, the keys of a universe's `decisions` are decision addresses, and other map keys and id-typed values are ids"
     },
     {
       "code": "INVALID_REFERENCE",

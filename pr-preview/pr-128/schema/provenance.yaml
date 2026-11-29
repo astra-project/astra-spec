@@ -311,6 +311,41 @@ types:
       syntax: ^{id}$
       interpolated: true
       partial_match: true
+  analysis_name:
+    name: analysis_name
+    definition_uri: https://w3id.org/astra/AnalysisName
+    annotations:
+      rule:
+        tag: rule
+        value: INVALID_ID
+    description: A folder name or alias in an analysis address. It starts with a lowercase
+      ASCII letter and can then contain lowercase ASCII letters, digits, underscores
+      and hyphens.
+    from_schema: https://w3id.org/astra/types
+    typeof: string
+    base: str
+    uri: xsd:string
+    structured_pattern:
+      syntax: ^{analysis_name}$
+      interpolated: true
+      partial_match: true
+  analysis_address:
+    name: analysis_address
+    definition_uri: https://w3id.org/astra/AnalysisAddress
+    annotations:
+      rule:
+        tag: rule
+        value: INVALID_REFERENCE
+    description: Analysis folder names or aliases joined by dots, as in `vendor.model-fit`.
+      Intermediate folders can be ordinary directories.
+    from_schema: https://w3id.org/astra/types
+    typeof: string
+    base: str
+    uri: xsd:string
+    structured_pattern:
+      syntax: ^{analysis_name}(\.{analysis_name})*$
+      interpolated: true
+      partial_match: true
   address:
     name: address
     definition_uri: https://w3id.org/astra/Address
@@ -318,15 +353,14 @@ types:
       rule:
         tag: rule
         value: INVALID_REFERENCE
-    description: A dotted sequence of ids. Child-folder names and aliases locate an
-      analysis. Append the element's id to address an element, as in `stages.cleaning.cut`.
-      Intermediate folders can be ordinary directories.
+    description: An element's id, optionally preceded by its analysis address and
+      a dot, as in `data-stages.clean-fit.cut`.
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
     uri: xsd:string
     structured_pattern:
-      syntax: ^{id}(\.{id})*$
+      syntax: ^({analysis_name}\.)*{id}$
       interpolated: true
       partial_match: true
   reference:
@@ -345,7 +379,7 @@ types:
     base: str
     uri: xsd:string
     structured_pattern:
-      syntax: ^{id}(\.{id})*(#{id})?$
+      syntax: ^({analysis_name}\.)*{id}(#{id})?$
       interpolated: true
       partial_match: true
   option_reference:
@@ -363,7 +397,7 @@ types:
     base: str
     uri: xsd:string
     structured_pattern:
-      syntax: ^{id}(\.{id})+$
+      syntax: ^({analysis_name}\.)*{id}\.{id}$
       interpolated: true
       partial_match: true
   commit_id:
@@ -858,6 +892,6 @@ classes:
     class_uri: prov:SoftwareAgent
 metamodel_version: 1.12.0
 source_file: provenance.yaml
-source_file_date: '2026-11-29T17:05:56'
+source_file_date: '2026-11-29T17:18:29'
 source_file_size: 5792
 
