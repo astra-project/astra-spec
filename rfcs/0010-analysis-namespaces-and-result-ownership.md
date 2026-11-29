@@ -70,7 +70,9 @@ each universe, however a reader spells its address. [Tagged rc2 specification](h
   reference `2MASS.model-fit.chi2#DR-2` uses dots between components and a
   hash for the universe pin. ASCII letters, digits, underscores and hyphens
   make the resulting URL path directly usable in HTML, as in
-  `2MASS/model-fit/results/DR-2/chi2.json`. A label can display `χ²`.
+  `2MASS/model-fit/results/DR-2/chi2.json`. A name can't start with a
+  hyphen, which YAML or a command could read as syntax. A label can
+  display `χ²`.
   Lookups match exact spelling. Keys within every map are unique ignoring
   ASCII case, even for options, where the distinction is for readers. For
   example, `millivolt` and `megavolt` can carry the labels `mV` and `MV`.

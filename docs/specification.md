@@ -13,9 +13,10 @@ from committed files and writes a **record** of how each was made, and a
 
 An `astra.yaml` (YAML 1.2) gives its `spec_version` (`"0.1.0"`) and maps of
 **elements**, each keyed by its **id**. An id is a nonempty, case-sensitive
-string matching `^[A-Za-z0-9_-]+$` (ECMA-262). ASCII letters, digits,
-underscores and hyphens can all appear literally in the URL path of an
-HTML link. The same grammar applies to folder names in addresses, aliases,
+string matching `^[A-Za-z0-9_][A-Za-z0-9_-]*$` (ECMA-262). ASCII letters,
+digits, underscores and hyphens can all appear literally in the URL path
+of an HTML link. An id can't start with a hyphen, which YAML or a command
+could read as syntax. The same grammar applies to folder names in addresses, aliases,
 options and universe ids. We recommend snake_case for uniformity. An output
 with id `chi2` can have the label `χ²`. Quote names such as `"42"` or
 `"true"` in YAML to keep them strings. [RFC 3986 §2.3](https://www.rfc-editor.org/rfc/rfc3986#section-2.3)
@@ -642,7 +643,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `WRONG_TYPE` | MUST | Every value has its field's JSON type, never null (leave an optional field out) |
 | `EMPTY_COLLECTION` | MUST | `options`, `cases`, `evidence` and every list of strings in `astra.yaml` are non-empty |
 | `DUPLICATE_ENTRY` | MUST | No list of strings holds one entry twice |
-| `INVALID_VALUE` | MUST | `type` is `metric`, `figure`, `table`, `data` or `report`; `format` matches `^[a-z0-9][a-z0-9_.+-]*$` |
+| `INVALID_VALUE` | MUST | `type` is `metric`, `figure`, `table`, `data` or `report`; `format` matches `^[a-z0-9][a-z0-9_.-]*$` |
 | `INVALID_VALUE` | MUST | Every `spec_version`, hash, IRI, time, `doi`, `url` and location `value` has its form |
 | `INVALID_VALUE` | MUST | `size` ≥ 0, evidence `version` ≥ 1, `resources.cpus` ≥ 0, `resources.gpus` ≥ 1 |
 | `INVALID_ID` | MUST | Map keys and id-typed values match the id grammar except that a universe's `decisions` keys are decision addresses |
@@ -737,4 +738,8 @@ every patch of that minor version:
 | `rules.json` | every rule's code, layer, level and statement, and the code of each schema keyword whose error can fail a file |
 
 A file breaks no schema rule exactly when a JSON Schema 2019-09 validator
-reports no error for it against its schema.
+reports no error for it against its schema. Each `pattern` is an ECMA-262
+regular expression. The schemas write `$(?!\n)` where this page writes
+`$`: the two are the same in ECMA-262, and the longer form also keeps a
+final line feed out for an engine whose `$` matches before one, such as
+Python's.

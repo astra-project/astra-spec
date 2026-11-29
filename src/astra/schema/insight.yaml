@@ -57,7 +57,7 @@ classes:
       value:
         required: true
         slot_uri: rdf:value
-        pattern: '^([^\x00-\x20\x7f\x22#%<>\[\\\]^`{|}]|%[0-9A-Fa-f]{2})+$'
+        pattern: '^([^\x00-\x20\x7f\x22#%<>\[\\\]^`{|}]|%[0-9A-Fa-f]{2})+$(?!\n)'
         annotations:
           rule: INVALID_VALUE
         description: >-
@@ -85,7 +85,7 @@ classes:
       `version` only with a `doi`.
     attributes:
       doi:
-        pattern: '^10\.[0-9]+(\.[0-9]+)*/(?!$)'
+        pattern: '^10\.[0-9]+(\.[0-9]+)*/(?!$(?!\n))'
         annotations:
           rule: INVALID_VALUE
         description: >-

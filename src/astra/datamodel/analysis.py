@@ -74,7 +74,7 @@ DEFAULT_ = ASTRA
 
 # Types
 class Id(String):
-    """ A nonempty, case-sensitive name made of ASCII letters, digits, underscores and hyphens. Each character can appear literally in a URL path. Use snake_case by convention. Names such as `2MASS` and `model-fit` are valid. Keys in one map are unique ignoring ASCII case. """
+    """ A nonempty, case-sensitive name made of ASCII letters, digits, underscores and hyphens, not starting with a hyphen. Each character can appear literally in a URL path. Use snake_case by convention. Names such as `2MASS` and `model-fit` are valid. Keys in one map are unique ignoring ASCII case. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "id"
@@ -899,7 +899,7 @@ slots.output__type = Slot(uri=ASTRA.type, name="output__type", curie=ASTRA.curie
 
 slots.output__format = Slot(uri=ASTRA.format, name="output__format", curie=ASTRA.curie('format'),
                    model_uri=ASTRA.output__format, domain=None, range=Optional[str],
-                   pattern=re.compile(r'^[a-z0-9][a-z0-9_.+-]*$(?!\n)'))
+                   pattern=re.compile(r'^[a-z0-9][a-z0-9_.-]*$(?!\n)'))
 
 slots.output__inputs = Slot(uri=ASTRA.inputs, name="output__inputs", curie=ASTRA.curie('inputs'),
                    model_uri=ASTRA.output__inputs, domain=None, range=Optional[Union[Union[str, Reference], list[Union[str, Reference]]]])
@@ -1000,7 +1000,7 @@ slots.analysisDeclaration__path = Slot(uri=ASTRA.path, name="analysisDeclaration
 
 slots.analysisDeclaration__url = Slot(uri=ASTRA.url, name="analysisDeclaration__url", curie=ASTRA.curie('url'),
                    model_uri=ASTRA.analysisDeclaration__url, domain=None, range=Optional[str],
-                   pattern=re.compile(r'^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\x00-\x20\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\x00-\x20\x7f/@:]+@)?[^\x00-\x20\x7f/@:]+:[^\x00-\x20\x7f]+)$'))
+                   pattern=re.compile(r'^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\x00-\x20\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\x00-\x20\x7f/@:]+@)?[^\x00-\x20\x7f/@:]+:[^\x00-\x20\x7f]+)$(?!\n)'))
 
 slots.analysisDeclaration__commit = Slot(uri=ASTRA.commit, name="analysisDeclaration__commit", curie=ASTRA.curie('commit'),
                    model_uri=ASTRA.analysisDeclaration__commit, domain=None, range=Optional[Union[str, CommitId]])
@@ -1049,14 +1049,14 @@ slots.textQuoteSelector__suffix = Slot(uri=OA.suffix, name="textQuoteSelector__s
 
 slots.fragmentSelector__value = Slot(uri=RDF.value, name="fragmentSelector__value", curie=RDF.curie('value'),
                    model_uri=ASTRA.fragmentSelector__value, domain=None, range=str,
-                   pattern=re.compile(r'^([^\x00-\x20\x7f\x22#%<>\[\\\]^`{|}]|%[0-9A-Fa-f]{2})+$'))
+                   pattern=re.compile(r'^([^\x00-\x20\x7f\x22#%<>\[\\\]^`{|}]|%[0-9A-Fa-f]{2})+$(?!\n)'))
 
 slots.fragmentSelector__conforms_to = Slot(uri=DCTERMS.conformsTo, name="fragmentSelector__conforms_to", curie=DCTERMS.curie('conformsTo'),
                    model_uri=ASTRA.fragmentSelector__conforms_to, domain=None, range=Optional[Union[str, Iri]])
 
 slots.evidence__doi = Slot(uri=ASTRA.doi, name="evidence__doi", curie=ASTRA.curie('doi'),
                    model_uri=ASTRA.evidence__doi, domain=None, range=Optional[str],
-                   pattern=re.compile(r'^10\.[0-9]+(\.[0-9]+)*/(?!$)'))
+                   pattern=re.compile(r'^10\.[0-9]+(\.[0-9]+)*/(?!$(?!\n))'))
 
 slots.evidence__artifact = Slot(uri=ASTRA.artifact, name="evidence__artifact", curie=ASTRA.curie('artifact'),
                    model_uri=ASTRA.evidence__artifact, domain=None, range=Optional[Union[str, Reference]])

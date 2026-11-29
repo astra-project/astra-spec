@@ -577,7 +577,7 @@ FACETS = {
         "minimal",
         "/outputs/result/format",
         "INVALID_VALUE",
-        ["json", "png", "tar.gz", "svg+xml", "7z", "h5_v2", "nc4-classic", "csv."],
+        ["json", "png", "tar.gz", "7z", "h5_v2", "nc4-classic", "csv."],
         [
             ".png",
             "PNG",
@@ -587,6 +587,7 @@ FACETS = {
             "-png",
             "_png",
             "+png",
+            "svg+xml",
             "png/x",
             "pngé",
             "png\n",

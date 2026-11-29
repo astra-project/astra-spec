@@ -424,6 +424,20 @@ def test_the_harness_reads_every_pattern_as_ecma_262(name):
         ecma_262(pattern)
 
 
+@pytest.mark.parametrize("name", ROOTS)
+def test_every_dollar_is_the_end_for_pythons_regex_engine_too(name):
+    """ECMA-262's `$` is the end of the value, and Python's also matches before a final line feed. Each `$` of the
+    contract is followed by `(?!\\n)`, so a validator using Python's own `re` gives the same verdicts."""
+    patterns = {
+        node["pattern"]
+        for _, node in nodes(load(name))
+        if isinstance(node.get("pattern"), str)
+    }
+    assert patterns
+    bare = [p for p in patterns if p.count("$") != p.count("$(?!\\n)")]
+    assert bare == []
+
+
 @pytest.mark.parametrize(
     ("pattern", "value", "matches"),
     [

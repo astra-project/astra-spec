@@ -155,7 +155,7 @@ class FragmentSelector(ConfiguredBaseModel):
 
     @field_validator('value')
     def pattern_value(cls, v):
-        pattern=re.compile(r"^([^\x00-\x20\x7f\x22#%<>\[\\\]^`{|}]|%[0-9A-Fa-f]{2})+$")
+        pattern=re.compile(r"^([^\x00-\x20\x7f\x22#%<>\[\\\]^`{|}]|%[0-9A-Fa-f]{2})+$(?!\n)")
         if isinstance(v, list):
             for element in v:
                 if isinstance(element, str) and not pattern.search(element):
@@ -197,7 +197,7 @@ class Evidence(ConfiguredBaseModel):
 
     @field_validator('doi')
     def pattern_doi(cls, v):
-        pattern=re.compile(r"^10\.[0-9]+(\.[0-9]+)*/(?!$)")
+        pattern=re.compile(r"^10\.[0-9]+(\.[0-9]+)*/(?!$(?!\n))")
         if isinstance(v, list):
             for element in v:
                 if isinstance(element, str) and not pattern.search(element):
@@ -409,7 +409,7 @@ class Output(ConfiguredBaseModel):
                        'Universe',
                        'Analysis']} })
     type: Optional[OutputType] = Field(default=None, description="""The kind of artefact the output is. Every output but a switch has one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
-    format: Optional[str] = Field(default=None, description="""How the output's artefact is encoded, as a lowercase token: the extension of its results' files, without the leading dot, such as `png`, `csv` or `parquet`. Every output but a switch has one.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
+    format: Optional[str] = Field(default=None, description="""How the output's artefact is encoded, as a lowercase token: the extension of its results' files, without the leading dot, such as `png`, `csv` or `parquet`. It holds lowercase ASCII letters, digits, `_`, `.` and `-`, and starts with a letter or digit. Every output but a switch has one.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
          'domain_of': ['Output']} })
     inputs: Optional[list[str]] = Field(default=None, description="""Ordered references to the inputs and outputs the recipe reads. A switch supplies the case it takes. A reference can be pinned to a universe with `#`.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Analysis']} })
     decisions: Optional[list[str]] = Field(default=None, description="""The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the universe being built, can give a different result.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
@@ -419,7 +419,7 @@ class Output(ConfiguredBaseModel):
 
     @field_validator('format')
     def pattern_format(cls, v):
-        pattern=re.compile(r"^[a-z0-9][a-z0-9_.+-]*$(?!\n)")
+        pattern=re.compile(r"^[a-z0-9][a-z0-9_.-]*$(?!\n)")
         if isinstance(v, list):
             for element in v:
                 if isinstance(element, str) and not pattern.search(element):
@@ -624,7 +624,7 @@ class AnalysisDeclaration(ConfiguredBaseModel):
 
     @field_validator('url')
     def pattern_url(cls, v):
-        pattern=re.compile(r"^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\x00-\x20\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\x00-\x20\x7f/@:]+@)?[^\x00-\x20\x7f/@:]+:[^\x00-\x20\x7f]+)$")
+        pattern=re.compile(r"^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\x00-\x20\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\x00-\x20\x7f/@:]+@)?[^\x00-\x20\x7f/@:]+:[^\x00-\x20\x7f]+)$(?!\n)")
         if isinstance(v, list):
             for element in v:
                 if isinstance(element, str) and not pattern.search(element):

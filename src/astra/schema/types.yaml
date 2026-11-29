@@ -25,9 +25,13 @@ imports:
 #
 # Each pattern names the rule it enforces, a code of the specification's codes
 # table, in a `rule` annotation: `rules.json` maps its errors to that code.
+#
+# ECMA-262's $ is absolute. Python's also matches before a final line feed, so
+# every $ of every pattern, here and in the other schema files, is followed by
+# (?!\n): the two engines then accept the same values.
 settings:
-  id: '[A-Za-z0-9_-]+'
-  # ECMA-262's $ is absolute. Python also matches it before a final line feed.
+  # No leading hyphen: YAML and commands read one as syntax.
+  id: '[A-Za-z0-9_][A-Za-z0-9_-]*'
   end: '$(?!\n)'
 
 types:
@@ -36,8 +40,8 @@ types:
     typeof: string
     description: >-
       A nonempty, case-sensitive name made of ASCII letters, digits,
-      underscores and hyphens. Each character can appear literally in a URL
-      path. Use snake_case by convention. Names such as `2MASS` and
+      underscores and hyphens, not starting with a hyphen. Each character
+      can appear literally in a URL path. Use snake_case by convention. Names such as `2MASS` and
       `model-fit` are valid. Keys in one map are unique ignoring ASCII case.
     structured_pattern:
       syntax: '^{id}{end}'
@@ -92,7 +96,7 @@ types:
     description: >-
       A full git commit id: 40 lowercase hexadecimal digits (SHA-1) or 64
       (SHA-256).
-    pattern: "^([0-9a-f]{40}|[0-9a-f]{64})$"
+    pattern: "^([0-9a-f]{40}|[0-9a-f]{64})$(?!\\n)"
     annotations:
       rule: INVALID_COMMIT
 
@@ -101,7 +105,7 @@ types:
     description: >-
       A SHA-256 digest of content: `sha256:` followed by 64 lowercase
       hexadecimal digits.
-    pattern: "^sha256:[0-9a-f]{64}$"
+    pattern: "^sha256:[0-9a-f]{64}$(?!\\n)"
     annotations:
       rule: INVALID_VALUE
 
@@ -111,7 +115,7 @@ types:
       A version of the ASTRA specification, `MAJOR.MINOR.PATCH`: three
       non-negative integers without leading zeros, joined by `.`, such as
       `0.1.0`.
-    pattern: "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    pattern: "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$(?!\\n)"
     annotations:
       rule: INVALID_VALUE
 
@@ -122,7 +126,7 @@ types:
       A date and time in UTC to the millisecond, written
       `YYYY-MM-DDThh:mm:ss.sssZ`, with month 01–12, day 01–31, hour 00–23,
       and minute and second 00–59, such as `2026-10-26T14:00:00.000Z`.
-    pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$"
+    pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]\\.[0-9]{3}Z$(?!\\n)"
     annotations:
       rule: INVALID_VALUE
 
@@ -137,6 +141,6 @@ types:
       vertical bar, the backslash, `^`, the backtick or a bidi formatting
       character U+200E, U+200F or U+202A–U+202E, and `%` comes only before
       two hex digits.
-    pattern: '^[A-Za-z][A-Za-z0-9+.-]*:([^\x00-\x20\x7f-\x9f<>\x22{}|\\^`%#\u200e\u200f\u202a-\u202e]|%[0-9A-Fa-f]{2})+(#([^\x00-\x20\x7f-\x9f<>\x22{}|\\^`%#\u200e\u200f\u202a-\u202e]|%[0-9A-Fa-f]{2})*)?$'
+    pattern: '^[A-Za-z][A-Za-z0-9+.-]*:([^\x00-\x20\x7f-\x9f<>\x22{}|\\^`%#\u200e\u200f\u202a-\u202e]|%[0-9A-Fa-f]{2})+(#([^\x00-\x20\x7f-\x9f<>\x22{}|\\^`%#\u200e\u200f\u202a-\u202e]|%[0-9A-Fa-f]{2})*)?$(?!\n)'
     annotations:
       rule: INVALID_VALUE

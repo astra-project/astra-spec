@@ -29,10 +29,12 @@ TABLE = {
             "42",
             "2MASS",
             "rf-standard",
-            "-",
+            "a-",
         ],
         [
             "",
+            "-",
+            "-a",
             "a.b",
             "a#b",
             "a/b",
@@ -68,6 +70,7 @@ TABLE = {
             ".a",
             "a..b",
             "a#u",
+            "stage.-draft",
             "A. b",
             "data-stages/model_fit",
             "iris.random_seed\n",
@@ -193,7 +196,11 @@ def test_named_type(validator, type_, value, valid):
 
 
 def test_ascii_id_characters_stay_literal_in_url_paths(validator):
-    accepted = "".join(chr(i) for i in range(128) if validator.is_valid({"id": chr(i)}))
+    first = {chr(i) for i in range(128) if validator.is_valid({"id": chr(i)})}
+    assert first == set(string.ascii_letters + string.digits + "_")
+    accepted = "".join(
+        chr(i) for i in range(128) if validator.is_valid({"id": "a" + chr(i)})
+    )
     assert set(accepted) == set(string.ascii_letters + string.digits + "_-")
     assert quote(accepted, safe="") == accepted
 

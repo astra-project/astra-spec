@@ -200,14 +200,16 @@ classes:
           The kind of artefact the output is. Every output but a switch has
           one.
       format:
-        # Keep a final line feed out of the filename with Python's regexes too.
-        pattern: '^[a-z0-9][a-z0-9_.+-]*$(?!\n)'
+        # Only characters that stay literal in a URL path, as in ids.
+        pattern: '^[a-z0-9][a-z0-9_.-]*$(?!\n)'
         annotations:
           rule: INVALID_VALUE
         description: >-
           How the output's artefact is encoded, as a lowercase token: the
           extension of its results' files, without the leading dot, such as
-          `png`, `csv` or `parquet`. Every output but a switch has one.
+          `png`, `csv` or `parquet`. It holds lowercase ASCII letters,
+          digits, `_`, `.` and `-`, and starts with a letter or digit. Every
+          output but a switch has one.
       inputs:
         multivalued: true
         range: reference
@@ -575,7 +577,7 @@ classes:
           id as its name. Crossing a git submodule reads it at its gitlink's
           commit, including any further path inside it.
       url:
-        pattern: '^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\x00-\x20\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\x00-\x20\x7f/@:]+@)?[^\x00-\x20\x7f/@:]+:[^\x00-\x20\x7f]+)$'
+        pattern: '^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\x00-\x20\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\x00-\x20\x7f/@:]+@)?[^\x00-\x20\x7f/@:]+:[^\x00-\x20\x7f]+)$(?!\n)'
         annotations:
           rule: INVALID_VALUE
         description: >-

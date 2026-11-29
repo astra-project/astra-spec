@@ -338,7 +338,7 @@
       "code": "INVALID_VALUE",
       "layer": "schema",
       "level": "MUST",
-      "statement": "`type` is `metric`, `figure`, `table`, `data` or `report`; `format` matches `^[a-z0-9][a-z0-9_.+-]*$`; Every `spec_version`, hash, IRI, time, `doi`, `url` and location `value` has its form; `size` ≥ 0, evidence `version` ≥ 1, `resources.cpus` ≥ 0, `resources.gpus` ≥ 1"
+      "statement": "`type` is `metric`, `figure`, `table`, `data` or `report`; `format` matches `^[a-z0-9][a-z0-9_.-]*$`; Every `spec_version`, hash, IRI, time, `doi`, `url` and location `value` has its form; `size` ≥ 0, evidence `version` ≥ 1, `resources.cpus` ≥ 0, `resources.gpus` ≥ 1"
     },
     {
       "code": "INVALID_ID",

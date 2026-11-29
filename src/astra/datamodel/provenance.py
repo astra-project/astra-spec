@@ -73,7 +73,7 @@ DEFAULT_ = ASTRA
 
 # Types
 class Id(String):
-    """ A nonempty, case-sensitive name made of ASCII letters, digits, underscores and hyphens. Each character can appear literally in a URL path. Use snake_case by convention. Names such as `2MASS` and `model-fit` are valid. Keys in one map are unique ignoring ASCII case. """
+    """ A nonempty, case-sensitive name made of ASCII letters, digits, underscores and hyphens, not starting with a hyphen. Each character can appear literally in a URL path. Use snake_case by convention. Names such as `2MASS` and `model-fit` are valid. Keys in one map are unique ignoring ASCII case. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "id"
