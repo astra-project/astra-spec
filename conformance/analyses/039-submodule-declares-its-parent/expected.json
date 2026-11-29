@@ -1,4 +1,8 @@
 {
-  "about": "A submodule's analysis that declares its parent with .. is validated from the parent.",
-  "valid": true
+  "about": "A submodule declared by path tries to reach above its own repository at the gitlink's commit.",
+  "valid": false,
+  "must_report": [
+    {"code": "DECLARATION_OUTSIDE_REPOSITORY", "file": "astra.yaml"},
+    {"code": "DECLARED_ANALYSIS_INVALID", "file": "astra.yaml"}
+  ]
 }

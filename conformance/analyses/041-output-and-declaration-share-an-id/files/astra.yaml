@@ -1,10 +1,20 @@
 spec_version: "0.1.0"
 analyses:
-  result:
-    path: stage
+  result: {path: stage}
+  pick: {path: stage}
+decisions:
+  source:
+    options: {local: {}, other: {}}
 outputs:
   result:
-    type: metric
-    format: json
+    type: data
+    format: csv
+    inputs: [result.output3]
     recipe:
-      command: python make.py '{output}'
+      command: cat '{inputs.result.output3}' > '{output}'
+  pick:
+    switch: source
+    cases: {local: result, other: pick.output3}
+universes:
+  u1: {decisions: {source: local}}
+  u2: {decisions: {source: other}}

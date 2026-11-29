@@ -261,7 +261,7 @@ class Recipe(ConfiguredBaseModel):
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis'})
 
-    command: str = Field(default=..., description="""The POSIX shell command that makes the output, such as `python src/output1.py`. It is a template. Read from the left, `{{` stands for a literal `{` and `}}` for a literal `}`, and any other `{` opens a placeholder, which ends at the next `}`. A runner substitutes each placeholder, and each `{{` and `}}`, before running the command:
+    command: str = Field(default=..., description="""The POSIX shell command run in the folder of the `astra.yaml` that declares the output. For example, `python src/output1.py` uses that folder's `src/`. Input and output paths supplied by placeholders are usable from the same folder. Read from the left, `{{` stands for a literal `{` and `}}` for a literal `}`, and any other `{` opens a placeholder, which ends at the next `}`. A runner substitutes each placeholder, and each `{{` and `}}`, before running the command:
 
   {inputs.<entry>}     the path of what an entry of the output's
                        `inputs` names (for a switch, what the case
@@ -508,7 +508,7 @@ class Decision(ConfiguredBaseModel):
 
 class Universe(ConfiguredBaseModel):
     """
-    An entry of `universes`: a universe of the analysis, a selection of one option for every decision it uses of the analysis and of every analysis, declared directly or not, that the analysis's universes drive, or an import, which has an `analysis` and a `universe`, names one of another analysis's universes and selects nothing. A universe's effective selection is the effective selection of the universe it is derived from, if any, with its own `decisions` written over it decision by decision.
+    A root `universes` entry either selects one option for each decision it uses in its repository or imports another analysis's universe for use in pins. With `derived_from`, the selection starts with the inherited options and replaces those set in `decisions`.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis',
          'rules': [{'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_IMPORT'}},
@@ -559,7 +559,7 @@ class Universe(ConfiguredBaseModel):
                        'Universe',
                        'Analysis']} })
     derived_from: Optional[str] = Field(default=None, description="""The id of another universe of the analysis, never an import, whose effective selection this universe's effective selection is built on, so that this universe gives only the decisions it changes. The universe inherits only that selection.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
-    decisions: Optional[dict[str, Union[str, DecisionSelection]]] = Field(default=None, description="""The options the universe selects, as `<decision>: <option>`, one key per decision. Each key is the id of a decision of the analysis or, for a decision of another analysis, a flat key: the decision's address through the declarations, `<declaration>.<decision>`, such as `subanalysis.decision1`, or another spelling of that address, through no declaration back to an analysis already on its chain, and none with a `commit`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
+    decisions: Optional[dict[str, Union[str, DecisionSelection]]] = Field(default=None, description="""The options the universe selects, as `<decision>: <option>`, one key per decision. A key is a local decision ID or an address such as `stage.decision1`. Its chain stays in this repository and revision, crosses no gitlink or explicit commit, and visits each analysis at most once.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
     analysis: Optional[str] = Field(default=None, description="""For an import, the address of the declaration that leads to the analysis whose universe it imports, through as many declarations as lead to it, such as `subanalysis` or `stage.inner`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
     universe: Optional[str] = Field(default=None, description="""For an import, the id of the universe it imports: a universe of the analysis that `analysis` leads to, never an import of that analysis.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
 
@@ -603,11 +603,11 @@ class AnalysisDeclaration(ConfiguredBaseModel):
                        'Decision',
                        'Universe',
                        'AnalysisDeclaration']} })
-    path: Optional[str] = Field(default=None, description="""The directory of the declared analysis's `astra.yaml`, relative to the folder of this `astra.yaml`, with `/` between folders. It is non-empty and doesn't start with `/`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_PATH'}},
+    path: Optional[str] = Field(default=None, description="""The directory of the declared analysis's `astra.yaml`, relative to the folder of this file, within its repository. Crossing a git submodule reads it at its gitlink's commit, including any further path inside it.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_PATH'}},
          'domain_of': ['Input', 'AnalysisDeclaration']} })
     url: Optional[str] = Field(default=None, description="""Where git fetches another repository from, as a remote with no ASCII space or control character, in one of two forms: `scheme://` and at least one character, where the scheme is an ASCII letter followed by any ASCII letters, digits, `+`, `.` and `-`, such as `https://example.org/remote.git` or `file:///srv/remote.git`; or scp-like, `[user@]host:path`, where `host`, `path` and any `user` are non-empty, `user` and `host` hold no `/`, `@` or `:`, and the value doesn't start with a scheme and `://`, such as `git@example.org:remote.git`. The declared analysis is the one at the top level of that repository, at `commit`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
          'domain_of': ['AnalysisDeclaration']} })
-    commit: Optional[str] = Field(default=None, description="""The full id of the commit the declared analysis is read at. A declaration with a `url` has one; with a `path`, it declares the analysis at that path as it was at that commit. The declared analysis is read, never driven through this declaration.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AnalysisDeclaration']} })
+    commit: Optional[str] = Field(default=None, description="""The full commit ID to read. A `url` requires one. With a `path`, this is a commit of the declaring repository, whose tree supplies any gitlinks on the path. Analyses read at a commit are read-only.""", json_schema_extra = { "linkml_meta": {'domain_of': ['AnalysisDeclaration']} })
 
     @field_validator('path')
     def pattern_path(cls, v):

@@ -434,13 +434,13 @@
       "code": "MISSING_DECLARED_ANALYSIS",
       "layer": "validator",
       "level": "MUST",
-      "statement": "A declared folder holds an `astra.yaml`, reached through no symlink"
+      "statement": "A declared folder holds an `astra.yaml`, reached through no symlink, in its working tree or at its resolved commit"
     },
     {
       "code": "DECLARATION_OUTSIDE_REPOSITORY",
       "layer": "validator",
       "level": "MUST",
-      "statement": "A tidied declaration `path` doesn't go above the top of the driving analysis's working tree or, at a commit, of its repository"
+      "statement": "A declaration's `path` stays within the repository of the declaring file except where a committed gitlink leads into a submodule at its recorded revision"
     },
     {
       "code": "COMMIT_NOT_FOUND",
@@ -452,7 +452,7 @@
       "code": "DECLARED_ANALYSIS_INVALID",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An analysis from a commit, with all it declares, is valid at that commit"
+      "statement": "An analysis from a commit, including one selected by a gitlink, is valid there with all it declares"
     },
     {
       "code": "UNRESOLVED_ADDRESS",
@@ -465,12 +465,6 @@
       "layer": "validator",
       "level": "MUST",
       "statement": "No input and output of one analysis share an id"
-    },
-    {
-      "code": "CLASHING_RESULT_NAME",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "No output shares its id with a declaration of its analysis"
     },
     {
       "code": "UNKNOWN_OPTION",
@@ -566,7 +560,7 @@
       "code": "KEY_THROUGH_COMMIT",
       "layer": "validator",
       "level": "MUST",
-      "statement": "No universe key goes through a declaration with a `commit`"
+      "statement": "Every universe key stays within its repository and revision, crossing neither an explicit `commit` nor a gitlink"
     },
     {
       "code": "UNKNOWN_PIN_UNIVERSE",
@@ -593,30 +587,24 @@
       "statement": "In the file of a universe's analysis, every address by which something reached reads another analysis's output built per universe, or its switch, in that universe, or uses one of its decisions there, has a driven chain"
     },
     {
-      "code": "RESULT_IN_TWO_PLACES",
-      "layer": "validator",
-      "level": "SHOULD",
-      "statement": "No planned result has two names"
-    },
-    {
       "code": "MISSING_RECORD",
       "layer": "check",
       "level": "MUST",
-      "statement": "Every planned result has a record at each of its places",
+      "statement": "Each planned result's record is found by the lookup in Results",
       "status": "`missing`"
     },
     {
       "code": "INVALID_RECORD",
       "layer": "check",
       "level": "MUST",
-      "statement": "The record at each place parses; its minor version has a record schema or exceeds the checker's; It meets that record schema or, if newer, the checker's open variant",
+      "statement": "The record parses; its minor version has a record schema or exceeds the checker's; It meets that record schema or, if newer, the checker's open variant",
       "status": "`missing`"
     },
     {
       "code": "MISPLACED_RECORD",
       "layer": "check",
       "level": "MUST",
-      "statement": "Its `address` is the one its place is worked out from",
+      "statement": "The record's `address` matches its output and universe at that place",
       "status": "`missing`"
     },
     {
@@ -651,7 +639,7 @@
       "code": "UNRECORDED_RESULT",
       "layer": "runner",
       "level": "MUST",
-      "statement": "A runner writes each result it makes: a record at each place, bytes or a stand-in for them at each default place"
+      "statement": "A runner writes one record at its place and the bytes or a stand-in at their default place for each result it makes"
     },
     {
       "code": "FALSE_RECORD",
@@ -669,13 +657,13 @@
       "code": "UNCOMMITTED_CHANGES",
       "layer": "runner",
       "level": "MUST",
-      "statement": "Each recipe runs in a commit's checkout changed only by records and recorded results; There, untracked files and submodules count as changes; ignored files don't"
+      "statement": "Each recipe runs in a commit's checkout changed only by records and recorded results; Changes include untracked files, changed gitlinks and modified submodule checkouts, excluding ignored files"
     },
     {
       "code": "WRONG_WORKING_DIRECTORY",
       "layer": "runner",
       "level": "MUST",
-      "statement": "Each recipe runs in its own analysis's folder, even when driven"
+      "statement": "The working directory of each recipe is the folder of the `astra.yaml` that declares its output"
     },
     {
       "code": "REBUILT_FROM_COMMIT",

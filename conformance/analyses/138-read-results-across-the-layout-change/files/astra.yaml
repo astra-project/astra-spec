@@ -1,0 +1,9 @@
+spec_version: "0.1.0"
+analyses:
+  stage: {path: stage}
+universes:
+  original: {decisions: {stage.value: a}}
+findings:
+  sample:
+    claim: The stage produced a sample.
+    evidence: [{artifact: stage.sample}]

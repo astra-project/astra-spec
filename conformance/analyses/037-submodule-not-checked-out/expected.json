@@ -1,7 +1,4 @@
 {
-  "about": "A declared analysis is a submodule that isn't checked out, so its folder is empty.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECLARED_ANALYSIS", "file": "astra.yaml"}
-  ]
+  "about": "A parent reads a result in an uninitialized submodule's own universe, and the submodule reads an earlier parent input by URL and commit.",
+  "valid": true
 }

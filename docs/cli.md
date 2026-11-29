@@ -270,7 +270,7 @@ astra.yaml at 18cfe9d5695d7fc13a3d93bbbba2f6a644bd284d from file:///…/noisy-li
 astra check [PATH] [--at REV] [--json]
 ```
 
-Checks each planned result's record and bytes, at each of its places
+Checks the record and bytes of each planned result
 ([Results](https://astra-spec.org/0.1/specification/#results)):
 
 - the record is `unchanged`, `stale` (something it was made from has changed since) or `missing`;

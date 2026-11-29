@@ -1,0 +1,10 @@
+spec_version: "0.1.0"
+decisions:
+  value: {options: {a: {}, b: {}}}
+outputs:
+  sample:
+    type: data
+    format: txt
+    decisions: [value]
+    recipe:
+      command: echo '{decisions.value}' > '{output}'

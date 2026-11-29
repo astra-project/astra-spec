@@ -1,6 +1,6 @@
 """The conformance suite's analysis cases (`conformance/analyses/`) are well formed, as `conformance/README.md` says.
 
-Each case's folder holds its files, its `expected.json` and perhaps a `setup.sh`, and nothing else. Its files hold no
+Each case's folder holds its files, its `expected.json` and optional setup and runner checks. Its files hold no
 `.gitignore` and nothing astra-spec's `.gitignore` ignores. Its `expected.json` follows `expected.schema.json`, names
 rules of `rules.json`, gives a pointer only for a parse or schema code, and its
 `valid` agrees with the levels of the codes it must report. The case builds: its `setup.sh` runs to completion, or its
@@ -109,7 +109,7 @@ def test_the_analyses_folder_holds_only_cases():
 @pytest.mark.parametrize("case", CASES, ids=name)
 def test_a_case_holds_its_files_and_expected_json(case):
     assert (case / "files").is_dir()
-    assert {entry.name for entry in case.iterdir()} - {"setup.sh"} == {
+    assert {entry.name for entry in case.iterdir()} - {"setup.sh", "check-run.py"} == {
         "files",
         "expected.json",
     }

@@ -23,3 +23,8 @@ and reads what it needs from it by address: `feature_extraction` reads
 `iris.split`, and also declares its sibling to read `feature_extraction.features`.
 The root's `comparison` reads the classification accuracy pinned to its two
 universes (`classification.accuracy#baseline`, `classification.accuracy#mlp_svm`).
+
+The classification recipe runs from `classification/`. It writes the baseline
+result to `classification/results/baseline/accuracy.json`, with its record at
+`classification/.astra/records/baseline/accuracy.json`. The comparison runs
+from the root and writes its built-once result to `results/comparison.json`.

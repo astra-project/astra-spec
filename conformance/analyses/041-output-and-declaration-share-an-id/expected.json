@@ -1,7 +1,4 @@
 {
-  "about": "An output and a declaration of one analysis are both called result.",
-  "valid": false,
-  "must_report": [
-    {"code": "CLASHING_RESULT_NAME", "file": "astra.yaml"}
-  ]
+  "about": "An output and a switch each share an ID with a declaration and read the declared output by its qualified address.",
+  "valid": true
 }

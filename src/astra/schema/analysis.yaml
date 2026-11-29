@@ -108,8 +108,10 @@ classes:
       command:
         required: true
         description: >-
-          The POSIX shell command that makes the output, such as
-          `python src/output1.py`. It is a template. Read from the left, `{{`
+          The POSIX shell command run in the folder of the `astra.yaml`
+          that declares the output. For example, `python src/output1.py`
+          uses that folder's `src/`. Input and output paths supplied by
+          placeholders are usable from the same folder. Read from the left, `{{`
           stands for a literal `{` and `}}` for a literal `}`, and any other
           `{` opens a placeholder, which ends at the next `}`. A runner
           substitutes each placeholder, and each `{{` and `}}`, before running
@@ -433,14 +435,10 @@ classes:
 
   Universe:
     description: >-
-      An entry of `universes`: a universe of the analysis, a selection of one
-      option for every decision it uses of the analysis and of every
-      analysis, declared directly or not, that the analysis's universes
-      drive, or an import, which has an `analysis` and a `universe`, names
-      one of another analysis's universes and selects nothing. A universe's
-      effective selection is the effective selection of the universe it is
-      derived from, if any, with its own `decisions` written over it decision
-      by decision.
+      A root `universes` entry either selects one option for each decision
+      it uses in its repository or imports another analysis's universe for
+      use in pins. With `derived_from`, the selection starts with the
+      inherited options and replaces those set in `decisions`.
     attributes:
       id:
         key: true
@@ -469,12 +467,10 @@ classes:
         inlined: true
         description: >-
           The options the universe selects, as `<decision>: <option>`, one
-          key per decision. Each key is the id of a decision of the analysis
-          or, for a decision of another analysis, a flat key: the decision's
-          address through the declarations, `<declaration>.<decision>`, such
-          as `subanalysis.decision1`, or another spelling of that address,
-          through no declaration back to an analysis already on its chain,
-          and none with a `commit`.
+          key per decision. A key is a local decision ID or an address
+          such as `stage.decision1`. Its chain stays in this repository and
+          revision, crosses no gitlink or explicit commit, and visits each
+          analysis at most once.
       analysis:
         range: address
         description: >-
@@ -575,8 +571,9 @@ classes:
           rule: INVALID_PATH
         description: >-
           The directory of the declared analysis's `astra.yaml`, relative to
-          the folder of this `astra.yaml`, with `/` between folders. It is
-          non-empty and doesn't start with `/`.
+          the folder of this file, within its repository. Crossing a git
+          submodule reads it at its gitlink's commit, including any further
+          path inside it.
       url:
         pattern: '^(?:[A-Za-z][A-Za-z0-9+.-]*://[^\x00-\x20\x7f]+|(?![A-Za-z][A-Za-z0-9+.-]*://)(?:[^\x00-\x20\x7f/@:]+@)?[^\x00-\x20\x7f/@:]+:[^\x00-\x20\x7f]+)$'
         annotations:
@@ -595,10 +592,9 @@ classes:
       commit:
         range: commit_id
         description: >-
-          The full id of the commit the declared analysis is read at. A
-          declaration with a `url` has one; with a `path`, it declares the
-          analysis at that path as it was at that commit. The declared
-          analysis is read, never driven through this declaration.
+          The full commit ID to read. A `url` requires one. With a `path`,
+          this is a commit of the declaring repository, whose tree supplies
+          any gitlinks on the path. Analyses read at a commit are read-only.
     # LinkML can't annotate the exactly_one_of list itself, so each branch
     # names the code, the same one.
     exactly_one_of:

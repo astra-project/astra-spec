@@ -1,6 +1,5 @@
 {
-  "about": "A submodule's analysis that declares its parent with .. is validated on its own.",
-  "root": "lib",
+  "about": "A newly staged submodule has a checkout but the parent has yet to commit its gitlink.",
   "valid": false,
   "must_report": [
     {"code": "DECLARATION_OUTSIDE_REPOSITORY", "file": "astra.yaml"}

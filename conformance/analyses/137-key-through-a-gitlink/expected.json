@@ -1,0 +1,8 @@
+{
+  "about": "A universe key reaches through a local declaration and a path into a submodule whose checkout has moved beyond the gitlink.",
+  "valid": false,
+  "must_report": [
+    {"code": "KEY_THROUGH_COMMIT", "file": "astra.yaml"}
+  ],
+  "must_not_report": ["MISSING_DECLARED_ANALYSIS", "UNRESOLVED_ADDRESS"]
+}
