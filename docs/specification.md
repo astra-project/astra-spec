@@ -384,20 +384,18 @@ root, and their paths are relative.
   there if its decision selects there an option with a case that names one
   of these or, pinned, something built in its pin's universe.
 
-- The repository root **plans** from its own outputs other than switches
-  that no case of its own names, its own switches that no `inputs` entry or
-  case of its own names, and what its evidence cites. It plans their
-  results where they are built, a switch's being those of the case it
-  takes, and every result a planned result reads, by resolved address
-  and through the case each switch takes; nothing else is made. An output that a
-  case names is so planned, as another analysis's is, only where something
-  planned reads it: one that is also a deliverable must be read or cited
-  elsewhere to be built where that case isn't taken.
-  - were `switch1`'s case for `b` an output of `analysis`'s own, that
-    output would be planned only because `output6` reads it in `u1`, not
-    for itself
+- Universe validation and provenance checks start with the following
+  elements at the repository root.
 
-- The root **reaches** what it plans from, built or not: an
+  - its recipe outputs that none of its switch cases names,
+  - its switches that none of its output inputs or switch cases names, and
+  - the artifacts its evidence cites.
+
+  The **results in scope** are the results of those starting points where
+  they are built, and recursively every result they read. Resolve each
+  address in its applicable universe, following the case each switch takes.
+
+- The root **reaches** those starting points whether or not they are built: an
   output built once, and evidence citing one, once; other pinned evidence
   in its pin's universe; anything else in each of its universes. It
   reaches too whatever something reached reads, there or, pinned, in its
@@ -406,8 +404,8 @@ root, and their paths are relative.
   - in `u2`, `output6` is reached, and so is `switch1`, which takes no
     case there
 
-- A universe **uses** each local decision that a result planned in it lists
-  or a switch reached in it switches on. A snapshot's universe is judged
+- A universe **uses** each local decision listed by a result in scope there
+  or named by a switch reached there. A snapshot's universe is judged
   from its own root at that revision.
   - `u1` uses `decision1`, `decision3` and `stage.decision2`; `u2` uses
     `decision1` and `stage.decision2`, but not `decision3`, as `output6`
@@ -449,7 +447,7 @@ root, and their paths are relative.
 
   In `u1` this command can be run as
   `python src/output3.py data/input2.csv b results/u1/output3.csv` from
-  `analysis/stage/`. The full build is shown below.
+  `analysis/stage/`. The diagram shows the results in scope.
 
   ```text
   ┌─ u1 · analysis's own ────────────────────────────────┐
@@ -469,14 +467,17 @@ root, and their paths are relative.
   └──────────────────────────────────────────────────────┘
   ```
 
-  - the planned results are `output2`, `output1` in `u1` and `u2`,
+  - the results in scope are `output2`, `output1` in `u1` and `u2`,
     `output6` in `u1`, `stage.output3` in `u1` and `u2`, `upstream.output4`,
     and `upstream.output12` in `v1`; `output6` isn't built in `u2`, where
     `switch1` has no case for `a`
 
-- A **runner** runs each planned local recipe from a commit's checkout,
-  clean apart from records and recorded results. It writes the result's
-  bytes and a **record** of how it was made. A **result from a commit** is
+- A **runner** chooses which local results to produce. It may target a
+  sub-analysis output directly when its inputs resolve and its decisions
+  have selections in the applicable universe. For each recipe it runs,
+  the runner uses a commit's checkout, clean apart from records and
+  recorded results. It writes the result's bytes and a **record** of how
+  it was made. A **result from a commit** is
   one reached through an explicit commit or a gitlink, including through
   further folders, aliases or a switch. The runner reads its record and any
   required bytes (or their stand-in) at the producing repository's fixed
@@ -515,7 +516,7 @@ root, and their paths are relative.
   ```
 
 - A **checker** later compares each record with the analysis as it then is,
-  and gives each planned result a record status:
+  and gives each result in scope a record status:
   - **missing** if there is no record, or one that doesn't parse or meet its
     schema, names another address, or doesn't list exactly the inputs its
     output had at the record's commit;
@@ -560,7 +561,7 @@ root, and their paths are relative.
   results in the root's universes or, for a switch, the result
   in each of them of the case it takes there: none means `missing`,
   several the worst status. A check covers another analysis's evidence
-  only where it cites a planned result.
+  only where it cites a result in scope.
 
 - A result has one **place** for its record and one **default place** for
   its bytes, both relative to the folder containing the output's
@@ -692,7 +693,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `PIN_NOT_BUILT` | MUST | Every pinned output is built in its named universe, and a universe from a commit selects any additional decisions a reached pin uses there |
 | `NOT_BUILT_IN_UNIVERSE` | MUST | A reached per-universe output, switch or decision is used only in a universe belonging to its own repository and revision |
 | **check** | | |
-| `MISSING_RECORD` | MUST | Each planned result's record is found by the lookup in Results → `missing` |
+| `MISSING_RECORD` | MUST | The record of each result in scope is found by the lookup in Results → `missing` |
 | `INVALID_RECORD` | MUST | The record parses; its minor version has a record schema or exceeds the checker's → `missing` |
 | `INVALID_RECORD` | MUST | It meets that record schema or, if newer, the checker's open variant → `missing` |
 | `MISPLACED_RECORD` | MUST | The record's `address` matches its output and universe at that place → `missing` |

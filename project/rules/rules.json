@@ -584,7 +584,7 @@
       "code": "MISSING_RECORD",
       "layer": "check",
       "level": "MUST",
-      "statement": "Each planned result's record is found by the lookup in Results",
+      "statement": "The record of each result in scope is found by the lookup in Results",
       "status": "`missing`"
     },
     {

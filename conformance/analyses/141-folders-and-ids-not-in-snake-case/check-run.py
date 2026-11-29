@@ -1,4 +1,4 @@
-"""The relative URL in the specification leads to the producer's result."""
+"""Request comparison from the repository root."""
 
 import json
 from pathlib import Path

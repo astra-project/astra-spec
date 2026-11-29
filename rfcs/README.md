@@ -61,4 +61,4 @@ discoverability. Each RFC's `status:` frontmatter field is the durable record.
 | [0007](0007-analyses-in-other-repositories.md) | Analyses in other repositories | Accepted |
 | [0008](0008-settling-the-schema-for-v0.1.md) | Settling the schema for v0.1 | Accepted |
 | [0010](0010-analysis-namespaces-and-result-ownership.md) | Repository roots, analysis namespaces and result ownership | Active |
-
+| [0011](0011-output-validity.md) | Runner target selection | Draft |
