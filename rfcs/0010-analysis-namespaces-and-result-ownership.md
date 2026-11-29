@@ -54,13 +54,6 @@ selected by folder address. Listing both spellings in a single universe's
 own `decisions` map sets the same decision twice and breaks
 `DUPLICATE_ELEMENT`. [Specification](../docs/specification.md#elements)
 
-Ids for folders on analysis paths, elements, aliases, options and universes
-match `^[A-Za-z0-9_][A-Za-z0-9_-]*$`. Snake case is recommended. Lookups use
-exact spelling. Within each map, across an analysis's inputs and outputs,
-and among sibling folders on paths in the validation stack, names must be
-unique ignoring ASCII case. An alias that matches an addressable child folder
-ignoring ASCII case must resolve to that folder in the same working tree or
-snapshot.
 Traversal uses real directories or committed gitlinks and excludes each
 analysis's `results/` and `.astra/`, including ASCII case variants.
 [Specification](../docs/specification.md#rules)
@@ -179,28 +172,6 @@ Both `inner.output1#u1` and `stage.inner.output1#u1` read
 `stage/inner/results/u1/output1.txt`. A recipe that lists both spellings
 keeps both input entries in its provenance.
 [Case 056](../conformance/analyses/056-one-result-through-two-addresses/)
-
-## Implementation implications & migration
-
-Move local universe definitions and imports to the root, qualify decision keys
-and update pins. A stage with its own universes needs its own repository.
-Rename invalid folders and ids, update references and alias paths, and rename
-aliases that hide a different folder or revision. For a pinned tree, commit
-the rename in the producing repository and update the pin.
-
-For a per-universe sub-analysis result read at a pinned commit, try the
-record in the declaring folder first. If it is absent, use the record and
-byte locations from the producing revision, including any alias used in the
-filename. Both layouts use `spec_version: "0.1.0"`.
-[Case 138](../conformance/analyses/138-read-results-across-the-layout-change/)
-
-## Questions or objections
-
-**Can a runner target a sub-analysis output directly?** Yes, when its inputs
-and decision selections are available. The Iris feature plot can use the
-features already described in `baseline`, even though no root output reads
-the plot. The universe rules still govern which decisions can be selected.
-[RFC 0011](0011-output-validity.md)
 
 ## References
 
