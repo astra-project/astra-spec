@@ -2,11 +2,11 @@
 
 > ASTRA (Agentic Schema for Transparent Research Analysis) is a YAML specification for scientific analyses. An `astra.yaml` file records an experiment's inputs, outputs, methodological decisions, and evidence, so that agents and humans can validate, reproduce, and extend the work. This file is a self-contained briefing for AI agents: it explains the philosophy of the format and how to author and read ASTRA analyses.
 
-ASTRA is execution- and tooling-agnostic: the spec describes *what* an analysis does and *why*, not how to run it. An analysis is a git repository with an `astra.yaml` at its top, plain YAML authored with any editor, and its working tree can also hold sub-analyses, each in its own folder with its own `astra.yaml`. Recipes declare shell commands that a runner — an agent, a workflow tool, or a human — expands and runs from a commit, writing a record of how each result was made; nothing in the format depends on any particular tool.
+ASTRA describes *what* an analysis does and *why* its authors made each choice. An analysis lives in a Git repository with an `astra.yaml` at its root, written in plain YAML with any editor. A stage of the work can have its own folder and `astra.yaml` in the same repository. This is a **sub-analysis**. For example, catalog cleaning and fitting can each declare the decisions that affect their outputs, and the root can select options for both in one universe. The choice of runner is yours. An agent, a workflow tool, or a human can expand the recipes' shell commands, run them from a commit, and record how each result was made.
 
 Core concepts:
 
-- **Analysis** — an `astra.yaml` with `spec_version` (`"0.1.0"`), optional metadata, and maps of elements keyed by ID. An `analyses` declaration gives access by address, e.g. `stage.output3`. A local `path` starts at the declaring folder. When it crosses a git submodule, the gitlink pins that repository. An explicit `commit` selects the revision of a `path` or `url`. Each pinned repository supplies its inputs and recorded results read-only. To reference the containing repository from a submodule, use its Git URL and a full commit ID.
+- **Analysis** — the root object of each `astra.yaml`. It carries `spec_version` (`"0.1.0"`), optional metadata (`label`, `description`, `tags`), and maps of `inputs`, `outputs`, `decisions`, `prior_insights`, and `findings`, each keyed by ID. The repository root can also define or import `universes`. The `analyses` map declares which other folders or repositories this file refers to. A declaration such as `catalog_cleaning: {path: stages/cleaning}` gives the folder a name in this file. The address `catalog_cleaning.clean_catalog` then names the `clean_catalog` output in `stages/cleaning/astra.yaml`.
 - **Input** — something consumed: one file tracked in git, at a `path` from the analysis's folder (a stand-in, such as a large-file pointer, may take its place). Another analysis's elements are read by address instead, and other data, such as a download, comes in as an output whose recipe gets it.
 - **Output** — an artifact produced: `type` is one of `metric` (a single quantity), `figure` (a plot or other image), `table` (records in rows and columns), `data` (any other data, such as a dataset or a record of several quantities), `report` (prose for people to read), and `format` is the serialization as a lowercase extension token without the dot (`png`, `csv`, `parquet`, `fits`, …; open value space, pattern `^[a-z0-9][a-z0-9_.+-]*$`). Declares its dependency contract: `inputs` (the inputs, outputs and switches it reads, in order: its own by id, another analysis's by address) and `decisions` (the decisions its command uses), plus a `recipe` with its `command`. The recipe runs beside its declaring `astra.yaml` and writes one result there through `{output}`.
 - **Switch** — an output with a `switch` (a decision) and `cases` (from options to references) in place of `type`, `format`, `inputs`, `decisions` and `recipe`: `{switch: decision1, cases: {a: output1, b: stage.output3}}`. In each universe, reading it reads the case of the option selected there; where that option has no case, the switch isn't built, nor is anything that reads it without a pin.
@@ -52,7 +52,9 @@ universes:
     decisions: { fit_method: robust_linear }
 ```
 
-Every folder that declares outputs has the same layout for its results and records. For an output built once, omit the universe directory.
+## Project layout
+
+The root `astra.yaml` holds the universe selections for the repository. The runner writes each output's bytes under `results/` and its provenance under `.astra/records/` in the folder that declares the output. Declare inputs outside the reserved `results/` and `.astra/` directories. Names such as `src/` and `data/` are conventions.
 
 ```text
 my-analysis/
@@ -64,9 +66,45 @@ my-analysis/
 └── .astra/records/baseline/fit_params.json
 ```
 
-A repository root can declare a local sub-analysis with `catalog_cleaning: {path: stages/cleaning}` under `analyses`. A root output can read `catalog_cleaning.clean_catalog`, and the root's `baseline` universe can select `catalog_cleaning.cut: strict`. If `clean_catalog` is a CSV built with `cut`, its recipe runs in `stages/cleaning/` and writes `results/baseline/clean_catalog.csv` there. An analysis that defines its own universes belongs in its own repository. The parent can read it through a Git submodule or a pinned URL.
+Each per-universe result goes in the directory for the universe where it was built. An output built once omits that directory from both paths.
 
-Authoring workflow:
+### Splitting out a local sub-analysis
+
+Suppose the fit above needs a cleaned catalog, and the choice of quality cut might affect the fit. The cleaning stage can keep its decision, recipe, and output together. Declare `catalog_cleaning: {path: stages/cleaning}` under `analyses` at the root. Set the fit's `inputs` to `[catalog_cleaning.clean_catalog]` and change its `--catalog` argument to `{inputs.catalog_cleaning.clean_catalog}`. The cleaning stage can still read the original catalog by declaring a path back to the root.
+
+```yaml
+# stages/cleaning/astra.yaml
+spec_version: "0.1.0"
+analyses:
+  parent: {path: ../..}
+decisions:
+  cut:
+    options: {strict: {}, loose: {}}
+outputs:
+  clean_catalog:
+    type: table
+    format: csv
+    inputs: [parent.catalog_data]
+    decisions: [cut]
+    recipe:
+      command: python clean.py '{inputs.parent.catalog_data}' '{decisions.cut}' '{output}'
+```
+
+Add `catalog_cleaning.cut: strict` alongside `fit_method` in the root's `baseline` universe. Once one universe sets a stage's decision, every universe sets or inherits the decisions it uses there. Here `robust` inherits the same cut. To fit a looser catalog in `robust`, set `catalog_cleaning.cut: loose` in that universe.
+
+In `baseline`, the runner invokes `clean.py` from `stages/cleaning/`. The fit reads `stages/cleaning/results/baseline/clean_catalog.csv`. Its record at `stages/cleaning/.astra/records/baseline/clean_catalog.json` names the result `clean_catalog#baseline`. From the root, the full address of that result is `catalog_cleaning.clean_catalog#baseline`.
+
+### Reading another repository
+
+A survey team might publish its catalog with universes of its own. Its repository can be included as a **Git submodule**. With `survey: {path: vendor/survey}`, the parent reads the commit its own Git tree records for `vendor/survey` (the **gitlink**). In a working tree this is the gitlink at the parent's `HEAD`, even if the submodule checkout is absent or at another revision.
+
+That snapshot is read-only to the parent. A parent output can read a declared input, a result built once, or a result pinned to one of the survey's universes, such as `survey.catalog#published`. The survey selects its own decisions. To change the catalog, work in the survey repository, run its analysis, commit the result and record, then update the parent's gitlink.
+
+A `path` can also take an optional `commit`. For example, `survey_before: {path: vendor/survey, commit: <id>}` reads the gitlink recorded at that commit of the parent. Likewise, `previous: {path: ., commit: <id>}` reads the declaring folder as it was at that commit. To name a commit of the survey repository directly, declare its Git `url` and the full commit ID. The survey can use the same form to read an earlier snapshot of the parent, using a hosted Git URL or a local `file://` URL. Its relative paths stay inside its own repository.
+
+If both repositories call a universe `baseline`, the root can import `survey_baseline: {analysis: survey, universe: baseline}` under `universes` and read `survey.catalog#survey_baseline`. The survey's record still names its own `catalog#baseline`.
+
+## Authoring workflow
 
 1. Start from the skeleton: `spec_version: "0.1.0"`, a `label`, a one-paragraph `description`, then declare `inputs` (and `git add` their files), `outputs` (each with its `type`, `format`, its dependency contract, and a `recipe`), and `decisions`.
 2. Declare every methodological choice that could change an output as a `decision`, attach it to the affected outputs via `Output.decisions`, and record rejected alternatives as options with `excluded: <reason>`, saying why each was ruled out.
@@ -120,7 +158,7 @@ Format rules (what any conforming validator enforces):
 - IDs: every ID, universe IDs included, matches `^[a-z][a-z0-9_]*$` (snake_case); `spec_version` is `"0.1.0"`; a `doi` is bare, `10.<registrant>/<suffix>`, never a URL; a `commit` is a full commit ID, 40 or 64 lowercase hex digits.
 - Required fields: `astra.yaml` must have `spec_version`; an Input, `path`; an Output other than a switch, `type`, `format` and `recipe.command`; a Decision, `options`; an Insight, `claim` and non-empty `evidence`; a `quote`, `exact`; a `location`, `value`.
 - `Output.format` matches `^[a-z0-9][a-z0-9_.+-]*$`.
-- Inputs and outputs (switches included) have distinct IDs in each analysis. A declaration is identified by its position before the element in a qualified address.
+- Inputs and outputs (switches included) have distinct IDs in each analysis. An output and a declaration may share an ID. In an `inputs` list, `clean` would read the local output and `clean.catalog` would read an element of the declared analysis.
 - Cross-analysis references use addresses: `<declaration>.<element>` (`stage.output3`, `stage.decision2`), further down by chaining (`stage.inner.decision4`). A reference may end in a pin, `#` and a universe's ID, to read the result as built in that universe: `#u` names the file's own universe `u`, else the declared analysis's. An output reading another analysis's output built per universe without a pin needs that analysis's decisions set by the universes; an analysis never sets its own decisions through a declaration that leads back to it, and no universe sets a decision of a frozen analysis, nor of anything it declares.
 - A universe must select one existing, non-excluded option for every decision it uses, and set only decisions it uses on some branch, without violating any `requires` / `incompatible_with` constraint.
 - A sub-analysis has no `universes`.
