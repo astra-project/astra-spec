@@ -972,13 +972,17 @@ from committed files and writes a <strong>record</strong> of how each was made, 
 <h2 id="elements">Elements<a class="headerlink" href="#elements" title="Permanent link">&para;</a></h2>
 <p>An <code>astra.yaml</code> (YAML 1.2) gives its <code>spec_version</code> (<code>"0.1.0"</code>) and maps of
 <strong>elements</strong>, each keyed by its <strong>id</strong>. An id is a nonempty, case-sensitive
-string matching <code>^[^\s\x00/.#{}\\]+$</code> (ECMA-262). It can contain any
-character except whitespace, NUL, <code>/</code>, <code>\</code>, <code>.</code>, <code>#</code>, <code>{</code> and <code>}</code>.
-The same rule applies to folder names in addresses, aliases, options and
-universe ids. We recommend snake_case for uniformity. The reference
-<code>2MASS.model-fit.χ²#DR-2</code> is also valid. Quote a name such as <code>"42"</code> when
-YAML would otherwise read it as a number.
-The examples below are parts of <code>analysis/astra.yaml</code> at the repository
+string matching <code>^[A-Za-z0-9_-]+$</code> (ECMA-262). ASCII letters, digits,
+underscores and hyphens can all appear literally in the URL path of an
+HTML link. The same grammar applies to folder names in addresses, aliases,
+options and universe ids. We recommend snake_case for uniformity. An output
+with id <code>chi2</code> can have the label <code>χ²</code>. Quote names such as <code>"42"</code> or
+<code>"true"</code> in YAML to keep them strings. <a href="https://www.rfc-editor.org/rfc/rfc3986#section-2.3">RFC 3986 §2.3</a></p>
+<p>Names <strong>collide</strong> when they are equal after treating ASCII <code>A</code>–<code>Z</code> as
+<code>a</code>–<code>z</code>. Keys must be unique under this comparison within every map,
+including a decision's options. An analysis's inputs and outputs also share
+one namespace. References always use the exact spelling of each component.</p>
+<p>The examples below are parts of <code>analysis/astra.yaml</code> at the repository
 root, and their paths are relative.</p>
 <ul>
 <li>A <strong>sub-analysis</strong> groups part of the work in a folder of the same Git
@@ -993,9 +997,9 @@ root, and their paths are relative.</p>
   Its <strong>address</strong> is <code>catalog</code> in that file and <code>stages.cleaning.catalog</code>
   at the root. The ordinary <code>stages/</code> folder contributes its name even
   without an <code>astra.yaml</code> of its own. Each folder on that path must have
-  a valid id, even when the stage is used only through an alias or is
-  never referenced. A checkout named <code>Survey.2026/</code> or a data-only
-  directory named <code>Raw Data/</code> contributes no component to that address.</p>
+  a valid id, even when the stage is used only through an alias. A
+  checkout named <code>Survey.2026/</code> or a data-only directory named <code>Raw Data/</code>
+  contributes no component to that address.</p>
 <p>The optional <code>analyses</code> map gives an analysis a local alias, much like
   <code>import stages.cleaning as clean</code> in Python.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># analysis/astra.yaml</span>
@@ -1003,7 +1007,13 @@ root, and their paths are relative.</p>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">clean</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">stages/cleaning</span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
 <p>During validation, aliases resolve to canonical addresses from the
-  repository root. Here <code>clean.catalog</code> resolves to <code>stages.cleaning.catalog</code>.</p>
+  repository root. Here <code>clean.catalog</code> resolves to <code>stages.cleaning.catalog</code>.
+  Sibling folders on paths to analyses in the stack must have distinct names
+  ignoring ASCII case, including ordinary grouping folders. If an alias
+  collides with a child folder that holds or leads to an analysis, both names
+  must resolve to the same physical folder in the same working tree or
+  snapshot. For example, beside <code>Fit/astra.yaml</code>, the alias <code>fit: {path: Fit}</code>
+  permits both spellings. Without the alias, only <code>Fit</code> resolves.</p>
 <p>A <code>path</code> is relative to the folder of the declaring file. It can also
   name a sibling or parent in the same repository. For example,
   <code>parent: {path: ..}</code> in <code>stage/astra.yaml</code> lets the stage read
@@ -1052,7 +1062,9 @@ root, and their paths are relative.</p>
 </span></code></pre></div>
 <p>The <code>path</code> stays inside the analysis's folder, outside <code>results/</code>,
   <code>.astra/</code> and any folder contained within the analysis's folder with its
-  own <code>astra.yaml</code>. Another analysis's input is read by address in an output
+  own <code>astra.yaml</code>. The two reserved directory names include all ASCII case
+  variants, so <code>Results/</code> directly below an analysis is reserved too.
+  Another analysis's input is read by address in an output
   (<code>stage.input2</code>); other data, such as a download, comes in as an output
   whose recipe gets it.</p>
 <ul>
@@ -1086,10 +1098,8 @@ root, and their paths are relative.</p>
   the folder containing the <code>astra.yaml</code> that declares the output. The
   <strong>placeholders</strong> <code>{inputs}</code>, <code>{inputs.&lt;entry&gt;}</code> and <code>{output}</code> give paths
   usable from that folder. <code>{decisions.&lt;entry&gt;}</code> gives the selected option.
-  Substitution is verbatim, so the command supplies any shell quoting.
-  For example, if an option is named <code>*</code>, <code>'{decisions.method}'</code> passes the
-  literal asterisk to the recipe's program. The one file the command writes
-  is its <strong>result</strong>.</p>
+  Substitution is verbatim. The command supplies any shell quoting its
+  paths need. The one file the command writes is its <strong>result</strong>.</p>
 </li>
 </ul>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">outputs</span><span class="p">:</span>
@@ -1548,7 +1558,10 @@ root, and their paths are relative.</p>
   record names <code>id#u</code>, and the paths are <code>.astra/records/{u}/{id}.json</code>
   and <code>results/{u}/{id}.{format}</code>. Here <code>u</code> is the universe's id in the
   producing repository. Both paths and the record preserve the spelling
-  of the output and universe ids.</p>
+  of the output and universe ids. For example, a report at the repository
+  root can link to the published bytes of <code>data-stages.2MASS.chi2#DR-2</code>
+  with <code>href="../data-stages/2MASS/results/DR-2/chi2.txt"</code> for a <code>txt</code>
+  output. The pin supplies the universe directory in the URL path.</p>
 </li>
 </ul>
 <p>The build in the diagram leaves these files, shown relative to <code>analysis/</code>.</p>
@@ -1612,14 +1625,18 @@ declarations and addresses in turn. Check each file once per working tree or
 snapshot. Implicit folder names refer to real directories or committed
 gitlinks. An element's address resolves only if a regular <code>astra.yaml</code> in
 the target folder declares it.</p>
-<p>For the folder-name check, inspect the paths of all regular <code>astra.yaml</code>
-files in each working tree or snapshot in the stack, including unreferenced
-files. Skip symlinks, Git metadata, each analysis's reserved directories and
-the contents of nested repositories. In a working tree, also skip a file
-outside the stack that Git ignores: an untracked file matched by an ignore
-rule. When an address or declaration crosses a gitlink, check its mount path
-in the containing repository and use the submodule's recorded tree for the
-paths inside it. Only manifests in the stack need their contents validated.</p>
+<p>Check manifest contents and the names on their repository-relative paths
+only for analyses in the stack. Compare reached sibling folders within
+each physical parent in the same working tree or snapshot. Match the exact
+spelling of the working-tree entry or, at a commit, the Git tree entry,
+even on a case-insensitive checkout. At a gitlink, check its mount path in
+the containing repository and continue in the recorded submodule tree.</p>
+<p>A validator can look for a regular <code>astra.yaml</code> along an input path to
+identify the input's owning analysis. For an alias, it can examine each
+child folder whose name collides with the alias and follow the usual
+traversal rules to see whether that folder holds or leads to an analysis.
+These presence checks do not add a manifest to the stack. An unrelated
+stage can be unfinished even when its files are tracked by Git.</p>
 <p>In the first four layers a broken MUST is an error and a broken SHOULD a warning;
 a runner that breaks a MUST doesn't conform. A file is <strong>valid</strong> if it breaks
 no parse or schema rule, read by the schema of its <code>spec_version</code>'s minor
@@ -1768,7 +1785,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>INVALID_ANALYSIS_FOLDER</code></td>
 <td>MUST</td>
-<td>Each directory in a repository-relative path to an analysis, including grouping folders and the mount point of a submodule used as an analysis, has a name matching the id grammar</td>
+<td>Each directory in the repository-relative path to an analysis of the stack, including grouping folders and the mount point of a submodule used as an analysis, has a name matching the id grammar</td>
 </tr>
 <tr>
 <td><code>MISSING_INPUT_FILE</code></td>
@@ -1788,7 +1805,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>RESERVED_PATH</code></td>
 <td>MUST</td>
-<td>Input paths, analysis paths and address lookups stay outside each analysis's reserved <code>results/</code> and <code>.astra/</code> directories</td>
+<td>Input paths, analysis paths and address lookups stay outside each analysis's reserved <code>results/</code> and <code>.astra/</code> directories, including every ASCII case variant of those directory names</td>
 </tr>
 <tr>
 <td><code>MISSING_DECLARED_ANALYSIS</code></td>
@@ -1823,7 +1840,17 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>AMBIGUOUS_ID</code></td>
 <td>MUST</td>
-<td>An analysis's inputs and outputs have distinct ids, and an alias sharing an addressable child folder's name identifies that folder in the same working tree or snapshot</td>
+<td>Keys in one map, and ids across an analysis's inputs and outputs, are unique ignoring ASCII case</td>
+</tr>
+<tr>
+<td><code>AMBIGUOUS_ID</code></td>
+<td>MUST</td>
+<td>Distinct sibling directories on paths to analyses in the stack have distinct names ignoring ASCII case within the same working tree or snapshot</td>
+</tr>
+<tr>
+<td><code>AMBIGUOUS_ID</code></td>
+<td>MUST</td>
+<td>An alias and an addressable child folder whose names match ignoring ASCII case resolve to the same physical folder in the same working tree or snapshot</td>
 </tr>
 <tr>
 <td><code>UNKNOWN_OPTION</code></td>

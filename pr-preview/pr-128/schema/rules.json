@@ -410,7 +410,7 @@
       "code": "INVALID_ANALYSIS_FOLDER",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Each directory in a repository-relative path to an analysis, including grouping folders and the mount point of a submodule used as an analysis, has a name matching the id grammar"
+      "statement": "Each directory in the repository-relative path to an analysis of the stack, including grouping folders and the mount point of a submodule used as an analysis, has a name matching the id grammar"
     },
     {
       "code": "MISSING_INPUT_FILE",
@@ -434,7 +434,7 @@
       "code": "RESERVED_PATH",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Input paths, analysis paths and address lookups stay outside each analysis's reserved `results/` and `.astra/` directories"
+      "statement": "Input paths, analysis paths and address lookups stay outside each analysis's reserved `results/` and `.astra/` directories, including every ASCII case variant of those directory names"
     },
     {
       "code": "MISSING_DECLARED_ANALYSIS",
@@ -470,7 +470,7 @@
       "code": "AMBIGUOUS_ID",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An analysis's inputs and outputs have distinct ids, and an alias sharing an addressable child folder's name identifies that folder in the same working tree or snapshot"
+      "statement": "Keys in one map, and ids across an analysis's inputs and outputs, are unique ignoring ASCII case; Distinct sibling directories on paths to analyses in the stack have distinct names ignoring ASCII case within the same working tree or snapshot; An alias and an addressable child folder whose names match ignoring ASCII case resolve to the same physical folder in the same working tree or snapshot"
     },
     {
       "code": "UNKNOWN_OPTION",

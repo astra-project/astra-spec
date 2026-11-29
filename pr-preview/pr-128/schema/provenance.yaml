@@ -301,15 +301,16 @@ types:
       rule:
         tag: rule
         value: INVALID_ID
-    description: A nonempty, case-sensitive name. Whitespace, NUL, slashes (forward
-      and back), dots, hashes and braces are excluded. Use snake_case by convention.
-      Other spellings such as `2MASS` and `model-fit` are valid.
+    description: A nonempty, case-sensitive name made of ASCII letters, digits, underscores
+      and hyphens. Each character can appear literally in a URL path. Use snake_case
+      by convention. Names such as `2MASS` and `model-fit` are valid. Keys in one
+      map are unique ignoring ASCII case.
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
     uri: xsd:string
     structured_pattern:
-      syntax: ^{id}$
+      syntax: ^{id}{end}
       interpolated: true
       partial_match: true
   address:
@@ -327,7 +328,7 @@ types:
     base: str
     uri: xsd:string
     structured_pattern:
-      syntax: ^{id}(\.{id})*$
+      syntax: ^{id}(\.{id})*{end}
       interpolated: true
       partial_match: true
   reference:
@@ -346,7 +347,7 @@ types:
     base: str
     uri: xsd:string
     structured_pattern:
-      syntax: ^{id}(\.{id})*(#{id})?$
+      syntax: ^{id}(\.{id})*(#{id})?{end}
       interpolated: true
       partial_match: true
   option_reference:
@@ -364,7 +365,7 @@ types:
     base: str
     uri: xsd:string
     structured_pattern:
-      syntax: ^{id}(\.{id})+$
+      syntax: ^{id}(\.{id})+{end}
       interpolated: true
       partial_match: true
   commit_id:
@@ -863,6 +864,6 @@ classes:
     class_uri: prov:SoftwareAgent
 metamodel_version: 1.12.0
 source_file: provenance.yaml
-source_file_date: '2026-11-29T18:47:37'
+source_file_date: '2026-11-29T19:46:16'
 source_file_size: 6014
 
