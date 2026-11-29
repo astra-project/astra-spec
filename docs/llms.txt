@@ -163,9 +163,8 @@ Format rules (what any conforming validator enforces):
 - Required fields: `astra.yaml` must have `spec_version`; an Input, `path`; an Output other than a switch, `type`, `format` and `recipe.command`; a Decision, `options`; an Insight, `claim` and non-empty `evidence`; a `quote`, `exact`; a `location`, `value`.
 - `Output.format` matches `^[a-z0-9][a-z0-9_.+-]*$`.
 - Inputs and outputs (switches included) have distinct IDs in each analysis. An output and a declaration may share an ID. In an `inputs` list, `clean` would read the local output and `clean.catalog` would read an element of the declared analysis.
-- Address components are child directories or aliases in the current folder's `astra.yaml`. Each directory in the path contributes a name, including ordinary grouping directories. For example, `stage.inner.decision4` names the decision in `stage/inner/astra.yaml`. An alias may return to a parent or name a folder outside the id grammar. An alias sharing a child folder's name must identify the same folder and revision.
-- Resolve addresses before comparing elements. Two keys for the same decision in one universe are a duplicate. A derived universe may override that decision through any alias. Used decisions belong to the repository that selects them. Gitlinks and explicit commits give read-only access.
-- A pin such as `stage.inner.output8#baseline` reads a result in a named universe. Look up the pin at the referring repository root first, then at the producing root at its revision. An imported name can distinguish two producers' universes with the same id.
+- Use dotted addresses for elements in other folders. For example, `stage.inner.decision4` names the decision in `stage/inner/astra.yaml`. The `stage/` folder can be an ordinary grouping directory. An `analyses` alias can give a local name to a child, sibling, or parent analysis.
+- A pin such as `stage.inner.output8#baseline` reads a result in a named universe.
 - A universe must select one existing, non-excluded option for every decision it uses, and set only decisions it uses on some branch, without violating any `requires` / `incompatible_with` constraint.
 - A sub-analysis has no `universes`.
 - The top of the repository holds an `astra.yaml`, not a symlink.

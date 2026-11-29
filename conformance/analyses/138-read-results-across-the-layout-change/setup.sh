@@ -3,7 +3,7 @@ git add astra.yaml stage
 git commit --quiet --message "define the producer"
 built=$(git rev-parse HEAD)
 
-# One historical commit holds only the qualified rc2 record and bytes.
+# The first record and its bytes are at the root under the alias calibration.
 mkdir -p .astra/records/original results/original
 echo a > results/original/calibration.sample.txt
 cat > .astra/records/original/calibration.sample.json <<EOF
@@ -17,7 +17,7 @@ cat > .astra/records/original/calibration.sample.json <<EOF
 }
 EOF
 git add .astra results
-git commit --quiet --message "record under the rc2 address"
+git commit --quiet --message "record at the root under the calibration alias"
 old=$(git rev-parse HEAD)
 
 # The next commit has a local record. Obsolete bytes at the old location

@@ -1,4 +1,4 @@
 {
-  "about": "A consumer uses the folder name to read an rc2 record stored under a historical alias and the later producer-local record.",
+  "about": "A consumer addresses the same output at two revisions, first recorded under an alias at the root and then in the producing folder.",
   "valid": true
 }
