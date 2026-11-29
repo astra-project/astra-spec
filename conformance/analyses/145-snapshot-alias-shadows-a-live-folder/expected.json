@@ -1,0 +1,7 @@
+{
+  "about": "The same folder path in an explicit snapshot and in the working tree names two different targets.",
+  "valid": false,
+  "must_report": [
+    {"code": "AMBIGUOUS_ID", "file": "astra.yaml"}
+  ]
+}

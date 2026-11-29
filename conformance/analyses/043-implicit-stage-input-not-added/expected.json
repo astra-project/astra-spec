@@ -1,0 +1,8 @@
+{
+  "about": "An implicitly addressed stage has an input on disk that is not tracked in git.",
+  "valid": false,
+  "must_report": [
+    {"code": "INPUT_NOT_TRACKED", "file": "stage/astra.yaml"}
+  ],
+  "must_not_report": ["MISSING_INPUT_FILE", "DECLARED_ANALYSIS_INVALID"]
+}

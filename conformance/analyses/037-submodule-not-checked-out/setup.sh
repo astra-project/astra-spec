@@ -28,18 +28,19 @@ git -C "$lib" add astra.yaml
 git -C "$lib" commit --quiet --message lib
 
 # P1 pins the submodule. Its working tree is then removed.
-git submodule add --quiet "file://$lib" lib
+git submodule add --quiet "file://$lib" vendor/lib
 cat >> astra.yaml <<'EOF'
-analyses:
-  lib: {path: lib}
+universes:
+  original: {}
+  release: {analysis: vendor.lib, universe: original}
 outputs:
   result:
     type: data
     format: txt
-    inputs: [lib.sample#original]
+    inputs: [vendor.lib.sample#release]
     recipe:
-      command: cat '{inputs.lib.sample#original}' > '{output}'
+      command: cat '{inputs.vendor.lib.sample#release}' > '{output}'
 EOF
 git add astra.yaml
 git commit --quiet --message P1
-git submodule deinit --quiet --force lib
+git submodule deinit --quiet --force vendor/lib

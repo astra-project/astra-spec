@@ -1,5 +1,5 @@
 {
-  "about": "The driving analysis pins a declared analysis's output in that analysis's universe v1, where the output reads a switch on a decision v1 doesn't set, as its own analysis never reaches the switch there.",
+  "about": "A consumer pins a snapshot output whose switch uses an additional decision missing from the producer's selection.",
   "valid": false,
   "must_report": [
     {"code": "PIN_NOT_BUILT", "file": "astra.yaml"}

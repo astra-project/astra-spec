@@ -1,0 +1,7 @@
+spec_version: "0.1.0"
+outputs:
+  value:
+    type: data
+    format: txt
+    recipe:
+      command: echo sample > '{output}'

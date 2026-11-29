@@ -411,7 +411,7 @@ class Output(ConfiguredBaseModel):
     type: Optional[OutputType] = Field(default=None, description="""The kind of artefact the output is. Every output but a switch has one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
     format: Optional[str] = Field(default=None, description="""How the output's artefact is encoded, as a lowercase token: the extension of its results' files, without the leading dot, such as `png`, `csv` or `parquet`. Every output but a switch has one.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
          'domain_of': ['Output']} })
-    inputs: Optional[list[str]] = Field(default=None, description="""What the output is made from, in order: references to inputs and outputs of the analysis or of analyses it declares, a switch read as the case it takes. A reference can be pinned to a universe with `#`.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Analysis']} })
+    inputs: Optional[list[str]] = Field(default=None, description="""Ordered references to the inputs and outputs the recipe reads. A switch supplies the case it takes. A reference can be pinned to a universe with `#`.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Analysis']} })
     decisions: Optional[list[str]] = Field(default=None, description="""The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the universe being built, can give a different result.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
     recipe: Optional[Recipe] = Field(default=None, description="""How the output is made. Every output but a switch has one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
     switch: Optional[str] = Field(default=None, description="""For a switch, the address of the decision whose selected option picks the case it takes, such as `decision1` or `stage.decision2`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
@@ -559,8 +559,8 @@ class Universe(ConfiguredBaseModel):
                        'Universe',
                        'Analysis']} })
     derived_from: Optional[str] = Field(default=None, description="""The id of another universe of the analysis, never an import, whose effective selection this universe's effective selection is built on, so that this universe gives only the decisions it changes. The universe inherits only that selection.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
-    decisions: Optional[dict[str, Union[str, DecisionSelection]]] = Field(default=None, description="""The options the universe selects, as `<decision>: <option>`, one key per decision. A key is a local decision ID or an address such as `stage.decision1`. Its chain stays in this repository and revision, crosses no gitlink or explicit commit, and visits each analysis at most once.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
-    analysis: Optional[str] = Field(default=None, description="""For an import, the address of the declaration that leads to the analysis whose universe it imports, through as many declarations as lead to it, such as `subanalysis` or `stage.inner`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
+    decisions: Optional[dict[str, Union[str, DecisionSelection]]] = Field(default=None, description="""The options the universe selects, as `<decision>: <option>`, one key per decision. A key is a local decision ID or an address such as `stage.decision1`. Resolve keys before checking for duplicate decisions or overriding inherited selections. Each key stays in this repository and revision, crossing no gitlink or explicit commit.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
+    analysis: Optional[str] = Field(default=None, description="""For an import, the folder or alias address of the repository root that defines the universe, such as `upstream` or `vendor.upstream`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
     universe: Optional[str] = Field(default=None, description="""For an import, the id of the universe it imports: a universe of the analysis that `analysis` leads to, never an import of that analysis.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
 
 
@@ -577,7 +577,7 @@ class DecisionSelection(ConfiguredBaseModel):
 
 class AnalysisDeclaration(ConfiguredBaseModel):
     """
-    An analysis that this analysis uses, found by exactly one of `path` and `url`. Its elements are addressed through the declaration's id, as `<declaration>.<element>`.
+    An alias scoped to this file for an analysis reached by `path` or `url`. Its id can stand for the target folder in an address.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exactly_one_of': [{'annotations': {'rule': {'tag': 'rule',
                                                       'value': 'INVALID_DECLARATION_SOURCE'}},
@@ -661,7 +661,7 @@ class Analysis(ConfiguredBaseModel):
     inputs: Optional[dict[str, Input]] = Field(default=None, description="""The files the analysis reads, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Analysis']} })
     outputs: Optional[dict[str, Output]] = Field(default=None, description="""The artefacts the analysis makes, and its switches, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     decisions: Optional[dict[str, Decision]] = Field(default=None, description="""The choices the analysis makes, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
-    analyses: Optional[dict[str, AnalysisDeclaration]] = Field(default=None, description="""The analyses this analysis uses, keyed by the id it addresses them by.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
+    analyses: Optional[dict[str, AnalysisDeclaration]] = Field(default=None, description="""Optional aliases for analysis folders or snapshots, keyed by their local names. Child folders can be addressed directly by name.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     universes: Optional[dict[str, Universe]] = Field(default=None, description="""The universes of the analysis, and the universes of other analyses it imports, keyed by id. An import has an `analysis` and a `universe`. A sub-analysis, in a folder below the top of its repository, has none.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     prior_insights: Optional[dict[str, Insight]] = Field(default=None, description="""What earlier work establishes and the analysis builds on, as insights keyed by id. Options cite them in their `insights`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     findings: Optional[dict[str, Insight]] = Field(default=None, description="""What the analysis concludes, as insights keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })

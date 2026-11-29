@@ -15,12 +15,12 @@ compares them through pinned inputs (`accuracy#baseline`, `accuracy#svm_focused`
 
 A nested, two-stage pipeline demonstrating sub-analyses. A feature extraction stage
 (PCA or MLP encoder) feeds into a classification stage. The root (`iris_pipeline/`)
-loads and splits the data, holds the decisions the stages share, and declares the
-stages under `analyses`. Its universes drive the stages' own decisions with flat keys
+loads and splits the data, holds the decisions the stages share, and addresses each
+stage by its folder name. Its universes select the stages' decisions by address
 (`feature_extraction.method`). Each stage declares the root as `iris` (`path: ..`)
 and reads what it needs from it by address: `feature_extraction` reads
 `iris.iris_data` and the decision `iris.random_seed`, and `classification` reads
-`iris.split`, and also declares its sibling to read `feature_extraction.features`.
+`iris.split`, and reaches its sibling's output as `iris.feature_extraction.features`.
 The root's `comparison` reads the classification accuracy pinned to its two
 universes (`classification.accuracy#baseline`, `classification.accuracy#mlp_svm`).
 

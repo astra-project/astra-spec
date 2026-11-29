@@ -1,0 +1,10 @@
+spec_version: "0.1.0"
+analyses:
+  clean: {path: data-stages/clean}
+outputs:
+  result:
+    type: data
+    format: txt
+    inputs: [clean.value]
+    recipe:
+      command: cat {inputs} > '{output}'

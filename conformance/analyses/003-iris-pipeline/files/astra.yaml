@@ -14,12 +14,6 @@ tags:
   - sklearn
   - example
 
-analyses:
-  feature_extraction:
-    path: feature_extraction
-  classification:
-    path: classification
-
 decisions:
   test_split:
     label: Test Set Proportion

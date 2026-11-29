@@ -81,7 +81,7 @@ class Id(String):
 
 
 class Address(String):
-    """ The address of an element: the ids of the declared analyses that lead to it, if any, then the element's own id, joined by `.`, such as `subanalysis.decision1`. """
+    """ A dotted sequence of ids. Child-folder names and aliases locate an analysis. Append the element's id to address an element, as in `stages.cleaning.cut`. Intermediate folders can be ordinary directories. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "address"
@@ -89,7 +89,7 @@ class Address(String):
 
 
 class Reference(String):
-    """ A reference to an element: its address, optionally followed by `#` and a universe id, which pins the reference to that universe, such as `output1#u1`. In an `astra.yaml`, the id is that of an entry of the file's `universes` or, where the file has no entry with that id, of a universe of the analysis whose element the reference names. """
+    """ A reference to an element: its address, optionally followed by `#` and a universe id, which pins the reference to that universe, such as `output1#u1`. Look up the universe at the referring repository root, then at the producing repository root at the referenced revision. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "reference"
@@ -97,7 +97,7 @@ class Reference(String):
 
 
 class OptionReference(String):
-    """ A reference to an option: the address of its decision, then `.` and the option's id. The last segment is always the option, so `subanalysis.decision1.a` is the option `a` of the decision `decision1` of the declared analysis `subanalysis`. """
+    """ A reference to an option: the address of its decision, then `.` and the option's id. The last segment is always the option, so `subanalysis.decision1.a` is the option `a` of the decision `decision1` in `subanalysis`. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "option_reference"

@@ -1,4 +1,4 @@
 {
-  "about": "A consumer pins the same sub-analysis output before and after migration from the rc2 record layout.",
+  "about": "A consumer addresses the same output at two revisions, first recorded under an alias at the root and then in the producing folder.",
   "valid": true
 }

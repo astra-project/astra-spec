@@ -1,0 +1,8 @@
+{
+  "about": "A finding cites a sub-analysis switch whose decision the root universe leaves unset.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ],
+  "must_not_report": ["UNRESOLVED_ADDRESS"]
+}

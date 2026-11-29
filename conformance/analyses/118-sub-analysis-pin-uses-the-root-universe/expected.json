@@ -1,0 +1,5 @@
+{
+  "about": "A sub-analysis reads a sibling output pinned to a universe defined at their repository root.",
+  "root": "analysis",
+  "valid": true
+}

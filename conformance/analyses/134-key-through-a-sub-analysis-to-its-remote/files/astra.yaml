@@ -1,7 +1,4 @@
 spec_version: "0.1.0"
-analyses:
-  stage:
-    path: stage
 outputs:
   output1:
     type: metric

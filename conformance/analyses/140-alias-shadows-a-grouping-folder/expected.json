@@ -1,0 +1,7 @@
+{
+  "about": "An alias would hide the physical stages folder and give its address a second meaning.",
+  "valid": false,
+  "must_report": [
+    {"code": "AMBIGUOUS_ID", "file": "astra.yaml"}
+  ]
+}

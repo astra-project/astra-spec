@@ -1,0 +1,12 @@
+spec_version: "0.1.0"
+analyses:
+  upstream:
+    url: "@url:upstream@"
+    commit: "@commit:U@"
+outputs:
+  result:
+    type: metric
+    format: json
+    inputs: [upstream.inner.output5#v1]
+    recipe:
+      command: python make.py '{inputs.upstream.inner.output5#v1}' '{output}'

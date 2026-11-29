@@ -1,0 +1,7 @@
+{
+  "about": "A folder under reserved results cannot be reached by an implicit address.",
+  "valid": false,
+  "must_report": [
+    {"code": "RESERVED_PATH", "file": "astra.yaml"}
+  ]
+}

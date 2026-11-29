@@ -1,5 +1,5 @@
 {
-  "about": "An output reads a switch whose case, on an option no universe selects, names that output.",
+  "about": "An unused switch case refers back to its consumer through a self alias, forming an output cycle.",
   "valid": false,
   "must_report": [
     {"code": "OUTPUT_CYCLE", "file": "astra.yaml"}

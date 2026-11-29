@@ -10,8 +10,6 @@ description: |
 analyses:
   iris:
     path: ..
-  feature_extraction:
-    path: ../feature_extraction
 
 decisions:
   classifier:
@@ -33,12 +31,12 @@ outputs:
     type: data
     format: csv
     description: Predicted class labels for the test set
-    inputs: [feature_extraction.features, iris.split]
+    inputs: [iris.feature_extraction.features, iris.split]
     decisions: [classifier]
     recipe:
       command: >-
         python src/classify.py
-        --features {inputs.feature_extraction.features}
+        --features {inputs.iris.feature_extraction.features}
         --split {inputs.iris.split} --classifier {decisions.classifier}
         --out {output}
 
