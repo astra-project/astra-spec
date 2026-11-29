@@ -1,0 +1,183 @@
+# ASTRA
+
+> ASTRA (Agentic Schema for Transparent Research Analysis) is a YAML specification for scientific analyses. An `astra.yaml` file records an experiment's inputs, outputs, methodological decisions, and evidence, so that agents and humans can validate, reproduce, and extend the work. This file is a self-contained briefing for AI agents: it explains the philosophy of the format and how to author and read ASTRA analyses.
+
+ASTRA describes *what* an analysis does and *why* its authors made each choice. An analysis lives in a Git repository with an `astra.yaml` at its root, written in plain YAML with any editor, and its working tree can also hold sub-analyses, each in its own folder with its own `astra.yaml`. Recipes in each `astra.yaml` declare shell commands that a runner — a compatible workflow tool — expands and runs from a commit, writing a record of how each result was made.
+
+Core concepts:
+
+- **Analysis** — the root object of each `astra.yaml`. It carries `spec_version`, optional metadata (`label`, `description`, `tags`), and maps of `inputs`, `outputs`, `decisions`, `prior_insights`, and `findings`, each keyed by ID. The repository root analysis can also define `universes`. Child folders are addressable by name. The optional `analyses` map gives this file aliases for a folder (`{path: <folder>}`) or a snapshot (`{path: <folder>, commit: <id>}` or `{url: <repository>, commit: <id>}`). A `path: .` names the file's own folder.
+- **Input** — something consumed: one file tracked in git, at a `path` from the analysis's folder (a stand-in, such as a large-file pointer, may take its place). Another analysis's elements are read by address instead, and other data, such as a download, comes in as an output whose recipe gets it.
+- **Output** — an artifact produced: `type` is one of `metric` (a single quantity), `figure` (a plot or other image), `table` (records in rows and columns), `data` (any other data, such as a dataset or a record of several quantities), `report` (prose for people to read), and `format` is the serialization as a lowercase extension token without the dot (`png`, `csv`, `parquet`, `fits`, …; open value space, pattern `^[a-z0-9][a-z0-9_.-]*$`). Declares its dependency contract: `inputs` (the inputs, outputs and switches it reads, in order: its own by id, another analysis's by address) and `decisions` (the decisions its command uses), plus a `recipe` with its `command`. The recipe runs beside its declaring `astra.yaml` and writes one result there through `{output}`.
+- **Switch** — an output with a `switch` (a decision) and `cases` (from options to references) in place of `type`, `format`, `inputs`, `decisions` and `recipe`: `{switch: decision1, cases: {a: output1, b: stage.output3}}`. In each universe, reading it reads the case of the option selected there; where that option has no case, the switch isn't built, nor is anything that reads it without a pin.
+- **Decision** — a methodological choice point with an optional `label` and `rationale`, and a map of `options`; there is no default option. Options may declare `requires` / `incompatible_with` constraints (form `decision_id.option_id`), supporting `insights`, or `excluded: <reason>`, which excludes the option. Any string is a reason: under YAML 1.2, `excluded: no` or `off` is the reason `no` or `off` and excludes the option, while `excluded: true` fails.
+- **Universe** — a partial selection of options for decisions in the repository, as an entry of `universes` in `astra.yaml`: `decisions: {decision_id: option_id}` (a sub-analysis's decision by address, `stage.decision2: b`), optional `derived_from` (start from another universe's selection and set only what changes), `label` and `description`. An entry `{analysis: upstream, universe: v1}` instead imports a declared analysis's universe, to pin to it.
+- **Insight / Evidence** — `prior_insights` (imported claims motivating choices) and `findings` (claims produced by the analysis) share one model: `claim` and `evidence[]` where each item has exactly one of `doi` (literature) or `artifact` (a reference to an output), plus optional `quote.exact` for verifiable citations.
+
+Minimal valid `astra.yaml`:
+
+```yaml
+spec_version: "0.1.0"
+label: Period-Luminosity Fit
+inputs:
+  catalog_data:
+    path: data/catalog_data.csv
+outputs:
+  fit_params:
+    type: table
+    format: csv
+    inputs: [catalog_data]
+    decisions: [fit_method]
+    recipe:
+      command: >-
+        python src/fit.py --catalog {inputs.catalog_data}
+        --method {decisions.fit_method} --out {output}
+decisions:
+  fit_method:
+    label: Fitting method
+    options:
+      ordinary_least_squares: { label: Ordinary least squares }
+      robust_linear: { label: Robust linear fit }
+```
+
+Its universes, in the same file:
+
+```yaml
+universes:
+  baseline:
+    decisions:
+      fit_method: ordinary_least_squares
+  robust:
+    derived_from: baseline
+    decisions: { fit_method: robust_linear }
+```
+
+## Project layout
+
+The root `astra.yaml` holds the universe selections for the repository. The runner writes each output's bytes under `results/` and its provenance under `.astra/records/` in the folder that declares the output. Declare inputs outside the reserved `results/` and `.astra/` directories. Names such as `src/` and `data/` are conventions. 
+
+```text
+my-analysis/
+├── astra.yaml              # analysis specification, universes included (required)
+├── src/                    # analysis code invoked by recipe commands (optional)
+├── data/                   # input files referenced by Input.path, tracked in git (optional)
+├── results/                # results generated by this level of the analysis (written by the runner)
+│   └── baseline/fit_params.csv
+└── .astra/records/baseline/fit_params.json
+```
+
+Each per-universe result goes in the directory for the universe where it was built. An output built once omits that directory from both paths.
+
+### Splitting out a local sub-analysis
+
+Suppose the fit above needs a cleaned catalog, and the choice of quality cut might affect the fit. The cleaning stage can keep its decision, recipe, and output together. Give the stage its own file at `stages/cleaning/astra.yaml`. The grouping folder `stages/` needs no file of its own. At the root, set the fit's `inputs` to `[stages.cleaning.clean_catalog]` and its `--catalog` argument to `{inputs.stages.cleaning.clean_catalog}`. The cleaning stage can still read the original catalog by declaring a path back to the root.
+
+```yaml
+# stages/cleaning/astra.yaml
+spec_version: "0.1.0"
+analyses:
+  parent: {path: ../..}
+decisions:
+  cut:
+    options: {strict: {}, loose: {}}
+outputs:
+  clean_catalog:
+    type: table
+    format: csv
+    inputs: [parent.catalog_data]
+    decisions: [cut]
+    recipe:
+      command: python clean.py '{inputs.parent.catalog_data}' '{decisions.cut}' '{output}'
+```
+
+For a shorter name, the root can declare `catalog_cleaning: {path: stages/cleaning}` under `analyses`. Add `catalog_cleaning.cut: strict` alongside `fit_method` in the root's `baseline` universe. An output is defined in a universe when its required decisions and dependencies resolve there. Here `robust` inherits the same cut. To fit a looser catalog in `robust`, set `stages.cleaning.cut: loose` in that universe.
+
+In `baseline`, the runner invokes `clean.py` from `stages/cleaning/`. The fit reads `stages/cleaning/results/baseline/clean_catalog.csv`. Its record at `stages/cleaning/.astra/records/baseline/clean_catalog.json` names the result `clean_catalog#baseline`. From the root, both `stages.cleaning.clean_catalog#baseline` and `catalog_cleaning.clean_catalog#baseline` read that record.
+
+### Referring to an analysis at a commit
+
+Any declared analysis can be read at a fixed revision. The snapshot is read-only to the consumer. With a `path`, the optional `commit` is a full Git commit ID from the repository containing the declaring file. For example, `cleaning_before: {path: stages/cleaning, commit: <id>}` reads the cleaning stage at that revision. Using `previous: {path: ., commit: <id>}` reads the declaring folder itself at that revision.
+
+An external analysis, possibly maintained by another team, can be declared as `upstream: {url: <repository>, commit: <id>}`. A `url` requires a full commit ID from that repository. A consumer can read a declared input, a result built once, or a result pinned to one of the external analysis's universes, such as `upstream.result#published`. The external analysis selects its own decisions.
+
+If both repositories call a universe `baseline`, the root can import `upstream_baseline: {analysis: upstream, universe: baseline}` under `universes` and read `upstream.result#upstream_baseline`. The external analysis's record still names its own `result#baseline`.
+
+### Reading a Git submodule
+
+The same external analysis can be included as a **Git submodule**. The address prefix `vendor.upstream`, or an alias such as `upstream: {path: vendor/upstream}`, follows the submodule commit recorded in the parent's Git tree (the **gitlink**). In a working tree this is the gitlink at the parent's `HEAD`. With `upstream_before: {path: vendor/upstream, commit: <id>}`, it is the gitlink at the specified parent commit. Both forms work when the submodule checkout is absent or at another revision.
+
+To change a result, run the external analysis in its own repository, commit the result and its record there, then update the parent's gitlink. The submodule can in turn read a snapshot of the parent by declaring the parent's hosted Git URL or a local `file://` URL together with a full parent commit ID. Its relative paths stay inside its own repository.
+
+## Authoring workflow
+
+1. Start from the skeleton: `spec_version: "0.1.0"`, a `label`, a one-paragraph `description`, then declare `inputs` (and `git add` their files), `outputs` (each with its `type`, `format`, its dependency contract, and a `recipe`), and `decisions`.
+2. Declare every methodological choice that could change an output as a `decision`, attach it to the affected outputs via `Output.decisions`, and record rejected alternatives as options with `excluded: <reason>`, saying why each was ruled out.
+3. Cite motivating literature as `prior_insights` with DOI + exact quote; record post-hoc claims as `findings` with `evidence` pointing at output artifacts (see the evidence section below).
+4. Write one universe per analysis path you intend to build, starting with a baseline that selects options for the outputs you want; each variant universe derives from it (`derived_from`) and changes one or a few selections.
+5. Keep the analysis valid as you go: the format rules below are what any conforming validator enforces, and the published schema is the authoritative definition.
+
+Authoring judgment — what separates a good ASTRA analysis from a mechanical one:
+
+- Prefer snake_case for new element IDs, aliases and namespace folders. Preserve the spelling of names you reference.
+- A decision is a methodological choice where a different defensible option could plausibly change a numerical result, even modestly: algorithmic choices (MCMC vs optimisation), numerical thresholds (sigma-clip level, bin width), statistical method (bootstrap vs analytic errors), data selection (quality cuts, magnitude limits), corrections and calibrations (which reddening law, which prior). When in doubt, include it.
+- Not decisions: tooling that produces identical numbers (language, framework, file format, parallelisation), fixed constraints with no live alternative, and *what to produce* — decisions govern how an output is computed, not which outputs exist.
+- Never make a consequential choice silently. The spec is authored for and with a human researcher who owns the science: when a fork could move a result, record it as a `decision` with real `options`, a `rationale`, and a universe for each option worth building, so the human can see it, agree, or override. When unsure whether a choice matters, encode it rather than resolve it silently — the silent default (a choice made in code that should have been a decision) is the worst failure mode because nothing flags it.
+- Never hardcode a decision value in code: the recipe references it via `{decisions.<id>}`. If the code cannot yet vary a consequential value, parameterise it.
+- Text outside `{...}` placeholders is literal, unvalidated command text: static constants (`--max-iter 1000`), env vars, pipes, and redirects all live there; there is no separate params channel.
+- Write the prose as you go: inputs, outputs, and options carry `description`, decisions carry `rationale` — fill them while the reasoning is fresh.
+- Default to a single flat analysis. Split out a sub-analysis only for a genuine unit of work: cleanly scoped decisions of its own, outputs someone else could reuse as-is (a cleaned catalog, a trained emulator), or an independent side investigation with its own inputs and code. Start flat and split later — splitting a working flat analysis is easy; merging a broken hierarchy is not.
+- Splitting anti-patterns: splitting by script instead of by analytical unit; zero-decision sub-analyses that only pass data through (make those recipes in the parent); hierarchy invented before the boundaries are real; independent stages forced into a linear chain just because the paper narrates them that way.
+- Universes are defensible alternative analysis paths, not versions: bug fixes and refactors are commits, not universes. Adding a new decision touches every universe that uses it — add it to the spec, parameterise the code, add the baseline selection to every existing universe that uses it (once, where the others derive from it), then create the new universe.
+
+Adding evidence — the auditable chain is option → insight → evidence → DOI (or artifact):
+
+1. Author a `prior_insight` whose evidence names the `doi` of the source paper and quotes the exact supporting text (`quote.exact`, verbatim, 1–3 sentences; optional `prefix`/`suffix` disambiguate repeated text, `location: {value: page=6}` locates it with a fragment identifier; `version` gives the work's version as a number, such as `2` for an arXiv paper's second version). Link the insight to the option it justifies via `Option.insights`.
+2. Record post-hoc claims as `findings` with `evidence.artifact` naming an output, pinned (`fit_params#robust`) to say which universe's result the claim is about; optionally quote the exact text or value the artifact should contain.
+3. Evidence is designed for mechanical verification, which is why quotes must be verbatim: a literature quote can be checked to exist in the cited source, and artifact evidence becomes checkable once the artifact is materialised. Write every quote as if a machine will look for it — because one will.
+
+Evidence added to the minimal example above (the `robust_linear` option gains literature support; a finding cites the produced artifact):
+
+```yaml
+prior_insights:
+  robust_fitting_reference:
+    claim: Robust estimators reduce the influence of outliers on fitted relations.
+    evidence:
+      - doi: "10.1051/0004-6361/202244775"
+        quote:
+          exact: "robust estimators reduce the influence of outliers"
+        location: { value: page=6 }
+
+findings:
+  scatter_reduced:
+    claim: The robust-linear universe reduced the fit scatter.
+    evidence:
+      - artifact: fit_params#robust
+        quote: { exact: "scatter = 0.18 mag" }
+```
+
+and the option links back to the insight: `robust_linear: { label: Robust linear fit, insights: [robust_fitting_reference] }`.
+
+Format rules (what any conforming validator enforces):
+
+- Recipe placeholders are `{inputs.<entry>}`, `{inputs}`, `{decisions.<entry>}` and `{output}`. The pairs `{{` and `}}` are literal braces. A named entry matches the output's `inputs` or `decisions` exactly, including case, address and pin, as in `{inputs.fit_params#robust}`. Substitution is verbatim. The command supplies any shell quoting its paths need.
+- IDs match `^[A-Za-z0-9_][A-Za-z0-9_-]*$`. Elements, aliases, options, universes and folder names in addresses all use ASCII letters, digits, underscores and hyphens, and never start with a hyphen. These characters can appear literally in an HTML link's URL path. For a `txt` output, the reference `data-stages.2MASS.chi2#DR-2` gives the path `data-stages/2MASS/results/DR-2/chi2.txt`. Use `label` for notation such as `χ²`. Quote names such as `"42"` or `"true"` in YAML. A provenance record's `runner.id` holds the software's own name as a free-form string.
+- Validate the contents and folder names of analyses in the stack. A reached path through `model.fit/` breaks `INVALID_ANALYSIS_FOLDER` even if the stage has a valid alias. Unrelated stages, the checkout name and data-only folders fall outside this check. A validator can still look for an `astra.yaml` to establish who owns an input or whether a child folder would be hidden by an alias.
+- `spec_version` is `"0.1.0"`. A `doi` is a bare `10.<registrant>/<suffix>`. A `commit` is a full commit ID of 40 or 64 lowercase hex digits.
+- Required fields: `astra.yaml` must have `spec_version`; an Input, `path`; an Output other than a switch, `type`, `format` and `recipe.command`; a Decision, `options`; an Insight, `claim` and non-empty `evidence`; a `quote`, `exact`; a `location`, `value`.
+- `Output.format` matches `^[a-z0-9][a-z0-9_.-]*$`, so it has no `+`: write `tar.gz`, not `tar+gz`.
+- Keys in every map are unique ignoring ASCII case, including decision options. Inputs and outputs (switches included) share one such namespace within an analysis. An output and a declaration may share an ID. In an `inputs` list, `clean` reads the local output and `clean.catalog` reads an element of the declared analysis.
+- Use dotted addresses for elements in other folders. For example, `stage.inner.decision4` names the decision in `stage/inner/astra.yaml`. The `stage/` folder can be an ordinary grouping directory. An `analyses` alias can give a local name to a child, sibling, or parent analysis.
+- Sibling folders on paths to stack analyses have distinct names ignoring ASCII case, within each working tree or snapshot. An alias colliding with a child folder that holds or leads to an analysis must identify that same folder and revision. Beside a live stage `Fit/`, `fit: {path: Fit}` is valid. Both `fit: {path: other}` and `fit: {path: Fit, commit: <id>}` break `AMBIGUOUS_ID`. Addresses use the exact spelling of each folder or declared alias. Each analysis reserves `results/` and `.astra/` in every ASCII case variant.
+- A pin such as `stage.inner.output8#baseline` reads a result in a named universe.
+- A universe may select any local decision, even one used only in a sub-analysis. Effective selections must satisfy option constraints. A missing choice makes the dependent output undefined there. Explicit pins and artifact citations must resolve to defined outputs. Runners choose which defined outputs to build.
+- A universe key stays within its own repository and revision. A key through a declaration with a `commit` or through a submodule, such as `upstream.method: a` or `vendor.upstream.method: a`, breaks `KEY_THROUGH_COMMIT`. That analysis selects its own decisions, so pin to one of its universes instead.
+- A sub-analysis has no `universes`.
+- The top of the repository holds an `astra.yaml`, not a symlink.
+- Each evidence item sets exactly one of `doi` or `artifact`.
+
+## Examples
+
+Complete, valid ASTRA projects (raw YAML, fetchable directly):
+
+- [iris analysis](https://raw.githubusercontent.com/astra-project/astra-spec/main/examples/iris/astra.yaml): single-level analysis with decisions, `requires` / `incompatible_with` constraints and its universes.
+- [iris_pipeline analysis](https://raw.githubusercontent.com/astra-project/astra-spec/main/examples/iris_pipeline/astra.yaml): a root analysis selecting decisions in two stage folders and reading their outputs by address.
