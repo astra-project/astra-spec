@@ -16,47 +16,74 @@ An `astra.yaml` (YAML 1.2) gives its `spec_version` (`"0.1.0"`) and maps of
 below are parts of `analysis/astra.yaml`, the file of the analysis in the
 folder `analysis/`, the top of its repository, and its paths are relative.
 
-- An analysis can **declare** other analyses:
+- A **sub-analysis** groups part of the work in a folder of the same Git
+  repository. It has its own `astra.yaml` for its inputs, decisions, outputs,
+  and evidence, and can itself declare other analyses. Only the repository
+  root defines or imports universes. For example, `analysis/stage/astra.yaml`
+  can define the options for a decision made in `stage`, and a universe in
+  `analysis/astra.yaml` selects one of them.
+
+  The root can **declare** the stage in its `analyses` map.
 
   ```yaml
   # analysis/astra.yaml
   analyses:
     stage: {path: stage}
+  ```
+
+  The declaration's key gives the stage a name in this file. Its elements
+  are read by **address**, the names of the declarations followed by the
+  element's id, joined by dots. In the root file, `stage.output3` refers to
+  `output3` in the stage's file. Resolve a `path` from the folder of the
+  declaring `astra.yaml`, tidying `.` and `..`. Within the same repository
+  it can also lead to a sibling or parent. For example, a declaration
+  `parent: {path: ..}` in `stage/astra.yaml` gives the stage access to
+  the root's elements. The validator reads `stage` in the working tree.
+  The runner builds its outputs from committed files.
+
+  The same map can declare a version fixed by Git.
+
+  ```yaml
+  # Further declarations in analysis/astra.yaml
+  analyses:
     previous: {path: ., commit: <commit id>}
     module: {path: module}
+    module_before: {path: module, commit: <commit id>}
     upstream: {url: <url of a git repository>, commit: <commit id>}
   ```
 
-  - `stage`: the folder `analysis/stage/` in the same repository
-  - `previous`: `analysis/` itself at a commit
-  - `module`: a git submodule at `analysis/module/`, at the commit the
-    containing repository records for it (its **gitlink**)
-  - `upstream`: a remote repository at a commit
+  - `previous` reads this folder as it was at a particular commit of its
+    repository. A `commit` is optional with a `path`.
+  - `module` is a **Git submodule** at `analysis/module/`. It has its own
+    repository, root `astra.yaml`, and possibly universes of its own.
+    The entry in the containing repository's tree that records the
+    submodule's commit is called a **gitlink**.
+    `module: {path: module}` follows the gitlink in the containing
+    repository's `HEAD` when validating a working tree.
+  - `module_before` shows the optional `commit` on the same path. It
+    follows the gitlink in the specified commit of the **containing
+    repository**. For example, the parent commit used for a publication
+    selects the submodule revision used in that publication. Both forms work
+    when the submodule checkout is absent or at a different revision.
+  - `upstream` reads the root of a repository at its Git URL. A `url`
+    requires the full commit ID **of that repository**. This form can
+    also name a particular submodule revision directly.
 
-  Elements of a declared analysis are obtained by **address** (declarations
-  followed by an element, joined by dots): `stage.output3` points to
-  `output3` defined in `stage`.
+  A `path` can cross into another repository only at a committed gitlink.
+  Both a declaration with a `commit` and one that crosses a gitlink
+  read an **analysis from a commit**. If the path continues below the
+  submodule root, resolve the remaining folders in that revision. Resolve
+  the declared analysis's own declarations there in turn. Its contents are
+  read-only to the consumer. To reference the containing repository from a
+  submodule, declare the containing repository's Git URL and a full commit
+  ID. For example, `parent: {url: file:///srv/analysis.git, commit: <commit id>}`
+  lets the submodule read `parent.input1` at that commit. A hosted Git URL
+  works the same way when the submodule is checked out on its own.
 
-  The folder at its commit, or in the working tree, is the analysis's
-  **identity**: one folder at one commit is one analysis however it is
-  declared, and **another analysis** is one with another identity.
-
-  A **sub-analysis**, such as `stage`, is a folder below the top of the
-  **same git repository**. Only the repository root defines or imports universes.
-  A submodule has its own repository root and can define universes there.
-
-  Tidy a declaration's `path` relative to the folder containing its
-  `astra.yaml`. It may reach a sibling or parent within that repository.
-  A path into a separate repository requires a committed gitlink. Continue
-  in that submodule at the recorded commit, including when the path leads
-  further inside it. In a working tree use the gitlink in the containing
-  repository's HEAD. With an explicit `commit`, start in the declaring
-  repository at that commit. The checkout may be absent or at another revision.
-
-  A declaration with a `commit`, or one that crosses a gitlink, reads an
-  **analysis from a commit**. Its declarations are resolved there in turn.
-  To reference the containing repository from a submodule, declare its git
-  URL (which may be a local `file://` URL) and a full commit ID.
+  The folder in its repository at its commit, or in the working tree, is
+  the analysis's **identity**. Two declarations reaching the same folder at
+  the same revision identify one analysis. **Another analysis** is one
+  with another identity.
 
 - An **input** is one file, tracked in git with its analysis, at a `path`
   from the analysis's folder; a **stand-in**, such as a large-file pointer,
@@ -233,33 +260,99 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   - `output7` is built per universe because it reads `output1`, which is
     built per universe, without a pin
 
-- The analysis being validated or built is the **driving analysis**. The
-  declarations an address follows form a **chain**. A repository root's
-  universes **drive** each chain a decision key goes through. For example,
-  `stage.inner.decision4` drives both `stage` and `stage.inner`.
-  Each universe sets the decisions it uses on those chains. A driven chain,
-  including the root's own empty chain, also extends through a local
-  declaration when none of the root's universes uses a decision of the
-  declared analysis. Each extension stays in the same repository and revision
-  and leads to a folder new to the chain.
+- The analysis being validated or built, here `analysis`, is the **driving
+  analysis**. Its universes **drive** a local sub-analysis when they select
+  its decisions. In the example, `u1` selects `stage.decision2: b`.
+  When building `stage.output3` for `output1` in `u1`, the runner uses
+  `b` and writes the result in `stage/`. When this repository is read at
+  a commit, the same selections at that revision describe its recorded
+  results.
 
-  - Driving is per chain. If the root also declares `inner: {path: stage/inner}`,
-    a key through `stage.inner` drives that chain. Reading a per-universe
-    output through `inner` in the root's file requires that chain to be
-    driven too. Once both chains are driven, either address reads the same
-    result in a given universe.
-  - An analysis is built in the root's universes if it is the root or a
-    driven chain reaches it. Reading its per-universe output or its switch
-    in one of those universes, or using one of its decisions there, requires
-    it to be built. For example, `output1` uses `stage.decision2` and reads
-    `stage.output3`. If the root never sets a decision of `stage`, that read
-    breaks `NOT_BUILT_IN_UNIVERSE`. Reading a built-once output or an input
-    requires no selection.
+  A universe sets a decision further down by its full address. Suppose
+  `stage` declares `inner`, which defines `decision4`, and `output1`
+  uses both `stage.decision2` and `stage.inner.decision4`.
+
+  ```yaml
+  universes:
+    u1:
+      decisions:
+        ...
+        stage.decision2: b
+        stage.inner.decision4: a
+    u2:
+      derived_from: u1
+      decisions: {decision1: a}
+  ```
+
+  The declarations an address follows form a **chain**. The key
+  `stage.inner.decision4` drives both `stage` and `inner` through `stage`.
+  Once any universe drives a chain, every universe must set or inherit
+  the decisions it uses along that chain. Here `u2` inherits both choices.
+  If defined independently, it would have to supply both itself.
+
+  - **Two addresses for one stage.** Suppose the root also declares
+    `inner: {path: stage/inner}`, and `inner` defines `output8` using
+    `decision4`. A root output can read `stage.inner.output8` in `u1`
+    because that chain is driven. Reading `inner.output8` through the
+    direct declaration would break `UNDRIVEN_DECLARATION` if no key goes
+    through `inner`. A built-once output can be read through either
+    declaration. If an independently defined universe uses the direct key
+    `inner.decision4`, both chains are driven. Either address then reads
+    the same result file for `output8` in a given universe.
+
+  - **A stage with nothing to select.** A driven chain, starting with the
+    root itself, also extends through a local declaration when none of the
+    root's universes uses a decision of the declared analysis. Each such
+    step stays in the same repository and revision and reaches a folder
+    new to the chain. For example, suppose the root declares `tools`.
+
+    ```yaml
+    # analysis/tools/astra.yaml
+    analyses:
+      parent: {path: ..}
+    inputs:
+      input3: {path: data/input3.csv}
+    outputs:
+      output9:
+        inputs: [input3]
+        ...
+      output10:
+        decisions: [parent.decision1]
+        ...
+    ```
+
+    When the root reads these outputs, `tools.output9` is built once.
+    `tools.output10` varies with the root's `decision1`, so it is built
+    in `u1` and `u2`, with its results under `tools/results/u1/` and
+    `tools/results/u2/`. Both work without a decision key through `tools`.
+    Even if `tools` defined a decision used only by `output9`, no key
+    would be needed for it in a build that reads only `output10`.
+
+  - **When a selection is needed.** An analysis is built in the root's
+    universes if it is the root or a driven chain reaches it. Reading its
+    per-universe output or switch, or using one of its decisions in that
+    universe, requires it to be built there. For example, `output1` reads
+    `stage.output3` and uses `stage.decision2`. If no universe sets a
+    decision of `stage`, there is no selection for its recipe and the read
+    breaks `NOT_BUILT_IN_UNIVERSE`. Pinning that read to the root's `u1`
+    still requires the stage to be built in `u1`. Reading the tracked input
+    `stage.input2` requires no selection.
+
   - A decision key that leads back to an analysis already on its chain
-    breaks `LOOPING_KEY`. One that crosses an explicit commit or a gitlink
-    breaks `KEY_THROUGH_COMMIT`. An analysis from a commit supplies its
-    declared inputs, its built-once results and results pinned to its own
-    universes. Its own universes drive local sub-analyses at that revision.
+    breaks `LOOPING_KEY`. For example, `tools` can read `parent.decision1`,
+    but the root sets that decision as `decision1`. Setting
+    `tools.parent.decision1`, or `self.decision1` through a declaration
+    `self: {path: .}`, would return to the root.
+
+  - A decision key that crosses an explicit commit or a gitlink breaks
+    `KEY_THROUGH_COMMIT`. For example, `previous.decision1` names a
+    decision at another revision. That analysis is judged with its own
+    universes, which can drive its local stages there. The same holds for
+    a submodule. A consumer can read declared inputs, built-once results
+    such as `upstream.output4`, and results pinned to the producer's
+    universes such as `upstream.output12#v1`. If this pin brings an
+    additional decision into play, `v1` must already select an option
+    for it. A universe may select only decisions it uses on some branch.
 
   - A switch can choose between analyses. Were `analysis/astra.yaml` also
     to declare `fast` and `slow`, each with an output `fit` that lists a
@@ -299,7 +392,10 @@ folder `analysis/`, the top of its repository, and its paths are relative.
         command: python src/output5.py {inputs} {output}
   ```
 
-  The second input reads `output1#u1` at `previous`'s commit.
+  The first input reads the current analysis's `output1` in its own
+  `u1`. The second reads `output1` in the earlier analysis's `u1` at
+  `previous`'s commit. Its record there still says `output1#u1`.
+  `previous_u1` is the name the current file uses to refer to that universe.
 
 - An **insight** is a `claim` whose `evidence` cites a `doi` or an output
   (`artifact`): `prior_insights` are what the analysis builds on, `findings`
@@ -428,9 +524,16 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   bytes and a **record** of how it was made. A **result from a commit** is
   one reached through an explicit commit or a gitlink, including through
   further declarations or a switch. The runner reads its record and any
-  required bytes at the producing repository's fixed revision. To make or
-  change it, run the producing repository's analysis there, commit the
-  result and record, then update the consumer's pin.
+  required bytes (or their stand-in) at the producing repository's fixed
+  revision. In the diagram, it builds `stage.output3` locally in two
+  universes. From `upstream`'s commit it reads `output4`, which was
+  built once, and `output12`, which was built in `upstream`'s `v1`.
+  A switch in `upstream` is resolved from the files at that revision too.
+
+  To change a result supplied by a submodule, run the analysis in the
+  submodule repository and commit the result and record there. The parent
+  can then commit the updated gitlink. An analysis declared by URL can
+  likewise be updated by changing its explicit `commit`.
 
 - A **record** holds what its commit can't give: the result's address,
   content hash and size and, under `generated_by`, the commit it was made
@@ -506,20 +609,28 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 - A result has one **place** for its record and one **default place** for
   its bytes, both relative to the folder containing the output's
-  `astra.yaml`. The record's `address` uses the local output ID and, when
-  built per universe, the actual universe ID defined at the repository root.
+  `astra.yaml`. For an output built once, the record names the local
+  output id in its `address`. Its paths are `.astra/records/{id}.json`
+  and `results/{id}.{format}`. For an output built in universe `u`, the
+  record names `id#u`, and the paths are `.astra/records/{u}/{id}.json`
+  and `results/{u}/{id}.{format}`. Here `u` is the universe's id in the
+  producing repository.
 
-  | Result | Record's `address` | Record | Bytes or stand-in |
-  |---|---|---|---|
-  | Built once | `id` | `.astra/records/{id}.json` | `results/{id}.{format}` |
-  | Built in universe `u` | `id#u` | `.astra/records/{u}/{id}.json` | `results/{u}/{id}.{format}` |
+  The build in the diagram leaves these files, shown relative to `analysis/`.
 
-  From the root, the result is addressed as `stage.output3#u1`. Its record is
-  `stage/.astra/records/u1/output3.json`, with `address: output3#u1`.
-  The bytes are at `stage/results/u1/output3.csv`. A checker consults
-  `stage/astra.yaml` for the output and the root `astra.yaml` for `u1`,
-  both at `generated_by.commit`. Aliases and switches that resolve to that
-  result all read these same files.
+  | Address from the root | Record | Bytes or stand-in |
+  |---|---|---|
+  | `output2` | `.astra/records/output2.json` | `results/output2.csv` |
+  | `output1#u1` | `.astra/records/u1/output1.json` | `results/u1/output1.json` |
+  | `output6#u1` | `.astra/records/u1/output6.json` | `results/u1/output6.png` |
+  | `stage.output3#u1` | `stage/.astra/records/u1/output3.json` | `stage/results/u1/output3.csv` |
+  | `output1#u2` | `.astra/records/u2/output1.json` | `results/u2/output1.json` |
+  | `stage.output3#u2` | `stage/.astra/records/u2/output3.json` | `stage/results/u2/output3.csv` |
+
+  In `u1`, `output1` reads `stage.output3` directly and `output6` reads
+  it through `switch1`. Both read the same CSV. Its record says
+  `output3#u1`. A checker consults `stage/astra.yaml` for `output3` and
+  the root `astra.yaml` for `u1`, both at `generated_by.commit`.
 
   When reading a per-universe sub-analysis result at a pinned commit, the
   local record takes precedence, including when it is invalid, stale or its
