@@ -45,9 +45,9 @@ types:
   address:
     typeof: string
     description: >-
-      An element id preceded by any child-folder names or analysis aliases
-      that lead to its folder, joined by dots, such as `stages.cleaning.cut`.
-      Intermediate folders can be ordinary directories.
+      A dotted sequence of ids. Child-folder names and aliases locate an
+      analysis. Append the element's id to address an element, as in
+      `stages.cleaning.cut`. Intermediate folders can be ordinary directories.
     structured_pattern:
       syntax: '^{id}(\.{id})*$'
       interpolated: true

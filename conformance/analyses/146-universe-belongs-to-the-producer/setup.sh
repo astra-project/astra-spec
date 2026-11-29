@@ -10,11 +10,12 @@ outputs:
   copy:
     type: data
     format: txt
-    inputs: [previous.sample]
+    inputs: [previous.sample, stage.probe]
     recipe:
       command: cat {inputs} > '{output}'
 universes:
   baseline: {}
+  published: {analysis: previous, universe: baseline}
 EOF
-git add astra.yaml
+git add astra.yaml stage
 git commit --quiet --message consumer

@@ -1,4 +1,4 @@
 {
-  "about": "A consumer pins the same sub-analysis output before and after migration from the rc2 record layout.",
+  "about": "A consumer uses the folder name to read an rc2 record stored under a historical alias and the later producer-local record.",
   "valid": true
 }

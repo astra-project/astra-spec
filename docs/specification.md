@@ -23,16 +23,18 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   can define the options for a decision made in `stage`, and a universe in
   `analysis/astra.yaml` selects one of them.
 
-  An **address** starts in the folder of the file that uses it. The last
-  component is an element id. Each preceding component names a child folder
-  or an alias in the current folder's `astra.yaml`. For example, the root
+  An element's **address** starts in the folder of the file that uses it.
+  The last component is the id of the kind of element the field expects.
+  Each preceding id names a child folder or an alias in the current
+  folder's `astra.yaml`. For example, the root
   can read `stage.output3` directly. With `stages/cleaning/astra.yaml`,
   it can read `stages.cleaning.catalog` even when `stages/` has no
   `astra.yaml`. Such a folder serves as a namespace. Follow the named
   components in order. Only real directories and committed gitlinks take
   part in folder lookup. A bare `catalog` names an element of the current
-  file. If a component is missing, or the final folder has no `astra.yaml`
-  declaring the requested element, the address breaks `UNRESOLVED_ADDRESS`.
+  file. A folder's `astra.yaml` must be a regular file. If a component is
+  missing, or the final folder lacks a file declaring the requested element,
+  the address breaks `UNRESOLVED_ADDRESS`.
 
   The optional `analyses` map gives another analysis a name in this file:
 
@@ -48,6 +50,9 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   pass through folders whose names are outside the id grammar, such as
   `data-stages/cleaning`. For example, `parent: {path: ..}` in
   `stage/astra.yaml` gives the stage access to the root's elements.
+  In a universe import's `analysis` field every component names a folder
+  or alias, including the last one. The target is the root defining the
+  imported universe.
   An alias with a child folder's name must resolve to that same folder in
   the same working tree or snapshot. Thus `stage: {path: stage}` is valid.
 
@@ -55,8 +60,10 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   repository root, in the working tree or the specified Git snapshot.
   Use this target to compare decisions, follow dependencies, and locate
   results. For instance, `stage.parent.decision1` and `decision1` identify
-  the same root decision through the parent alias above. The original spelling
-  identifies an entry in a recipe placeholder or a provenance record.
+  the same root decision through the parent alias above. Input entries
+  keep their written spellings in recipe placeholders and provenance.
+  Two different entries that resolve to the same result read it in both
+  positions and each get an item in the consumer's record.
   Working-tree lookups read local files. Builds use committed files.
 
   The same map can declare a version fixed by Git.
@@ -509,6 +516,13 @@ folder `analysis/`, the top of its repository, and its paths are relative.
     record's commit;
   - else **unchanged**.
 
+  Match each recorded input's literal `entry` against the output at the
+  record's commit. To compare dependencies over time, resolve the addresses
+  in each version using that version's folders and aliases. For example,
+  a recipe using `{inputs}` can switch from `inner.output8` to
+  `stage.inner.output8` and read the same result. Retargeting `inner` to
+  a different producer changes the dependency even if the text stays the same.
+
 - A result is **made from** its output's command, inputs in order, decisions
   and format; the options those decisions select in its universe; for each
   switch it reads through, the decision it switches on, the option selected
@@ -577,8 +591,11 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   local record takes precedence, including when it is invalid, stale or its
   bytes are absent. If the record is absent, use the
   [0.1.0rc2 locations and checks](https://github.com/astra-project/astra-spec/blob/v0.1.0rc2/docs/specification.md#results)
-  in the pinned repository. For example, its `.astra/records/u1/stage.output3.json`
-  names `stage.output3#u1` and goes with `results/u1/stage.output3.csv`.
+  in the pinned repository. Use the producer's declarations at that
+  revision to find the historical name. For example, if it called
+  `stage/` `calibration`, the rc2 record
+  `.astra/records/u1/calibration.output3.json` names
+  `calibration.output3#u1` and goes with `results/u1/calibration.output3.csv`.
   New records and bytes go in the output's folder.
 
 ## Rules
@@ -631,7 +648,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `INPUT_NOT_TRACKED` | MUST | An input's file or stand-in is tracked in its analysis's repository |
 | `INPUT_IN_ANOTHER_ANALYSIS` | MUST | An input's file is in its analysis's folder, in no **nested analysis** (a folder below with an `astra.yaml`) |
 | `RESERVED_PATH` | MUST | Input paths, analysis paths and address lookups stay outside each analysis's reserved `results/` and `.astra/` directories |
-| `MISSING_DECLARED_ANALYSIS` | MUST | A declared folder holds an `astra.yaml`, reached through no symlink, in its working tree or at its resolved commit |
+| `MISSING_DECLARED_ANALYSIS` | MUST | A declared folder holds a regular `astra.yaml` file, reached through no symlink, in its working tree or at its resolved commit |
 | `DECLARATION_OUTSIDE_REPOSITORY` | MUST | Folder names and declaration `path` values stay within their repository except where a committed gitlink leads into a submodule at its recorded revision |
 | `COMMIT_NOT_FOUND` | MUST | In a file not read from a remote, a `path` and `commit` name a commit of the file's repository |
 | `DECLARED_ANALYSIS_INVALID` | MUST | An analysis from a commit, including one selected by a gitlink, is valid in its stack there |
@@ -658,7 +675,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `UNKNOWN_PIN_UNIVERSE` | MUST | Every pin names a universe of the referring repository root or, lacking one there, of the producing root at its resolved revision |
 | `PIN_NOT_BUILT` | MUST | Every pinned output is built in the universe it is pinned to |
 | `PIN_NOT_BUILT` | MUST | A universe from a commit selects every additional decision used there by what a reached pin reads |
-| `NOT_BUILT_IN_UNIVERSE` | MUST | A reached per-universe output, switch or decision from a commit is used only in a universe of its producing repository at that revision |
+| `NOT_BUILT_IN_UNIVERSE` | MUST | A reached per-universe output, switch or decision is used only in a universe belonging to its own repository and revision |
 | **check** | | |
 | `MISSING_RECORD` | MUST | Each planned result's record is found by the lookup in Results → `missing` |
 | `INVALID_RECORD` | MUST | The record parses; its minor version has a record schema or exceeds the checker's → `missing` |

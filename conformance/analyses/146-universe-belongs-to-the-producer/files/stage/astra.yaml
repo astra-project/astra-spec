@@ -1,0 +1,16 @@
+spec_version: "0.1.0"
+decisions:
+  method: {options: {a: {}, b: {}}}
+outputs:
+  sample:
+    type: data
+    format: txt
+    decisions: [method]
+    recipe:
+      command: echo '{decisions.method}' > '{output}'
+  probe:
+    type: data
+    format: txt
+    inputs: [sample#published]
+    recipe:
+      command: cat {inputs} > '{output}'

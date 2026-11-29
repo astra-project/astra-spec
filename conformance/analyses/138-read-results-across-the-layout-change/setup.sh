@@ -5,10 +5,10 @@ built=$(git rev-parse HEAD)
 
 # One historical commit holds only the qualified rc2 record and bytes.
 mkdir -p .astra/records/original results/original
-echo a > results/original/stage.sample.txt
-cat > .astra/records/original/stage.sample.json <<EOF
+echo a > results/original/calibration.sample.txt
+cat > .astra/records/original/calibration.sample.json <<EOF
 {
-  "spec_version": "0.1.0", "address": "stage.sample#original",
+  "spec_version": "0.1.0", "address": "calibration.sample#original",
   "content_hash": "sha256:87428fc522803d31065e7bce3cf03fe475096631e5e07bbd7a0fde60c4cf25c7", "size": 2,
   "generated_by": {
     "commit": "$built", "environment": {"iri": "urn:example:posix"},
@@ -23,10 +23,10 @@ old=$(git rev-parse HEAD)
 # The next commit has a local record. Obsolete bytes at the old location
 # make a reader that mixes the two layouts fail.
 mkdir -p stage/.astra/records/original stage/results/original
-cp results/original/stage.sample.txt stage/results/original/sample.txt
-sed 's/stage\.sample#original/sample#original/' .astra/records/original/stage.sample.json \
+cp results/original/calibration.sample.txt stage/results/original/sample.txt
+sed 's/calibration\.sample#original/sample#original/' .astra/records/original/calibration.sample.json \
   > stage/.astra/records/original/sample.json
-echo obsolete > results/original/stage.sample.txt
+echo obsolete > results/original/calibration.sample.txt
 git add stage results
 git commit --quiet --message "record in the stage"
 new=$(git rev-parse HEAD)

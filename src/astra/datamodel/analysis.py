@@ -82,7 +82,7 @@ class Id(String):
 
 
 class Address(String):
-    """ An element id preceded by any child-folder names or analysis aliases that lead to its folder, joined by dots, such as `stages.cleaning.cut`. Intermediate folders can be ordinary directories. """
+    """ A dotted sequence of ids. Child-folder names and aliases locate an analysis. Append the element's id to address an element, as in `stages.cleaning.cut`. Intermediate folders can be ordinary directories. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "address"

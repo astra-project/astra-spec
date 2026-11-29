@@ -1,0 +1,9 @@
+{
+  "about": "The consumer reads a snapshot output in the current universe, and a local stage reads a current output in the snapshot's universe.",
+  "valid": false,
+  "must_report": [
+    {"code": "NOT_BUILT_IN_UNIVERSE", "file": "astra.yaml"},
+    {"code": "NOT_BUILT_IN_UNIVERSE", "file": "stage/astra.yaml"}
+  ],
+  "must_not_report": ["MISSING_DECISION"]
+}

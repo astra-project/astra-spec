@@ -7,6 +7,6 @@ outputs:
   result:
     type: metric
     format: json
-    inputs: [upstream.output2#v1]
+    inputs: [upstream.inner.output5#v1]
     recipe:
-      command: python make.py '{inputs.upstream.output2#v1}' '{output}'
+      command: python make.py '{inputs.upstream.inner.output5#v1}' '{output}'
