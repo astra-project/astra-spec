@@ -856,8 +856,8 @@ slots:
     minimum_cardinality: 1
   option__requires:
     name: option__requires
-    description: 'The options that are also selected wherever this option is, among
-      the decisions a universe uses: a decision it doesn''t use selects none.'
+    description: The options that must also be selected in each effective selection
+      containing this option.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:requires
     alias: requires
@@ -869,8 +869,8 @@ slots:
     minimum_cardinality: 1
   option__incompatible_with:
     name: option__incompatible_with
-    description: The options that are never selected together with this option, among
-      the decisions a universe uses.
+    description: The options that cannot occur together with this option in an effective
+      selection.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:incompatible_with
     alias: incompatible_with
@@ -1909,16 +1909,15 @@ classes:
         minimum_cardinality: 1
       requires:
         name: requires
-        description: 'The options that are also selected wherever this option is,
-          among the decisions a universe uses: a decision it doesn''t use selects
-          none.'
+        description: The options that must also be selected in each effective selection
+          containing this option.
         range: option_reference
         multivalued: true
         minimum_cardinality: 1
       incompatible_with:
         name: incompatible_with
-        description: The options that are never selected together with this option,
-          among the decisions a universe uses.
+        description: The options that cannot occur together with this option in an
+          effective selection.
         range: option_reference
         multivalued: true
         minimum_cardinality: 1
@@ -1969,10 +1968,10 @@ classes:
   Universe:
     name: Universe
     definition_uri: https://w3id.org/astra/Universe
-    description: A root `universes` entry either selects options for decisions in
-      its repository or imports another analysis's universe for use in pins. With
-      `derived_from`, the selection starts with the inherited options and replaces
-      those set in `decisions`.
+    description: A root `universes` entry either selects options for every decision
+      used by a recipe or switch in its local analysis tree or imports another analysis's
+      universe for use in pins. With `derived_from`, the selection starts with the
+      inherited options and replaces those set in `decisions`.
     from_schema: https://w3id.org/astra/analysis
     slots:
     - universe__id
@@ -2486,6 +2485,6 @@ classes:
     class_uri: astra:Insight
 metamodel_version: 1.12.0
 source_file: analysis.yaml
-source_file_date: '2026-11-29T21:27:56'
-source_file_size: 25200
+source_file_date: '2026-11-29T21:40:49'
+source_file_size: 25174
 

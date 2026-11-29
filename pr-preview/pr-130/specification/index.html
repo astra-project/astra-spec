@@ -1158,10 +1158,17 @@ root, and their paths are relative.</p>
   root can select a decision in any local sub-analysis by address.
   With <code>derived_from</code>, the universe inherits the base universe's selections
   and replaces the ones it sets. The resulting map is its <strong>effective
-  selection</strong>. It can include decisions used only by optional outputs and
-  omit decisions for outputs that are undefined in this universe.</p>
+  selection</strong>. Every locally defined universe must select one option for
+  every decision listed by any recipe output or named by any switch in
+  the local analysis tree. This includes independent sub-analyses, all
+  switch alternatives and outputs referenced only through a universe pin.
+  Resolve decision aliases before checking coverage. A missing choice
+  breaks <code>MISSING_DECISION</code> in the root manifest.</p>
 </li>
 </ul>
+<p>Count each repository and revision separately. A consumer reads a pinned
+  result with the choices made by its producer. A decision that no local
+  output or switch uses may be left unset, subject to option constraints.</p>
 <p>Each selected option must satisfy its <code>requires</code> and <code>incompatible_with</code>
   constraints against that effective selection. An unset decision selects
   no option. Check each universe independently, including inherited choices.</p>
@@ -1179,8 +1186,9 @@ root, and their paths are relative.</p>
 <li><code>u1</code> selects <code>b</code> for the decision in <code>stage/astra.yaml</code></li>
 <li>
 <p><code>u2</code> changes <code>decision1</code> from <code>u1</code>'s <code>b</code> to <code>a</code>, and keeps
-    <code>stage.decision2</code> as <code>b</code> and <code>decision3</code> as <code>a</code>. Inheriting
-    <code>decision3</code> is valid even though <code>output6</code> is undefined there</p>
+    <code>stage.decision2</code> as <code>b</code> and <code>decision3</code> as <code>a</code>. The inherited
+    selection for <code>decision3</code> satisfies completeness even though <code>output6</code>
+    is undefined there</p>
 </li>
 <li>
 <p>An entry of an output's <code>inputs</code>, or a switch's case, is a <strong>reference</strong>:
@@ -1263,14 +1271,13 @@ root, and their paths are relative.</p>
     alias lets a recipe use <code>parent.decision1</code>. The root selects
     <code>decision1</code> once. An output of <code>tools</code> that only reads a tracked input
     is built once. One that uses <code>parent.decision1</code> varies with the root's
-    selection. If that selection is absent, the latter output is undefined
-    in that universe. The built-once output remains available.</li>
+    selection. Every local universe must therefore select <code>decision1</code>,
+    including a universe in which only the built-once output is requested.</li>
 <li><strong>A switch between analyses.</strong> A switch on <code>decision1</code> with
     <code>cases: {a: fast.fit, b: slow.fit}</code> can choose between two folders.
-    If each fit uses its own <code>decision5</code>, the universe that selects <code>a</code>
-    needs <code>fast.decision5</code> to resolve the switch, and the one that
-    selects <code>b</code> needs <code>slow.decision5</code>. Either universe may also select
-    the other fit's decision for a direct reference to that fit.</li>
+    If each fit uses its own <code>decision5</code>, every local universe selects
+    both <code>fast.decision5</code> and <code>slow.decision5</code>. The switch resolves to
+    one fit, and either fit can also be addressed directly.</li>
 <li>
 <p><strong>A fixed revision.</strong> A universe key that crosses an explicit commit
     or a gitlink breaks <code>KEY_THROUGH_COMMIT</code>. The producing repository
@@ -1345,24 +1352,23 @@ root, and their paths are relative.</p>
 <li>
 <p>A runner may choose any defined local output, including a sub-analysis
   output with no consumer. For example, if <code>stage.plot</code> uses <code>palette</code>,
-  omitting <code>stage.palette</code> from <code>baseline</code> leaves <code>stage.plot#baseline</code>
-  undefined. The declaration and the partial universe are both valid.
-  Selecting a palette makes the plot available there if its inputs resolve.
-  Its address and meaning are independent of which other outputs a runner
-  chooses to produce.</p>
+  <code>baseline</code> must select or inherit <code>stage.palette</code> even if nobody
+  requests the plot. A runner can then produce <code>stage.plot#baseline</code>
+  directly if its inputs resolve.</p>
 </li>
 <li>
 <p>An explicit universe pin asserts that the referenced output is defined
   there. Validate that assertion wherever the pin is declared in the stack,
   including recipe inputs, switch cases and evidence. An undefined target
-  breaks <code>PIN_NOT_BUILT</code> at the reference. A pin on an input or a built-once
-  output still resolves the universe name but needs no selections from it.</p>
+  in a valid producer universe breaks <code>PIN_NOT_BUILT</code> at the reference.
+  An incomplete producer universe breaks <code>MISSING_DECISION</code> at its root.
+  A pin on an input or a built-once output still resolves the universe
+  name but needs no selections from it.</p>
 </li>
 <li>
 <p>An unpinned artifact citation to a per-universe output or switch asserts
   that it is defined in every locally defined universe of the citing
-  repository at that revision. A missing decision breaks <code>MISSING_DECISION</code>
-  in the root manifest. If a selected option has no matching case, or the
+  repository at that revision. If a selected option has no matching case, or the
   repository defines no local universes, the citation breaks
   <code>UNDEFINED_ARTIFACT</code>. An unpinned citation to a built-once output is
   evaluated once. Validating a citation requires only the declarations.
@@ -1611,8 +1617,16 @@ the containing repository and continue in the recorded submodule tree.</p>
 identify the input's owning analysis. For an alias, it can examine each
 child folder whose name collides with the alias and follow the usual
 traversal rules to see whether that folder holds or leads to an analysis.
-These presence checks do not add a manifest to the stack. An unrelated
-stage can be unfinished even when its files are tracked by Git.</p>
+These presence checks alone do not add a manifest to the stack.</p>
+<p>For each repository and revision that defines a local universe, also
+include every manifest in its <strong>local analysis tree</strong>. This comprises the
+root and every regular <code>astra.yaml</code> below it reachable through real
+directories whose names match the id grammar. Include grouping folders in
+the path and stages with no incoming address or declaration. Skip an
+analysis's reserved directories and stop at repository boundaries,
+including gitlinks. Apply the same discovery rule inside each referenced
+snapshot at its resolved revision. This enumeration establishes the set of
+decisions that every local universe must cover.</p>
 <p>In the first four layers a broken MUST is an error and a broken SHOULD a warning;
 a runner that breaks a MUST doesn't conform. A file is <strong>valid</strong> if it breaks
 no parse or schema rule, read by the schema of its <code>spec_version</code>'s minor
@@ -1871,7 +1885,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>MISSING_DECISION</code></td>
 <td>MUST</td>
-<td>Each local universe supplies the decisions needed to resolve an unpinned artifact citation in that universe</td>
+<td>Each locally defined universe's effective selection covers every local decision listed by a recipe output or named by a switch in its repository's analysis tree at that revision</td>
 </tr>
 <tr>
 <td><code>UNDEFINED_ARTIFACT</code></td>
@@ -1911,7 +1925,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>PIN_NOT_BUILT</code></td>
 <td>MUST</td>
-<td>Each explicitly pinned output or switch is defined in its named universe</td>
+<td>In a valid producer universe, each explicitly pinned output or switch is defined there</td>
 </tr>
 <tr>
 <td><code>NOT_BUILT_IN_UNIVERSE</code></td>
