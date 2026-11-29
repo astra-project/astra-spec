@@ -318,8 +318,9 @@ types:
       rule:
         tag: rule
         value: INVALID_REFERENCE
-    description: 'The address of an element: the ids of the declared analyses that
-      lead to it, if any, then the element''s own id, joined by `.`, such as `subanalysis.decision1`.'
+    description: A dotted sequence of ids. Child-folder names and aliases locate an
+      analysis. Append the element's id to address an element, as in `stages.cleaning.cut`.
+      Intermediate folders can be ordinary directories.
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
@@ -337,9 +338,8 @@ types:
         value: INVALID_REFERENCE
     description: 'A reference to an element: its address, optionally followed by `#`
       and a universe id, which pins the reference to that universe, such as `output1#u1`.
-      In an `astra.yaml`, the id is that of an entry of the file''s `universes` or,
-      where the file has no entry with that id, of a universe of the analysis whose
-      element the reference names.'
+      Look up the universe at the referring repository root, then at the producing
+      repository root at the referenced revision.'
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
@@ -357,7 +357,7 @@ types:
         value: INVALID_REFERENCE
     description: 'A reference to an option: the address of its decision, then `.`
       and the option''s id. The last segment is always the option, so `subanalysis.decision1.a`
-      is the option `a` of the decision `decision1` of the declared analysis `subanalysis`.'
+      is the option `a` of the decision `decision1` in `subanalysis`.'
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
@@ -858,6 +858,6 @@ classes:
     class_uri: prov:SoftwareAgent
 metamodel_version: 1.12.0
 source_file: provenance.yaml
-source_file_date: '2026-11-29T15:23:27'
+source_file_date: '2026-11-29T16:51:35'
 source_file_size: 5792
 

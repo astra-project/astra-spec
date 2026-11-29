@@ -1025,7 +1025,7 @@ artefacts it makes, and the decisions it makes along the way.</p>
 </tr>
 <tr>
 <td><a href="AnalysisDeclaration/">AnalysisDeclaration</a></td>
-<td>An analysis that this analysis uses, found by exactly one of <code>path</code> and <code>url</code>.</td>
+<td>An alias scoped to this file for an analysis reached by <code>path</code> or <code>url</code>.</td>
 </tr>
 <tr>
 <td><a href="Decision/">Decision</a></td>
@@ -1132,11 +1132,11 @@ this schema a record maps onto W3C PROV-O.</p>
 </tr>
 <tr>
 <td><a href="analyses/">analyses</a></td>
-<td>The analyses this analysis uses, keyed by the id it addresses them by.</td>
+<td>Optional aliases for analysis folders or snapshots, keyed by their local names.</td>
 </tr>
 <tr>
 <td><a href="analysis-slot/">analysis</a></td>
-<td>For an import, the address of the declaration that leads to the analysis whose…</td>
+<td>For an import, the folder or alias address of the repository root that defines…</td>
 </tr>
 <tr>
 <td><a href="artifact/">artifact</a></td>
@@ -1248,7 +1248,7 @@ this schema a record maps onto W3C PROV-O.</p>
 </tr>
 <tr>
 <td><a href="inputs/">inputs</a></td>
-<td>What the output is made from, in order: references to inputs and outputs of the…</td>
+<td>Ordered references to the inputs and outputs the recipe reads.</td>
 </tr>
 <tr>
 <td><a href="insights/">insights</a></td>
@@ -1406,7 +1406,7 @@ this schema a record maps onto W3C PROV-O.</p>
 <tbody>
 <tr>
 <td><a href="Address/">Address</a></td>
-<td>The address of an element: the ids of the declared analyses that lead to it, if…</td>
+<td>A dotted sequence of ids.</td>
 </tr>
 <tr>
 <td><a href="Boolean/">Boolean</a></td>

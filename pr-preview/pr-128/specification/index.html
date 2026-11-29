@@ -982,27 +982,29 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
   can define the options for a decision made in <code>stage</code>, and a universe in
   <code>analysis/astra.yaml</code> selects one of them.</li>
 </ul>
-<p>The root can <strong>declare</strong> the stage in its <code>analyses</code> map.</p>
+<p>Analysis folders form nested <strong>namespaces</strong>, like packages in Python.
+  Suppose <code>stages/cleaning/astra.yaml</code> declares an output called <code>catalog</code>.
+  Its <strong>address</strong> is <code>catalog</code> in that file and <code>stages.cleaning.catalog</code>
+  at the root. The ordinary <code>stages/</code> folder contributes its name even
+  without an <code>astra.yaml</code> of its own.</p>
+<p>The optional <code>analyses</code> map gives an analysis a local alias, much like
+  <code>import stages.cleaning as clean</code> in Python.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># analysis/astra.yaml</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">analyses</span><span class="p">:</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">stage</span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">clean</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">stages/cleaning</span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
-<p>The declaration's key gives the stage a name in this file. Its elements
-  are read by <strong>address</strong>, the names of the declarations followed by the
-  element's id, joined by dots. In the root file, <code>stage.output3</code> refers to
-  <code>output3</code> in the stage's file. Resolve a <code>path</code> from the folder of the
-  declaring <code>astra.yaml</code>, tidying <code>.</code> and <code>..</code>. Within the same repository
-  it can also lead to a sibling or parent. For example, a declaration
-  <code>parent: {path: ..}</code> in <code>stage/astra.yaml</code> gives the stage access to
-  the root's elements. The validator reads <code>stage</code> in the working tree.
-  The runner builds its outputs from committed files.</p>
+<p>During validation, aliases resolve to canonical addresses from the
+  repository root. Here <code>clean.catalog</code> resolves to <code>stages.cleaning.catalog</code>.</p>
+<p>A <code>path</code> is relative to the folder of the declaring file. It can also
+  name a sibling or parent in the same repository. For example,
+  <code>parent: {path: ..}</code> in <code>stage/astra.yaml</code> lets the stage read
+  <code>parent.decision1</code> from the root.</p>
 <p>The same map can declare a version fixed by Git.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Further declarations in analysis/astra.yaml</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">analyses</span><span class="p">:</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="nt">previous</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">.</span><span class="p p-Indicator">,</span><span class="nt"> commit</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;commit id&gt;</span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">module</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">module</span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">module_before</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">module</span><span class="p p-Indicator">,</span><span class="nt"> commit</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;commit id&gt;</span><span class="p p-Indicator">}</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">  </span><span class="nt">upstream</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;url of a git repository&gt;</span><span class="p p-Indicator">,</span><span class="nt"> commit</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;commit id&gt;</span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="nt">module_before</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">module</span><span class="p p-Indicator">,</span><span class="nt"> commit</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;commit id&gt;</span><span class="p p-Indicator">}</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nt">upstream</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;url of a git repository&gt;</span><span class="p p-Indicator">,</span><span class="nt"> commit</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;commit id&gt;</span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
 <ul>
 <li><code>previous</code> reads this folder as it was at a particular commit of its
@@ -1011,7 +1013,7 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
     repository, root <code>astra.yaml</code>, and possibly universes of its own.
     The entry in the containing repository's tree that records the
     submodule's commit is called a <strong>gitlink</strong>.
-    <code>module: {path: module}</code> follows the gitlink in the containing
+    The implicit name <code>module</code> follows the gitlink in the containing
     repository's <code>HEAD</code> when validating a working tree.</li>
 <li><code>module_before</code> shows the optional <code>commit</code> on the same path. It
     follows the gitlink in the specified commit of the <strong>containing
@@ -1022,12 +1024,11 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
     requires the full commit ID <strong>of that repository</strong>. This form can
     also name a particular submodule revision directly.</li>
 </ul>
-<p>A <code>path</code> can cross into another repository only at a committed gitlink.
-  Both a declaration with a <code>commit</code> and one that crosses a gitlink
-  read an <strong>analysis from a commit</strong>. If the path continues below the
-  submodule root, resolve the remaining folders in that revision. Resolve
-  the declared analysis's own declarations there in turn. Its contents are
-  read-only to the consumer. To reference the containing repository from a
+<p>A folder lookup or a declaration's <code>path</code> can cross into another
+  repository only at a committed gitlink. Crossing a gitlink or an explicit
+  <code>commit</code> reads an <strong>analysis from a commit</strong>. Resolve subsequent folders
+  and aliases in that snapshot. Its contents are read-only to the consumer.
+  To reference the containing repository from a
   submodule, declare the containing repository's Git URL and a full commit
   ID. For example, <code>parent: {url: file:///srv/analysis.git, commit: &lt;commit id&gt;}</code>
   lets the submodule read <code>parent.input1</code> at that commit. A hosted Git URL
@@ -1148,7 +1149,7 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
 </span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">decision1</span><span class="p">:</span><span class="w"> </span><span class="nv">a</span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
 <ul>
-<li><code>u1</code> sets <code>stage</code>'s <code>decision2</code>: it <strong>drives</strong> <code>stage</code> (below)</li>
+<li><code>u1</code> selects <code>b</code> for the decision in <code>stage/astra.yaml</code></li>
 <li>
 <p><code>u2</code> changes <code>decision1</code> from <code>u1</code>'s <code>b</code> to <code>a</code>, and keeps
     <code>stage.decision2</code> as <code>b</code> and <code>decision3</code> as <code>a</code>, which it doesn't use:
@@ -1159,9 +1160,9 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
   an address that may end in a <strong>pin</strong>, <code>#</code> and a universe's id, fixing the
   universe it reads. <code>#u</code> names, in order:</p>
 </li>
-<li>the <code>universes</code> entry <code>u</code> in the same <code>astra.yaml</code> as the pin;</li>
-<li>else the universe <code>u</code> of the declared analysis whose element the
-     reference names;</li>
+<li>the <code>universes</code> entry <code>u</code> at the repository root of the file using the pin;</li>
+<li>else the universe <code>u</code> at the root of the repository and revision that
+     supply the referenced element;</li>
 <li>else nothing, which breaks <code>UNKNOWN_PIN_UNIVERSE</code>.</li>
 </ul>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">outputs</span><span class="p">:</span>
@@ -1183,8 +1184,8 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
 <li>
 <p>An output other than a switch is <strong>built per universe</strong> if it lists
   <code>decisions</code>, or reads without a pin a switch or an output built per
-  universe; it has a result in each universe where it and its analysis are
-  built (below). Otherwise it is <strong>built once</strong>, with one result:</p>
+  universe. It has a result in each universe where it is built (below).
+  Otherwise it is <strong>built once</strong>, with one result:</p>
 </li>
 </ul>
 <p><div class="language-yaml highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">outputs</span><span class="p">:</span>
@@ -1208,133 +1209,69 @@ folder <code>analysis/</code>, the top of its repository, and its paths are rela
   - <code>output7</code> is built per universe because it reads <code>output1</code>, which is
     built per universe, without a pin</p>
 <ul>
-<li>The analysis being validated or built, here <code>analysis</code>, is the <strong>driving
-  analysis</strong>. Its universes <strong>drive</strong> a local sub-analysis when they select
-  its decisions. In the example, <code>u1</code> selects <code>stage.decision2: b</code>.
-  When building <code>stage.output3</code> for <code>output1</code> in <code>u1</code>, the runner uses
-  <code>b</code> and writes the result in <code>stage/</code>. When this repository is read at
-  a commit, the same selections at that revision describe its recorded
-  results.</li>
+<li>The repository root selects the decisions used by its local outputs and
+  switches in each universe. Suppose <code>stage/inner/astra.yaml</code> declares
+  <code>output8</code>, which uses <code>decision4</code>. The root can select that decision
+  by its folder address and read the output through an alias, or vice versa.</li>
 </ul>
-<p>A universe sets a decision further down by its full address. Suppose
-  <code>stage</code> declares <code>inner</code>, which defines <code>decision4</code>, and <code>output1</code>
-  uses both <code>stage.decision2</code> and <code>stage.inner.decision4</code>.</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">universes</span><span class="p">:</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">u1</span><span class="p">:</span>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">...</span>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">stage.decision2</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">b</span>
-</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">      </span><span class="nt">stage.inner.decision4</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">a</span>
-</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">  </span><span class="nt">u2</span><span class="p">:</span>
-</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">    </span><span class="nt">derived_from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">u1</span>
-</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">decision1</span><span class="p">:</span><span class="w"> </span><span class="nv">a</span><span class="p p-Indicator">}</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">analyses</span><span class="p">:</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nt">inner</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">stage/inner</span><span class="p p-Indicator">}</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="nt">universes</span><span class="p">:</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">  </span><span class="nt">u1</span><span class="p">:</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">...</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">      </span><span class="l l-Scalar l-Scalar-Plain">stage.inner.decision4</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">a</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">  </span><span class="nt">u2</span><span class="p">:</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">    </span><span class="nt">derived_from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">u1</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">inner.decision4</span><span class="p">:</span><span class="w"> </span><span class="nv">b</span><span class="p p-Indicator">}</span>
 </span></code></pre></div>
-<p>The declarations an address follows form a <strong>chain</strong>. The key
-  <code>stage.inner.decision4</code> drives both <code>stage</code> and <code>inner</code> through <code>stage</code>.
-  Once any universe drives a chain, every universe must set or inherit
-  the decisions it uses along that chain. Here <code>u2</code> inherits both choices.
-  If defined independently, it would have to supply both itself.</p>
+<p>Here <code>u2</code> overrides the same decision that <code>u1</code> sets. Giving both
+  keys in one universe's own <code>decisions</code> breaks <code>DUPLICATE_ELEMENT</code>,
+  even if the options agree. Reading <code>inner.output8</code> or
+  <code>stage.inner.output8</code> in <code>u1</code> uses option <code>a</code> and the same result in
+  <code>stage/inner/results/u1/</code>. A missing selection for a used local
+  decision breaks <code>MISSING_DECISION</code> in the root's file.</p>
 <ul>
+<li><strong>A shared decision.</strong> In <code>tools/astra.yaml</code>, a <code>parent: {path: ..}</code>
+    alias lets a recipe use <code>parent.decision1</code>. The root selects
+    <code>decision1</code> once. An output of <code>tools</code> that only reads a tracked input
+    is built once. One that uses <code>parent.decision1</code> varies with the root's
+    selection. A decision used only by an output the root never reaches
+    needs no selection.</li>
+<li><strong>A switch between analyses.</strong> A switch on <code>decision1</code> with
+    <code>cases: {a: fast.fit, b: slow.fit}</code> can choose between two folders.
+    If each fit uses its own <code>decision5</code>, the universe that selects <code>a</code>
+    needs <code>fast.decision5</code>, and the one that selects <code>b</code> needs
+    <code>slow.decision5</code>.</li>
 <li>
-<p><strong>Two addresses for one stage.</strong> Suppose the root also declares
-    <code>inner: {path: stage/inner}</code>, and <code>inner</code> defines <code>output8</code> using
-    <code>decision4</code>. A root output can read <code>stage.inner.output8</code> in <code>u1</code>
-    because that chain is driven. Reading <code>inner.output8</code> through the
-    direct declaration would break <code>UNDRIVEN_DECLARATION</code> if no key goes
-    through <code>inner</code>. A built-once output can be read through either
-    declaration. If an independently defined universe uses the direct key
-    <code>inner.decision4</code>, both chains are driven. Either address then reads
-    the same result file for <code>output8</code> in a given universe.</p>
+<p><strong>A fixed revision.</strong> A universe key that crosses an explicit commit
+    or a gitlink breaks <code>KEY_THROUGH_COMMIT</code>. The producing repository
+    selects its own decisions at that revision. A consumer can read its
+    tracked inputs, built-once results such as <code>upstream.output4</code>, or
+    results pinned to its universes such as <code>upstream.output12#v1</code>.
+    If that pin brings an additional decision into play, <code>v1</code> must
+    already select an option for it.</p>
 </li>
 <li>
-<p><strong>A stage with nothing to select.</strong> A driven chain, starting with the
-    root itself, also extends through a local declaration when none of the
-    root's universes uses a decision of the declared analysis. Each such
-    step stays in the same repository and revision and reaches a folder
-    new to the chain. For example, suppose the root declares <code>tools</code>.</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># analysis/tools/astra.yaml</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="nt">analyses</span><span class="p">:</span>
-</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="nt">parent</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">..</span><span class="p p-Indicator">}</span>
-</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="nt">inputs</span><span class="p">:</span>
-</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="nt">input3</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">data/input3.csv</span><span class="p p-Indicator">}</span>
-</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="nt">outputs</span><span class="p">:</span>
-</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">  </span><span class="nt">output9</span><span class="p">:</span>
-</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">    </span><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">input3</span><span class="p p-Indicator">]</span>
-</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">...</span>
-</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">  </span><span class="nt">output10</span><span class="p">:</span>
-</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">parent.decision1</span><span class="p p-Indicator">]</span>
-</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">...</span>
-</span></code></pre></div>
-<p>When the root reads these outputs, <code>tools.output9</code> is built once.
-<code>tools.output10</code> varies with the root's <code>decision1</code>, so it is built
-in <code>u1</code> and <code>u2</code>, with its results under <code>tools/results/u1/</code> and
-<code>tools/results/u2/</code>. Both work without a decision key through <code>tools</code>.
-Even if <code>tools</code> defined a decision used only by <code>output9</code>, no key
-would be needed for it in a build that reads only <code>output10</code>.</p>
-</li>
-<li>
-<p><strong>When a selection is needed.</strong> An analysis is built in the root's
-    universes if it is the root or a driven chain reaches it. Reading its
-    per-universe output or switch, or using one of its decisions in that
-    universe, requires it to be built there. For example, <code>output1</code> reads
-    <code>stage.output3</code> and uses <code>stage.decision2</code>. If no universe sets a
-    decision of <code>stage</code>, there is no selection for its recipe and the read
-    breaks <code>NOT_BUILT_IN_UNIVERSE</code>. Pinning that read to the root's <code>u1</code>
-    still requires the stage to be built in <code>u1</code>. Reading the tracked input
-    <code>stage.input2</code> requires no selection.</p>
-</li>
-<li>
-<p>A decision key that leads back to an analysis already on its chain
-    breaks <code>LOOPING_KEY</code>. For example, <code>tools</code> can read <code>parent.decision1</code>,
-    but the root sets that decision as <code>decision1</code>. Setting
-    <code>tools.parent.decision1</code>, or <code>self.decision1</code> through a declaration
-    <code>self: {path: .}</code>, would return to the root.</p>
-</li>
-<li>
-<p>A decision key that crosses an explicit commit or a gitlink breaks
-    <code>KEY_THROUGH_COMMIT</code>. For example, <code>previous.decision1</code> names a
-    decision at another revision. That analysis is judged with its own
-    universes, which can drive its local stages there. The same holds for
-    a submodule. A consumer can read declared inputs, built-once results
-    such as <code>upstream.output4</code>, and results pinned to the producer's
-    universes such as <code>upstream.output12#v1</code>. If this pin brings an
-    additional decision into play, <code>v1</code> must already select an option
-    for it. A universe may select only decisions it uses on some branch.</p>
-</li>
-<li>
-<p>A switch can choose between analyses. Were <code>analysis/astra.yaml</code> also
-    to declare <code>fast</code> and <code>slow</code>, each with an output <code>fit</code> that lists a
-    <code>decision5</code> of its own:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">outputs</span><span class="p">:</span>
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="nt">switch2</span><span class="p">:</span>
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="nt">switch</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision1</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="nt">cases</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">a</span><span class="p">:</span><span class="w"> </span><span class="nv">fast.fit</span><span class="p p-Indicator">,</span><span class="nt"> b</span><span class="p">:</span><span class="w"> </span><span class="nv">slow.fit</span><span class="p p-Indicator">}</span>
-</span></code></pre></div>
-<p>a universe where <code>decision1</code> selects <code>a</code> would use, and set,
-<code>fast.decision5</code> and nothing of <code>slow</code>'s, and one where it selects <code>b</code>
-the reverse.</p>
-</li>
-</ul>
-<p>By convention, a decision that matters to one analysis is driven, and one
-  shared by several, such as a seed, is read by address from the analysis
-  that holds it.</p>
-<ul>
-<li><code>previous</code> has a <code>u1</code> too, but <code>#u1</code> in <code>analysis/astra.yaml</code> still
+<p><code>previous</code> has a <code>u1</code> too, but <code>#u1</code> in <code>analysis/astra.yaml</code> still
   names <code>analysis</code>'s. To read <code>previous</code>'s own <code>u1</code> it must be <strong>imported</strong>
-  under another id and pinned to that. An import selects and drives
-  nothing.</li>
+  under another id and pinned to that. An import gives the producing
+  universe a local name. Its <code>analysis</code> field addresses the repository
+  root that defines the universe, for example <code>vendor.upstream</code> for a
+  submodule at <code>vendor/upstream/</code>.</p>
+</li>
 </ul>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">universes</span><span class="p">:</span>
-</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="nt">previous_u1</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">analysis</span><span class="p">:</span><span class="w"> </span><span class="nv">previous</span><span class="p p-Indicator">,</span><span class="nt"> universe</span><span class="p">:</span><span class="w"> </span><span class="nv">u1</span><span class="p p-Indicator">}</span>
-</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nt">outputs</span><span class="p">:</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">  </span><span class="nt">output5</span><span class="p">:</span>
-</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">table</span>
-</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">csv</span>
-</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">    </span><span class="nt">inputs</span><span class="p">:</span>
-</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">output1#u1</span>
-</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">previous.output1#previous_u1</span>
-</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="w">    </span><span class="nt">recipe</span><span class="p">:</span>
-</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python src/output5.py {inputs} {output}</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nt">universes</span><span class="p">:</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">previous_u1</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">analysis</span><span class="p">:</span><span class="w"> </span><span class="nv">previous</span><span class="p p-Indicator">,</span><span class="nt"> universe</span><span class="p">:</span><span class="w"> </span><span class="nv">u1</span><span class="p p-Indicator">}</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="nt">outputs</span><span class="p">:</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="nt">output5</span><span class="p">:</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">table</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">csv</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">    </span><span class="nt">inputs</span><span class="p">:</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">output1#u1</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">previous.output1#previous_u1</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">    </span><span class="nt">recipe</span><span class="p">:</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python src/output5.py {inputs} {output}</span>
 </span></code></pre></div>
 <p>The first input reads the current analysis's <code>output1</code> in its own
   <code>u1</code>. The second reads <code>output1</code> in the earlier analysis's <code>u1</code> at
@@ -1348,37 +1285,36 @@ the reverse.</p>
   and it may name a switch each of whose cases names an output other than
   a switch, or a switch like it.</li>
 </ul>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="nt">prior_insights</span><span class="p">:</span>
-</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nt">insight2</span><span class="p">:</span>
-</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="nt">claim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An earlier study found that decision1 changes the result.</span>
-</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span><span class="nt">evidence</span><span class="p">:</span>
-</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">doi</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.5555/12345678</span>
-</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">        </span><span class="nt">location</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">page=6</span><span class="p p-Indicator">}</span>
-</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="nt">findings</span><span class="p">:</span>
-</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">  </span><span class="nt">insight1</span><span class="p">:</span>
-</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="w">    </span><span class="nt">claim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The two universes give different results.</span>
-</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="w">    </span><span class="nt">evidence</span><span class="p">:</span>
-</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">artifact</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">output2</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">prior_insights</span><span class="p">:</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="nt">insight2</span><span class="p">:</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="nt">claim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An earlier study found that decision1 changes the result.</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="nt">evidence</span><span class="p">:</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">doi</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.5555/12345678</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">        </span><span class="nt">location</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">page=6</span><span class="p p-Indicator">}</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="nt">findings</span><span class="p">:</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">  </span><span class="nt">insight1</span><span class="p">:</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">    </span><span class="nt">claim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The two universes give different results.</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="w">    </span><span class="nt">evidence</span><span class="p">:</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">artifact</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">output2</span>
 </span></code></pre></div>
 <h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h2>
 <ul>
 <li>
 <p>A <strong>result</strong> is the one file an output's recipe writes: an output built
   once has one, and an output built per universe has one in each universe
-  where it is <strong>built</strong> and its analysis is built. An output other than a
-  switch is built in a universe if everything it reads there without a pin
+  where it is <strong>built</strong>. An output other than a switch is built in a
+  universe if everything it reads there without a pin
   is an input, an output built once, or built there; a switch is built
   there if its decision selects there an option with a case that names one
-  of these or, pinned, something built in its pin's universe. Whether an
-  output is built never depends on driving.</p>
+  of these or, pinned, something built in its pin's universe.</p>
 </li>
 <li>
-<p>The driving analysis <strong>plans</strong> from its own outputs other than switches
+<p>The repository root <strong>plans</strong> from its own outputs other than switches
   that no case of its own names, its own switches that no <code>inputs</code> entry or
   case of its own names, and what its evidence cites. It plans their
   results where they are built, a switch's being those of the case it
-  takes, and every result a planned result reads, through any declaration
-  and the case each switch takes; nothing else is made. An output that a
+  takes, and every result a planned result reads, by resolved address
+  and through the case each switch takes; nothing else is made. An output that a
   case names is so planned, as another analysis's is, only where something
   planned reads it: one that is also a deliverable must be read or cited
   elsewhere to be built where that case isn't taken.</p>
@@ -1389,7 +1325,7 @@ the reverse.</p>
     for itself</p>
 </li>
 <li>
-<p>The driving analysis <strong>reaches</strong> what it plans from, built or not: an
+<p>The root <strong>reaches</strong> what it plans from, built or not: an
   output built once, and evidence citing one, once; other pinned evidence
   in its pin's universe; anything else in each of its universes. It
   reaches too whatever something reached reads, there or, pinned, in its
@@ -1401,9 +1337,9 @@ the reverse.</p>
     case there</p>
 </li>
 <li>
-<p>A universe <strong>uses</strong>, with its own analysis as the driving analysis, each
-  decision that a result planned in it lists or a switch reached in it
-  switches on.</p>
+<p>A universe <strong>uses</strong> each local decision that a result planned in it lists
+  or a switch reached in it switches on. A snapshot's universe is judged
+  from its own root at that revision.</p>
 </li>
 <li>
 <p><code>u1</code> uses <code>decision1</code>, <code>decision3</code> and <code>stage.decision2</code>; <code>u2</code> uses
@@ -1423,7 +1359,7 @@ the reverse.</p>
 </li>
 <li>
 <p>In a universe, the decisions <strong>in play</strong> are those it uses and, in a
-  universe of an analysis other than the driving analysis, those that
+  universe read from a commit, those that
   something reached through a pin uses there. Constraints are judged among
   them: a decision not in play counts as selecting nothing.</p>
 </li>
@@ -1432,40 +1368,40 @@ the reverse.</p>
   <code>stage.output3</code> is defined in <code>analysis/stage/astra.yaml</code>.</p>
 </li>
 </ul>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># analysis/stage/astra.yaml</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nt">spec_version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;0.1.0&quot;</span>
-</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nt">inputs</span><span class="p">:</span>
-</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">  </span><span class="nt">input2</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">data/input2.csv</span><span class="p p-Indicator">}</span>
-</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="nt">decisions</span><span class="p">:</span>
-</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">  </span><span class="nt">decision2</span><span class="p">:</span>
-</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">    </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">a</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{},</span><span class="nt"> b</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}}</span>
-</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="nt">outputs</span><span class="p">:</span>
-</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">  </span><span class="nt">output3</span><span class="p">:</span>
-</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data</span>
-</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">csv</span>
-</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">    </span><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">input2</span><span class="p p-Indicator">]</span>
-</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">decision2</span><span class="p p-Indicator">]</span>
-</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="w">    </span><span class="nt">recipe</span><span class="p">:</span>
-</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python src/output3.py {inputs.input2} {decisions.decision2} {output}</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># analysis/stage/astra.yaml</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nt">spec_version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;0.1.0&quot;</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nt">inputs</span><span class="p">:</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">  </span><span class="nt">input2</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">data/input2.csv</span><span class="p p-Indicator">}</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="nt">decisions</span><span class="p">:</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">  </span><span class="nt">decision2</span><span class="p">:</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="w">    </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">a</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{},</span><span class="nt"> b</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}}</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="nt">outputs</span><span class="p">:</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a><span class="w">  </span><span class="nt">output3</span><span class="p">:</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a><span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">csv</span>
+</span><span id="__span-13-12"><a id="__codelineno-13-12" name="__codelineno-13-12" href="#__codelineno-13-12"></a><span class="w">    </span><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">input2</span><span class="p p-Indicator">]</span>
+</span><span id="__span-13-13"><a id="__codelineno-13-13" name="__codelineno-13-13" href="#__codelineno-13-13"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">decision2</span><span class="p p-Indicator">]</span>
+</span><span id="__span-13-14"><a id="__codelineno-13-14" name="__codelineno-13-14" href="#__codelineno-13-14"></a><span class="w">    </span><span class="nt">recipe</span><span class="p">:</span>
+</span><span id="__span-13-15"><a id="__codelineno-13-15" name="__codelineno-13-15" href="#__codelineno-13-15"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python src/output3.py {inputs.input2} {decisions.decision2} {output}</span>
 </span></code></pre></div>
 <p>In <code>u1</code> this command can be run as
   <code>python src/output3.py data/input2.csv b results/u1/output3.csv</code> from
   <code>analysis/stage/</code>. The full build is shown below.</p>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>┌─ u1 · analysis&#39;s own ────────────────────────────────┐
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>│  input1 ────────────────────────┐                    │
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>│  stage.output3 (decision2 = b) ─┼─► output1          │── #u1 ──┐
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>│  upstream.output4 ──────────────┘   (decision1 = b)  │         │
-</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a>│  stage.output3 ─► switch1 (b) ────► output6          │         │
-</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>│                                     (decision3 = a)  │         │
-</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>└──────────────────────────────────────────────────────┘         │
-</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>┌─ u2 · analysis&#39;s own ────────────────────────────────┐         │
-</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a>│  input1 ────────────────────────┐                    │         ▼
-</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a>│  stage.output3 (decision2 = b) ─┼─► output1          │── #u2 ──► output2 ◄── insight1
-</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>│  upstream.output4 ──────────────┘   (decision1 = a)  │         ▲
-</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>└──────────────────────────────────────────────────────┘         │
-</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a>┌─ v1 · upstream&#39;s own ────────────────────────────────┐         │
-</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a>│  output12, read at its commit                        │── #v1 ──┘
-</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a>└──────────────────────────────────────────────────────┘
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>┌─ u1 · analysis&#39;s own ────────────────────────────────┐
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>│  input1 ────────────────────────┐                    │
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>│  stage.output3 (decision2 = b) ─┼─► output1          │── #u1 ──┐
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>│  upstream.output4 ──────────────┘   (decision1 = b)  │         │
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>│  stage.output3 ─► switch1 (b) ────► output6          │         │
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>│                                     (decision3 = a)  │         │
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>└──────────────────────────────────────────────────────┘         │
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>┌─ u2 · analysis&#39;s own ────────────────────────────────┐         │
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>│  input1 ────────────────────────┐                    │         ▼
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>│  stage.output3 (decision2 = b) ─┼─► output1          │── #u2 ──► output2 ◄── insight1
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>│  upstream.output4 ──────────────┘   (decision1 = a)  │         ▲
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>└──────────────────────────────────────────────────────┘         │
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>┌─ v1 · upstream&#39;s own ────────────────────────────────┐         │
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>│  output12, read at its commit                        │── #v1 ──┘
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a>└──────────────────────────────────────────────────────┘
 </span></code></pre></div>
 <ul>
 <li>
@@ -1479,7 +1415,7 @@ the reverse.</p>
   clean apart from records and recorded results. It writes the result's
   bytes and a <strong>record</strong> of how it was made. A <strong>result from a commit</strong> is
   one reached through an explicit commit or a gitlink, including through
-  further declarations or a switch. The runner reads its record and any
+  further folders, aliases or a switch. The runner reads its record and any
   required bytes (or their stand-in) at the producing repository's fixed
   revision. In the diagram, it builds <code>stage.output3</code> locally in two
   universes. From <code>upstream</code>'s commit it reads <code>output4</code>, which was
@@ -1497,22 +1433,22 @@ the reverse.</p>
   from, the hash and size of each input by its entry, the environment it ran
   in and the runner. The record of <code>output1</code> in <code>u1</code>:</li>
 </ul>
-<div class="language-json highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="p">{</span>
-</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="nt">&quot;spec_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span><span class="p">,</span>
-</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">  </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;output1#u1&quot;</span><span class="p">,</span>
-</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">  </span><span class="nt">&quot;content_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:&lt;hash&gt;&quot;</span><span class="p">,</span>
-</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">  </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;size&gt;</span><span class="p">,</span>
-</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">  </span><span class="nt">&quot;generated_by&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">    </span><span class="nt">&quot;commit&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;commit id&gt;&quot;</span><span class="p">,</span>
-</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">    </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="w">      </span><span class="p">{</span><span class="nt">&quot;entry&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;input1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:&lt;hash&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;size&gt;</span><span class="p">},</span>
-</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="w">      </span><span class="p">{</span><span class="nt">&quot;entry&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;stage.output3&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:&lt;hash&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;size&gt;</span><span class="p">},</span>
-</span><span id="__span-17-11"><a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="w">      </span><span class="p">{</span><span class="nt">&quot;entry&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;upstream.output4&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:&lt;hash&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;size&gt;</span><span class="p">}</span>
-</span><span id="__span-17-12"><a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="w">    </span><span class="p">],</span>
-</span><span id="__span-17-13"><a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="w">    </span><span class="nt">&quot;environment&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;iri&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;urn:example:environment1&quot;</span><span class="p">},</span>
-</span><span id="__span-17-14"><a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="w">    </span><span class="nt">&quot;runner&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;example-runner&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">}</span>
-</span><span id="__span-17-15"><a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-17-16"><a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="p">}</span>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">{</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="nt">&quot;spec_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span><span class="p">,</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">  </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;output1#u1&quot;</span><span class="p">,</span>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">  </span><span class="nt">&quot;content_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:&lt;hash&gt;&quot;</span><span class="p">,</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">  </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;size&gt;</span><span class="p">,</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">  </span><span class="nt">&quot;generated_by&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">    </span><span class="nt">&quot;commit&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;commit id&gt;&quot;</span><span class="p">,</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">    </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">      </span><span class="p">{</span><span class="nt">&quot;entry&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;input1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:&lt;hash&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;size&gt;</span><span class="p">},</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">      </span><span class="p">{</span><span class="nt">&quot;entry&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;stage.output3&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:&lt;hash&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;size&gt;</span><span class="p">},</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">      </span><span class="p">{</span><span class="nt">&quot;entry&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;upstream.output4&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:&lt;hash&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;size&gt;</span><span class="p">}</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">    </span><span class="p">],</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="w">    </span><span class="nt">&quot;environment&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;iri&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;urn:example:environment1&quot;</span><span class="p">},</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="w">    </span><span class="nt">&quot;runner&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;example-runner&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">}</span>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-15-16"><a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="p">}</span>
 </span></code></pre></div>
 <ul>
 <li>A <strong>checker</strong> later compares each record with the analysis as it then is,
@@ -1586,9 +1522,9 @@ the reverse.</p>
 <li>
 <p><strong>Evidence</strong> takes the status of the result it cites. Citing without a
   pin an output built per universe, or a switch, it cites that output's
-  results in the driving analysis's universes or, for a switch, the result
+  results in the root's universes or, for a switch, the result
   in each of them of the case it takes there: none means <code>missing</code>,
-  several the worst status. A check covers a declared analysis's evidence
+  several the worst status. A check covers another analysis's evidence
   only where it cites a planned result.</p>
 </li>
 <li>
@@ -1648,19 +1584,22 @@ the reverse.</p>
   it through <code>switch1</code>. Both read the same CSV. Its record says
   <code>output3#u1</code>. A checker consults <code>stage/astra.yaml</code> for <code>output3</code> and
   the root <code>astra.yaml</code> for <code>u1</code>, both at <code>generated_by.commit</code>.</p>
-<p>When reading a per-universe sub-analysis result at a pinned commit, the
-  local record takes precedence, including when it is invalid, stale or its
-  bytes are absent. If the record is absent, use the
-  <a href="https://github.com/astra-project/astra-spec/blob/v0.1.0rc2/docs/specification.md#results">0.1.0rc2 locations and checks</a>
-  in the pinned repository. For example, its <code>.astra/records/u1/stage.output3.json</code>
-  names <code>stage.output3#u1</code> and goes with <code>results/u1/stage.output3.csv</code>.
-  New records and bytes go in the output's folder.</p>
+<p>For a per-universe sub-analysis result read at a pinned commit, the
+  record in the output's folder takes precedence. If it is absent, use the
+  record and byte locations the producer used at that revision.</p>
 <h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
 <p>Each rule has a code, a level (MUST or SHOULD, as in BCP 14) and a layer, set
 by what its tool sees: one file (parse, schema), the stack's files and git
-(validator), also records and results (check), or its own runs (runner). The
-driving analysis's <strong>stack</strong> is it and every analysis it declares, directly or
-not. In the first four layers a broken MUST is an error and a broken SHOULD a warning;
+(validator), also records and results (check), or its own runs (runner).
+The <strong>stack</strong> starts with the repository root and the file being validated.
+Include the targets of explicit declarations and folders traversed by addresses,
+including in switch cases and constraints. Include the <code>astra.yaml</code> files
+along each target's physical path from its repository root and follow their
+declarations and addresses in turn. Check each file once per working tree or
+snapshot. Unreferenced sibling folders need no discovery. Implicit folder
+names refer to real directories or committed gitlinks. An element's address
+resolves only if a regular <code>astra.yaml</code> in the target folder declares it.
+In the first four layers a broken MUST is an error and a broken SHOULD a warning;
 a runner that breaks a MUST doesn't conform. A file is <strong>valid</strong> if it breaks
 no parse or schema rule, read by the schema of its <code>spec_version</code>'s minor
 version (<code>0.1</code> for <code>0.1.2</code>); an analysis is valid if no analysis of its stack
@@ -1798,12 +1737,12 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>NOT_IN_REPOSITORY</code></td>
 <td>MUST</td>
-<td>The driving analysis is in a git repository's working tree</td>
+<td>The file being validated is in a git repository's working tree</td>
 </tr>
 <tr>
 <td><code>MISSING_TOP_ANALYSIS</code></td>
 <td>MUST</td>
-<td>The top of the driving analysis's repository holds an <code>astra.yaml</code> file (no symlink or folder)</td>
+<td>The top of each analysis's repository holds an <code>astra.yaml</code> file (no symlink or folder)</td>
 </tr>
 <tr>
 <td><code>MISSING_INPUT_FILE</code></td>
@@ -1823,17 +1762,17 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>RESERVED_PATH</code></td>
 <td>MUST</td>
-<td>No input or declaration <code>path</code> is, or lies inside, a stack analysis's <code>results/</code> or <code>.astra/</code> in its tree</td>
+<td>Input paths, analysis paths and address lookups stay outside each analysis's reserved <code>results/</code> and <code>.astra/</code> directories</td>
 </tr>
 <tr>
 <td><code>MISSING_DECLARED_ANALYSIS</code></td>
 <td>MUST</td>
-<td>A declared folder holds an <code>astra.yaml</code>, reached through no symlink, in its working tree or at its resolved commit</td>
+<td>A declared folder holds a regular <code>astra.yaml</code> file, reached through no symlink, in its working tree or at its resolved commit</td>
 </tr>
 <tr>
 <td><code>DECLARATION_OUTSIDE_REPOSITORY</code></td>
 <td>MUST</td>
-<td>A declaration's <code>path</code> stays within the repository of the declaring file except where a committed gitlink leads into a submodule at its recorded revision</td>
+<td>Folder names and declaration <code>path</code> values stay within their repository except where a committed gitlink leads into a submodule at its recorded revision</td>
 </tr>
 <tr>
 <td><code>COMMIT_NOT_FOUND</code></td>
@@ -1843,7 +1782,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>DECLARED_ANALYSIS_INVALID</code></td>
 <td>MUST</td>
-<td>An analysis from a commit, including one selected by a gitlink, is valid there with all it declares</td>
+<td>An analysis from a commit, including one selected by a gitlink, is valid in its stack there</td>
 </tr>
 <tr>
 <td><code>UNRESOLVED_ADDRESS</code></td>
@@ -1858,7 +1797,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>AMBIGUOUS_ID</code></td>
 <td>MUST</td>
-<td>No input and output of one analysis share an id</td>
+<td>An analysis's inputs and outputs have distinct ids, and an alias sharing an addressable child folder's name identifies that folder in the same working tree or snapshot</td>
 </tr>
 <tr>
 <td><code>UNKNOWN_OPTION</code></td>
@@ -1913,7 +1852,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>MISSING_DECISION</code></td>
 <td>MUST</td>
-<td>An effective selection sets every decision its universe uses, of its analysis and of those its universes drive</td>
+<td>An effective selection sets every decision its universe uses, in its repository and revision</td>
 </tr>
 <tr>
 <td><code>MISSING_REQUIRED_OPTION</code></td>
@@ -1936,16 +1875,6 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <td>No two keys of a universe's own <code>decisions</code> name one decision</td>
 </tr>
 <tr>
-<td><code>DUPLICATE_ELEMENT</code></td>
-<td>MUST</td>
-<td>A universe sets an inherited decision only under the key it inherits</td>
-</tr>
-<tr>
-<td><code>LOOPING_KEY</code></td>
-<td>MUST</td>
-<td>No universe key goes through a declaration that leads back</td>
-</tr>
-<tr>
 <td><code>KEY_THROUGH_COMMIT</code></td>
 <td>MUST</td>
 <td>Every universe key stays within its repository and revision, crossing neither an explicit <code>commit</code> nor a gitlink</td>
@@ -1953,32 +1882,17 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>UNKNOWN_PIN_UNIVERSE</code></td>
 <td>MUST</td>
-<td>Every pin names a universe: its analysis's entry or, lacking one, that of the analysis whose element its reference names</td>
+<td>Every pin names a universe of the referring repository root or, lacking one there, of the producing root at its resolved revision</td>
 </tr>
 <tr>
 <td><code>PIN_NOT_BUILT</code></td>
 <td>MUST</td>
-<td>Every pinned output is built in the universe it is pinned to</td>
-</tr>
-<tr>
-<td><code>PIN_NOT_BUILT</code></td>
-<td>MUST</td>
-<td>Where a reached pin names a universe of an analysis other than the driving analysis, that universe sets each decision, of its analysis or one its universes drive, that what is reached through the pin uses there and it doesn't use itself</td>
-</tr>
-<tr>
-<td><strong><em>validator, in each universe the driving analysis reaches</em></strong></td>
-<td></td>
-<td></td>
+<td>Every pinned output is built in its named universe, and a universe from a commit selects any additional decisions a reached pin uses there</td>
 </tr>
 <tr>
 <td><code>NOT_BUILT_IN_UNIVERSE</code></td>
 <td>MUST</td>
-<td>Something reached reads another analysis's output built per universe, or its switch, or uses one of its decisions, only in a universe where that analysis is built</td>
-</tr>
-<tr>
-<td><code>UNDRIVEN_DECLARATION</code></td>
-<td>MUST</td>
-<td>In the file of a universe's analysis, every address by which something reached reads another analysis's output built per universe, or its switch, in that universe, or uses one of its decisions there, has a driven chain</td>
+<td>A reached per-universe output, switch or decision is used only in a universe belonging to its own repository and revision</td>
 </tr>
 <tr>
 <td><strong>check</strong></td>

@@ -314,8 +314,9 @@ types:
       rule:
         tag: rule
         value: INVALID_REFERENCE
-    description: 'The address of an element: the ids of the declared analyses that
-      lead to it, if any, then the element''s own id, joined by `.`, such as `subanalysis.decision1`.'
+    description: A dotted sequence of ids. Child-folder names and aliases locate an
+      analysis. Append the element's id to address an element, as in `stages.cleaning.cut`.
+      Intermediate folders can be ordinary directories.
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
@@ -333,9 +334,8 @@ types:
         value: INVALID_REFERENCE
     description: 'A reference to an element: its address, optionally followed by `#`
       and a universe id, which pins the reference to that universe, such as `output1#u1`.
-      In an `astra.yaml`, the id is that of an entry of the file''s `universes` or,
-      where the file has no entry with that id, of a universe of the analysis whose
-      element the reference names.'
+      Look up the universe at the referring repository root, then at the producing
+      repository root at the referenced revision.'
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
@@ -353,7 +353,7 @@ types:
         value: INVALID_REFERENCE
     description: 'A reference to an option: the address of its decision, then `.`
       and the option''s id. The last segment is always the option, so `subanalysis.decision1.a`
-      is the option `a` of the decision `decision1` of the declared analysis `subanalysis`.'
+      is the option `a` of the decision `decision1` in `subanalysis`.'
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
@@ -702,9 +702,9 @@ slots:
     pattern: ^[a-z0-9][a-z0-9_.+-]*$
   output__inputs:
     name: output__inputs
-    description: 'What the output is made from, in order: references to inputs and
-      outputs of the analysis or of analyses it declares, a switch read as the case
-      it takes. A reference can be pinned to a universe with `#`.'
+    description: Ordered references to the inputs and outputs the recipe reads. A
+      switch supplies the case it takes. A reference can be pinned to a universe with
+      `#`.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:inputs
     alias: inputs
@@ -1010,8 +1010,9 @@ slots:
     name: universe__decisions
     description: 'The options the universe selects, as `<decision>: <option>`, one
       key per decision. A key is a local decision ID or an address such as `stage.decision1`.
-      Its chain stays in this repository and revision, crosses no gitlink or explicit
-      commit, and visits each analysis at most once.'
+      Resolve keys before checking for duplicate decisions or overriding inherited
+      selections. Each key stays in this repository and revision, crossing no gitlink
+      or explicit commit.'
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:decisions
     alias: decisions
@@ -1024,9 +1025,8 @@ slots:
     inlined_as_list: false
   universe__analysis:
     name: universe__analysis
-    description: For an import, the address of the declaration that leads to the analysis
-      whose universe it imports, through as many declarations as lead to it, such
-      as `subanalysis` or `stage.inner`.
+    description: For an import, the folder or alias address of the repository root
+      that defines the universe, such as `upstream` or `vendor.upstream`.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:analysis
     alias: analysis
@@ -1226,8 +1226,8 @@ slots:
     inlined_as_list: false
   analysis__analyses:
     name: analysis__analyses
-    description: The analyses this analysis uses, keyed by the id it addresses them
-      by.
+    description: Optional aliases for analysis folders or snapshots, keyed by their
+      local names. Child folders can be addressed directly by name.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:analyses
     alias: analyses
@@ -1677,9 +1677,9 @@ classes:
         pattern: ^[a-z0-9][a-z0-9_.+-]*$
       inputs:
         name: inputs
-        description: 'What the output is made from, in order: references to inputs
-          and outputs of the analysis or of analyses it declares, a switch read as
-          the case it takes. A reference can be pinned to a universe with `#`.'
+        description: Ordered references to the inputs and outputs the recipe reads.
+          A switch supplies the case it takes. A reference can be pinned to a universe
+          with `#`.
         range: reference
         multivalued: true
         minimum_cardinality: 1
@@ -2006,16 +2006,16 @@ classes:
         name: decisions
         description: 'The options the universe selects, as `<decision>: <option>`,
           one key per decision. A key is a local decision ID or an address such as
-          `stage.decision1`. Its chain stays in this repository and revision, crosses
-          no gitlink or explicit commit, and visits each analysis at most once.'
+          `stage.decision1`. Resolve keys before checking for duplicate decisions
+          or overriding inherited selections. Each key stays in this repository and
+          revision, crossing no gitlink or explicit commit.'
         range: DecisionSelection
         multivalued: true
         inlined: true
       analysis:
         name: analysis
-        description: For an import, the address of the declaration that leads to the
-          analysis whose universe it imports, through as many declarations as lead
-          to it, such as `subanalysis` or `stage.inner`.
+        description: For an import, the folder or alias address of the repository
+          root that defines the universe, such as `upstream` or `vendor.upstream`.
         range: address
       universe:
         name: universe
@@ -2113,8 +2113,8 @@ classes:
   AnalysisDeclaration:
     name: AnalysisDeclaration
     definition_uri: https://w3id.org/astra/AnalysisDeclaration
-    description: An analysis that this analysis uses, found by exactly one of `path`
-      and `url`. Its elements are addressed through the declaration's id, as `<declaration>.<element>`.
+    description: An alias scoped to this file for an analysis reached by `path` or
+      `url`. Its id can stand for the target folder in an address.
     from_schema: https://w3id.org/astra/analysis
     slots:
     - analysisDeclaration__id
@@ -2255,8 +2255,8 @@ classes:
         inlined: true
       analyses:
         name: analyses
-        description: The analyses this analysis uses, keyed by the id it addresses
-          them by.
+        description: Optional aliases for analysis folders or snapshots, keyed by
+          their local names. Child folders can be addressed directly by name.
         range: AnalysisDeclaration
         multivalued: true
         inlined: true
@@ -2477,6 +2477,6 @@ classes:
     class_uri: astra:Insight
 metamodel_version: 1.12.0
 source_file: analysis.yaml
-source_file_date: '2026-11-29T15:23:27'
-source_file_size: 24895
+source_file_date: '2026-11-29T16:51:35'
+source_file_size: 24835
 
