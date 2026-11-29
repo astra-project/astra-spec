@@ -971,8 +971,13 @@ from committed files and writes a <strong>record</strong> of how each was made, 
 <strong>checker</strong> later compares each record with the analysis as it then is.</p>
 <h2 id="elements">Elements<a class="headerlink" href="#elements" title="Permanent link">&para;</a></h2>
 <p>An <code>astra.yaml</code> (YAML 1.2) gives its <code>spec_version</code> (<code>"0.1.0"</code>) and maps of
-<strong>elements</strong>, each keyed by its <strong>id</strong>. Every id uses the same snake_case
-grammar, <code>^[a-z][a-z0-9_]*$</code>, including aliases, options and universe ids.
+<strong>elements</strong>, each keyed by its <strong>id</strong>. An id is a nonempty, case-sensitive
+string matching <code>^[^\s\x00/.#{}\\]+$</code> (ECMA-262). It can contain any
+character except whitespace, NUL, <code>/</code>, <code>\</code>, <code>.</code>, <code>#</code>, <code>{</code> and <code>}</code>.
+The same rule applies to folder names in addresses, aliases, options and
+universe ids. We recommend snake_case for uniformity. The reference
+<code>2MASS.model-fit.χ²#DR-2</code> is also valid. Quote a name such as <code>"42"</code> when
+YAML would otherwise read it as a number.
 The examples below are parts of <code>analysis/astra.yaml</code> at the repository
 root, and their paths are relative.</p>
 <ul>
@@ -988,9 +993,9 @@ root, and their paths are relative.</p>
   Its <strong>address</strong> is <code>catalog</code> in that file and <code>stages.cleaning.catalog</code>
   at the root. The ordinary <code>stages/</code> folder contributes its name even
   without an <code>astra.yaml</code> of its own. Each folder on that path must have
-  a snake_case name, even when the stage is used only through an alias or
-  is never referenced. A checkout named <code>Survey-2026/</code> or an input
-  directory named <code>Raw-Data/</code> contributes no component to that address.</p>
+  a valid id, even when the stage is used only through an alias or is
+  never referenced. A checkout named <code>Survey.2026/</code> or a data-only
+  directory named <code>Raw Data/</code> contributes no component to that address.</p>
 <p>The optional <code>analyses</code> map gives an analysis a local alias, much like
   <code>import stages.cleaning as clean</code> in Python.</p>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># analysis/astra.yaml</span>
@@ -1081,7 +1086,10 @@ root, and their paths are relative.</p>
   the folder containing the <code>astra.yaml</code> that declares the output. The
   <strong>placeholders</strong> <code>{inputs}</code>, <code>{inputs.&lt;entry&gt;}</code> and <code>{output}</code> give paths
   usable from that folder. <code>{decisions.&lt;entry&gt;}</code> gives the selected option.
-  Substitution is verbatim. The one file the command writes is its <strong>result</strong>.</p>
+  Substitution is verbatim, so the command supplies any shell quoting.
+  For example, if an option is named <code>*</code>, <code>'{decisions.method}'</code> passes the
+  literal asterisk to the recipe's program. The one file the command writes
+  is its <strong>result</strong>.</p>
 </li>
 </ul>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">outputs</span><span class="p">:</span>
@@ -1539,7 +1547,8 @@ root, and their paths are relative.</p>
   and <code>results/{id}.{format}</code>. For an output built in universe <code>u</code>, the
   record names <code>id#u</code>, and the paths are <code>.astra/records/{u}/{id}.json</code>
   and <code>results/{u}/{id}.{format}</code>. Here <code>u</code> is the universe's id in the
-  producing repository.</p>
+  producing repository. Both paths and the record preserve the spelling
+  of the output and universe ids.</p>
 </li>
 </ul>
 <p>The build in the diagram leaves these files, shown relative to <code>analysis/</code>.</p>
@@ -2023,6 +2032,11 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>An author</td>
+<td>SHOULD</td>
+<td>use snake_case for ids and namespace folders for uniformity</td>
+</tr>
 <tr>
 <td>A published analysis</td>
 <td>SHOULD</td>

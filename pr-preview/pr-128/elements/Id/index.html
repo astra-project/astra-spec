@@ -887,7 +887,7 @@
 
 
 <h1 id="type-id">Type: Id<a class="headerlink" href="#type-id" title="Permanent link">&para;</a></h1>
-<p><em>A snake_case name such as <code>input1</code> or <code>model_fit</code>. It starts with a lowercase ASCII letter and continues with lowercase ASCII letters, digits (<code>0</code>–<code>9</code>) or underscores.</em></p>
+<p><em>A nonempty, case-sensitive name. Whitespace, NUL, slashes (forward and back), dots, hashes and braces are excluded. Use snake_case by convention. Other spellings such as <code>2MASS</code> and <code>model-fit</code> are valid.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="http://www.w3.org/2001/XMLSchema#string">xsd:string</a></p>
 <h2 id="type-properties">Type Properties<a class="headerlink" href="#type-properties" title="Permanent link">&para;</a></h2>
@@ -924,7 +924,7 @@
 <tbody>
 <tr>
 <td>Regex Pattern</td>
-<td><code>&#94;&#91;a&#45;z&#93;&#91;a&#45;z0&#45;9&#95;&#93;&#42;&#36;</code></td>
+<td><code>&#94;&#91;&#94;&#92;x00&#92;x09&#45;&#92;x0d&#92;x20&#92;xa0&#92;u1680&#92;u2000&#45;&#92;u200a&#92;u2028&#92;u2029&#92;u202f&#92;u205f&#92;u3000&#92;ufeff&#47;&#46;&#35;&#123;&#125;&#92;&#92;&#93;&#43;&#36;</code></td>
 </tr>
 </tbody>
 </table>

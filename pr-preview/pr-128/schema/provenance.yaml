@@ -301,9 +301,9 @@ types:
       rule:
         tag: rule
         value: INVALID_ID
-    description: "A snake_case name such as `input1` or `model_fit`. It starts with\
-      \ a lowercase ASCII letter and continues with lowercase ASCII letters, digits\
-      \ (`0`\u2013`9`) or underscores."
+    description: A nonempty, case-sensitive name. Whitespace, NUL, slashes (forward
+      and back), dots, hashes and braces are excluded. Use snake_case by convention.
+      Other spellings such as `2MASS` and `model-fit` are valid.
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
@@ -863,6 +863,6 @@ classes:
     class_uri: prov:SoftwareAgent
 metamodel_version: 1.12.0
 source_file: provenance.yaml
-source_file_date: '2026-11-29T18:22:08'
+source_file_date: '2026-11-29T18:47:37'
 source_file_size: 6014
 
