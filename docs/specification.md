@@ -80,11 +80,6 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   lets the submodule read `parent.input1` at that commit. A hosted Git URL
   works the same way when the submodule is checked out on its own.
 
-  The folder in its repository at its commit, or in the working tree, is
-  the analysis's **identity**. Two declarations reaching the same folder at
-  the same revision identify one analysis. **Another analysis** is one
-  with another identity.
-
 - An **input** is one file, tracked in git with its analysis, at a `path`
   from the analysis's folder; a **stand-in**, such as a large-file pointer,
   may take its place where a tool recognises it.

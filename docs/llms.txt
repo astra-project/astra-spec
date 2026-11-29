@@ -94,15 +94,19 @@ Add `catalog_cleaning.cut: strict` alongside `fit_method` in the root's `baselin
 
 In `baseline`, the runner invokes `clean.py` from `stages/cleaning/`. The fit reads `stages/cleaning/results/baseline/clean_catalog.csv`. Its record at `stages/cleaning/.astra/records/baseline/clean_catalog.json` names the result `clean_catalog#baseline`. From the root, the full address of that result is `catalog_cleaning.clean_catalog#baseline`.
 
-### Reading another repository
+### Referring to an analysis at a commit
 
-A survey team might publish its catalog with universes of its own. Its repository can be included as a **Git submodule**. With `survey: {path: vendor/survey}`, the parent reads the commit its own Git tree records for `vendor/survey` (the **gitlink**). In a working tree this is the gitlink at the parent's `HEAD`, even if the submodule checkout is absent or at another revision.
+Any declared analysis can be read at a fixed revision. The snapshot is read-only to the consumer. With a `path`, the optional `commit` is a full Git commit ID from the repository containing the declaring file. For example, `cleaning_before: {path: stages/cleaning, commit: <id>}` reads the cleaning stage at that revision. Using `previous: {path: ., commit: <id>}` reads the declaring folder itself at that revision.
 
-That snapshot is read-only to the parent. A parent output can read a declared input, a result built once, or a result pinned to one of the survey's universes, such as `survey.catalog#published`. The survey selects its own decisions. To change the catalog, work in the survey repository, run its analysis, commit the result and record, then update the parent's gitlink.
+An external analysis, possibly maintained by another team, can be declared as `upstream: {url: <repository>, commit: <id>}`. A `url` requires a full commit ID from that repository. A consumer can read a declared input, a result built once, or a result pinned to one of the external analysis's universes, such as `upstream.result#published`. The external analysis selects its own decisions.
 
-A `path` can also take an optional `commit`. For example, `survey_before: {path: vendor/survey, commit: <id>}` reads the gitlink recorded at that commit of the parent. Likewise, `previous: {path: ., commit: <id>}` reads the declaring folder as it was at that commit. To name a commit of the survey repository directly, declare its Git `url` and the full commit ID. The survey can use the same form to read an earlier snapshot of the parent, using a hosted Git URL or a local `file://` URL. Its relative paths stay inside its own repository.
+If both repositories call a universe `baseline`, the root can import `upstream_baseline: {analysis: upstream, universe: baseline}` under `universes` and read `upstream.result#upstream_baseline`. The external analysis's record still names its own `result#baseline`.
 
-If both repositories call a universe `baseline`, the root can import `survey_baseline: {analysis: survey, universe: baseline}` under `universes` and read `survey.catalog#survey_baseline`. The survey's record still names its own `catalog#baseline`.
+### Reading a Git submodule
+
+The same external analysis can be included as a **Git submodule**. With `upstream: {path: vendor/upstream}`, the parent reads the submodule commit recorded in its own Git tree (the **gitlink**). In a working tree this is the gitlink at the parent's `HEAD`. With `upstream_before: {path: vendor/upstream, commit: <id>}`, it is the gitlink at the specified parent commit. Both forms work when the submodule checkout is absent or at another revision.
+
+To change a result, run the external analysis in its own repository, commit the result and its record there, then update the parent's gitlink. The submodule can in turn read a snapshot of the parent by declaring the parent's hosted Git URL or a local `file://` URL together with a full parent commit ID. Its relative paths stay inside its own repository.
 
 ## Authoring workflow
 
