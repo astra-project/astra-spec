@@ -1,8 +1,9 @@
 {
-  "about": "The snapshot defines a valid partial universe, but the consumer pins an output that is undefined there.",
+  "about": "The pinned producer universe omits a decision used by its recipe output.",
   "valid": false,
   "must_report": [
-    {"code": "PIN_NOT_BUILT", "file": "astra.yaml"}
+    {"code": "MISSING_DECISION", "file": "astra.yaml"},
+    {"code": "DECLARED_ANALYSIS_INVALID", "file": "astra.yaml"}
   ],
-  "must_not_report": ["DECLARED_ANALYSIS_INVALID", "MISSING_DECISION"]
+  "must_not_report": ["PIN_NOT_BUILT"]
 }

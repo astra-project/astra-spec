@@ -1,5 +1,0 @@
-{
-  "about": "A universe can omit the decision of the output in an unselected switch case.",
-  "valid": true,
-  "must_not_report": ["MISSING_DECISION"]
-}

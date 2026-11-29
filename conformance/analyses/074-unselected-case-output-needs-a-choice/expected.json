@@ -1,0 +1,7 @@
+{
+  "about": "A universe omits the decision of a recipe behind an unselected switch alternative.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ]
+}

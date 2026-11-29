@@ -1,5 +1,7 @@
 {
-  "about": "A missing choice in a stage leaves the dependent root output undefined in this universe.",
-  "valid": true,
-  "must_not_report": ["MISSING_DECISION"]
+  "about": "The local universe omits a switch decision in a nested analysis.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ]
 }

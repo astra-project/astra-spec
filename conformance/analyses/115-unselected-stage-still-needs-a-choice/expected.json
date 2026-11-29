@@ -1,0 +1,7 @@
+{
+  "about": "A universe omits the decision of the fit on the unselected branch.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ]
+}

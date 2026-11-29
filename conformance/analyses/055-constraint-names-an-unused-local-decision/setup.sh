@@ -34,7 +34,7 @@ outputs:
       command: python make.py '{decisions.mode}' '{output}'
 universes:
   main:
-    decisions: {mode: fast}
+    decisions: {mode: fast, other.decision1: b}
 EOF
 cat > "$catalog.work/other/astra.yaml" <<'EOF'
 spec_version: "0.1.0"

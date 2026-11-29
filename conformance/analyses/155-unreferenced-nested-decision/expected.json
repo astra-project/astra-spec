@@ -1,0 +1,7 @@
+{
+  "about": "The root neither declares nor references the nested diagnostics stage, but its universe must still select the stage's palette.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ]
+}

@@ -1,0 +1,9 @@
+spec_version: "0.1.0"
+decisions:
+  palette: {options: {blue: {}, red: {}}}
+outputs:
+  color:
+    type: data
+    format: txt
+    decisions: [palette]
+    recipe: {command: "echo '{decisions.palette}' > '{output}'"}

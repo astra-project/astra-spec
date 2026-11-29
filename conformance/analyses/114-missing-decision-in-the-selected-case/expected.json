@@ -1,5 +1,7 @@
 {
-  "about": "A missing choice in the selected switch case leaves this optional result undefined.",
-  "valid": true,
-  "must_not_report": ["MISSING_DECISION"]
+  "about": "The second universe omits the decision of the fit selected by its switch.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ]
 }

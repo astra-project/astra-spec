@@ -1,5 +1,7 @@
 {
-  "about": "The sibling output is undefined in the partial universe, which is valid.",
-  "valid": true,
-  "must_not_report": ["MISSING_DECISION"]
+  "about": "A universe omits the decision of an output declared in a sibling stage.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ]
 }

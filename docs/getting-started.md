@@ -139,7 +139,7 @@ Once the analysis has universes (next section), `astra info` lists them, and [`a
 
 ## Define universes
 
-A *universe* selects options for decisions in the repository. You can build a sub-analysis output directly when its choices and dependencies resolve in that universe. A repository can define several universes, each with its own results.
+A *universe* selects options for every decision used by a recipe or switch anywhere in the local analysis tree, even in a stage the root never references. You can build a sub-analysis output directly when its choices and dependencies resolve in that universe. A repository can define several universes, each with its own results.
 
 Define universes under `universes` in the repository root's `astra.yaml`. Each used decision needs an explicit or inherited selection. [Elements](specification.md#elements)
 

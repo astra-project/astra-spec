@@ -1,5 +1,7 @@
 {
-  "about": "An uncited output is undefined in a universe that omits one of its decisions.",
-  "valid": true,
-  "must_not_report": ["MISSING_DECISION"]
+  "about": "An uncited output lists a decision that its universe leaves unset.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ]
 }

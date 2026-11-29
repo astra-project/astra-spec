@@ -1,5 +1,7 @@
 {
-  "about": "Omitting a switch decision leaves the switch and its dependent output undefined in this universe.",
-  "valid": true,
-  "must_not_report": ["MISSING_DECISION"]
+  "about": "A universe omits the decision named by a switch.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ]
 }

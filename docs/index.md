@@ -34,7 +34,7 @@ ASTRA gives every methodological choice an explicit place in the spec. In ASTRA,
 
 ## At a glance
 
-In ASTRA, an analysis declares the design space, a universe selects options for the outputs you want to evaluate, and the CLI allows for validation and inspection. Below is an example of an `astra.yaml`. For the full format, see the [specification](specification.md).
+In ASTRA, an analysis declares the design space, each universe selects options for every decision used by its local recipes and switches, and the CLI allows for validation and inspection. Below is an example of an `astra.yaml`. For the full format, see the [specification](specification.md).
 
 === "Analysis (`astra.yaml`)"
 

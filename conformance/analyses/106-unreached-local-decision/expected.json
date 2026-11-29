@@ -1,5 +1,7 @@
 {
-  "about": "A sub-analysis may declare two outputs while a universe supplies the choices for just one.",
-  "valid": true,
-  "must_not_report": ["MISSING_DECISION"]
+  "about": "A root universe omits the decision used only by an independent output in a local stage.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ]
 }

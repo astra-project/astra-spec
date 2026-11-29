@@ -34,6 +34,6 @@ outputs:
       command: python make.py '{inputs.switch1}' '{output}'
 universes:
   u1:
-    decisions: {decision1: a}
+    decisions: {decision1: a, decision2: x}
   u2:
     decisions: {decision1: b}

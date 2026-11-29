@@ -518,7 +518,7 @@
       "code": "MISSING_DECISION",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Each local universe supplies the decisions needed to resolve an unpinned artifact citation in that universe"
+      "statement": "Each locally defined universe's effective selection covers every local decision listed by a recipe output or named by a switch in its repository's analysis tree at that revision"
     },
     {
       "code": "UNDEFINED_ARTIFACT",
@@ -566,7 +566,7 @@
       "code": "PIN_NOT_BUILT",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Each explicitly pinned output or switch is defined in its named universe"
+      "statement": "In a valid producer universe, each explicitly pinned output or switch is defined there"
     },
     {
       "code": "NOT_BUILT_IN_UNIVERSE",

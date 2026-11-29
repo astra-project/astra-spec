@@ -8,6 +8,6 @@ outputs:
     cases: {a: fast.fit, b: slow.fit}
 universes:
   u1:
-    decisions: {decision1: a, fast.decision5: x}
+    decisions: {decision1: a, fast.decision5: x, slow.decision5: x}
   u2:
-    decisions: {decision1: b}
+    decisions: {decision1: b, fast.decision5: x}

@@ -210,8 +210,16 @@ root, and their paths are relative.
   root can select a decision in any local sub-analysis by address.
   With `derived_from`, the universe inherits the base universe's selections
   and replaces the ones it sets. The resulting map is its **effective
-  selection**. It can include decisions used only by optional outputs and
-  omit decisions for outputs that are undefined in this universe.
+  selection**. Every locally defined universe must select one option for
+  every decision listed by any recipe output or named by any switch in
+  the local analysis tree. This includes independent sub-analyses, all
+  switch alternatives and outputs referenced only through a universe pin.
+  Resolve decision aliases before checking coverage. A missing choice
+  breaks `MISSING_DECISION` in the root manifest.
+
+  Count each repository and revision separately. A consumer reads a pinned
+  result with the choices made by its producer. A decision that no local
+  output or switch uses may be left unset, subject to option constraints.
 
   Each selected option must satisfy its `requires` and `incompatible_with`
   constraints against that effective selection. An unset decision selects
@@ -231,8 +239,9 @@ root, and their paths are relative.
 
   - `u1` selects `b` for the decision in `stage/astra.yaml`
   - `u2` changes `decision1` from `u1`'s `b` to `a`, and keeps
-    `stage.decision2` as `b` and `decision3` as `a`. Inheriting
-    `decision3` is valid even though `output6` is undefined there
+    `stage.decision2` as `b` and `decision3` as `a`. The inherited
+    selection for `decision3` satisfies completeness even though `output6`
+    is undefined there
 
 - An entry of an output's `inputs`, or a switch's case, is a **reference**:
   an address that may end in a **pin**, `#` and a universe's id, fixing the
@@ -317,14 +326,13 @@ root, and their paths are relative.
     alias lets a recipe use `parent.decision1`. The root selects
     `decision1` once. An output of `tools` that only reads a tracked input
     is built once. One that uses `parent.decision1` varies with the root's
-    selection. If that selection is absent, the latter output is undefined
-    in that universe. The built-once output remains available.
+    selection. Every local universe must therefore select `decision1`,
+    including a universe in which only the built-once output is requested.
   - **A switch between analyses.** A switch on `decision1` with
     `cases: {a: fast.fit, b: slow.fit}` can choose between two folders.
-    If each fit uses its own `decision5`, the universe that selects `a`
-    needs `fast.decision5` to resolve the switch, and the one that
-    selects `b` needs `slow.decision5`. Either universe may also select
-    the other fit's decision for a direct reference to that fit.
+    If each fit uses its own `decision5`, every local universe selects
+    both `fast.decision5` and `slow.decision5`. The switch resolves to
+    one fit, and either fit can also be addressed directly.
   - **A fixed revision.** A universe key that crosses an explicit commit
     or a gitlink breaks `KEY_THROUGH_COMMIT`. The producing repository
     selects its own decisions at that revision. A consumer can read its
@@ -399,22 +407,21 @@ root, and their paths are relative.
 
 - A runner may choose any defined local output, including a sub-analysis
   output with no consumer. For example, if `stage.plot` uses `palette`,
-  omitting `stage.palette` from `baseline` leaves `stage.plot#baseline`
-  undefined. The declaration and the partial universe are both valid.
-  Selecting a palette makes the plot available there if its inputs resolve.
-  Its address and meaning are independent of which other outputs a runner
-  chooses to produce.
+  `baseline` must select or inherit `stage.palette` even if nobody
+  requests the plot. A runner can then produce `stage.plot#baseline`
+  directly if its inputs resolve.
 
 - An explicit universe pin asserts that the referenced output is defined
   there. Validate that assertion wherever the pin is declared in the stack,
   including recipe inputs, switch cases and evidence. An undefined target
-  breaks `PIN_NOT_BUILT` at the reference. A pin on an input or a built-once
-  output still resolves the universe name but needs no selections from it.
+  in a valid producer universe breaks `PIN_NOT_BUILT` at the reference.
+  An incomplete producer universe breaks `MISSING_DECISION` at its root.
+  A pin on an input or a built-once output still resolves the universe
+  name but needs no selections from it.
 
 - An unpinned artifact citation to a per-universe output or switch asserts
   that it is defined in every locally defined universe of the citing
-  repository at that revision. A missing decision breaks `MISSING_DECISION`
-  in the root manifest. If a selected option has no matching case, or the
+  repository at that revision. If a selected option has no matching case, or the
   repository defines no local universes, the citation breaks
   `UNDEFINED_ARTIFACT`. An unpinned citation to a built-once output is
   evaluated once. Validating a citation requires only the declarations.
@@ -611,8 +618,17 @@ A validator can look for a regular `astra.yaml` along an input path to
 identify the input's owning analysis. For an alias, it can examine each
 child folder whose name collides with the alias and follow the usual
 traversal rules to see whether that folder holds or leads to an analysis.
-These presence checks do not add a manifest to the stack. An unrelated
-stage can be unfinished even when its files are tracked by Git.
+These presence checks alone do not add a manifest to the stack.
+
+For each repository and revision that defines a local universe, also
+include every manifest in its **local analysis tree**. This comprises the
+root and every regular `astra.yaml` below it reachable through real
+directories whose names match the id grammar. Include grouping folders in
+the path and stages with no incoming address or declaration. Skip an
+analysis's reserved directories and stop at repository boundaries,
+including gitlinks. Apply the same discovery rule inside each referenced
+snapshot at its resolved revision. This enumeration establishes the set of
+decisions that every local universe must cover.
 
 In the first four layers a broken MUST is an error and a broken SHOULD a warning;
 a runner that breaks a MUST doesn't conform. A file is **valid** if it breaks
@@ -671,7 +687,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `UNIVERSES_IN_SUB_ANALYSIS` | MUST | A sub-analysis has no `universes` |
 | `UNKNOWN_DERIVED_FROM` | MUST | `derived_from` names a universe of its analysis, never an import |
 | `DERIVED_FROM_CYCLE` | MUST | No chain of `derived_from` loops back to its universe |
-| `MISSING_DECISION` | MUST | Each local universe supplies the decisions needed to resolve an unpinned artifact citation in that universe |
+| `MISSING_DECISION` | MUST | Each locally defined universe's effective selection covers every local decision listed by a recipe output or named by a switch in its repository's analysis tree at that revision |
 | `UNDEFINED_ARTIFACT` | MUST | An unpinned artifact citation to a per-universe output or switch has at least one locally defined universe, and each selected switch option the citation follows there has a matching case |
 | `MISSING_REQUIRED_OPTION` | MUST | An effective selection meets the `requires` of each option it selects |
 | `INCOMPATIBLE_OPTIONS` | MUST | An effective selection meets the `incompatible_with` of each option it selects |
@@ -679,7 +695,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `DUPLICATE_ELEMENT` | MUST | No two keys of a universe's own `decisions` name one decision |
 | `KEY_THROUGH_COMMIT` | MUST | Every universe key stays within its repository and revision, crossing neither an explicit `commit` nor a gitlink |
 | `UNKNOWN_PIN_UNIVERSE` | MUST | Every pin names a universe of the referring repository root or, lacking one there, of the producing root at its resolved revision |
-| `PIN_NOT_BUILT` | MUST | Each explicitly pinned output or switch is defined in its named universe |
+| `PIN_NOT_BUILT` | MUST | In a valid producer universe, each explicitly pinned output or switch is defined there |
 | `NOT_BUILT_IN_UNIVERSE` | MUST | A reference to a per-universe output, switch or decision uses a universe belonging to its producing repository and revision |
 | **check** | | |
 | `MISSING_RECORD` | MUST | The record for the result being checked is found by the lookup in Results → `missing` |

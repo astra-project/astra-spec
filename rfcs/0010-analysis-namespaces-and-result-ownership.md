@@ -121,7 +121,9 @@ producer's `fit#baseline` result.
 The validation stack includes the root, the starting manifest, the targets
 of declarations and addresses, and manifests along the physical paths to those
 targets. Validation follows references from each manifest once per working tree
-or snapshot and checks folder names on those paths. A validator can check for
+or snapshot and checks folder names on those paths. A root that defines a
+local universe also includes all addressable manifests in its local tree
+to check that universe's selections. A validator can check for
 a manifest's presence to determine input ownership or detect alias collisions
 without adding it to the stack. [Specification](../docs/specification.md#rules)
 

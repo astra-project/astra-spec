@@ -21,7 +21,7 @@ outputs:
     cases: {a: output1, b: switch2}
 universes:
   u1:
-    decisions: {decision1: a}
+    decisions: {decision1: a, decision2: y}
 findings:
   finding1:
     claim: The output is reproducible.
