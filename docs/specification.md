@@ -111,7 +111,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 - A **switch** is an output with a `switch`, a decision's address, and
   `cases`, from options of that decision to references; it has no `type`,
-  `format`, `inputs`, `decisions` or recipe, and no result, record, name or
+  `format`, `inputs`, `decisions` or recipe, and no result, record or
   place of its own. In each universe it **takes** the case of the option
   its decision selects there, and reading it reads what that case names.
 
@@ -236,7 +236,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   ```
 
   In `u1`, `stage` is built with `decision2: b`. The `stage.output3` that `output1` reads is built with `b` selected
-  for `stage.decision2`, and its result belongs to `analysis`.
+  for `stage.decision2`.
 
   A universe sets a decision further down by its full address. Were `stage`
   to declare `inner`, which has a `decision4`, and `output1` to list it as
@@ -298,8 +298,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
     ```
 
     - `tools.output9` just exists as `tools`'s result
-    - `tools.output10` varies, so it is built in `u1` and `u2`, and those
-      results belong to `analysis`
+    - `tools.output10` varies, so it is built in `u1` and `u2`
     - were `tools` to have a decision that only `output9` lists, it would
       still have nothing to set, as `analysis` reads nothing of `output9`
 
@@ -442,9 +441,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   something reached through a pin uses there. Constraints are judged among
   them: a decision not in play counts as selecting nothing.
 
-- A result belongs to the analysis whose universe built it or, for an
-  output built once, the analysis whose output it is. With `stage`'s own
-  file:
+- `stage`'s own file is:
 
   ```yaml
   # analysis/stage/astra.yaml
@@ -464,7 +461,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
         command: python src/output3.py {inputs.input2} {decisions.decision2} {output}
   ```
 
-  the build is:
+  and the build is:
 
   ```text
   ┌─ u1 · analysis's own ────────────────────────────────┐
@@ -574,23 +571,21 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   several the worst status. A check covers a declared analysis's evidence
   only where it cites a planned result.
 
-- A result's **name** is its output's id after the driven declarations
-  leading there from the analysis it belongs to (`stage.output3`); two
-  driven chains give two names. Its **address** adds `#` and its universe's
-  own id (`stage.output3#u1`). Each name gives the result, in the folder of
-  the analysis it belongs to, a **place** for its record,
-  `.astra/records/{universe}/{name}.json`, and a **default place** for its
-  bytes, `results/{universe}/{name}.{format}`; built once, neither has
-  `{universe}/`. A switch has no name or place: a result read through one
-  keeps its own. The build above leaves:
+- A result's **address** is its output's id then, for a result built in a
+  universe, `#` and that universe's id (`output3#u1`). In the folder of its
+  output's analysis, it has a **place** for its record,
+  `.astra/records/{universe}/{id}.json`, and a **default place** for its
+  bytes, `results/{universe}/{id}.{format}`; built once, neither has
+  `{universe}/`. A switch has no place: a result read through one keeps its
+  own. The build above leaves:
 
   ```text
   analysis/.astra/records/output2.json             analysis/results/output2.csv
   analysis/.astra/records/u1/output1.json          analysis/results/u1/output1.json
   analysis/.astra/records/u1/output6.json          analysis/results/u1/output6.png
-  analysis/.astra/records/u1/stage.output3.json    analysis/results/u1/stage.output3.csv
+  analysis/stage/.astra/records/u1/output3.json    analysis/stage/results/u1/output3.csv
   analysis/.astra/records/u2/output1.json          analysis/results/u2/output1.json
-  analysis/.astra/records/u2/stage.output3.json    analysis/results/u2/stage.output3.csv
+  analysis/stage/.astra/records/u2/output3.json    analysis/stage/results/u2/output3.csv
   ```
 
 ## Rules
@@ -644,7 +639,6 @@ after the arrow. Rows that share a code are cases of one rule.
 | `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these |
 | `UNRESOLVED_ADDRESS` | MUST | In `decisions`, `switch`, universe keys and option references, a decision |
 | `AMBIGUOUS_ID` | MUST | No input and output of one analysis share an id |
-| `CLASHING_RESULT_NAME` | MUST | No output shares its id with a declaration of its analysis |
 | `UNKNOWN_OPTION` | MUST | Each option an option reference, selection or key of `cases` names is one of its decision's |
 | `INVALID_INSIGHT_REF` | MUST | An option's `insights` name prior insights of its analysis |
 | `OUTPUT_CYCLE` | MUST | No output reads itself through `inputs` and `cases`, directly or not, pinned or not |
@@ -669,10 +663,9 @@ after the arrow. Rows that share a code are cases of one rule.
 | ***validator, in each universe the driving analysis reaches*** | | |
 | `NOT_BUILT_IN_UNIVERSE` | MUST | Something reached reads another analysis's output built per universe, or its switch, or uses one of its decisions, only in a universe where that analysis is built |
 | `UNDRIVEN_DECLARATION` | MUST | In the file of a universe's analysis, every address by which something reached reads another analysis's output built per universe, or its switch, in that universe, or uses one of its decisions there, has a driven chain |
-| `RESULT_IN_TWO_PLACES` | SHOULD | No planned result has two names |
 | **check** | | |
-| `MISSING_RECORD` | MUST | Every planned result has a record at each of its places → `missing` |
-| `INVALID_RECORD` | MUST | The record at each place parses; its minor version has a record schema or exceeds the checker's → `missing` |
+| `MISSING_RECORD` | MUST | Every planned result has a record at its place → `missing` |
+| `INVALID_RECORD` | MUST | The record at its place parses; its minor version has a record schema or exceeds the checker's → `missing` |
 | `INVALID_RECORD` | MUST | It meets that record schema or, if newer, the checker's open variant → `missing` |
 | `MISPLACED_RECORD` | MUST | Its `address` is the one its place is worked out from → `missing` |
 | `MISSING_RECORD_INPUTS` | MUST | Its `inputs` hold one item per entry its output lists at its commit, by `entry`, no more → `missing` |
@@ -680,12 +673,12 @@ after the arrow. Rows that share a code are cases of one rule.
 | `ABSENT_RESULT` | SHOULD | Its recorded bytes, or a stand-in for them, are at its default place, bar an unread result from a commit → `absent` |
 | `STALE_EVIDENCE` | MUST | Evidence citing a result cites an unchanged one → the result's record status |
 | **runner** | | |
-| `UNRECORDED_RESULT` | MUST | A runner writes each result it makes: a record at each place, bytes or a stand-in for them at each default place |
+| `UNRECORDED_RESULT` | MUST | A runner writes each result it makes: a record at its place, bytes or a stand-in for them at its default place |
 | `FALSE_RECORD` | MUST | Every field of a record a runner writes is true of its run |
 | `UNRECREATABLE_ENVIRONMENT` | MUST | A runner records each recipe's environment as an IRI it can recreate at its version |
 | `UNCOMMITTED_CHANGES` | MUST | Each recipe runs in a commit's checkout changed only by records and recorded results |
 | `UNCOMMITTED_CHANGES` | MUST | There, untracked files count as changes; ignored files don't |
-| `WRONG_WORKING_DIRECTORY` | MUST | Each recipe runs in its own analysis's folder, even when driven |
+| `WRONG_WORKING_DIRECTORY` | MUST | Each recipe runs in its own analysis's folder |
 | `REBUILT_FROM_COMMIT` | MUST | A runner builds no result from a commit, and reads each through its record at its analysis's commit |
 | `STALE_INPUT` | MUST | A runner builds nothing from a result from a commit that is missing, stale or lacks its recorded bytes |
 | `UNDECLARED_READ` | SHOULD | A recipe reads input files and other results only through its output's `inputs` |

@@ -449,12 +449,6 @@
       "statement": "No input and output of one analysis share an id"
     },
     {
-      "code": "CLASHING_RESULT_NAME",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "No output shares its id with a declaration of its analysis"
-    },
-    {
       "code": "UNKNOWN_OPTION",
       "layer": "validator",
       "level": "MUST",
@@ -575,23 +569,17 @@
       "statement": "In the file of a universe's analysis, every address by which something reached reads another analysis's output built per universe, or its switch, in that universe, or uses one of its decisions there, has a driven chain"
     },
     {
-      "code": "RESULT_IN_TWO_PLACES",
-      "layer": "validator",
-      "level": "SHOULD",
-      "statement": "No planned result has two names"
-    },
-    {
       "code": "MISSING_RECORD",
       "layer": "check",
       "level": "MUST",
-      "statement": "Every planned result has a record at each of its places",
+      "statement": "Every planned result has a record at its place",
       "status": "`missing`"
     },
     {
       "code": "INVALID_RECORD",
       "layer": "check",
       "level": "MUST",
-      "statement": "The record at each place parses; its minor version has a record schema or exceeds the checker's; It meets that record schema or, if newer, the checker's open variant",
+      "statement": "The record at its place parses; its minor version has a record schema or exceeds the checker's; It meets that record schema or, if newer, the checker's open variant",
       "status": "`missing`"
     },
     {
@@ -633,7 +621,7 @@
       "code": "UNRECORDED_RESULT",
       "layer": "runner",
       "level": "MUST",
-      "statement": "A runner writes each result it makes: a record at each place, bytes or a stand-in for them at each default place"
+      "statement": "A runner writes each result it makes: a record at its place, bytes or a stand-in for them at its default place"
     },
     {
       "code": "FALSE_RECORD",
@@ -657,7 +645,7 @@
       "code": "WRONG_WORKING_DIRECTORY",
       "layer": "runner",
       "level": "MUST",
-      "statement": "Each recipe runs in its own analysis's folder, even when driven"
+      "statement": "Each recipe runs in its own analysis's folder"
     },
     {
       "code": "REBUILT_FROM_COMMIT",
