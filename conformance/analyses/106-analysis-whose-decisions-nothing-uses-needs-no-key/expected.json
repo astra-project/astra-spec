@@ -1,5 +1,5 @@
 {
-  "about": "A declared analysis has a decision that only an output the driving analysis never reads lists, so it has nothing to set and is driven without a key.",
+  "about": "A declared analysis has a decision that only an output the driving analysis never reads lists, so no universe needs to set it.",
   "valid": true,
-  "must_not_report": ["NOT_BUILT_IN_UNIVERSE", "MISSING_DECISION"]
+  "must_not_report": ["MISSING_DECISION"]
 }

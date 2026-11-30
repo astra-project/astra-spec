@@ -162,7 +162,8 @@ folder `analysis/`, the top of its repository, and its paths are relative.
       decisions: {decision1: a}
   ```
 
-  - `u1` sets `stage`'s `decision2`: it **drives** `stage` (below)
+  - `u1` sets `stage`'s `decision2`: the `stage.output3` that `output1`
+    reads is built with `b` in `u1`
   - `u2` changes `decision1` from `u1`'s `b` to `a`, and keeps
     `stage.decision2` as `b` and `decision3` as `a`, which it doesn't use:
     `output6` isn't built there
@@ -191,7 +192,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 - An output other than a switch is **built per universe** if it lists
   `decisions`, or reads without a pin a switch or an output built per
-  universe; it has a result in each universe where it and its analysis are
+  universe; it has a result in each universe where it is
   built (below). Otherwise it is **built once**, with one result:
 
   ```yaml
@@ -220,96 +221,18 @@ folder `analysis/`, the top of its repository, and its paths are relative.
     built per universe, without a pin
 
 - The analysis being validated or built, here `analysis`, is the **driving
-  analysis**. Its universes can set the decisions of the analyses it
-  declares by `path`, with no `commit`, and of those they declare so in
-  turn; where they do, it **drives** them. As a sub-analysis has no
-  universes, a universe sets decisions only of sub-analyses in its own
-  analysis's repository, in the working tree or at the commit its analysis
-  is read at:
-
-  ```yaml
-  universes:
-    u1:
-      decisions:
-        ...
-        stage.decision2: b
-  ```
-
-  In `u1`, `stage` is built with `decision2: b`. The `stage.output3` that `output1` reads is built with `b` selected
-  for `stage.decision2`.
-
-  A universe sets a decision further down by its full address. Were `stage`
-  to declare `inner`, which has a `decision4`, and `output1` to list it as
-  `stage.inner.decision4`:
-
-  ```yaml
-  universes:
-    u1:
-      decisions:
-        ...
-        stage.decision2: b
-        stage.inner.decision4: a
-    u2:
-      derived_from: u1
-      decisions: {decision1: a}
-  ```
-
-  - An analysis with no decisions of its own, or none that a universe of
-    the driving analysis uses, has nothing to set. Were
-    `analysis/astra.yaml` also to declare `tools`, which has none:
-
-    ```yaml
-    # analysis/tools/astra.yaml
-    analyses:
-      parent: {path: ..}
-    inputs:
-      input3: {path: data/input3.csv}
-    outputs:
-      output9:
-        inputs: [input3]
-        ...
-      output10:
-        decisions: [parent.decision1]
-        ...
-    ```
-
-    - `tools.output9` just exists as `tools`'s result
-    - `tools.output10` varies, so it is built in `u1` and `u2`
-    - were `tools` to have a decision that only `output9` lists, it would
-      still have nothing to set, as `analysis` reads nothing of `output9`
+  analysis**.
 
   - A universe can't set a decision through a declaration with a `commit`,
     such as `previous` or `upstream`, nor through anything they declare:
     `previous.decision1: b` would break `KEY_THROUGH_COMMIT`. Through them, an
     output reads only what doesn't vary there: their inputs, their outputs
-    built once, and their pinned results. At its
-    commit, the analysis so declared is still judged with its own
-    universes, which drive what it declares there by `path`, with no
-    `commit`.
+    built once, and their pinned results.
 
   - `upstream`'s own universes, such as `v1`, must be valid, with
     `upstream` as the driving analysis at its commit. A pin into `v1` can
     then read only what uses decisions that `v1` uses on some branch, as
     `v1` may set no other.
-
-  - An output that reads another analysis's output built per universe, or
-    its switch, without a pin or pinned to one of its own analysis's
-    universes (`stage.output3#u1`), or uses one of its decisions, needs that
-    analysis driven: an output uses the decisions it lists, and a switch the
-    decision it switches on; a switch reads only the case it takes.
-    `output1` reads `stage.output3` and uses `stage.decision2`, so were no
-    universe of `analysis` to set a decision of `stage`:
-
-    ```yaml
-    universes:
-      u1:
-        decisions: {decision1: b}   # nothing of stage's: stage isn't driven
-    ```
-
-    `output1` would break `NOT_BUILT_IN_UNIVERSE`: nothing would say which
-    `decision2` to build `stage.output3` with. It could still read what
-    doesn't vary: `stage.input2`, `upstream.output4`, which is built once,
-    or `upstream.output12#v1`.
 
   - A switch can choose between analyses. Were `analysis/astra.yaml` also
     to declare `fast` and `slow`, each with an output `fit` that lists a
@@ -325,10 +248,6 @@ folder `analysis/`, the top of its repository, and its paths are relative.
     a universe where `decision1` selects `a` would use, and set,
     `fast.decision5` and nothing of `slow`'s, and one where it selects `b`
     the reverse.
-
-  By convention, a decision that matters to one analysis is driven, and one
-  shared by several, such as a seed, is read by address from the analysis
-  that holds it.
 
 - An **insight** is a `claim` whose `evidence` cites a `doi` or an output
   (`artifact`): `prior_insights` are what the analysis builds on, `findings`
@@ -355,12 +274,11 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 - A **result** is the one file an output's recipe writes: an output built
   once has one, and an output built per universe has one in each universe
-  where it is **built** and its analysis is built. An output other than a
+  where it is **built**. An output other than a
   switch is built in a universe if everything it reads there without a pin
   is an input, an output built once, or built there; a switch is built
   there if its decision selects there an option with a case that names one
-  of these or, pinned, something built in its pin's universe. Whether an
-  output is built never depends on driving.
+  of these or, pinned, something built in its pin's universe.
 
 - The driving analysis **plans** from its own outputs other than switches
   that no case of its own names, its own switches that no `inputs` entry or
@@ -612,7 +530,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `DERIVED_FROM_CYCLE` | MUST | No chain of `derived_from` loops back to its universe |
 | `UNUSED_DECISION` | MUST | A universe's own `decisions` set only decisions it uses on some branch |
 | `INACTIVE_DECISION` | SHOULD | Of the decisions it uses on some branch, a universe's own `decisions` set only those it uses |
-| `MISSING_DECISION` | MUST | An effective selection sets every decision its universe uses, of its analysis and of those its universes drive |
+| `MISSING_DECISION` | MUST | An effective selection sets every decision its universe uses |
 | `MISSING_REQUIRED_OPTION` | MUST | An effective selection meets the `requires` of each option it selects for a decision in play |
 | `INCOMPATIBLE_OPTIONS` | MUST | An effective selection meets the `incompatible_with` of each option it selects for a decision in play |
 | `EXCLUDED_OPTION_SELECTED` | MUST | No effective selection selects an excluded option |
@@ -621,9 +539,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `KEY_THROUGH_COMMIT` | MUST | No universe key goes through a declaration with a `commit` |
 | `UNKNOWN_PIN_UNIVERSE` | MUST | Every pin names a universe of the analysis at the top of the repository its reference's element is read from, in the working tree or at the commit it is read at |
 | `PIN_NOT_BUILT` | MUST | Every pinned output is built in the universe it is pinned to |
-| `PIN_NOT_BUILT` | MUST | Where a reached pin names a universe of an analysis other than the driving analysis, that universe sets each decision, of its analysis or one its universes drive, that what is reached through the pin uses there and it doesn't use itself |
-| ***validator, in each universe the driving analysis reaches*** | | |
-| `NOT_BUILT_IN_UNIVERSE` | MUST | Something reached reads another analysis's output built per universe, or its switch, or uses one of its decisions, only in a universe where that analysis is built |
+| `PIN_NOT_BUILT` | MUST | Where a reached pin names a universe of an analysis other than the driving analysis, that universe sets each decision that what is reached through the pin uses there and it doesn't use itself |
 | **check** | | |
 | `MISSING_RECORD` | MUST | Every planned result has a record at its place → `missing` |
 | `INVALID_RECORD` | MUST | The record at its place parses; its minor version has a record schema or exceeds the checker's → `missing` |

@@ -1,8 +1,8 @@
 {
-  "about": "A driven analysis's switch switches on a decision of an analysis that nothing drives.",
+  "about": "A sub-analysis's switch switches on a decision of an analysis it declares, which no universe sets.",
   "valid": false,
   "must_report": [
-    {"code": "NOT_BUILT_IN_UNIVERSE", "file": "stage/astra.yaml"}
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
   ],
-  "must_not_report": ["MISSING_DECISION", "UNUSED_DECISION", "INACTIVE_DECISION"]
+  "must_not_report": ["UNUSED_DECISION"]
 }

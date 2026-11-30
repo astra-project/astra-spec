@@ -434,9 +434,7 @@ classes:
   Universe:
     description: >-
       An entry of `universes`: a universe of the analysis, a selection of one
-      option for every decision it uses of the analysis and of every
-      analysis, declared directly or not, that the analysis's universes
-      drive. A universe's
+      option for every decision it uses. A universe's
       effective selection is the effective selection of the universe it is
       derived from, if any, with its own `decisions` written over it decision
       by decision.
@@ -536,7 +534,7 @@ classes:
           The full id of the commit the declared analysis is read at. A
           declaration with a `url` has one; with a `path`, it declares the
           analysis at that path as it was at that commit. The declared
-          analysis is read, never driven through this declaration.
+          analysis is read only.
     # LinkML can't annotate the exactly_one_of list itself, so each branch
     # names the code, the same one.
     exactly_one_of:

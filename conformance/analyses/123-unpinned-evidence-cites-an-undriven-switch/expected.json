@@ -1,8 +1,8 @@
 {
-  "about": "A finding cites, without a pin, a switch of a declared analysis that no key drives.",
+  "about": "A finding cites, without a pin, a switch of a declared analysis whose decision no universe sets.",
   "valid": false,
   "must_report": [
-    {"code": "NOT_BUILT_IN_UNIVERSE", "file": "astra.yaml"}
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
   ],
-  "must_not_report": ["MISSING_DECISION", "UNRESOLVED_ADDRESS"]
+  "must_not_report": ["UNRESOLVED_ADDRESS"]
 }

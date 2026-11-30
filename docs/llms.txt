@@ -64,7 +64,7 @@ my-analysis/
 └── .astra/records/         # the runner's record of each result, likewise
 ```
 
-Large projects split sub-analyses into their own directories via `path:` (e.g. `analyses: {catalog_cleaning: {path: stages/catalog_cleaning}}`); each such directory is itself a valid ASTRA analysis with its own `astra.yaml`, whose elements the parent reads by address (`catalog_cleaning.clean_catalog`). The universes of the analysis at the top set its decisions by address too (`catalog_cleaning.cut: strict`), and once one universe does, every universe must set the ones it uses. A sub-analysis has none of its own: an analysis that needs them goes in its own repository, read by `url` and `commit`.
+Large projects split sub-analyses into their own directories via `path:` (e.g. `analyses: {catalog_cleaning: {path: stages/catalog_cleaning}}`); each such directory is itself a valid ASTRA analysis with its own `astra.yaml`, whose elements the parent reads by address (`catalog_cleaning.clean_catalog`). The universes of the analysis at the top set its decisions by address too (`catalog_cleaning.cut: strict`), and every universe must set the ones it uses. A sub-analysis has none of its own: an analysis that needs them goes in its own repository, read by `url` and `commit`.
 
 Authoring workflow:
 

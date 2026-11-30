@@ -1,8 +1,7 @@
 {
-  "about": "The driving analysis also reads the declared analysis's output that lists its decision, so that analysis must be driven, and no key drives it.",
+  "about": "The driving analysis also reads the declared analysis's output that lists its decision, and no universe sets it.",
   "valid": false,
   "must_report": [
-    {"code": "NOT_BUILT_IN_UNIVERSE", "file": "astra.yaml"}
-  ],
-  "must_not_report": ["MISSING_DECISION"]
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ]
 }

@@ -506,7 +506,7 @@
       "code": "MISSING_DECISION",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An effective selection sets every decision its universe uses, of its analysis and of those its universes drive"
+      "statement": "An effective selection sets every decision its universe uses"
     },
     {
       "code": "MISSING_REQUIRED_OPTION",
@@ -548,13 +548,7 @@
       "code": "PIN_NOT_BUILT",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Every pinned output is built in the universe it is pinned to; Where a reached pin names a universe of an analysis other than the driving analysis, that universe sets each decision, of its analysis or one its universes drive, that what is reached through the pin uses there and it doesn't use itself"
-    },
-    {
-      "code": "NOT_BUILT_IN_UNIVERSE",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "Something reached reads another analysis's output built per universe, or its switch, or uses one of its decisions, only in a universe where that analysis is built"
+      "statement": "Every pinned output is built in the universe it is pinned to; Where a reached pin names a universe of an analysis other than the driving analysis, that universe sets each decision that what is reached through the pin uses there and it doesn't use itself"
     },
     {
       "code": "MISSING_RECORD",

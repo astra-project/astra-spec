@@ -1,5 +1,5 @@
 # `svm_standard` is `rf_standard` with one decision changed, the flat key
-# `stage.method` drives the decision `method` of the declared analysis `stage`.
+# `stage.method` sets the decision `method` of the declared analysis `stage`.
 spec_version: "0.1.0"
 analyses:
   stage:

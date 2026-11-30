@@ -1,5 +1,5 @@
 {
-  "about": "One universe drives a declared analysis, and another leaves that analysis's decision unset.",
+  "about": "One universe sets a declared analysis's decision, and another leaves it unset.",
   "valid": false,
   "must_report": [
     {"code": "MISSING_DECISION", "file": "astra.yaml"}
