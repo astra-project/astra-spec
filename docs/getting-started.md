@@ -138,7 +138,7 @@ Once the analysis has universes (next section), `astra info` lists them, and [`a
 
 ## Define universes
 
-A *universe* is one complete set of decision selections — one option per decision it uses. Each universe yields one set of results; the same analysis can carry many of them.
+A *universe* is one complete set of decision selections — one option per decision. Each universe yields one set of results; the same analysis can carry many of them.
 
 Universes are written in `astra.yaml`, under `universes:`: there is no default universe or option ([Elements](specification.md#elements)).
 
@@ -167,7 +167,7 @@ astra validate .              # full validation, universes included
 astra view alt                # the selection alt makes, and the results it builds
 ```
 
-Universe validation enforces two rules, among others: every decision the universe uses has a selection, and each selection names an option that exists on its decision.
+Universe validation enforces two rules, among others: every decision has a selection, and each selection names an option that exists on its decision.
 
 For declared analyses, the universe sets their decisions by address ([Elements](specification.md#elements)):
 

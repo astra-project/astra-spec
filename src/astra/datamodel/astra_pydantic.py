@@ -506,7 +506,7 @@ class Decision(ConfiguredBaseModel):
 
 class Universe(ConfiguredBaseModel):
     """
-    An entry of `universes`: a universe of the analysis, a selection of one option for every decision it uses. A universe's effective selection is the effective selection of the universe it is derived from, if any, with its own `decisions` written over it decision by decision.
+    An entry of `universes`: a universe of the analysis, a selection of one option for every decision of the analysis and of the sub-analyses it declares, directly or not, through no declaration with a `commit`. A universe's effective selection is the effective selection of the universe it is derived from, if any, with its own `decisions` written over it decision by decision.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis'})
 

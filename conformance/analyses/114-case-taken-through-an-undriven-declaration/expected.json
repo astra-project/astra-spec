@@ -1,7 +1,0 @@
-{
-  "about": "A universe takes a switch's case through a declaration and leaves that declared analysis's decision unset.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ]
-}

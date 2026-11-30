@@ -1,5 +1,7 @@
 {
-  "about": "A switch's case names a declared analysis's output whose decision no universe sets, but no universe takes it.",
-  "valid": true,
-  "must_not_report": ["MISSING_DECISION"]
+  "about": "A switch's case names a declared analysis's output whose decision no universe sets, though no universe takes it.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ]
 }

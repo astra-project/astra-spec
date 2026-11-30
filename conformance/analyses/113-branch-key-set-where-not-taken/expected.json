@@ -1,8 +1,5 @@
 {
-  "about": "A base universe sets the decision of the declared analysis whose output only its derived universe takes, which is a warning.",
+  "about": "The specification's switch between two analyses: switch2 picks fast.fit or slow.fit, and every universe sets both analyses' decision5.",
   "valid": true,
-  "must_report": [
-    {"code": "INACTIVE_DECISION", "file": "astra.yaml"}
-  ],
-  "must_not_report": ["UNUSED_DECISION", "MISSING_DECISION"]
+  "must_not_report": ["MISSING_DECISION"]
 }

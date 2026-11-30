@@ -1,7 +1,0 @@
-{
-  "about": "The driving analysis also reads the declared analysis's output that lists its decision, and no universe sets it.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ]
-}

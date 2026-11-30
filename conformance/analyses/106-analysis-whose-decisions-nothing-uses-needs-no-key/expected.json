@@ -1,5 +1,7 @@
 {
-  "about": "A declared analysis has a decision that only an output the driving analysis never reads lists, so no universe needs to set it.",
-  "valid": true,
-  "must_not_report": ["MISSING_DECISION"]
+  "about": "A declared analysis has a decision that only an output the analysis never reads lists, and no universe sets it.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
+  ]
 }

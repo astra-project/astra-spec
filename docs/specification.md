@@ -131,19 +131,18 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   - where `decision1` selects `b`, `switch1` takes `stage.output3`, and
     `{inputs.switch1}` is the path of its result there
   - `a` has no case: where `decision1` selects `a`, `switch1` isn't built
-    (below), nor is `output6`, which reads it without a pin, and nothing
-    there uses `decision3`
+    (below), nor is `output6`, which reads it without a pin
   - a case names an input, an output or a switch, of the analysis or by
     address; options may share a case; and a case may name an excluded
     option, such as `decision1`'s `c`, and is then never taken
   - a case that names a switch nests the two; by convention, the switch on
     the decision that decides whether the other matters is the outer one
 
-- A **universe** selects an option for each decision it uses (below): its
-  own analysis's by id, another's by address. With `derived_from` it
-  inherits another universe's selection, replacing what it sets: its
-  **effective selection**. Its own `decisions` set only decisions it uses
-  on some branch, and should set only those it uses.
+- A **universe** selects an option for every decision of its analysis and
+  of the sub-analyses it declares, directly or not, through no declaration
+  with a `commit`: its own analysis's by id, another's by address. With
+  `derived_from` it inherits another universe's selection, replacing what
+  it sets: its **effective selection**.
 
   ```yaml
   universes:
@@ -160,8 +159,8 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   - `u1` sets `stage`'s `decision2`: the `stage.output3` that `output1`
     reads is built with `b` in `u1`
   - `u2` changes `decision1` from `u1`'s `b` to `a`, and keeps
-    `stage.decision2` as `b` and `decision3` as `a`, which it doesn't use:
-    `output6` isn't built there
+    `stage.decision2` as `b` and `decision3` as `a`, though `output6` isn't
+    built there
 
 - An entry of an output's `inputs`, or a switch's case, is a **reference**:
   an address that may end in a **pin**, `#` and a universe's id, fixing the
@@ -220,18 +219,16 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
   - A universe can't set a decision through a declaration with a `commit`,
     such as `previous` or `upstream`, nor through anything they declare:
-    `previous.decision1: b` would break `KEY_THROUGH_COMMIT`. Through them, an
+    `previous.decision1: b` would break `UNRESOLVED_ADDRESS`. Through them, an
     output reads only what doesn't vary there: their inputs, their outputs
     built once, and their pinned results.
 
   - `upstream`'s own universes, such as `v1`, must be valid, with
-    `upstream` as the driving analysis at its commit. A pin into `v1` can
-    then read only what uses decisions that `v1` uses on some branch, as
-    `v1` may set no other.
+    `upstream` as the driving analysis at its commit.
 
   - A switch can choose between analyses. Were `analysis/astra.yaml` also
-    to declare `fast` and `slow`, each with an output `fit` that lists a
-    `decision5` of its own:
+    to declare `fast` and `slow` like `stage`, each with an output `fit`
+    that lists a `decision5` of its own:
 
     ```yaml
     outputs:
@@ -240,9 +237,9 @@ folder `analysis/`, the top of its repository, and its paths are relative.
         cases: {a: fast.fit, b: slow.fit}
     ```
 
-    a universe where `decision1` selects `a` would use, and set,
-    `fast.decision5` and nothing of `slow`'s, and one where it selects `b`
-    the reverse.
+    every universe would set both `fast.decision5` and `slow.decision5`,
+    both `fit`s would be built in every universe, and `switch2` would pick
+    which one is read.
 
 - An **insight** is a `claim` whose `evidence` cites a `doi` or an output
   (`artifact`): `prior_insights` are what the analysis builds on, `findings`
@@ -274,43 +271,6 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   is an input, an output built once, or built there; a switch is built
   there if its decision selects there an option with a case that names one
   of these or, pinned, something built in its pin's universe.
-
-- The driving analysis **plans** from its own outputs other than switches
-  that no case of its own names, its own switches that no `inputs` entry or
-  case of its own names, and what its evidence cites. It plans their
-  results where they are built, a switch's being those of the case it
-  takes, and every result a planned result reads, through any declaration
-  and the case each switch takes; nothing else is made. An output that a
-  case names is so planned, as another analysis's is, only where something
-  planned reads it: one that is also a deliverable must be read or cited
-  elsewhere to be built where that case isn't taken.
-  - were `switch1`'s case for `b` an output of `analysis`'s own, that
-    output would be planned only because `output6` reads it in `u1`, not
-    for itself
-
-- The driving analysis **reaches** what it plans from, built or not: an
-  output built once, and evidence citing one, once; other pinned evidence
-  in its pin's universe; anything else in each of its universes. It
-  reaches too whatever something reached reads, there or, pinned, in its
-  pin's universe: each entry of an output, and only the case a switch
-  takes.
-  - in `u2`, `output6` is reached, and so is `switch1`, which takes no
-    case there
-
-- A universe **uses**, with its own analysis as the driving analysis, each
-  decision that a result planned in it lists or a switch reached in it
-  switches on.
-  - `u1` uses `decision1`, `decision3` and `stage.decision2`; `u2` uses
-    `decision1` and `stage.decision2`, but not `decision3`, as `output6`
-    isn't built there
-
-- A universe **uses on some branch** each decision listed or switched on
-  by what its analysis would reach in it were every case of every switch
-  followed. So that a universe can set a key only for those derived from
-  it, it also uses on some branch each decision that a universe inheriting
-  its key for it, without setting it, uses on some branch.
-  - `u2` uses `decision3` on some branch, as `output6`, which lists it, is
-    reached there
 
 - `stage`'s own file is:
 
@@ -352,12 +312,12 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   └──────────────────────────────────────────────────────┘
   ```
 
-  - the planned results are `output2`, `output1` in `u1` and `u2`,
+  - the results of this build are `output2`, `output1` in `u1` and `u2`,
     `output6` in `u1`, `stage.output3` in `u1` and `u2`, `upstream.output4`,
     and `upstream.output12` in `v1`; `output6` isn't built in `u2`, where
     `switch1` has no case for `a`
 
-- A **runner** builds each planned result by running its output's recipe in
+- A **runner** builds a result by running its output's recipe in
   a checkout of a commit, with no changes but records and results, and
   writes the result's bytes and a **record** of how it was made. Results of
   an analysis declared with a `commit`, and of the analyses it declares,
@@ -395,7 +355,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   ```
 
 - A **checker** later compares each record with the analysis as it then is,
-  and gives each planned result a record status:
+  and gives each result it checks a record status:
   - **missing** if there is no record, or one that doesn't parse or meet its
     schema, names another address, or doesn't list exactly the inputs its
     output had at the record's commit;
@@ -440,7 +400,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   results in the driving analysis's universes or, for a switch, the result
   in each of them of the case it takes there: none means `missing`,
   several the worst status. A check covers a declared analysis's evidence
-  only where it cites a planned result.
+  only where it cites a result.
 
 - A result's **address** is its output's id then, for a result built in a
   universe, `#` and that universe's id (`output3#u1`). In the folder of its
@@ -508,7 +468,8 @@ after the arrow. Rows that share a code are cases of one rule.
 | `COMMIT_NOT_FOUND` | MUST | In a file not read from a remote, a `path` and `commit` name a commit of the file's repository |
 | `DECLARED_ANALYSIS_INVALID` | MUST | An analysis from a commit, with all it declares, is valid at that commit |
 | `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these |
-| `UNRESOLVED_ADDRESS` | MUST | In `decisions`, `switch` and universe keys, a decision |
+| `UNRESOLVED_ADDRESS` | MUST | In `decisions`, `switch` and universe keys, a decision reached through no declaration with a `commit` |
+| `UNRESOLVED_ADDRESS` | MUST | Through a declaration with a `commit`, a reference without a pin names only an input or an output built once |
 | `AMBIGUOUS_ID` | MUST | No input and output of one analysis share an id |
 | `UNKNOWN_OPTION` | MUST | Each option a selection or key of `cases` names is one of its decision's |
 | `INVALID_INSIGHT_REF` | MUST | An option's `insights` name prior insights of its analysis |
@@ -518,18 +479,14 @@ after the arrow. Rows that share a code are cases of one rule.
 | `UNIVERSES_IN_SUB_ANALYSIS` | MUST | A sub-analysis has no `universes` |
 | `UNKNOWN_DERIVED_FROM` | MUST | `derived_from` names a universe of its analysis |
 | `DERIVED_FROM_CYCLE` | MUST | No chain of `derived_from` loops back to its universe |
-| `UNUSED_DECISION` | MUST | A universe's own `decisions` set only decisions it uses on some branch |
-| `INACTIVE_DECISION` | SHOULD | Of the decisions it uses on some branch, a universe's own `decisions` set only those it uses |
-| `MISSING_DECISION` | MUST | An effective selection sets every decision its universe uses |
+| `MISSING_DECISION` | MUST | An effective selection sets every decision of its analysis and of the sub-analyses it declares, directly or not, through no declaration with a `commit` |
 | `EXCLUDED_OPTION_SELECTED` | MUST | No effective selection selects an excluded option |
 | `DUPLICATE_ELEMENT` | MUST | No two keys of a universe's own `decisions` name one decision |
 | `DUPLICATE_ELEMENT` | MUST | A universe sets an inherited decision only under the key it inherits |
-| `KEY_THROUGH_COMMIT` | MUST | No universe key goes through a declaration with a `commit` |
 | `UNKNOWN_PIN_UNIVERSE` | MUST | Every pin names a universe of the analysis at the top of the repository its reference's element is read from, in the working tree or at the commit it is read at |
 | `PIN_NOT_BUILT` | MUST | Every pinned output is built in the universe it is pinned to |
-| `PIN_NOT_BUILT` | MUST | Where a reached pin names a universe of an analysis other than the driving analysis, that universe sets each decision that what is reached through the pin uses there and it doesn't use itself |
 | **check** | | |
-| `MISSING_RECORD` | MUST | Every planned result has a record at its place → `missing` |
+| `MISSING_RECORD` | MUST | Every result has a record at its place → `missing` |
 | `INVALID_RECORD` | MUST | The record at its place parses; its minor version has a record schema or exceeds the checker's → `missing` |
 | `INVALID_RECORD` | MUST | It meets that record schema or, if newer, the checker's open variant → `missing` |
 | `MISPLACED_RECORD` | MUST | Its `address` is the one its place is worked out from → `missing` |

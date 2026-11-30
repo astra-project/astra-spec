@@ -1,8 +1,7 @@
 {
-  "about": "A pin reads a declared analysis's output in that analysis's universe v1, where its own switch doesn't read it, so v1's key for the decision the pin uses is only used through the pin.",
-  "valid": true,
+  "about": "An output reads, without a pin, an output built per universe of an analysis declared by URL and commit.",
+  "valid": false,
   "must_report": [
-    {"code": "INACTIVE_DECISION", "file": "astra.yaml"}
-  ],
-  "must_not_report": ["PIN_NOT_BUILT"]
+    {"code": "UNRESOLVED_ADDRESS", "file": "astra.yaml"}
+  ]
 }

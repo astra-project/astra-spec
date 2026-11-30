@@ -1,8 +1,8 @@
 {
-  "about": "A base universe sets a decision that only the universes derived from it use, through pins, which is a warning, not an error; two options share a case.",
-  "valid": true,
+  "about": "A base universe leaves unset a decision that only the universes derived from it set; two options share a case.",
+  "valid": false,
   "must_report": [
-    {"code": "INACTIVE_DECISION", "file": "astra.yaml"}
+    {"code": "MISSING_DECISION", "file": "astra.yaml"}
   ],
-  "must_not_report": ["UNUSED_DECISION", "MISSING_DECISION", "PIN_NOT_BUILT"]
+  "must_not_report": ["PIN_NOT_BUILT"]
 }

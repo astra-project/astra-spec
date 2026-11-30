@@ -430,7 +430,7 @@
       "code": "UNRESOLVED_ADDRESS",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these; In `decisions`, `switch` and universe keys, a decision"
+      "statement": "An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these; In `decisions`, `switch` and universe keys, a decision reached through no declaration with a `commit`; Through a declaration with a `commit`, a reference without a pin names only an input or an output built once"
     },
     {
       "code": "AMBIGUOUS_ID",
@@ -481,22 +481,10 @@
       "statement": "No chain of `derived_from` loops back to its universe"
     },
     {
-      "code": "UNUSED_DECISION",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "A universe's own `decisions` set only decisions it uses on some branch"
-    },
-    {
-      "code": "INACTIVE_DECISION",
-      "layer": "validator",
-      "level": "SHOULD",
-      "statement": "Of the decisions it uses on some branch, a universe's own `decisions` set only those it uses"
-    },
-    {
       "code": "MISSING_DECISION",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An effective selection sets every decision its universe uses"
+      "statement": "An effective selection sets every decision of its analysis and of the sub-analyses it declares, directly or not, through no declaration with a `commit`"
     },
     {
       "code": "EXCLUDED_OPTION_SELECTED",
@@ -511,12 +499,6 @@
       "statement": "No two keys of a universe's own `decisions` name one decision; A universe sets an inherited decision only under the key it inherits"
     },
     {
-      "code": "KEY_THROUGH_COMMIT",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "No universe key goes through a declaration with a `commit`"
-    },
-    {
       "code": "UNKNOWN_PIN_UNIVERSE",
       "layer": "validator",
       "level": "MUST",
@@ -526,13 +508,13 @@
       "code": "PIN_NOT_BUILT",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Every pinned output is built in the universe it is pinned to; Where a reached pin names a universe of an analysis other than the driving analysis, that universe sets each decision that what is reached through the pin uses there and it doesn't use itself"
+      "statement": "Every pinned output is built in the universe it is pinned to"
     },
     {
       "code": "MISSING_RECORD",
       "layer": "check",
       "level": "MUST",
-      "statement": "Every planned result has a record at its place",
+      "statement": "Every result has a record at its place",
       "status": "`missing`"
     },
     {

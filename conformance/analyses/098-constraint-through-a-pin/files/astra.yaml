@@ -7,6 +7,6 @@ outputs:
   out:
     type: table
     format: csv
-    inputs: [stage.output3#v1]
+    inputs: [stage.output3]
     recipe:
-      command: python make.py '{inputs.stage.output3#v1}' '{output}'
+      command: python make.py '{inputs.stage.output3}' '{output}'

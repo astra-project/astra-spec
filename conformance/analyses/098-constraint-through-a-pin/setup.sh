@@ -1,13 +1,11 @@
 # The remote stage is a bare repository with one commit, S, which holds
-# stage's astra.yaml: the decisions mode and decision2, output3, built per
-# universe, output4, switch3, and the universe v1.
+# stage's astra.yaml: decision2, output3, built per universe, and the
+# universe v1.
 stage=$ASTRA_CASE_REMOTES/stage
 mkdir "$stage.work"
 cat > "$stage.work/astra.yaml" <<'EOF'
 spec_version: "0.1.0"
 decisions:
-  mode:
-    options: {x: {}, y: {}}
   decision2:
     options:
       a: {}
@@ -19,17 +17,9 @@ outputs:
     decisions: [decision2]
     recipe:
       command: python make.py '{decisions.decision2}' '{output}'
-  output4:
-    type: data
-    format: csv
-    recipe:
-      command: python make.py output4 '{output}'
-  switch3:
-    switch: mode
-    cases: {x: output3, y: output4}
 universes:
   v1:
-    decisions: {mode: y, decision2: a}
+    decisions: {decision2: a}
 EOF
 git -C "$stage.work" init --quiet
 git -C "$stage.work" add astra.yaml
