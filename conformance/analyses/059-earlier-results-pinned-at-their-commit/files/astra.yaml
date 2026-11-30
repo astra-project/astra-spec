@@ -18,14 +18,11 @@ outputs:
   change:
     type: metric
     format: json
-    inputs: [output1#u1, previous.output1#previous_u1]
+    inputs: [output1#u1, previous.output1#u1]
     recipe:
       command: >-
         python make.py '{inputs.output1#u1}'
-        '{inputs.previous.output1#previous_u1}' '{output}'
+        '{inputs.previous.output1#u1}' '{output}'
 universes:
   u1:
     decisions: {decision1: a}
-  previous_u1:
-    analysis: previous
-    universe: u1

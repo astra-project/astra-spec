@@ -758,115 +758,8 @@
     },
     "Universe__identifier_optional": {
       "additionalProperties": false,
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "analysis": {
-                "type": "string"
-              },
-              "universe": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "analysis"
-            ],
-            "type": "object"
-          },
-          "then": {
-            "properties": {
-              "universe": {}
-            },
-            "required": [
-              "universe"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "analysis": {
-                "type": "string"
-              },
-              "decisions": {
-                "type": "object"
-              }
-            },
-            "required": [
-              "analysis"
-            ],
-            "type": "object"
-          },
-          "then": {
-            "not": {
-              "properties": {
-                "decisions": {}
-              },
-              "required": [
-                "decisions"
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "analysis": {
-                "type": "string"
-              },
-              "derived_from": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "analysis"
-            ],
-            "type": "object"
-          },
-          "then": {
-            "not": {
-              "properties": {
-                "derived_from": {}
-              },
-              "required": [
-                "derived_from"
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "analysis": {
-                "type": "string"
-              },
-              "universe": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "universe"
-            ],
-            "type": "object"
-          },
-          "then": {
-            "properties": {
-              "analysis": {}
-            },
-            "required": [
-              "analysis"
-            ]
-          }
-        }
-      ],
-      "description": "An entry of `universes`: a universe of the analysis, a selection of one option for every decision it uses of the analysis and of every analysis, declared directly or not, that the analysis's universes drive, or an import, which has an `analysis` and a `universe`, names one of another analysis's universes and selects nothing. A universe's effective selection is the effective selection of the universe it is derived from, if any, with its own `decisions` written over it decision by decision.",
+      "description": "An entry of `universes`: a universe of the analysis, a selection of one option for every decision it uses of the analysis and of every analysis, declared directly or not, that the analysis's universes drive. A universe's effective selection is the effective selection of the universe it is derived from, if any, with its own `decisions` written over it decision by decision.",
       "properties": {
-        "analysis": {
-          "description": "For an import, the address of the declaration that leads to the analysis whose universe it imports, through as many declarations as lead to it, such as `subanalysis` or `stage.inner`.",
-          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
-          "type": "string"
-        },
         "decisions": {
           "additionalProperties": {
             "description": "The id of the option selected for the decision.",
@@ -880,7 +773,7 @@
           "type": "object"
         },
         "derived_from": {
-          "description": "The id of another universe of the analysis, never an import, whose effective selection this universe's effective selection is built on, so that this universe gives only the decisions it changes. The universe inherits only that selection.",
+          "description": "The id of another universe of the analysis whose effective selection this universe's effective selection is built on, so that this universe gives only the decisions it changes. The universe inherits only that selection.",
           "pattern": "^[a-z][a-z0-9_]*$",
           "type": "string"
         },
@@ -900,11 +793,6 @@
           "minItems": 1,
           "type": "array",
           "uniqueItems": true
-        },
-        "universe": {
-          "description": "For an import, the id of the universe it imports: a universe of the analysis that `analysis` leads to, never an import of that analysis.",
-          "pattern": "^[a-z][a-z0-9_]*$",
-          "type": "string"
         }
       },
       "title": "Universe",
@@ -1002,7 +890,7 @@
       "additionalProperties": {
         "$ref": "#/$defs/Universe__identifier_optional"
       },
-      "description": "The universes of the analysis, and the universes of other analyses it imports, keyed by id. An import has an `analysis` and a `universe`. A sub-analysis, in a folder below the top of its repository, has none.",
+      "description": "The universes of the analysis, keyed by id. A sub-analysis, in a folder below the top of its repository, has none.",
       "propertyNames": {
         "pattern": "^[a-z][a-z0-9_]*$"
       },

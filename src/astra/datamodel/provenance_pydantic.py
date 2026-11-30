@@ -116,7 +116,7 @@ class ProvenanceRecord(ConfiguredBaseModel):
          'tree_root': True})
 
     spec_version: str = Field(default=..., description="""The version of the ASTRA specification the record follows, such as `0.1.0`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProvenanceRecord']} })
-    address: str = Field(default=..., description="""The result's address, as the analysis it belongs to names it: the output's id after the ids of the driven declarations that lead to it, then, for a result built in a universe, `#` and that universe's own id, never an import's, such as `subanalysis.output1#u1`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProvenanceRecord']} })
+    address: str = Field(default=..., description="""The result's address, as the analysis it belongs to names it: the output's id after the ids of the driven declarations that lead to it, then, for a result built in a universe, `#` and that universe's id, such as `subanalysis.output1#u1`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProvenanceRecord']} })
     content_hash: str = Field(default=..., description="""The SHA-256 digest of the result's file, never of something standing in for it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProvenanceRecord', 'RecordedInput']} })
     size: int = Field(default=..., description="""The size of the result's file in bytes, never of something standing in for it.""", ge=0, json_schema_extra = { "linkml_meta": {'domain_of': ['ProvenanceRecord', 'RecordedInput']} })
     generated_by: Generation = Field(default=..., description="""The run of the recipe that made the result.""", json_schema_extra = { "linkml_meta": {'domain_of': ['ProvenanceRecord'], 'slot_uri': 'prov:wasGeneratedBy'} })

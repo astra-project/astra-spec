@@ -508,35 +508,11 @@ class Decision(ConfiguredBaseModel):
 
 class Universe(ConfiguredBaseModel):
     """
-    An entry of `universes`: a universe of the analysis, a selection of one option for every decision it uses of the analysis and of every analysis, declared directly or not, that the analysis's universes drive, or an import, which has an `analysis` and a `universe`, names one of another analysis's universes and selects nothing. A universe's effective selection is the effective selection of the universe it is derived from, if any, with its own `decisions` written over it decision by decision.
+    An entry of `universes`: a universe of the analysis, a selection of one option for every decision it uses of the analysis and of every analysis, declared directly or not, that the analysis's universes drive. A universe's effective selection is the effective selection of the universe it is derived from, if any, with its own `decisions` written over it decision by decision.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis',
-         'rules': [{'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_IMPORT'}},
-                    'description': 'An import has a `universe`.',
-                    'postconditions': {'slot_conditions': {'universe': {'name': 'universe',
-                                                                        'value_presence': 'PRESENT'}}},
-                    'preconditions': {'slot_conditions': {'analysis': {'name': 'analysis',
-                                                                       'value_presence': 'PRESENT'}}}},
-                   {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_IMPORT'}},
-                    'description': 'An import has no `decisions`.',
-                    'postconditions': {'slot_conditions': {'decisions': {'name': 'decisions',
-                                                                         'value_presence': 'ABSENT'}}},
-                    'preconditions': {'slot_conditions': {'analysis': {'name': 'analysis',
-                                                                       'value_presence': 'PRESENT'}}}},
-                   {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_IMPORT'}},
-                    'description': 'An import has no `derived_from`.',
-                    'postconditions': {'slot_conditions': {'derived_from': {'name': 'derived_from',
-                                                                            'value_presence': 'ABSENT'}}},
-                    'preconditions': {'slot_conditions': {'analysis': {'name': 'analysis',
-                                                                       'value_presence': 'PRESENT'}}}},
-                   {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_IMPORT'}},
-                    'description': 'An entry with a `universe` has an `analysis`.',
-                    'postconditions': {'slot_conditions': {'analysis': {'name': 'analysis',
-                                                                        'value_presence': 'PRESENT'}}},
-                    'preconditions': {'slot_conditions': {'universe': {'name': 'universe',
-                                                                       'value_presence': 'PRESENT'}}}}]})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis'})
 
-    id: str = Field(default=..., description="""The entry's id, written as its key in `universes`: for an import, the id the analysis gives the universe it imports.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+    id: str = Field(default=..., description="""The entry's id, written as its key in `universes`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
                        'Option',
@@ -558,10 +534,8 @@ class Universe(ConfiguredBaseModel):
                        'Decision',
                        'Universe',
                        'Analysis']} })
-    derived_from: Optional[str] = Field(default=None, description="""The id of another universe of the analysis, never an import, whose effective selection this universe's effective selection is built on, so that this universe gives only the decisions it changes. The universe inherits only that selection.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
+    derived_from: Optional[str] = Field(default=None, description="""The id of another universe of the analysis whose effective selection this universe's effective selection is built on, so that this universe gives only the decisions it changes. The universe inherits only that selection.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
     decisions: Optional[dict[str, Union[str, DecisionSelection]]] = Field(default=None, description="""The options the universe selects, as `<decision>: <option>`, one key per decision. Each key is the id of a decision of the analysis or, for a decision of another analysis, a flat key: the decision's address through the declarations, `<declaration>.<decision>`, such as `subanalysis.decision1`, or another spelling of that address, through no declaration back to an analysis already on its chain, and none with a `commit`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
-    analysis: Optional[str] = Field(default=None, description="""For an import, the address of the declaration that leads to the analysis whose universe it imports, through as many declarations as lead to it, such as `subanalysis` or `stage.inner`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
-    universe: Optional[str] = Field(default=None, description="""For an import, the id of the universe it imports: a universe of the analysis that `analysis` leads to, never an import of that analysis.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
 
 
 class DecisionSelection(ConfiguredBaseModel):
@@ -662,7 +636,7 @@ class Analysis(ConfiguredBaseModel):
     outputs: Optional[dict[str, Output]] = Field(default=None, description="""The artefacts the analysis makes, and its switches, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     decisions: Optional[dict[str, Decision]] = Field(default=None, description="""The choices the analysis makes, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
     analyses: Optional[dict[str, AnalysisDeclaration]] = Field(default=None, description="""The analyses this analysis uses, keyed by the id it addresses them by.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
-    universes: Optional[dict[str, Universe]] = Field(default=None, description="""The universes of the analysis, and the universes of other analyses it imports, keyed by id. An import has an `analysis` and a `universe`. A sub-analysis, in a folder below the top of its repository, has none.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
+    universes: Optional[dict[str, Universe]] = Field(default=None, description="""The universes of the analysis, keyed by id. A sub-analysis, in a folder below the top of its repository, has none.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     prior_insights: Optional[dict[str, Insight]] = Field(default=None, description="""What earlier work establishes and the analysis builds on, as insights keyed by id. Options cite them in their `insights`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     findings: Optional[dict[str, Insight]] = Field(default=None, description="""What the analysis concludes, as insights keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
 

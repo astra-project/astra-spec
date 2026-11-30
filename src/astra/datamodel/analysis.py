@@ -90,7 +90,7 @@ class Address(String):
 
 
 class Reference(String):
-    """ A reference to an element: its address, optionally followed by `#` and a universe id, which pins the reference to that universe, such as `output1#u1`. In an `astra.yaml`, the id is that of an entry of the file's `universes` or, where the file has no entry with that id, of a universe of the analysis whose element the reference names. """
+    """ A reference to an element: its address, optionally followed by `#` and a universe id, which pins the reference to that universe, such as `output1#u1`. In an `astra.yaml`, the id is that of a universe of the analysis at the top of the repository the element is read from, in the working tree or at the commit it is read at. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "reference"
@@ -488,8 +488,7 @@ class Decision(YAMLRoot):
 class Universe(YAMLRoot):
     """
     An entry of `universes`: a universe of the analysis, a selection of one option for every decision it uses of the
-    analysis and of every analysis, declared directly or not, that the analysis's universes drive, or an import, which
-    has an `analysis` and a `universe`, names one of another analysis's universes and selects nothing. A universe's
+    analysis and of every analysis, declared directly or not, that the analysis's universes drive. A universe's
     effective selection is the effective selection of the universe it is derived from, if any, with its own
     `decisions` written over it decision by decision.
     """
@@ -506,8 +505,6 @@ class Universe(YAMLRoot):
     tags: Optional[Union[str, list[str]]] = empty_list()
     derived_from: Optional[Union[str, Id]] = None
     decisions: Optional[Union[dict[Union[str, DecisionSelectionDecision], Union[dict, "DecisionSelection"]], list[Union[dict, "DecisionSelection"]]]] = empty_dict()
-    analysis: Optional[Union[str, Address]] = None
-    universe: Optional[Union[str, Id]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -529,12 +526,6 @@ class Universe(YAMLRoot):
             self.derived_from = Id(self.derived_from)
 
         self._normalize_inlined_as_dict(slot_name="decisions", slot_type=DecisionSelection, key_name="decision", keyed=True)
-
-        if self.analysis is not None and not isinstance(self.analysis, Address):
-            self.analysis = Address(self.analysis)
-
-        if self.universe is not None and not isinstance(self.universe, Id):
-            self.universe = Id(self.universe)
 
         super().__post_init__(**kwargs)
 
@@ -980,12 +971,6 @@ slots.universe__derived_from = Slot(uri=ASTRA.derived_from, name="universe__deri
 
 slots.universe__decisions = Slot(uri=ASTRA.decisions, name="universe__decisions", curie=ASTRA.curie('decisions'),
                    model_uri=ASTRA.universe__decisions, domain=None, range=Optional[Union[dict[Union[str, DecisionSelectionDecision], Union[dict, DecisionSelection]], list[Union[dict, DecisionSelection]]]])
-
-slots.universe__analysis = Slot(uri=ASTRA.analysis, name="universe__analysis", curie=ASTRA.curie('analysis'),
-                   model_uri=ASTRA.universe__analysis, domain=None, range=Optional[Union[str, Address]])
-
-slots.universe__universe = Slot(uri=ASTRA.universe, name="universe__universe", curie=ASTRA.curie('universe'),
-                   model_uri=ASTRA.universe__universe, domain=None, range=Optional[Union[str, Id]])
 
 slots.decisionSelection__decision = Slot(uri=ASTRA.decision, name="decisionSelection__decision", curie=ASTRA.curie('decision'),
                    model_uri=ASTRA.decisionSelection__decision, domain=None, range=URIRef)

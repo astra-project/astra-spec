@@ -1,0 +1,4 @@
+{
+  "about": "An analysis reads its own earlier result, declaring its folder at an earlier commit and pinning that commit's own u1, while it has a u1 of its own.",
+  "valid": true
+}

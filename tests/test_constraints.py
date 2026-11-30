@@ -88,7 +88,6 @@ NEURAL_NET = "/decisions/method/options/neural_net"
 RESOURCES = "/outputs/result/recipe/resources"
 SWITCH = "/outputs/chosen"
 SVM = "/universes/svm_standard"
-IMPORT = "/universes/stage_alone"
 FINDING = "/findings/rf_accuracy"
 CITED = FINDING + "/evidence/0"
 PUBLISHED = "/prior_insights/forests_resist_noise/evidence/0"
@@ -329,23 +328,6 @@ NEGATIVE = [
         "INVALID_ID",
         SVM + "/decisions",
     ),
-    # --- An import in `universes` ---
-    Case("universes", IMPORT + "/universe", DELETE, "INVALID_IMPORT"),
-    Case("universes", IMPORT + "/analysis", DELETE, "INVALID_IMPORT"),
-    Case(
-        "universes",
-        IMPORT + "/decisions",
-        {"stage.method": "pca"},
-        "INVALID_IMPORT",
-        IMPORT,
-    ),
-    Case(
-        "universes", IMPORT + "/derived_from", "rf_standard", "INVALID_IMPORT", IMPORT
-    ),
-    Case("universes", IMPORT + "/analysis", 1, "WRONG_TYPE"),
-    Case("universes", IMPORT + "/analysis", "Stage", "INVALID_REFERENCE"),
-    Case("universes", IMPORT + "/universe", 1, "WRONG_TYPE"),
-    Case("universes", IMPORT + "/universe", "stage.alone", "INVALID_ID"),
     # --- AnalysisDeclaration ---
     Case("declarations", "/analyses/stage", "stage", "WRONG_TYPE"),
     Case(
