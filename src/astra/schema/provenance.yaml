@@ -43,8 +43,8 @@ classes:
         range: reference
         required: true
         description: >-
-          The result's address: the output's id then, for a result built in a
-          universe, `#` and that universe's id, such as `output1#u1`.
+          The result's address: the output's id then, for an output built per
+          universe, `#` and the universe's id, such as `output1#u1`.
       content_hash:
         range: content_hash
         required: true

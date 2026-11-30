@@ -169,7 +169,7 @@ astra view alt                # the selection alt makes, and the results it buil
 
 Universe validation enforces two rules, among others: every decision has a selection, and each selection names an option that exists on its decision.
 
-For declared analyses, the universe sets their decisions by address ([Elements](specification.md#elements)):
+For sub-analyses, the universe sets their decisions by address ([Elements](specification.md#elements)):
 
 ```yaml
 analyses:
@@ -178,7 +178,7 @@ analyses:
 universes:
   baseline:
     decisions:
-      random_seed: seed_42              # root decision
+      random_seed: seed_42              # the analysis's own decision
       feature_extraction.method: pca    # selection inside a sub-analysis
 ```
 

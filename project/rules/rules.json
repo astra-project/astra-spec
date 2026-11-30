@@ -424,7 +424,7 @@
       "code": "DECLARED_ANALYSIS_INVALID",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An analysis from a commit, with all it declares, is valid at that commit"
+      "statement": "An analysis declared with a `commit` is valid at that commit"
     },
     {
       "code": "UNRESOLVED_ADDRESS",

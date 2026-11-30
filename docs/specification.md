@@ -38,9 +38,8 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   followed by an element, joined by dots): `stage.output3` points to
   `output3` defined in `stage`.
 
-  The folder at its commit, or in the working tree, is the analysis's
-  **identity**: one folder at one commit is one analysis however it is
-  declared, and **another analysis** is one with another identity.
+  One folder at one commit, or in the working tree, is one analysis however
+  it is declared.
 
   An analysis in a folder below the top of its repository, such as `stage`,
   is a **sub-analysis**. It has no `universes`: those of the analysis at
@@ -129,14 +128,11 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   ```
 
   - where `decision1` selects `b`, `switch1` takes `stage.output3`, and
-    `{inputs.switch1}` is the path of its result there
+    `{inputs.switch1}` is the path of `stage.output3`'s result there
   - `a` has no case: where `decision1` selects `a`, `switch1` isn't built
     (below), nor is `output6`, which reads it without a pin
   - a case names an input, an output or a switch, of the analysis or by
-    address; options may share a case; and a case may name an excluded
-    option, such as `decision1`'s `c`, and is then never taken
-  - a case that names a switch nests the two; by convention, the switch on
-    the decision that decides whether the other matters is the outer one
+    address, and options may share a case
 
 - A **universe** selects an option for every decision of its analysis and
   of the sub-analyses it declares, directly or not, through no declaration
@@ -189,36 +185,18 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   universe; it has a result in each universe where it is
   built (below). Otherwise it is **built once**, with one result:
 
-  ```yaml
-  outputs:
-    output1:
-      decisions: [decision1, stage.decision2]
-      ...
-    output2:
-      inputs: [output1#u1, output1#u2]
-      ...
-  ```
   - `output1` is built per universe because it lists decisions
-  - `output2` is built once because it only reads `output1` pinned to specific universes
+  - `output2` is built once because everything it reads is pinned
   - `output6` is built per universe because it lists `decision3`; reading
     `switch1` without a pin would be reason enough
+  - an output reading `output1` without a pin would be built per universe too
 
-  Were it also to have:
-
-  ```yaml
-  outputs:
-    output7:
-      inputs: [output1]
-      ...
-  ```
-  - `output7` is built per universe because it reads `output1`, which is
-    built per universe, without a pin
-
-- A universe can't set a decision through a declaration with a `commit`,
-  such as `previous` or `upstream`, nor through anything they declare:
-  `previous.decision1: b` would break `UNRESOLVED_ADDRESS`. Through them, an
-  output reads only what doesn't vary there: their inputs, their outputs
-  built once, and their pinned results.
+- No universe key, `decisions` entry or `switch` names a decision through
+  a declaration with a `commit`, such as `previous` or `upstream`, nor
+  through anything they declare: `previous.decision1: b` would break
+  `UNRESOLVED_ADDRESS`. Through them, an output reads only what doesn't
+  vary there: their inputs, their outputs built once, and their pinned
+  results.
 
 - A switch can choose between analyses. Were `analysis/astra.yaml` also
   to declare `fast` and `slow` like `stage`, each with an output `fit`
@@ -258,13 +236,11 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 ## Results
 
-- A **result** is the one file an output's recipe writes: an output built
-  once has one, and an output built per universe has one in each universe
-  where it is **built**. An output other than a
-  switch is built in a universe if everything it reads there without a pin
-  is an input, an output built once, or built there; a switch is built
-  there if its decision selects there an option with a case that names one
-  of these or, pinned, something built in its pin's universe.
+- An output other than a switch is **built** in a universe if everything it
+  reads there without a pin is an input, an output built once, or built
+  there; a switch is built there if its decision selects there an option
+  with a case that names one of these or, pinned, something built in its
+  pin's universe.
 
 - `stage`'s own file is:
 
@@ -306,19 +282,18 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   └──────────────────────────────────────────────────────┘
   ```
 
-  - the results of this build are `output2`, `output1` in `u1` and `u2`,
-    `output6` in `u1`, `stage.output3` in `u1` and `u2`, `upstream.output4`,
-    and `upstream.output12` in `v1`; `output6` isn't built in `u2`, where
+  - the build makes `output2`, `output1` in `u1` and `u2`, `output6` in `u1`
+    and `stage.output3` in `u1` and `u2`, and reads `upstream.output4` and
+    `upstream.output12` in `v1`; `output6` isn't built in `u2`, where
     `switch1` has no case for `a`
 
 - A **runner** builds a result by running its output's recipe in
   a checkout of a commit, with no changes but records and results, and
-  writes the result's bytes and a **record** of how it was made. Results of
+  writes the result's bytes and a record of how it was made. Results of
   an analysis declared with a `commit`, and of the analyses it declares,
   directly or not, are **results from a commit**: never rebuilt, but read
   through their records, and their bytes (or a stand-in), at their
-  analysis's commit. A switch of such an analysis is read with its
-  files at its commit: the result its case gives is a result from a commit.
+  analysis's commit.
   - at its commit, `upstream` has an output `output4`, built once, and an
     output `output12`, built in its `v1`, with their results and records
     committed: the runner reads them and runs no recipe of `upstream`'s
@@ -348,8 +323,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   }
   ```
 
-- A **checker** later compares each record with the analysis as it then is,
-  and gives each result it checks a record status:
+- A **checker** gives each result it checks a record status:
   - **missing** if there is no record, or one that doesn't parse or meet its
     schema, names another address, or doesn't list exactly the inputs its
     output had at the record's commit;
@@ -396,13 +370,12 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   several the worst status. A check covers a declared analysis's evidence
   only where it cites a result.
 
-- A result's **address** is its output's id then, for a result built in a
-  universe, `#` and that universe's id (`output3#u1`). In the folder of its
+- A result's **address** is its output's id then, for an output built per
+  universe, `#` and the universe's id (`output3#u1`). In the folder of its
   output's analysis, it has a **place** for its record,
   `.astra/records/{universe}/{id}.json`, and a **default place** for its
   bytes, `results/{universe}/{id}.{format}`; built once, neither has
-  `{universe}/`. A switch has no place: a result read through one keeps its
-  own. The build above leaves:
+  `{universe}/`. The build above leaves:
 
   ```text
   analysis/.astra/records/output2.json             analysis/results/output2.csv
@@ -460,7 +433,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `MISSING_DECLARED_ANALYSIS` | MUST | A declared folder holds an `astra.yaml`, reached through no symlink |
 | `DECLARATION_OUTSIDE_REPOSITORY` | MUST | A tidied declaration `path` doesn't go above the top of its analysis's repository, nor into another repository |
 | `COMMIT_NOT_FOUND` | MUST | In a file not read from a remote, a `path` and `commit` name a commit of the file's repository |
-| `DECLARED_ANALYSIS_INVALID` | MUST | An analysis from a commit, with all it declares, is valid at that commit |
+| `DECLARED_ANALYSIS_INVALID` | MUST | An analysis declared with a `commit` is valid at that commit |
 | `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these |
 | `UNRESOLVED_ADDRESS` | MUST | In `decisions`, `switch` and universe keys, a decision reached through no declaration with a `commit` |
 | `UNRESOLVED_ADDRESS` | MUST | Through a declaration with a `commit`, a reference without a pin names only an input or an output built once |

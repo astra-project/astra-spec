@@ -115,7 +115,7 @@
   "description": "The provenance of one result, which the runner that made it writes as JSON: what the result is and the run of the recipe that made it. Read as RDF, its top-level node stands for the result.",
   "properties": {
     "address": {
-      "description": "The result's address: the output's id then, for a result built in a universe, `#` and that universe's id, such as `output1#u1`.",
+      "description": "The result's address: the output's id then, for an output built per universe, `#` and the universe's id, such as `output1#u1`.",
       "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
       "type": "string"
     },
