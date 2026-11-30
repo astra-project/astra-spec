@@ -330,16 +330,6 @@
           "description": "Why the option is ruled out. An option with a reason is excluded: no effective selection selects it.",
           "type": "string"
         },
-        "incompatible_with": {
-          "description": "The options that are never selected together with this option, among the decisions a universe uses.",
-          "items": {
-            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
-            "type": "string"
-          },
-          "minItems": 1,
-          "type": "array",
-          "uniqueItems": true
-        },
         "insights": {
           "description": "The ids of the prior insights that support the option.",
           "items": {
@@ -353,16 +343,6 @@
         "label": {
           "description": "Human-readable name for the option",
           "type": "string"
-        },
-        "requires": {
-          "description": "The options that are also selected wherever this option is, among the decisions a universe uses: a decision it doesn't use selects none.",
-          "items": {
-            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$",
-            "type": "string"
-          },
-          "minItems": 1,
-          "type": "array",
-          "uniqueItems": true
         },
         "tags": {
           "description": "Keywords for grouping and finding the option.",

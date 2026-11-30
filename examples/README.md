@@ -5,8 +5,7 @@ Example ASTRA projects demonstrating the specification format.
 ## iris/
 
 A flat, single-level analysis: Iris classification with decisions for feature scaling,
-model selection, test split, and random seed. Includes decision constraints
-(`incompatible_with`, `requires`). The data is an output built once, whose recipe
+model selection, test split, and random seed. The data is an output built once, whose recipe
 loads it. Two universes are declared in the file: `baseline`, and `svm_focused`
 as a change to it (`derived_from`). The output `model_comparison`, built once,
 compares them through pinned inputs (`accuracy#baseline`, `accuracy#svm_focused`).

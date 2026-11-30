@@ -62,10 +62,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   whose recipe gets it.
 
 - A **decision** lists the **options** of a scientific choice. An option may
-  be **excluded** with a reason, cite prior `insights`, and carry
-  **constraints**: options it `requires` or is `incompatible_with`, by
-  **option reference**, a decision's address then an option's id
-  (`decision1.b`, `stage.decision2.b`).
+  be **excluded** with a reason and cite prior `insights`.
 
   ```yaml
   decisions:
@@ -74,14 +71,12 @@ folder `analysis/`, the top of its repository, and its paths are relative.
       options:
         a:
           insights: [insight2]
-        b:
-          requires: [stage.decision2.b]
+        b: {}
         c:
           excluded: It needs data this analysis doesn't have.
   ```
 
   - `insight2` supports option `a`
-  - `b` requires `stage`'s `decision2` to be `b`
   - `c` is excluded and never selected
 
 - An **output**, unless it is a switch (below), has a `type`, a `format`
@@ -104,7 +99,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   ```
 
   Another analysis's elements are read by address in an output's `inputs`,
-  `decisions`, `switch` and `cases`, a constraint or evidence, just as if
+  `decisions`, `switch` and `cases`, or evidence, just as if
   they were the analysis's own: `output1` reads `stage`'s `output3` and is
   made with `stage`'s `decision2`, whatever option is selected where it is
   built.
@@ -317,11 +312,6 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   - `u2` uses `decision3` on some branch, as `output6`, which lists it, is
     reached there
 
-- In a universe, the decisions **in play** are those it uses and, in a
-  universe of an analysis other than the driving analysis, those that
-  something reached through a pin uses there. Constraints are judged among
-  them: a decision not in play counts as selecting nothing.
-
 - `stage`'s own file is:
 
   ```yaml
@@ -499,7 +489,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `INVALID_VALUE` | MUST | Every `spec_version`, hash, IRI, time, `doi`, `url` and location `value` has its form |
 | `INVALID_VALUE` | MUST | `size` ≥ 0, evidence `version` ≥ 1, `resources.cpus` ≥ 0, `resources.gpus` ≥ 1 |
 | `INVALID_ID` | MUST | Map keys and id-typed values are ids; a universe's `decisions` keys are addresses |
-| `INVALID_REFERENCE` | MUST | Every address, reference and option reference, bar universe keys, matches its grammar |
+| `INVALID_REFERENCE` | MUST | Every address and reference, bar universe keys, matches its grammar |
 | `INVALID_PATH` | MUST | Every input's and declaration's `path` is non-empty and doesn't start with `/` |
 | `INVALID_SWITCH` | MUST | An `outputs` entry with `switch` or `cases` has both, and no `type`, `format`, `inputs`, `decisions` or `recipe` |
 | `INVALID_EVIDENCE_SOURCE` | MUST | Evidence has exactly one of `doi` and `artifact`, and `version` only with `doi` |
@@ -518,9 +508,9 @@ after the arrow. Rows that share a code are cases of one rule.
 | `COMMIT_NOT_FOUND` | MUST | In a file not read from a remote, a `path` and `commit` name a commit of the file's repository |
 | `DECLARED_ANALYSIS_INVALID` | MUST | An analysis from a commit, with all it declares, is valid at that commit |
 | `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these |
-| `UNRESOLVED_ADDRESS` | MUST | In `decisions`, `switch`, universe keys and option references, a decision |
+| `UNRESOLVED_ADDRESS` | MUST | In `decisions`, `switch` and universe keys, a decision |
 | `AMBIGUOUS_ID` | MUST | No input and output of one analysis share an id |
-| `UNKNOWN_OPTION` | MUST | Each option an option reference, selection or key of `cases` names is one of its decision's |
+| `UNKNOWN_OPTION` | MUST | Each option a selection or key of `cases` names is one of its decision's |
 | `INVALID_INSIGHT_REF` | MUST | An option's `insights` name prior insights of its analysis |
 | `OUTPUT_CYCLE` | MUST | No output reads itself through `inputs` and `cases`, directly or not, pinned or not |
 | `UNDECLARED_TEMPLATE_REF` | MUST | Every brace of a `command`, read from the left, is in `{{`, `}}` or a placeholder |
@@ -531,8 +521,6 @@ after the arrow. Rows that share a code are cases of one rule.
 | `UNUSED_DECISION` | MUST | A universe's own `decisions` set only decisions it uses on some branch |
 | `INACTIVE_DECISION` | SHOULD | Of the decisions it uses on some branch, a universe's own `decisions` set only those it uses |
 | `MISSING_DECISION` | MUST | An effective selection sets every decision its universe uses |
-| `MISSING_REQUIRED_OPTION` | MUST | An effective selection meets the `requires` of each option it selects for a decision in play |
-| `INCOMPATIBLE_OPTIONS` | MUST | An effective selection meets the `incompatible_with` of each option it selects for a decision in play |
 | `EXCLUDED_OPTION_SELECTED` | MUST | No effective selection selects an excluded option |
 | `DUPLICATE_ELEMENT` | MUST | No two keys of a universe's own `decisions` name one decision |
 | `DUPLICATE_ELEMENT` | MUST | A universe sets an inherited decision only under the key it inherits |

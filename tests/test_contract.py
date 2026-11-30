@@ -195,8 +195,6 @@ TYPED = {
     ("Output", "switch"): "address",
     ("SwitchCase", "target"): "reference",
     ("Option", "insights"): "id",
-    ("Option", "requires"): "option_reference",
-    ("Option", "incompatible_with"): "option_reference",
     ("Universe", "derived_from"): "id",
     ("DecisionSelection", "option"): "id",
     ("AnalysisDeclaration", "commit"): "commit_id",

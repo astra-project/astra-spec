@@ -438,7 +438,7 @@ def test_a_malformed_codes_table_fails(old, new, message):
 
 def test_keywords_that_agree_with_the_level_are_allowed():
     """A keyword of the rule's own level is fine, and a code that contains a keyword's letters is not one."""
-    rule = "No input SHOULD have a pin, as `MISSING_REQUIRED_OPTION` says"
+    rule = "No input SHOULD have a pin, as `MISSING_REQUIRED_PIN` says"
     text = SPEC.replace("No input has a pin", rule)
     (found,) = [r for r in extract_rules(text) if r["code"] == "LOOSE_PIN"]
     assert found["statement"] == rule
@@ -666,8 +666,6 @@ CODES = {
     + "/$defs/Output__identifier_optional/properties/inputs/items/pattern": "INVALID_REFERENCE",
     ANALYSIS
     + "/$defs/Output__identifier_optional/properties/decisions/items/pattern": "INVALID_REFERENCE",
-    ANALYSIS
-    + "/$defs/Option__identifier_optional/properties/requires/items/pattern": "INVALID_REFERENCE",
     ANALYSIS + "/$defs/Evidence/properties/artifact/pattern": "INVALID_REFERENCE",
     ANALYSIS
     + "/$defs/Output__identifier_optional/properties/cases/additionalProperties/pattern": "INVALID_REFERENCE",

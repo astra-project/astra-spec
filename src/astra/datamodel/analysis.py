@@ -97,14 +97,6 @@ class Reference(String):
     type_model_uri = ASTRA.Reference
 
 
-class OptionReference(String):
-    """ A reference to an option: the address of its decision, then `.` and the option's id. The last segment is always the option, so `subanalysis.decision1.a` is the option `a` of the decision `decision1` of the declared analysis `subanalysis`. """
-    type_class_uri = XSD["string"]
-    type_class_curie = "xsd:string"
-    type_name = "option_reference"
-    type_model_uri = ASTRA.OptionReference
-
-
 class CommitId(String):
     """ A full git commit id: 40 lowercase hexadecimal digits (SHA-1) or 64 (SHA-256). """
     type_class_uri = XSD["string"]
@@ -405,8 +397,6 @@ class Option(YAMLRoot):
     description: Optional[str] = None
     tags: Optional[Union[str, list[str]]] = empty_list()
     insights: Optional[Union[Union[str, Id], list[Union[str, Id]]]] = empty_list()
-    requires: Optional[Union[Union[str, OptionReference], list[Union[str, OptionReference]]]] = empty_list()
-    incompatible_with: Optional[Union[Union[str, OptionReference], list[Union[str, OptionReference]]]] = empty_list()
     excluded: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -428,14 +418,6 @@ class Option(YAMLRoot):
         if not isinstance(self.insights, list):
             self.insights = [self.insights] if self.insights is not None else []
         self.insights = [v if isinstance(v, Id) else Id(v) for v in self.insights]
-
-        if not isinstance(self.requires, list):
-            self.requires = [self.requires] if self.requires is not None else []
-        self.requires = [v if isinstance(v, OptionReference) else OptionReference(v) for v in self.requires]
-
-        if not isinstance(self.incompatible_with, list):
-            self.incompatible_with = [self.incompatible_with] if self.incompatible_with is not None else []
-        self.incompatible_with = [v if isinstance(v, OptionReference) else OptionReference(v) for v in self.incompatible_with]
 
         if self.excluded is not None and not isinstance(self.excluded, str):
             self.excluded = str(self.excluded)
@@ -928,12 +910,6 @@ slots.option__tags = Slot(uri=ASTRA.tags, name="option__tags", curie=ASTRA.curie
 
 slots.option__insights = Slot(uri=ASTRA.insights, name="option__insights", curie=ASTRA.curie('insights'),
                    model_uri=ASTRA.option__insights, domain=None, range=Optional[Union[Union[str, Id], list[Union[str, Id]]]])
-
-slots.option__requires = Slot(uri=ASTRA.requires, name="option__requires", curie=ASTRA.curie('requires'),
-                   model_uri=ASTRA.option__requires, domain=None, range=Optional[Union[Union[str, OptionReference], list[Union[str, OptionReference]]]])
-
-slots.option__incompatible_with = Slot(uri=ASTRA.incompatible_with, name="option__incompatible_with", curie=ASTRA.curie('incompatible_with'),
-                   model_uri=ASTRA.option__incompatible_with, domain=None, range=Optional[Union[Union[str, OptionReference], list[Union[str, OptionReference]]]])
 
 slots.option__excluded = Slot(uri=ASTRA.excluded, name="option__excluded", curie=ASTRA.curie('excluded'),
                    model_uri=ASTRA.option__excluded, domain=None, range=Optional[str])

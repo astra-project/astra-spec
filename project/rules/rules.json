@@ -76,22 +76,12 @@
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/additionalProperties": "UNKNOWN_FIELD",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/description/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/excluded/type": "WRONG_TYPE",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/incompatible_with/items/pattern": "INVALID_REFERENCE",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/incompatible_with/items/type": "WRONG_TYPE",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/incompatible_with/minItems": "EMPTY_COLLECTION",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/incompatible_with/type": "WRONG_TYPE",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/incompatible_with/uniqueItems": "DUPLICATE_ENTRY",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/items/pattern": "INVALID_ID",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/items/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/minItems": "EMPTY_COLLECTION",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/insights/uniqueItems": "DUPLICATE_ENTRY",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/label/type": "WRONG_TYPE",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/requires/items/pattern": "INVALID_REFERENCE",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/requires/items/type": "WRONG_TYPE",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/requires/minItems": "EMPTY_COLLECTION",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/requires/type": "WRONG_TYPE",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/requires/uniqueItems": "DUPLICATE_ENTRY",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/tags/items/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Option__identifier_optional/properties/tags/type": "WRONG_TYPE",
@@ -338,7 +328,7 @@
       "code": "INVALID_REFERENCE",
       "layer": "schema",
       "level": "MUST",
-      "statement": "Every address, reference and option reference, bar universe keys, matches its grammar"
+      "statement": "Every address and reference, bar universe keys, matches its grammar"
     },
     {
       "code": "INVALID_PATH",
@@ -440,7 +430,7 @@
       "code": "UNRESOLVED_ADDRESS",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these; In `decisions`, `switch`, universe keys and option references, a decision"
+      "statement": "An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these; In `decisions`, `switch` and universe keys, a decision"
     },
     {
       "code": "AMBIGUOUS_ID",
@@ -452,7 +442,7 @@
       "code": "UNKNOWN_OPTION",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Each option an option reference, selection or key of `cases` names is one of its decision's"
+      "statement": "Each option a selection or key of `cases` names is one of its decision's"
     },
     {
       "code": "INVALID_INSIGHT_REF",
@@ -507,18 +497,6 @@
       "layer": "validator",
       "level": "MUST",
       "statement": "An effective selection sets every decision its universe uses"
-    },
-    {
-      "code": "MISSING_REQUIRED_OPTION",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "An effective selection meets the `requires` of each option it selects for a decision in play"
-    },
-    {
-      "code": "INCOMPATIBLE_OPTIONS",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "An effective selection meets the `incompatible_with` of each option it selects for a decision in play"
     },
     {
       "code": "EXCLUDED_OPTION_SELECTED",

@@ -96,14 +96,6 @@ class Reference(String):
     type_model_uri = ASTRA.Reference
 
 
-class OptionReference(String):
-    """ A reference to an option: the address of its decision, then `.` and the option's id. The last segment is always the option, so `subanalysis.decision1.a` is the option `a` of the decision `decision1` of the declared analysis `subanalysis`. """
-    type_class_uri = XSD["string"]
-    type_class_curie = "xsd:string"
-    type_name = "option_reference"
-    type_model_uri = ASTRA.OptionReference
-
-
 class CommitId(String):
     """ A full git commit id: 40 lowercase hexadecimal digits (SHA-1) or 64 (SHA-256). """
     type_class_uri = XSD["string"]

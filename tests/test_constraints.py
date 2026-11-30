@@ -280,26 +280,6 @@ NEGATIVE = [
     Case(
         "core", NEURAL_NET + "/insights", ["nn_beats_templates"] * 2, "DUPLICATE_ENTRY"
     ),
-    Case("core", NEURAL_NET + "/requires", "training.large", "WRONG_TYPE"),
-    Case("core", NEURAL_NET + "/requires/0", 1, "WRONG_TYPE"),
-    Case("core", NEURAL_NET + "/requires/0", "training", "INVALID_REFERENCE"),
-    Case("core", NEURAL_NET + "/requires", [], "EMPTY_COLLECTION"),
-    Case("core", NEURAL_NET + "/requires", ["training.large"] * 2, "DUPLICATE_ENTRY"),
-    Case("core", SMALL + "/incompatible_with", "method.neural_net", "WRONG_TYPE"),
-    Case("core", SMALL + "/incompatible_with/0", 1, "WRONG_TYPE"),
-    Case(
-        "core",
-        SMALL + "/incompatible_with/0",
-        "~method.neural_net",
-        "INVALID_REFERENCE",
-    ),
-    Case("core", SMALL + "/incompatible_with", [], "EMPTY_COLLECTION"),
-    Case(
-        "core",
-        SMALL + "/incompatible_with",
-        ["method.neural_net"] * 2,
-        "DUPLICATE_ENTRY",
-    ),
     Case("core", SMALL + "/excluded", True, "WRONG_TYPE"),
     # --- Universe, and the selections of its `decisions` ---
     Case("universes", SVM, "rf_standard", "WRONG_TYPE"),

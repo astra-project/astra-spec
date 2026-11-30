@@ -54,9 +54,7 @@ decisions:
     label: Classification Model
     options:
       random_forest: { label: Random Forest }
-      svm:
-        label: SVM
-        requires: [scaling.standard]
+      svm:           { label: SVM }
 
 universes:
   baseline:

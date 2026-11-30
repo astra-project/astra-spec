@@ -1,7 +1,6 @@
 # The remote stage is a bare repository with one commit, S, which holds
-# stage's astra.yaml: the decisions mode and decision2, whose option a
-# requires mode's x, output3, built per universe, output4, switch3, and the
-# universe v1.
+# stage's astra.yaml: the decisions mode and decision2, output3, built per
+# universe, output4, switch3, and the universe v1.
 stage=$ASTRA_CASE_REMOTES/stage
 mkdir "$stage.work"
 cat > "$stage.work/astra.yaml" <<'EOF'
@@ -11,8 +10,7 @@ decisions:
     options: {x: {}, y: {}}
   decision2:
     options:
-      a:
-        requires: [mode.x]
+      a: {}
       b: {}
 outputs:
   output3:

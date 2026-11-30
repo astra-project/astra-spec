@@ -56,12 +56,10 @@ decisions:
         description: A neural network trained on a spectroscopic sample.
         tags: [machine-learning]
         insights: [nn_beats_templates]
-        requires: [training.large]
       template: {}
   training:
     label: Training set
     options:
       large: {}
       small:
-        incompatible_with: [method.neural_net]
         excluded: Too few galaxies to train a neural network.

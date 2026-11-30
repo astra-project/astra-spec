@@ -1,15 +1,11 @@
 # The remote catalog is a bare repository with one commit, C, which holds
 # catalog's astra.yaml at its top: input1, output3, built once, output4,
-# built per universe, and the universe main. An option of its decision
-# mode requires decision1 of other/, which it declares.
+# built per universe, and the universe main.
 catalog=$ASTRA_CASE_REMOTES/catalog
-mkdir -p "$catalog.work/data" "$catalog.work/other"
+mkdir -p "$catalog.work/data"
 printf 'sample,value\n1,0.5\n' > "$catalog.work/data/input1.csv"
 cat > "$catalog.work/astra.yaml" <<'EOF'
 spec_version: "0.1.0"
-analyses:
-  other:
-    path: other
 inputs:
   input1:
     path: data/input1.csv
@@ -17,8 +13,7 @@ decisions:
   mode:
     options:
       fast: {}
-      slow:
-        requires: [other.decision1.a]
+      slow: {}
 outputs:
   output3:
     type: data
@@ -35,21 +30,6 @@ outputs:
 universes:
   main:
     decisions: {mode: fast}
-EOF
-cat > "$catalog.work/other/astra.yaml" <<'EOF'
-spec_version: "0.1.0"
-decisions:
-  decision1:
-    options:
-      a: {}
-      b: {}
-outputs:
-  output1:
-    type: metric
-    format: json
-    decisions: [decision1]
-    recipe:
-      command: python make.py '{decisions.decision1}' '{output}'
 EOF
 git -C "$catalog.work" init --quiet
 git -C "$catalog.work" add --all

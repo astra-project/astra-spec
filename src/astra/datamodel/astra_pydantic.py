@@ -470,8 +470,6 @@ class Option(ConfiguredBaseModel):
                        'Universe',
                        'Analysis']} })
     insights: Optional[list[str]] = Field(default=None, description="""The ids of the prior insights that support the option.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Option']} })
-    requires: Optional[list[str]] = Field(default=None, description="""The options that are also selected wherever this option is, among the decisions a universe uses: a decision it doesn't use selects none.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Option']} })
-    incompatible_with: Optional[list[str]] = Field(default=None, description="""The options that are never selected together with this option, among the decisions a universe uses.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Option']} })
     excluded: Optional[str] = Field(default=None, description="""Why the option is ruled out. An option with a reason is excluded: no effective selection selects it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Option']} })
 
 
