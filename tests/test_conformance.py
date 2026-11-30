@@ -50,9 +50,8 @@ def expected(case: Path) -> dict[str, Any]:
 
 
 def environment(place: Path) -> dict[str, str]:
-    """What a case's git commands run with: no git configuration of the user's or the system's, git's file protocol
-    allowed for submodules, a fixed identity and date, no repository found above `place`, and a folder in `place` for
-    the case's remotes."""
+    """What a case's git commands run with: no git configuration of the user's or the system's, a fixed identity and
+    date, no repository found above `place`, and a folder in `place` for the case's remotes."""
     home = place / "home"
     remotes = place / "remotes"
     home.mkdir(exist_ok=True)
@@ -61,9 +60,6 @@ def environment(place: Path) -> dict[str, str]:
         "PATH": os.environ["PATH"],
         "HOME": str(home),
         "GIT_CONFIG_NOSYSTEM": "1",
-        "GIT_CONFIG_COUNT": "1",
-        "GIT_CONFIG_KEY_0": "protocol.file.allow",
-        "GIT_CONFIG_VALUE_0": "always",
         "GIT_CEILING_DIRECTORIES": str(place),
         "ASTRA_CASE_REMOTES": str(remotes),
         **{

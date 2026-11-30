@@ -97,11 +97,9 @@ only:
 | `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_EMAIL` | `conformance@astra.invalid` |
 | `GIT_AUTHOR_DATE`, `GIT_COMMITTER_DATE` | `2026-01-01T00:00:00Z` |
 | `GIT_CEILING_DIRECTORIES` | the working folder's parent |
-| `GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_0`, `GIT_CONFIG_VALUE_0` | `1`, `protocol.file.allow`, `always` |
 | `ASTRA_CASE_REMOTES` | an empty folder outside the working folder, removed with the case, where `setup.sh` makes any bare repository the case needs |
 
-So no configuration of the user's or the system's applies, git adds a
-submodule from a `file://` URL, which it otherwise refuses, and git looks for
+So no configuration of the user's or the system's applies, and git looks for
 no repository above the working folder. A case built twice in the same git
 object format has the same commit ids, unless a commit holds a remote's URL.
 

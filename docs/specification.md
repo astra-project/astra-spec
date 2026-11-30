@@ -23,15 +23,15 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   analyses:
     stage: {path: stage}
     previous: {path: ., commit: <commit id>}
-    module: {path: module, commit: <commit id>}
+    stage_before: {path: stage, commit: <commit id>}
     upstream: {url: <url of a git repository>, commit: <commit id>}
   ```
 
   - `stage`: the folder `analysis/stage/`, read from the working tree, which,
     once committed, lets it be built
   - `previous`: `analysis/` itself at a commit
-  - `module`: a git submodule at `analysis/module/`, as `analysis`'s
-    repository holds it at that commit
+  - `stage_before`: the folder `analysis/stage/`, as `analysis`'s repository
+    holds it at that commit
   - `upstream`: a remote repository at a commit
 
   Elements of a declared analysis are obtained by **address** (declarations
@@ -659,12 +659,12 @@ after the arrow. Rows that share a code are cases of one rule.
 | **validator** | | |
 | `NOT_IN_REPOSITORY` | MUST | The driving analysis is in a git repository's working tree |
 | `MISSING_TOP_ANALYSIS` | MUST | The top of the driving analysis's repository holds an `astra.yaml` file (no symlink or folder) |
-| `MISSING_INPUT_FILE` | MUST | An input's `path` names a file (no symlink, folder or gitlink) or a stand-in |
+| `MISSING_INPUT_FILE` | MUST | An input's `path` names a file (no symlink or folder) or a stand-in |
 | `INPUT_NOT_TRACKED` | MUST | An input's file or stand-in is tracked in its analysis's repository |
 | `INPUT_IN_ANOTHER_ANALYSIS` | MUST | An input's file is in its analysis's folder, in no **nested analysis** (a folder below with an `astra.yaml`) |
 | `RESERVED_PATH` | MUST | No input or declaration `path` is, or lies inside, a stack analysis's `results/` or `.astra/` in its tree |
 | `MISSING_DECLARED_ANALYSIS` | MUST | A declared folder holds an `astra.yaml`, reached through no symlink |
-| `DECLARATION_OUTSIDE_REPOSITORY` | MUST | A tidied declaration `path` doesn't go above the top of the driving analysis's working tree or, at a commit, of its repository |
+| `DECLARATION_OUTSIDE_REPOSITORY` | MUST | A tidied declaration `path` doesn't go above the top of the driving analysis's working tree or, at a commit, of its repository, nor into another repository |
 | `COMMIT_NOT_FOUND` | MUST | In a file not read from a remote, a `path` and `commit` name a commit of the file's repository |
 | `DECLARED_ANALYSIS_INVALID` | MUST | An analysis from a commit, with all it declares, is valid at that commit |
 | `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these |
@@ -710,7 +710,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `FALSE_RECORD` | MUST | Every field of a record a runner writes is true of its run |
 | `UNRECREATABLE_ENVIRONMENT` | MUST | A runner records each recipe's environment as an IRI it can recreate at its version |
 | `UNCOMMITTED_CHANGES` | MUST | Each recipe runs in a commit's checkout changed only by records and recorded results |
-| `UNCOMMITTED_CHANGES` | MUST | There, untracked files and submodules count as changes; ignored files don't |
+| `UNCOMMITTED_CHANGES` | MUST | There, untracked files count as changes; ignored files don't |
 | `WRONG_WORKING_DIRECTORY` | MUST | Each recipe runs in its own analysis's folder, even when driven |
 | `REBUILT_FROM_COMMIT` | MUST | A runner builds no result from a commit, and reads each through its record at its analysis's commit |
 | `STALE_INPUT` | MUST | A runner builds nothing from a result from a commit that is missing, stale or lacks its recorded bytes |

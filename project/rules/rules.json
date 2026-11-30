@@ -410,7 +410,7 @@
       "code": "MISSING_INPUT_FILE",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An input's `path` names a file (no symlink, folder or gitlink) or a stand-in"
+      "statement": "An input's `path` names a file (no symlink or folder) or a stand-in"
     },
     {
       "code": "INPUT_NOT_TRACKED",
@@ -440,7 +440,7 @@
       "code": "DECLARATION_OUTSIDE_REPOSITORY",
       "layer": "validator",
       "level": "MUST",
-      "statement": "A tidied declaration `path` doesn't go above the top of the driving analysis's working tree or, at a commit, of its repository"
+      "statement": "A tidied declaration `path` doesn't go above the top of the driving analysis's working tree or, at a commit, of its repository, nor into another repository"
     },
     {
       "code": "COMMIT_NOT_FOUND",
@@ -669,7 +669,7 @@
       "code": "UNCOMMITTED_CHANGES",
       "layer": "runner",
       "level": "MUST",
-      "statement": "Each recipe runs in a commit's checkout changed only by records and recorded results; There, untracked files and submodules count as changes; ignored files don't"
+      "statement": "Each recipe runs in a commit's checkout changed only by records and recorded results; There, untracked files count as changes; ignored files don't"
     },
     {
       "code": "WRONG_WORKING_DIRECTORY",
