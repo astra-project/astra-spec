@@ -214,32 +214,26 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   - `output7` is built per universe because it reads `output1`, which is
     built per universe, without a pin
 
-- The analysis being validated or built, here `analysis`, is the **driving
-  analysis**.
+- A universe can't set a decision through a declaration with a `commit`,
+  such as `previous` or `upstream`, nor through anything they declare:
+  `previous.decision1: b` would break `UNRESOLVED_ADDRESS`. Through them, an
+  output reads only what doesn't vary there: their inputs, their outputs
+  built once, and their pinned results.
 
-  - A universe can't set a decision through a declaration with a `commit`,
-    such as `previous` or `upstream`, nor through anything they declare:
-    `previous.decision1: b` would break `UNRESOLVED_ADDRESS`. Through them, an
-    output reads only what doesn't vary there: their inputs, their outputs
-    built once, and their pinned results.
+- A switch can choose between analyses. Were `analysis/astra.yaml` also
+  to declare `fast` and `slow` like `stage`, each with an output `fit`
+  that lists a `decision5` of its own:
 
-  - `upstream`'s own universes, such as `v1`, must be valid, with
-    `upstream` as the driving analysis at its commit.
+  ```yaml
+  outputs:
+    switch2:
+      switch: decision1
+      cases: {a: fast.fit, b: slow.fit}
+  ```
 
-  - A switch can choose between analyses. Were `analysis/astra.yaml` also
-    to declare `fast` and `slow` like `stage`, each with an output `fit`
-    that lists a `decision5` of its own:
-
-    ```yaml
-    outputs:
-      switch2:
-        switch: decision1
-        cases: {a: fast.fit, b: slow.fit}
-    ```
-
-    every universe would set both `fast.decision5` and `slow.decision5`,
-    both `fit`s would be built in every universe, and `switch2` would pick
-    which one is read.
+  every universe would set both `fast.decision5` and `slow.decision5`,
+  both `fit`s would be built in every universe, and `switch2` would pick
+  which one is read.
 
 - An **insight** is a `claim` whose `evidence` cites a `doi` or an output
   (`artifact`): `prior_insights` are what the analysis builds on, `findings`
@@ -397,7 +391,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 - **Evidence** takes the status of the result it cites. Citing without a
   pin an output built per universe, or a switch, it cites that output's
-  results in the driving analysis's universes or, for a switch, the result
+  results in the analysis's universes or, for a switch, the result
   in each of them of the case it takes there: none means `missing`,
   several the worst status. A check covers a declared analysis's evidence
   only where it cites a result.
@@ -423,9 +417,9 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 Each rule has a code, a level (MUST or SHOULD, as in BCP 14) and a layer, set
 by what its tool sees: one file (parse, schema), the stack's files and git
-(validator), also records and results (check), or its own runs (runner). The
-driving analysis's **stack** is it and every analysis it declares, directly or
-not. In the first four layers a broken MUST is an error and a broken SHOULD a warning;
+(validator), also records and results (check), or its own runs (runner). An
+analysis's **stack** is it and every analysis it declares, directly or not.
+In the first four layers a broken MUST is an error and a broken SHOULD a warning;
 a runner that breaks a MUST doesn't conform. A file is **valid** if it breaks
 no parse or schema rule, read by the schema of its `spec_version`'s minor
 version (`0.1` for `0.1.2`); an analysis is valid if no analysis of its stack
@@ -457,14 +451,14 @@ after the arrow. Rows that share a code are cases of one rule.
 | `URL_WITHOUT_COMMIT` | MUST | A declaration with a `url` has a `commit` |
 | `INVALID_COMMIT` | MUST | Every `commit` is a full commit id: 40 or 64 lowercase hex digits |
 | **validator** | | |
-| `NOT_IN_REPOSITORY` | MUST | The driving analysis is in a git repository's working tree |
-| `MISSING_TOP_ANALYSIS` | MUST | The top of the driving analysis's repository holds an `astra.yaml` file (no symlink or folder) |
+| `NOT_IN_REPOSITORY` | MUST | The analysis is in a git repository's working tree |
+| `MISSING_TOP_ANALYSIS` | MUST | The top of the analysis's repository holds an `astra.yaml` file (no symlink or folder) |
 | `MISSING_INPUT_FILE` | MUST | An input's `path` names a file (no symlink or folder) or a stand-in |
 | `INPUT_NOT_TRACKED` | MUST | An input's file or stand-in is tracked in its analysis's repository |
 | `INPUT_IN_ANOTHER_ANALYSIS` | MUST | An input's file is in its analysis's folder, in no **nested analysis** (a folder below with an `astra.yaml`) |
 | `RESERVED_PATH` | MUST | No input or declaration `path` is, or lies inside, a stack analysis's `results/` or `.astra/` in its tree |
 | `MISSING_DECLARED_ANALYSIS` | MUST | A declared folder holds an `astra.yaml`, reached through no symlink |
-| `DECLARATION_OUTSIDE_REPOSITORY` | MUST | A tidied declaration `path` doesn't go above the top of the driving analysis's working tree or, at a commit, of its repository, nor into another repository |
+| `DECLARATION_OUTSIDE_REPOSITORY` | MUST | A tidied declaration `path` doesn't go above the top of its analysis's repository, nor into another repository |
 | `COMMIT_NOT_FOUND` | MUST | In a file not read from a remote, a `path` and `commit` name a commit of the file's repository |
 | `DECLARED_ANALYSIS_INVALID` | MUST | An analysis from a commit, with all it declares, is valid at that commit |
 | `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these |

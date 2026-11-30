@@ -370,13 +370,13 @@
       "code": "NOT_IN_REPOSITORY",
       "layer": "validator",
       "level": "MUST",
-      "statement": "The driving analysis is in a git repository's working tree"
+      "statement": "The analysis is in a git repository's working tree"
     },
     {
       "code": "MISSING_TOP_ANALYSIS",
       "layer": "validator",
       "level": "MUST",
-      "statement": "The top of the driving analysis's repository holds an `astra.yaml` file (no symlink or folder)"
+      "statement": "The top of the analysis's repository holds an `astra.yaml` file (no symlink or folder)"
     },
     {
       "code": "MISSING_INPUT_FILE",
@@ -412,7 +412,7 @@
       "code": "DECLARATION_OUTSIDE_REPOSITORY",
       "layer": "validator",
       "level": "MUST",
-      "statement": "A tidied declaration `path` doesn't go above the top of the driving analysis's working tree or, at a commit, of its repository, nor into another repository"
+      "statement": "A tidied declaration `path` doesn't go above the top of its analysis's repository, nor into another repository"
     },
     {
       "code": "COMMIT_NOT_FOUND",

@@ -1,4 +1,4 @@
 {
-  "about": "The example iris_pipeline: three analyses that declare one another, the root's universes setting the two stages' decisions.",
+  "about": "The example iris_pipeline: three analyses that declare one another, the universes of the one at the top setting the two stages' decisions.",
   "valid": true
 }

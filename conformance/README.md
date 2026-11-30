@@ -69,9 +69,9 @@ repository, and no path that astra-spec's `.gitignore` ignores, which that
 repository would leave out. `setup.sh` writes any such file in the working
 folder.
 
-The repository that holds the folder `root` has an `astra.yaml` file at its
-top, as the specification asks ([Rules](../docs/specification.md#rules)),
-unless the case is one of `MISSING_TOP_ANALYSIS`.
+The working folder has an `astra.yaml` file at its top, as the specification
+asks ([Rules](../docs/specification.md#rules)), unless the case is one of
+`MISSING_TOP_ANALYSIS`.
 
 **Building a case.**
 
@@ -113,17 +113,15 @@ remote as the bare repository `$ASTRA_CASE_REMOTES/<name>`, and writes
 `file://$ASTRA_CASE_REMOTES/<name>` over the placeholder. No placeholder is
 left in the working folder.
 
-**Validating.** The validator validates the analysis in the folder `root` of
-the working folder, with `GIT_CEILING_DIRECTORIES` as above, the case's bare
-repositories still in `ASTRA_CASE_REMOTES`, and nothing kept from another
-case, such as a cache.
+**Validating.** The validator validates the analysis in the working folder,
+with `GIT_CEILING_DIRECTORIES` as above, the case's bare repositories still in
+`ASTRA_CASE_REMOTES`, and nothing kept from another case, such as a cache.
 
 **`expected.json`** follows `expected.schema.json`:
 
 | Field | Holds |
 |---|---|
 | `about` | what the case is, in one sentence |
-| `root` | the folder of the analysis to validate, from the top of the working folder; `.` when left out |
 | `valid` | whether the analysis is valid ([Rules](../docs/specification.md#rules)) |
 | `must_report` | the diagnostics that must be reported, each a `code` and, where they matter, a `file` and, for a parse or schema code, a `pointer` |
 | `must_not_report` | the codes that must be reported nowhere |
