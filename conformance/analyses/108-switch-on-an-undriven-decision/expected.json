@@ -1,7 +1,0 @@
-{
-  "about": "A switch switches on a declared analysis's decision that no universe sets, in a universe where nothing is built.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ]
-}

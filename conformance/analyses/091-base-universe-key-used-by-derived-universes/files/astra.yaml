@@ -13,15 +13,6 @@ outputs:
       command: >-
         python make.py '{decisions.decision1}' '{decisions.decision2}'
         '{output}'
-  switch1:
-    switch: decision2
-    cases: {p: output1, q: output1}
-  result:
-    type: table
-    format: csv
-    inputs: [switch1#u2, switch1#u3]
-    recipe:
-      command: python make.py {inputs} '{output}'
 universes:
   u1:
     decisions: {decision1: a}

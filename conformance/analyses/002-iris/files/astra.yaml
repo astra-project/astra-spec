@@ -144,7 +144,7 @@ universes:
       random_seed: seed_42
 
   svm_focused:
-    description: Configuration optimized for SVM (requires standard scaling)
+    description: Configuration optimized for SVM, keeping standard scaling
     derived_from: baseline
     decisions:
       model: svm

@@ -1,5 +1,5 @@
 {
-  "about": "A sub-analysis reads, without a pin, an output built per universe of an analysis it declares, whose decision no universe sets.",
+  "about": "A universe leaves unset a decision of an analysis that a sub-analysis declares.",
   "valid": false,
   "must_report": [
     {"code": "MISSING_DECISION", "file": "astra.yaml"}

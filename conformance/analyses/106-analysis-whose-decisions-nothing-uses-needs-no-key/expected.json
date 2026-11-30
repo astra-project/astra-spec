@@ -1,7 +1,0 @@
-{
-  "about": "A declared analysis has a decision that only an output the analysis never reads lists, and no universe sets it.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ]
-}

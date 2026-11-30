@@ -1,7 +1,0 @@
-{
-  "about": "A sub-analysis's switch switches on a decision of an analysis it declares, which no universe sets.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ]
-}

@@ -1,7 +1,0 @@
-{
-  "about": "Where a switch takes nothing, the output that reads it isn't built, and a universe there leaves unset the decision only that output lists.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ]
-}

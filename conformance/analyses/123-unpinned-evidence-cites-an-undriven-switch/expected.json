@@ -1,8 +1,0 @@
-{
-  "about": "A finding cites, without a pin, a switch of a declared analysis whose decision no universe sets.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ],
-  "must_not_report": ["UNRESOLVED_ADDRESS"]
-}

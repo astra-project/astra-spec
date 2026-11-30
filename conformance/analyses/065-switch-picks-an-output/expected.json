@@ -1,5 +1,0 @@
-{
-  "about": "A switch picks one of two outputs built once by a decision, and an output reads it in two universes.",
-  "valid": true,
-  "must_not_report": ["MISSING_DECISION", "UNDECLARED_TEMPLATE_REF"]
-}

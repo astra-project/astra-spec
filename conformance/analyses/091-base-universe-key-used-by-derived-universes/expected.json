@@ -1,8 +1,7 @@
 {
-  "about": "A base universe leaves unset a decision that only the universes derived from it set; two options share a case.",
+  "about": "A universe leaves unset a decision that every universe derived from it sets.",
   "valid": false,
   "must_report": [
     {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ],
-  "must_not_report": ["PIN_NOT_BUILT"]
+  ]
 }

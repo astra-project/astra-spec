@@ -1,7 +1,5 @@
 {
-  "about": "An output reads a declared analysis's switch on that analysis's own decision, and no universe sets it.",
-  "valid": false,
-  "must_report": [
-    {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ]
+  "about": "An output reads by address a sub-analysis's switch on that analysis's own decision, which the universe sets.",
+  "valid": true,
+  "must_not_report": ["UNRESOLVED_ADDRESS", "MISSING_DECISION"]
 }

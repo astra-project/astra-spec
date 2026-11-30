@@ -17,4 +17,4 @@ outputs:
         '{output}'
 universes:
   u1:
-    decisions: {decision1: a}
+    decisions: {decision1: a, stage.decision2: a}

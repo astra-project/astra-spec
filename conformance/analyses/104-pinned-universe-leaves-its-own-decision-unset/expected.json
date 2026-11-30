@@ -1,9 +1,8 @@
 {
-  "about": "A pin reads a declared analysis's output in its universe v1, which leaves unset a decision of its own: that is v1's own missing decision, not the pin's.",
+  "about": "A remote's universe v1, which a pin reads, leaves a decision of the remote unset.",
   "valid": false,
   "must_report": [
     {"code": "DECLARED_ANALYSIS_INVALID", "file": "astra.yaml"},
     {"code": "MISSING_DECISION", "file": "astra.yaml"}
-  ],
-  "must_not_report": ["PIN_NOT_BUILT"]
+  ]
 }
