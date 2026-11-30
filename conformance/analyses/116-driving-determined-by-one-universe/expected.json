@@ -3,7 +3,6 @@
   "valid": false,
   "must_report": [
     {"code": "MISSING_DECISION", "file": "astra.yaml"},
-    {"code": "NOT_BUILT_IN_UNIVERSE", "file": "astra.yaml"},
-    {"code": "UNDRIVEN_DECLARATION", "file": "astra.yaml"}
+    {"code": "NOT_BUILT_IN_UNIVERSE", "file": "astra.yaml"}
   ]
 }

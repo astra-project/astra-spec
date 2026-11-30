@@ -533,12 +533,6 @@
       "statement": "No two keys of a universe's own `decisions` name one decision; A universe sets an inherited decision only under the key it inherits"
     },
     {
-      "code": "LOOPING_KEY",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "No universe key goes through a declaration that leads back"
-    },
-    {
       "code": "KEY_THROUGH_COMMIT",
       "layer": "validator",
       "level": "MUST",
@@ -561,12 +555,6 @@
       "layer": "validator",
       "level": "MUST",
       "statement": "Something reached reads another analysis's output built per universe, or its switch, or uses one of its decisions, only in a universe where that analysis is built"
-    },
-    {
-      "code": "UNDRIVEN_DECLARATION",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "In the file of a universe's analysis, every address by which something reached reads another analysis's output built per universe, or its switch, in that universe, or uses one of its decisions there, has a driven chain"
     },
     {
       "code": "MISSING_RECORD",

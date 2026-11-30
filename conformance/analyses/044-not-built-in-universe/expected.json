@@ -3,6 +3,5 @@
   "valid": false,
   "must_report": [
     {"code": "NOT_BUILT_IN_UNIVERSE", "file": "stage/astra.yaml"}
-  ],
-  "must_not_report": ["UNDRIVEN_DECLARATION"]
+  ]
 }

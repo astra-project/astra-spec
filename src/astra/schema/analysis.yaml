@@ -470,8 +470,7 @@ classes:
           or, for a decision of another analysis, a flat key: the decision's
           address through the declarations, `<declaration>.<decision>`, such
           as `subanalysis.decision1`, or another spelling of that address,
-          through no declaration back to an analysis already on its chain,
-          and none with a `commit`.
+          through no declaration with a `commit`.
 
   DecisionSelection:
     description: >-

@@ -4,5 +4,5 @@
   "must_report": [
     {"code": "MISSING_DECISION", "file": "astra.yaml"}
   ],
-  "must_not_report": ["NOT_BUILT_IN_UNIVERSE", "UNDRIVEN_DECLARATION"]
+  "must_not_report": ["NOT_BUILT_IN_UNIVERSE"]
 }

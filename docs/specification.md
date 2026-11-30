@@ -253,30 +253,6 @@ folder `analysis/`, the top of its repository, and its paths are relative.
       derived_from: u1
       decisions: {decision1: a}
   ```
-  - `stage.inner.decision4` drives `stage` and drives `inner` through `stage`
-
-
-  The analyses an address goes through, here `stage` then `inner`, form a
-  **chain**. Once any universe drives a chain, every universe must set the
-  decisions of the analyses on it that it uses: had `u2` not derived from
-  `u1`, it would have to set `stage.decision2` and `stage.inner.decision4`
-  itself, as `output1` lists both.
-
-  - Each chain is driven on its own. Were `analysis/astra.yaml` also to declare
-    `inner` directly, and set none of its decisions:
-
-    ```yaml
-    analyses:
-      inner: {path: stage/inner}
-    outputs:
-      output11:
-        inputs: [inner.output8]
-        ...
-    ```
-
-    this chain isn't driven, even though `stage.inner` is. Through it,
-    `output11` can read `inner`'s outputs built once, but not one built per
-    universe in `u1` or `u2`.
 
   - An analysis with no decisions of its own, or none that a universe of
     the driving analysis uses, has nothing to set. Were
@@ -302,22 +278,9 @@ folder `analysis/`, the top of its repository, and its paths are relative.
     - were `tools` to have a decision that only `output9` lists, it would
       still have nothing to set, as `analysis` reads nothing of `output9`
 
-  - An analysis never drives itself. A universe can't set a decision through
-    a declaration that leads back, such as `self: {path: .}`, or `stage`'s
-    `parent: {path: ..}`. Writing `self.decision1: b` instead of
-    `decision1: b` would break `LOOPING_KEY`:
-
-    ```yaml
-    universes:
-      u1:
-        decisions:
-          decision1: b       # self.decision1: b would break LOOPING_KEY
-    ```
-
   - A universe can't set a decision through a declaration with a `commit`,
     such as `previous` or `upstream`, nor through anything they declare:
-    `previous.decision1: b` would break `KEY_THROUGH_COMMIT`, not
-    `LOOPING_KEY`, as `previous` is another analysis. Through them, an
+    `previous.decision1: b` would break `KEY_THROUGH_COMMIT`. Through them, an
     output reads only what doesn't vary there: their inputs, their outputs
     built once, and their pinned results. At its
     commit, the analysis so declared is still judged with its own
@@ -655,14 +618,12 @@ after the arrow. Rows that share a code are cases of one rule.
 | `EXCLUDED_OPTION_SELECTED` | MUST | No effective selection selects an excluded option |
 | `DUPLICATE_ELEMENT` | MUST | No two keys of a universe's own `decisions` name one decision |
 | `DUPLICATE_ELEMENT` | MUST | A universe sets an inherited decision only under the key it inherits |
-| `LOOPING_KEY` | MUST | No universe key goes through a declaration that leads back |
 | `KEY_THROUGH_COMMIT` | MUST | No universe key goes through a declaration with a `commit` |
 | `UNKNOWN_PIN_UNIVERSE` | MUST | Every pin names a universe of the analysis at the top of the repository its reference's element is read from, in the working tree or at the commit it is read at |
 | `PIN_NOT_BUILT` | MUST | Every pinned output is built in the universe it is pinned to |
 | `PIN_NOT_BUILT` | MUST | Where a reached pin names a universe of an analysis other than the driving analysis, that universe sets each decision, of its analysis or one its universes drive, that what is reached through the pin uses there and it doesn't use itself |
 | ***validator, in each universe the driving analysis reaches*** | | |
 | `NOT_BUILT_IN_UNIVERSE` | MUST | Something reached reads another analysis's output built per universe, or its switch, or uses one of its decisions, only in a universe where that analysis is built |
-| `UNDRIVEN_DECLARATION` | MUST | In the file of a universe's analysis, every address by which something reached reads another analysis's output built per universe, or its switch, in that universe, or uses one of its decisions there, has a driven chain |
 | **check** | | |
 | `MISSING_RECORD` | MUST | Every planned result has a record at its place → `missing` |
 | `INVALID_RECORD` | MUST | The record at its place parses; its minor version has a record schema or exceeds the checker's → `missing` |
