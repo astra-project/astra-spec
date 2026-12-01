@@ -231,8 +231,8 @@ dropped and each `..` cancelling the name before it.
 
 - An output **has a result** in a universe if everything it reads there
   without a pin is an input, an output with one result or with a result
-  there, or a switch that takes there a case naming one of these or a
-  pinned address.
+  there, or a switch that takes there a case naming an input, such an
+  output, a pinned address or another such switch.
 
 - `stage`'s own file is:
 
@@ -350,7 +350,8 @@ dropped and each `..` cancelling the name before it.
 - **Evidence** takes the status of the result it cites. Citing without a
   pin an output with results per universe, it cites those results in the
   analysis's universes: none means `missing`, several the worst status. A
-  check covers a declared analysis's evidence only where it cites a result.
+  check covers the evidence of an analysis declared with a `commit` only
+  where it cites a result.
 
 - A result's address is its output's id, pinned, for results per universe,
   at its universe (`output3#u1`). In the folder of its
@@ -431,7 +432,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `EXCLUDED_OPTION_SELECTED` | MUST | No universe selects an excluded option |
 | `DUPLICATE_ELEMENT` | MUST | No two keys of a universe's own `decisions` name one decision |
 | `UNKNOWN_PIN_UNIVERSE` | MUST | Every pin names a universe of the analysis at the top of the repository its element is read from, in the working tree or at the commit it is read at |
-| `PIN_NOT_IDENTIFIED` | MUST | Every pinned address names, in its pin's universe, an input, an output with a result, or a switch that takes a case naming one of these or a pinned address |
+| `PIN_NOT_IDENTIFIED` | MUST | Every pinned address names, in its pin's universe, an input, an output with a result there, or a switch that takes there a case naming an input, such an output, a pinned address or another such switch |
 | **check** | | |
 | `MISSING_RECORD` | MUST | Each result checked has a record at its place → `missing` |
 | `INVALID_RECORD` | MUST | The record at its place parses; its minor version has a record schema or exceeds the checker's → `missing` |
