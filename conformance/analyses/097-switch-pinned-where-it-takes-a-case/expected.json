@@ -1,5 +1,5 @@
 {
-  "about": "Two options share a switch's case and a third has none, and an output identified once pins the switch in the universes where it takes a case.",
+  "about": "Two options share a switch's case and a third has none, and an output with one result pins the switch in the universes where it takes a case.",
   "valid": true,
   "must_not_report": ["PIN_NOT_IDENTIFIED", "MISSING_DECISION"]
 }

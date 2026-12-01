@@ -1,5 +1,5 @@
 {
-  "about": "The specification's running example with its switch: switch1 takes stage.output3 where decision1 selects b, and has no case for a, so output6 isn't identified in u2, which still sets decision3.",
+  "about": "The specification's running example with its switch: switch1 takes stage.output3 where decision1 selects b, and has no case for a, so output6 has no result in u2, which still sets decision3.",
   "valid": true,
   "must_not_report": ["MISSING_DECISION", "PIN_NOT_IDENTIFIED"]
 }

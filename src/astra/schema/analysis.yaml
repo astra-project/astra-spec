@@ -263,8 +263,8 @@ classes:
           that has a case, as `<option>: <address>`, such as
           `b: stage.output3`. There is at least one, and several options can
           name one address. Where its decision selects an option with no
-          case, the switch isn't identified, nor is anything that reads it without
-          a pin.
+          case, the switch takes none, and nothing that reads it without
+          a pin has a result there.
 
   SwitchCase:
     description: >-

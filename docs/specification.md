@@ -126,8 +126,8 @@ dropped and each `..` cancelling the name before it.
 
   - where `decision1` selects `b`, `switch1` takes `stage.output3`, and
     `{inputs.switch1}` is the path of `stage.output3`'s result there
-  - `a` has no case: where `decision1` selects `a`, `switch1` isn't
-    identified, nor is `output6`, which reads it without a pin
+  - `a` has no case: where `decision1` selects `a`, `switch1` takes no
+    case, and `output6`, which reads it without a pin, has no result
 
 - A **universe** selects an option for every decision of the analysis and
   its sub-analyses: the analysis's own by id, a sub-analysis's by address.
@@ -149,8 +149,8 @@ dropped and each `..` cancelling the name before it.
   - `u1` sets `stage`'s `decision2`: the `stage.output3` that `output1`
     reads is made with `b` in `u1`
   - `u2` changes `decision1` from `u1`'s `b` to `a`, and keeps
-    `stage.decision2` as `b` and `decision3` as `a`, though `output6` isn't
-    identified there
+    `stage.decision2` as `b` and `decision3` as `a`, though `output6` has no
+    result there
 
 - An entry of an output's `inputs`, a switch's case or an `artifact` can be
   a **pinned address**: an address, `#` and a universe's id, its **pin**,
@@ -174,24 +174,25 @@ dropped and each `..` cancelling the name before it.
   - a pinned switch reads as it is in its pin's universe: `switch1#u1`
     reads `stage.output3`'s result in `u1`
 
-- An output is **identified per universe** if it lists `decisions`, or
-  reads without a pin a switch or an output identified per universe; it has
-  a result in each universe where it is identified. Otherwise it is
-  **identified once**, with one result:
+- An output has **results per universe** if it lists `decisions`, or reads
+  without a pin a switch or an output with results per universe; otherwise
+  it has **one result**. The specification gives each result an
+  **identity**: its output and, for results per universe, its universe,
+  which a pinned address names, such as `output1#u1`.
 
-  - `output1` is identified per universe because it lists decisions
-  - `output2` is identified once because everything it reads is pinned
-  - `output6` is identified per universe because it lists `decision3`, and
+  - `output1` has results per universe because it lists decisions
+  - `output2` has one result because everything it reads is pinned
+  - `output6` has results per universe because it lists `decision3`, and
     also because it reads without a pin `switch1`, which depends on
     `decision1`
-  - an output reading `output1` without a pin would be identified per
+  - an output reading `output1` without a pin would have results per
     universe too
 
 - No universe key, `decisions` entry or switch's `decision` names a
   decision through a declaration with a `commit`, such as `previous` or
   `upstream`: `previous.decision1: b` would break `UNRESOLVED_ADDRESS`.
   Through them, an address without a pin names only an input or an output
-  identified once.
+  with one result.
 
 - A switch can choose between analyses. Were `analysis/astra.yaml` also
   to declare `fast` and `slow` like `stage`, each with an output `fit`
@@ -205,8 +206,8 @@ dropped and each `..` cancelling the name before it.
   ```
 
   every universe would set both `fast.decision5` and `slow.decision5`,
-  both `fit`s would be identified in every universe, and `switch2` would pick
-  which one is read.
+  both `fit`s would have a result in every universe, and `switch2` would
+  pick which one is read.
 
 - An **insight** is a `claim` whose `evidence` cites a `doi` or an output
   (`artifact`): `prior_insights` are what the analysis builds on, `findings`
@@ -228,11 +229,10 @@ dropped and each `..` cancelling the name before it.
 
 ## Results
 
-- An output is **identified** in a universe if everything it reads there
-  without a pin is an input, an output identified once, or identified there;
-  a switch is identified there if its decision selects there an option with
-  a case that names one of these or, pinned, something identified in its
-  pin's universe.
+- An output **has a result** in a universe if everything it reads there
+  without a pin is an input, an output with one result or with a result
+  there, or a switch that takes there a case naming one of these or a
+  pinned address.
 
 - `stage`'s own file is:
 
@@ -254,7 +254,7 @@ dropped and each `..` cancelling the name before it.
         command: python src/output3.py {inputs.input2} {decisions.decision2} {output}
   ```
 
-  and the analysis identifies these results:
+  and these are the analysis's results:
 
   ```text
   ┌─ u1 · analysis's own ────────────────────────────────┐
@@ -274,15 +274,14 @@ dropped and each `..` cancelling the name before it.
   └──────────────────────────────────────────────────────┘
   ```
 
-- A **runner** builds the results it sees fit among those the analysis
-  identifies, each by running its output's recipe in a checkout of a
-  commit, with no changes but records and results, and writes the result's
-  bytes and a record of how it was made. Results of
-  an analysis declared with a `commit`, and of its sub-analyses, are
-  **results from a commit**: never rebuilt, but read through their records,
+- A **runner** builds those of the analysis's results it sees fit, each by
+  running its output's recipe in a checkout of a commit, with no changes
+  but records and results, and writes the result's bytes and a record of
+  how it was made. Results of an analysis declared with a `commit`, and of
+  its sub-analyses, are **results from a commit**: never rebuilt, but read through their records,
   and their bytes (or a stand-in), at their analysis's commit.
-  - at its commit, `upstream` has an output `output4`, identified once, and
-    an output `output12`, identified in its `v1`, with their results and records
+  - at its commit, `upstream` has an output `output4`, with one result, and
+    an output `output12`, with a result in its `v1`, with their results and records
     committed: the runner reads them and runs no recipe of `upstream`'s
   - `previous` reads the analysis's own earlier results the same way
 
@@ -349,15 +348,15 @@ dropped and each `..` cancelling the name before it.
   reads it.
 
 - **Evidence** takes the status of the result it cites. Citing without a
-  pin an output identified per universe, it cites that output's results in the
+  pin an output with results per universe, it cites those results in the
   analysis's universes: none means `missing`, several the worst status. A
   check covers a declared analysis's evidence only where it cites a result.
 
-- A result's address is its output's id, pinned, for an output identified
-  per universe, at its universe (`output3#u1`). In the folder of its
+- A result's address is its output's id, pinned, for results per universe,
+  at its universe (`output3#u1`). In the folder of its
   output's `astra.yaml`, it has a **place** for its record,
   `.astra/records/{universe}/{id}.json`, and a **default place** for its
-  bytes, `results/{universe}/{id}.{format}`; identified once, neither has
+  bytes, `results/{universe}/{id}.{format}`; for one result, neither has
   `{universe}/`. A runner that builds every result above leaves:
 
   ```text
@@ -418,7 +417,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `COMMIT_NOT_FOUND` | MUST | In a file not read from a remote, a `path` and `commit` name a commit of the file's repository |
 | `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output |
 | `UNRESOLVED_ADDRESS` | MUST | In an output's `decisions`, a switch's `decision` and universe keys, a decision of the analysis or of one of its sub-analyses |
-| `UNRESOLVED_ADDRESS` | MUST | Through a declaration with a `commit`, an address without a pin names only an input or an output identified once |
+| `UNRESOLVED_ADDRESS` | MUST | Through a declaration with a `commit`, an address without a pin names only an input or an output with one result |
 | `AMBIGUOUS_ID` | MUST | No two inputs, outputs and switches of one `astra.yaml` share an id |
 | `UNKNOWN_OPTION` | MUST | Each option a selection or key of `cases` names is one of its decision's |
 | `INVALID_INSIGHT_REF` | MUST | An option's `insights` name prior insights of its `astra.yaml` |
@@ -432,7 +431,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `EXCLUDED_OPTION_SELECTED` | MUST | No universe selects an excluded option |
 | `DUPLICATE_ELEMENT` | MUST | No two keys of a universe's own `decisions` name one decision |
 | `UNKNOWN_PIN_UNIVERSE` | MUST | Every pin names a universe of the analysis at the top of the repository its element is read from, in the working tree or at the commit it is read at |
-| `PIN_NOT_IDENTIFIED` | MUST | Every pinned output or switch is identified in the universe it is pinned to |
+| `PIN_NOT_IDENTIFIED` | MUST | Every pinned address names, in its pin's universe, an input, an output with a result, or a switch that takes a case naming one of these or a pinned address |
 | **check** | | |
 | `MISSING_RECORD` | MUST | Each result checked has a record at its place → `missing` |
 | `INVALID_RECORD` | MUST | The record at its place parses; its minor version has a record schema or exceeds the checker's → `missing` |

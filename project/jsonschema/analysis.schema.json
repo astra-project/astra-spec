@@ -487,7 +487,7 @@
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
             "type": "string"
           },
-          "description": "What the switch is read as where its decision selects each option that has a case, as `<option>: <address>`, such as `b: stage.output3`. There is at least one, and several options can name one address. Where its decision selects an option with no case, the switch isn't identified, nor is anything that reads it without a pin.",
+          "description": "What the switch is read as where its decision selects each option that has a case, as `<option>: <address>`, such as `b: stage.output3`. There is at least one, and several options can name one address. Where its decision selects an option with no case, the switch takes none, and nothing that reads it without a pin has a result there.",
           "minProperties": 1,
           "propertyNames": {
             "pattern": "^[a-z][a-z0-9_]*$"

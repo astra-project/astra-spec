@@ -43,7 +43,7 @@ classes:
         range: reference
         required: true
         description: >-
-          The result's address: the output's id then, for an output identified per
+          The result's address: the output's id then, for an output with results per
           universe, `#` and the universe's id, such as `output1#u1`.
       content_hash:
         range: content_hash

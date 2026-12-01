@@ -1,5 +1,5 @@
 {
-  "about": "An output reads, without a pin, an output identified per universe of an analysis declared by URL and commit.",
+  "about": "An output reads, without a pin, an output with results per universe of an analysis declared by URL and commit.",
   "valid": false,
   "must_report": [
     {"code": "UNRESOLVED_ADDRESS", "file": "astra.yaml"}

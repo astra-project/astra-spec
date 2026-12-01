@@ -440,7 +440,7 @@ class Switch(ConfiguredBaseModel):
                        'Universe',
                        'Analysis']} })
     decision: str = Field(default=..., description="""The address of the decision whose selected option picks the case the switch takes, such as `decision1` or `stage.decision2`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Switch', 'DecisionSelection']} })
-    cases: dict[str, Union[str, SwitchCase]] = Field(default=..., description="""What the switch is read as where its decision selects each option that has a case, as `<option>: <address>`, such as `b: stage.output3`. There is at least one, and several options can name one address. Where its decision selects an option with no case, the switch isn't identified, nor is anything that reads it without a pin.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Switch']} })
+    cases: dict[str, Union[str, SwitchCase]] = Field(default=..., description="""What the switch is read as where its decision selects each option that has a case, as `<option>: <address>`, such as `b: stage.output3`. There is at least one, and several options can name one address. Where its decision selects an option with no case, the switch takes none, and nothing that reads it without a pin has a result there.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Switch']} })
 
 
 class SwitchCase(ConfiguredBaseModel):

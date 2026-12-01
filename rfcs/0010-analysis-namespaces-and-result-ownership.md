@@ -49,7 +49,7 @@ This RFC replaces the parts of earlier RFCs that these rules change:
 1. Only the analysis at the top of a repository has universes.
 2. A sub-analysis can't be at the top of a git repository.
 3. Anything declared at a commit is read only.
-4. A pin `#u` always resolves at the root that identifies the result.
+4. A pin `#u` always resolves at the root the result belongs to.
 5. Analyses are reached only through `analyses` declarations.
 6. Results live beside their recipes.
 7. A universe sets every decision of the analysis and its sub-analyses.
@@ -142,9 +142,9 @@ universes:
 Here `u1` selects `a` for the root's own `decision1`, and `b` for the
 `decision2` that `stage/astra.yaml` declares. Each decision has one selection
 in each universe, made in one place. An output that lists decisions, or reads
-without a pin something that varies between universes, is identified in
-each universe; any other output is identified once. The specification
-identifies the results; a runner builds them.
+without a pin something that varies between universes, has results per
+universe; any other output has one result. The specification gives each
+result an identity, its output and universe; a runner builds them.
 
 A switch is an alias. It makes nothing, so it has a map of its own,
 `switches`, beside `outputs`. In each universe it takes the case of the
@@ -157,8 +157,8 @@ switches:
     cases: {a: fast.fit, b: slow.fit}
 ```
 
-Every universe sets `fast.decision5` and `slow.decision5`, both `fit`s are
-identified in every universe, and `switch2` picks which one is read. Where a
+Every universe sets `fast.decision5` and `slow.decision5`, both `fit`s have
+a result in every universe, and `switch2` picks which one is read. Where a
 switch has no case for the option selected, that branch doesn't exist in
 that universe, and neither does anything that reads the switch without a
 pin. Evidence cites an output, which has results of its own, and not a
@@ -174,9 +174,9 @@ directory and the base for both paths below. Each analysis keeps its own
 In the table, `id` is the output's id in its own `astra.yaml` and `u` is the
 id of a universe of its root.
 
-| Identified | Default result path | Provenance record path | Record address |
+| Result | Default result path | Provenance record path | Record address |
 |---|---|---|---|
-| once | `results/{id}.{format}` | `.astra/records/{id}.json` | `id` |
+| the one result | `results/{id}.{format}` | `.astra/records/{id}.json` | `id` |
 | in universe `u` | `results/{u}/{id}.{format}` | `.astra/records/{u}/{id}.json` | `id#u` |
 
 Every route to an output, through any declaration or switch, leads to the
@@ -216,9 +216,9 @@ commit doesn't record, so what is declared at a commit is read only (rule 3).
 It is validated at that commit with the analysis that declares it, and its
 universes and decisions are its own: through its declaration, nothing lists,
 switches on or sets a decision, and an address without a pin names only an
-input or an output identified once (`UNRESOLVED_ADDRESS`). From such an
+input or an output with one result (`UNRESOLVED_ADDRESS`). From such an
 analysis, an output can therefore read only what the commit fixes: its
-inputs, its outputs identified once, and its results pinned to a universe. To reference newer
+inputs, its outputs with one result, and its results pinned to a universe. To reference newer
 results one would need to build and commit them in that analysis's own
 repository, and the declaration would then need to be pointed at the new
 commit.
@@ -327,7 +327,7 @@ From the root, `classification.accuracy#baseline` reads
 `classification/.astra/records/baseline/` has the address `accuracy#baseline`.
 The root's `summary` reads accuracy without a pin, so each universe's
 summary reads that universe's accuracy. The root's `comparison` pins both of its inputs to specific
-universes, so it is identified once and its paths have no universe folder.
+universes, so it has one result and its paths have no universe folder.
 
 ## Implementation implications & migration
 
@@ -357,7 +357,7 @@ universes, so it is identified once and its paths have no universe folder.
     astra-tools confirms the new verdicts.
 - **Migration from rc2.**
   - A universe import becomes a direct pin, such as `previous.output1#u1`.
-  - A sub-analysis's results identified per universe, and their records, move
+  - A sub-analysis's results per universe, and their records, move
     from the root's folder, under names such as `stage.output3`, to the
     sub-analysis's own folder, with addresses such as `output3#u1`.
     Rebuilding them puts them there. Result layouts are not fixed until

@@ -1,5 +1,5 @@
 {
-  "about": "An output is pinned to a universe where the switch it reads has no case, so it isn't identified there.",
+  "about": "An output is pinned to a universe where the switch it reads has no case, so it has no result there.",
   "valid": false,
   "must_report": [
     {"code": "PIN_NOT_IDENTIFIED", "file": "astra.yaml"}
