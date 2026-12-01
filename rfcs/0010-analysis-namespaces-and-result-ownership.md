@@ -176,8 +176,11 @@ id of a universe of its root.
 
 | Result | Default result path | Provenance record path | Record address |
 |---|---|---|---|
-| the one result | `results/{id}.{format}` | `.astra/records/{id}.json` | `id` |
-| in universe `u` | `results/{u}/{id}.{format}` | `.astra/records/{u}/{id}.json` | `id#u` |
+| the one result | `results/{id}.{format}` | `.astra/records/{id}.{format}.json` | `id` |
+| in universe `u` | `results/{u}/{id}.{format}` | `.astra/records/{u}/{id}.{format}.json` | `id#u` |
+
+A record is named after its result's file, with `.json` added, so that each
+can be found from the other.
 
 Every route to an output, through any declaration or switch, leads to the
 same paths, so a result has one place and one record, however it is reached.
@@ -303,20 +306,20 @@ accuracy in both. The tree shows selected files after a build.
 iris_pipeline/
 ├── astra.yaml
 ├── .astra/records/
-│   ├── comparison.json
-│   └── baseline/summary.json
+│   ├── comparison.json.json
+│   └── baseline/summary.md.json
 ├── results/
 │   ├── comparison.json
 │   └── baseline/summary.md
 ├── feature_extraction/
 │   ├── astra.yaml
-│   ├── .astra/records/baseline/features.json
+│   ├── .astra/records/baseline/features.npy.json
 │   └── results/baseline/features.npy
 └── classification/
     ├── astra.yaml
     ├── .astra/records/
-    │   ├── baseline/accuracy.json
-    │   └── mlp_svm/accuracy.json
+    │   ├── baseline/accuracy.json.json
+    │   └── mlp_svm/accuracy.json.json
     └── results/
         ├── baseline/accuracy.json
         └── mlp_svm/accuracy.json
@@ -358,7 +361,8 @@ universes, so it has one result and its paths have no universe folder.
   - A universe import becomes a direct pin, such as `previous.output1#u1`.
   - A sub-analysis's results per universe, and their records, move
     from the root's folder, under names such as `stage.output3`, to the
-    sub-analysis's own folder, with addresses such as `output3#u1`.
+    sub-analysis's own folder, with addresses such as `output3#u1`. A
+    record's file name gains its result's format, as in `output3.csv.json`.
     Rebuilding them puts them there. Result layouts are not fixed until
     0.1.0, so checkers and runners keep no fallback for rc2 layouts.
   - A submodule, or any other repository a `path` reached, becomes a `url`

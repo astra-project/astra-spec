@@ -354,19 +354,19 @@ dropped and each `..` cancelling the name before it.
   where it cites a result.
 
 - A result's address is its output's id, pinned, for results per universe,
-  at its universe (`output3#u1`). In the folder of its
-  output's `astra.yaml`, it has a **place** for its record,
-  `.astra/records/{universe}/{id}.json`, and a **default place** for its
-  bytes, `results/{universe}/{id}.{format}`; for one result, neither has
-  `{universe}/`. A runner that builds every result above leaves:
+  at its universe (`output3#u1`). In the folder of its output's
+  `astra.yaml`, it has a **default place** for its bytes,
+  `results/{universe}/{id}.{format}`, and a **place** for its record,
+  `.astra/records/{universe}/{id}.{format}.json`; for one result, neither
+  has `{universe}/`. A runner that builds every result above leaves:
 
   ```text
-  analysis/.astra/records/output2.json             analysis/results/output2.csv
-  analysis/.astra/records/u1/output1.json          analysis/results/u1/output1.json
-  analysis/.astra/records/u1/output6.json          analysis/results/u1/output6.png
-  analysis/stage/.astra/records/u1/output3.json    analysis/stage/results/u1/output3.csv
-  analysis/.astra/records/u2/output1.json          analysis/results/u2/output1.json
-  analysis/stage/.astra/records/u2/output3.json    analysis/stage/results/u2/output3.csv
+  analysis/.astra/records/output2.csv.json             analysis/results/output2.csv
+  analysis/.astra/records/u1/output1.json.json         analysis/results/u1/output1.json
+  analysis/.astra/records/u1/output6.png.json          analysis/results/u1/output6.png
+  analysis/stage/.astra/records/u1/output3.csv.json    analysis/stage/results/u1/output3.csv
+  analysis/.astra/records/u2/output1.json.json         analysis/results/u2/output1.json
+  analysis/stage/.astra/records/u2/output3.csv.json    analysis/stage/results/u2/output3.csv
   ```
 
 ## Rules
