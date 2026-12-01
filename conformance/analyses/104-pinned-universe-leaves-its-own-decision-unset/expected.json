@@ -2,7 +2,6 @@
   "about": "A remote's universe v1, which a pin reads, leaves a decision of the remote unset.",
   "valid": false,
   "must_report": [
-    {"code": "DECLARED_ANALYSIS_INVALID", "file": "astra.yaml"},
     {"code": "MISSING_DECISION", "file": "astra.yaml"}
   ]
 }

@@ -106,7 +106,7 @@ object format has the same commit ids, unless a commit holds a remote's URL.
 A file can't hold the id of a commit that `setup.sh` makes, so it holds
 `@commit:<tag>@` in its place. The script tags the commit, then writes its id
 over the placeholder before it commits the file, as case
-`058-declared-analysis-invalid-at-its-commit`'s does. A remote's URL names
+`058-earlier-commit-lacks-an-input-file`'s does. A remote's URL names
 `ASTRA_CASE_REMOTES`, which differs from one build to the next, so a file
 that must hold it holds `@url:<name>@` in its place. The script makes the
 remote as the bare repository `$ASTRA_CASE_REMOTES/<name>`, and writes

@@ -421,7 +421,6 @@ after the arrow. Rows that share a code are cases of one rule.
 | `MISSING_DECLARED_ANALYSIS` | MUST | A declared folder holds an `astra.yaml`, reached through no symlink; with a `commit`, it is the top of its repository |
 | `DECLARATION_OUTSIDE_REPOSITORY` | MUST | A tidied declaration `path` doesn't go above the top of its analysis's repository, nor into another repository |
 | `COMMIT_NOT_FOUND` | MUST | In a file not read from a remote, a `path` and `commit` name a commit of the file's repository |
-| `DECLARED_ANALYSIS_INVALID` | MUST | An analysis declared with a `commit` is valid at that commit |
 | `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output |
 | `UNRESOLVED_ADDRESS` | MUST | In an output's `decisions`, a switch's `decision` and universe keys, a decision of the analysis or of one of its sub-analyses |
 | `UNRESOLVED_ADDRESS` | MUST | Through a declaration with a `commit`, an address without a pin names only an input or an output built once |

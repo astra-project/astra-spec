@@ -2,7 +2,6 @@
   "about": "An analysis declares itself at an earlier commit, whose sub-analysis lacks its input's file.",
   "valid": false,
   "must_report": [
-    {"code": "DECLARED_ANALYSIS_INVALID", "file": "astra.yaml"},
     {"code": "MISSING_INPUT_FILE", "file": "stage/astra.yaml"}
   ],
   "must_not_report": ["MISSING_TOP_ANALYSIS"]

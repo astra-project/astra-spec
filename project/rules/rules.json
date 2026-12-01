@@ -412,12 +412,6 @@
       "statement": "In a file not read from a remote, a `path` and `commit` name a commit of the file's repository"
     },
     {
-      "code": "DECLARED_ANALYSIS_INVALID",
-      "layer": "validator",
-      "level": "MUST",
-      "statement": "An analysis declared with a `commit` is valid at that commit"
-    },
-    {
       "code": "UNRESOLVED_ADDRESS",
       "layer": "validator",
       "level": "MUST",
