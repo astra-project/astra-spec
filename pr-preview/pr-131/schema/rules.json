@@ -493,7 +493,7 @@
       "code": "PIN_NOT_IDENTIFIED",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Every pinned address names, in its pin's universe, an input, an output with a result, or a switch that takes a case naming one of these or a pinned address"
+      "statement": "Every pinned address names, in its pin's universe, an input, an output with a result there, or a switch that takes there a case naming an input, such an output, a pinned address or another such switch"
     },
     {
       "code": "MISSING_RECORD",

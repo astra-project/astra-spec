@@ -1197,8 +1197,8 @@ dropped and each <code>..</code> cancelling the name before it.</p>
 <li>
 <p>An output <strong>has a result</strong> in a universe if everything it reads there
   without a pin is an input, an output with one result or with a result
-  there, or a switch that takes there a case naming one of these or a
-  pinned address.</p>
+  there, or a switch that takes there a case naming an input, such an
+  output, a pinned address or another such switch.</p>
 </li>
 <li>
 <p><code>stage</code>'s own file is:</p>
@@ -1345,7 +1345,8 @@ dropped and each <code>..</code> cancelling the name before it.</p>
 <p><strong>Evidence</strong> takes the status of the result it cites. Citing without a
   pin an output with results per universe, it cites those results in the
   analysis's universes: none means <code>missing</code>, several the worst status. A
-  check covers a declared analysis's evidence only where it cites a result.</p>
+  check covers the evidence of an analysis declared with a <code>commit</code> only
+  where it cites a result.</p>
 </li>
 <li>
 <p>A result's address is its output's id, pinned, for results per universe,
@@ -1622,7 +1623,7 @@ after the arrow. Rows that share a code are cases of one rule.</p>
 <tr>
 <td><code>PIN_NOT_IDENTIFIED</code></td>
 <td>MUST</td>
-<td>Every pinned address names, in its pin's universe, an input, an output with a result, or a switch that takes a case naming one of these or a pinned address</td>
+<td>Every pinned address names, in its pin's universe, an input, an output with a result there, or a switch that takes there a case naming an input, such an output, a pinned address or another such switch</td>
 </tr>
 <tr>
 <td><strong>check</strong></td>
