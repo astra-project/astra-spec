@@ -9,12 +9,6 @@
       "type": "string",
       "minLength": 1
     },
-    "root": {
-      "description": "The folder of the analysis to validate, from the top of the working folder.",
-      "type": "string",
-      "pattern": "^[^/](.*[^/])?$",
-      "default": "."
-    },
     "valid": {
       "description": "Whether the analysis is valid: no analysis of its stack breaks a MUST of the parse, schema or validator layer.",
       "type": "boolean"

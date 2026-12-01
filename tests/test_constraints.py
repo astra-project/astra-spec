@@ -58,9 +58,7 @@ class Case(NamedTuple):
     The edit sets `value` at the pointer, adding the field or entry if there is none, or deletes what is there
     (`DELETE`). The document then fails at `fails_at` alone: by default the pointer for a value set, and the object or
     list that held it for a deletion. `also` is the code of a second keyword the edit breaks there, if any: an
-    enumeration's `type`, since a value of another type is none of its strings either, or a field deleted where two
-    class rules read it (an entry with `cases` and no `switch` is a switch without its decision and an output without
-    `type`, `format` and `recipe`).
+    enumeration's `type`, since a value of another type is none of its strings either.
     """
 
     base: str
@@ -80,15 +78,17 @@ OUTPUT = {
 }
 """A valid output, for a map entry added under a bad key."""
 
+CHOSEN = {"decision": "method", "cases": {"neural_net": "estimates"}}
+"""A valid switch, for a map entry added under a bad key."""
+
 INSIGHT = {"claim": "The forest is accurate.", "evidence": [{"artifact": "scores"}]}
 """A valid insight, for a map entry added under a bad key."""
 
 SMALL = "/decisions/training/options/small"
 NEURAL_NET = "/decisions/method/options/neural_net"
 RESOURCES = "/outputs/result/recipe/resources"
-SWITCH = "/outputs/chosen"
+SWITCH = "/switches/chosen"
 SVM = "/universes/svm_standard"
-IMPORT = "/universes/stage_alone"
 FINDING = "/findings/rf_accuracy"
 CITED = FINDING + "/evidence/0"
 PUBLISHED = "/prior_insights/forests_resist_noise/evidence/0"
@@ -172,7 +172,7 @@ NEGATIVE = [
     Case("core", "/outputs/estimates/format", "Parquet", "INVALID_VALUE"),
     Case("core", "/outputs/estimates/inputs", "catalog", "WRONG_TYPE"),
     Case("core", "/outputs/estimates/inputs/0", 1, "WRONG_TYPE"),
-    Case("core", "/outputs/estimates/inputs/0", "catalog#", "INVALID_REFERENCE"),
+    Case("core", "/outputs/estimates/inputs/0", "catalog#", "INVALID_ADDRESS"),
     Case("core", "/outputs/estimates/inputs", [], "EMPTY_COLLECTION"),
     Case(
         "core",
@@ -183,7 +183,7 @@ NEGATIVE = [
     ),
     Case("core", "/outputs/estimates/decisions", "method", "WRONG_TYPE"),
     Case("core", "/outputs/estimates/decisions/0", 1, "WRONG_TYPE"),
-    Case("core", "/outputs/estimates/decisions/0", "method#u1", "INVALID_REFERENCE"),
+    Case("core", "/outputs/estimates/decisions/0", "method#u1", "INVALID_ADDRESS"),
     Case("core", "/outputs/estimates/decisions", [], "EMPTY_COLLECTION"),
     Case(
         "core",
@@ -212,8 +212,17 @@ NEGATIVE = [
     Case("quoted-keys", RESOURCES + "/time_limit", 2, "WRONG_TYPE"),
     Case("quoted-keys", RESOURCES + "/disk", 10, "WRONG_TYPE"),
     # --- A switch: an entry of outputs with switch and cases ---
-    Case("core", SWITCH + "/switch", 1, "WRONG_TYPE"),
-    Case("core", SWITCH + "/switch", "Method", "INVALID_REFERENCE"),
+    Case("core", "/switches", ["chosen"], "WRONG_TYPE"),
+    Case("core", "/switches/chosen.v2", CHOSEN, "INVALID_ID", "/switches"),
+    Case("core", SWITCH, "estimates", "WRONG_TYPE"),
+    Case("core", SWITCH + "/label", 1, "WRONG_TYPE"),
+    Case("core", SWITCH + "/description", 1, "WRONG_TYPE"),
+    Case("core", SWITCH + "/tags", "redshifts", "WRONG_TYPE"),
+    Case("core", SWITCH + "/tags/0", 1, "WRONG_TYPE"),
+    Case("core", SWITCH + "/tags", [], "EMPTY_COLLECTION"),
+    Case("core", SWITCH + "/tags", ["redshifts"] * 2, "DUPLICATE_ENTRY"),
+    Case("core", SWITCH + "/decision", 1, "WRONG_TYPE"),
+    Case("core", SWITCH + "/decision", "Method", "INVALID_ADDRESS"),
     Case("core", SWITCH + "/cases", ["estimates"], "WRONG_TYPE"),
     Case("core", SWITCH + "/cases", {}, "EMPTY_COLLECTION"),
     Case(
@@ -224,20 +233,11 @@ NEGATIVE = [
         SWITCH + "/cases",
     ),
     Case("core", SWITCH + "/cases/template", ["estimates"], "WRONG_TYPE"),
-    Case("core", SWITCH + "/cases/template", "estimates#", "INVALID_REFERENCE"),
-    Case("core", SWITCH + "/switch", DELETE, "INVALID_SWITCH", also="MISSING_FIELD"),
-    Case("core", SWITCH + "/cases", DELETE, "INVALID_SWITCH"),
-    Case("core", SWITCH + "/type", "data", "INVALID_SWITCH", SWITCH),
-    Case("core", SWITCH + "/format", "csv", "INVALID_SWITCH", SWITCH),
-    Case("core", SWITCH + "/inputs", ["catalog"], "INVALID_SWITCH", SWITCH),
-    Case("core", SWITCH + "/decisions", ["method"], "INVALID_SWITCH", SWITCH),
-    Case(
-        "core",
-        SWITCH + "/recipe",
-        {"command": "python make.py '{output}'"},
-        "INVALID_SWITCH",
-        SWITCH,
-    ),
+    Case("core", SWITCH + "/cases/template", "estimates#", "INVALID_ADDRESS"),
+    Case("core", SWITCH + "/decision", DELETE, "MISSING_FIELD"),
+    Case("core", SWITCH + "/cases", DELETE, "MISSING_FIELD"),
+    Case("core", SWITCH + "/type", "data", "UNKNOWN_FIELD", SWITCH),
+    Case("core", SWITCH + "/inputs", ["catalog"], "UNKNOWN_FIELD", SWITCH),
     # --- Decision ---
     Case("core", "/decisions/method", "neural_net", "WRONG_TYPE"),
     Case(
@@ -281,26 +281,6 @@ NEGATIVE = [
     Case(
         "core", NEURAL_NET + "/insights", ["nn_beats_templates"] * 2, "DUPLICATE_ENTRY"
     ),
-    Case("core", NEURAL_NET + "/requires", "training.large", "WRONG_TYPE"),
-    Case("core", NEURAL_NET + "/requires/0", 1, "WRONG_TYPE"),
-    Case("core", NEURAL_NET + "/requires/0", "training", "INVALID_REFERENCE"),
-    Case("core", NEURAL_NET + "/requires", [], "EMPTY_COLLECTION"),
-    Case("core", NEURAL_NET + "/requires", ["training.large"] * 2, "DUPLICATE_ENTRY"),
-    Case("core", SMALL + "/incompatible_with", "method.neural_net", "WRONG_TYPE"),
-    Case("core", SMALL + "/incompatible_with/0", 1, "WRONG_TYPE"),
-    Case(
-        "core",
-        SMALL + "/incompatible_with/0",
-        "~method.neural_net",
-        "INVALID_REFERENCE",
-    ),
-    Case("core", SMALL + "/incompatible_with", [], "EMPTY_COLLECTION"),
-    Case(
-        "core",
-        SMALL + "/incompatible_with",
-        ["method.neural_net"] * 2,
-        "DUPLICATE_ENTRY",
-    ),
     Case("core", SMALL + "/excluded", True, "WRONG_TYPE"),
     # --- Universe, and the selections of its `decisions` ---
     Case("universes", SVM, "rf_standard", "WRONG_TYPE"),
@@ -329,23 +309,6 @@ NEGATIVE = [
         "INVALID_ID",
         SVM + "/decisions",
     ),
-    # --- An import in `universes` ---
-    Case("universes", IMPORT + "/universe", DELETE, "INVALID_IMPORT"),
-    Case("universes", IMPORT + "/analysis", DELETE, "INVALID_IMPORT"),
-    Case(
-        "universes",
-        IMPORT + "/decisions",
-        {"stage.method": "pca"},
-        "INVALID_IMPORT",
-        IMPORT,
-    ),
-    Case(
-        "universes", IMPORT + "/derived_from", "rf_standard", "INVALID_IMPORT", IMPORT
-    ),
-    Case("universes", IMPORT + "/analysis", 1, "WRONG_TYPE"),
-    Case("universes", IMPORT + "/analysis", "Stage", "INVALID_REFERENCE"),
-    Case("universes", IMPORT + "/universe", 1, "WRONG_TYPE"),
-    Case("universes", IMPORT + "/universe", "stage.alone", "INVALID_ID"),
     # --- AnalysisDeclaration ---
     Case("declarations", "/analyses/stage", "stage", "WRONG_TYPE"),
     Case(
@@ -395,7 +358,7 @@ NEGATIVE = [
     Case("insights", CITED, "result#u1", "WRONG_TYPE"),
     Case("insights", CITED + "/snapshot", "2026-10-26", "UNKNOWN_FIELD", CITED),
     Case("insights", CITED + "/artifact", 1, "WRONG_TYPE"),
-    Case("insights", CITED + "/artifact", "result#u1#u2", "INVALID_REFERENCE"),
+    Case("insights", CITED + "/artifact", "result#u1#u2", "INVALID_ADDRESS"),
     Case("insights", PUBLISHED + "/doi", 10.5555, "WRONG_TYPE"),
     Case("insights", PUBLISHED + "/doi", "5555/12345678", "INVALID_VALUE"),
     Case("insights", PUBLISHED + "/version", 2.5, "WRONG_TYPE"),
@@ -433,7 +396,7 @@ NEGATIVE = [
     Case("full", "/spec_version", 0.1, "WRONG_TYPE"),
     Case("full", "/spec_version", "0.1", "INVALID_VALUE"),
     Case("full", "/address", 1, "WRONG_TYPE"),
-    Case("full", "/address", "subanalysis1.output1#u1#u2", "INVALID_REFERENCE"),
+    Case("full", "/address", "subanalysis1.output1#u1#u2", "INVALID_ADDRESS"),
     Case("full", "/content_hash", 1, "WRONG_TYPE"),
     Case("full", "/content_hash", "blake3:" + HEX_64, "INVALID_VALUE"),
     Case("full", "/size", 732.5, "WRONG_TYPE"),
@@ -463,7 +426,7 @@ NEGATIVE = [
     Case("full", RECORDED + "/content_hash", DELETE, "MISSING_FIELD"),
     Case("full", RECORDED + "/size", DELETE, "MISSING_FIELD"),
     Case("full", RECORDED + "/entry", 1, "WRONG_TYPE"),
-    Case("full", RECORDED + "/entry", "root.data#", "INVALID_REFERENCE"),
+    Case("full", RECORDED + "/entry", "root.data#", "INVALID_ADDRESS"),
     Case("full", RECORDED + "/content_hash", 1, "WRONG_TYPE"),
     Case("full", RECORDED + "/content_hash", "549eeec2", "INVALID_VALUE"),
     Case("full", RECORDED + "/size", 10.5, "WRONG_TYPE"),

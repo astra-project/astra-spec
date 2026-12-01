@@ -1,6 +1,6 @@
 # About ASTRA
 
-**ASTRA** stands for *Agentic Schema for Transparent Research Analysis*. It is a declarative format for describing scientific analyses in a way that is precise enough to drive automated execution and transparent enough to be audited, reproduced, and revisited.
+**ASTRA** stands for *Agentic Schema for Transparent Research Analysis*. It is a declarative format for describing scientific analyses in a way that is precise enough for automated execution and transparent enough to be audited, reproduced, and revisited.
 
 ## Who builds it
 

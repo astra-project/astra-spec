@@ -65,7 +65,6 @@ A few things worth noting:
 - **Decisions parameterize outputs.** `Output.decisions` declares the contract — only the listed decisions resolve inside `recipe.command`. The validator rejects `{decisions.foo}` if `foo` isn't in the list.
 - **Recipe placeholders.** Four forms are legal: `{inputs}` (all declared inputs, space-separated), `{inputs.<id>}` (one declared input), `{decisions.<id>}` (one declared decision), and `{output}` (where to write). `{{` and `}}` are literal braces.
 - **Rich reports live alongside `astra.yaml`.** The spec keeps a single optional `description`; a fuller write-up — figures, citations, multi-page structure — is built next to the analysis and references its elements rather than restating them. [MySTRA](https://github.com/LightconeResearch/MySTRA) is one framework that does this.
-- **Constraints between options.** `requires:` and `incompatible_with:` (format: `decision.option`) gate which option combinations are valid. They are checked against each universe when you validate the analysis.
 
 ## Validate
 
@@ -79,7 +78,7 @@ Validation runs in three stages, each gating the next:
 
 1. **Parsing** — the file is YAML 1.2 whose content is a map, with no key twice.
 2. **Schema validation** — the JSON Schema (generated from the LinkML schema) checks types, required fields, and format patterns (ID pattern, version pattern, DOI pattern, …).
-3. **Semantic validation** — clashing IDs, input files exist and are tracked in git, declared analyses and addresses resolve, recipe template placeholders match `Output.inputs` / `Output.decisions`, output dependency graph has no cycles, constraint references resolve, universes are complete and consistent.
+3. **Semantic validation** — clashing IDs, input files exist and are tracked in git, declared analyses and addresses resolve, recipe template placeholders match `Output.inputs` / `Output.decisions`, output dependency graph has no cycles, universes are complete and consistent.
 
 A clean run prints:
 
@@ -139,7 +138,7 @@ Once the analysis has universes (next section), `astra info` lists them, and [`a
 
 ## Define universes
 
-A *universe* is one complete set of decision selections — one option per decision it uses, of the analysis and of the analyses it drives. Each universe yields one set of results; the same analysis can carry many of them.
+A *universe* is one complete set of decision selections — one option per decision. Each universe yields one set of results; the same analysis can carry many of them.
 
 Universes are written in `astra.yaml`, under `universes:`: there is no default universe or option ([Elements](specification.md#elements)).
 
@@ -168,9 +167,9 @@ astra validate .              # full validation, universes included
 astra view alt                # the selection alt makes, and the results it builds
 ```
 
-Universe validation enforces three rules, among others: every decision the universe uses, of the analysis and of the analyses it drives, has a selection; each selection names an option that exists on its decision; and no `requires:` / `incompatible_with:` constraint among the decisions it uses is violated. If the analysis says `model.svm requires scaling.standard`, a universe selecting `svm` must also select `standard` — the validator points to the offending pair.
+Universe validation enforces two rules, among others: every decision has a selection, and each selection names an option that exists on its decision.
 
-For declared analyses, the universe sets their decisions by address ([Elements](specification.md#elements)):
+For sub-analyses, the universe sets their decisions by address ([Elements](specification.md#elements)):
 
 ```yaml
 analyses:
@@ -179,7 +178,7 @@ analyses:
 universes:
   baseline:
     decisions:
-      random_seed: seed_42              # root decision
+      random_seed: seed_42              # the analysis's own decision
       feature_extraction.method: pca    # selection inside a sub-analysis
 ```
 

@@ -1,0 +1,17 @@
+spec_version: "0.1.0"
+decisions:
+  decision2:
+    options: {a: {}, b: {}}
+outputs:
+  output3:
+    type: data
+    format: csv
+    decisions: [decision2]
+    recipe:
+      command: python make.py '{decisions.decision2}' '{output}'
+  output4:
+    type: data
+    format: csv
+    inputs: [output3#u1]
+    recipe:
+      command: python make.py '{inputs.output3#u1}' '{output}'

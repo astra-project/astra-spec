@@ -101,8 +101,6 @@ decisions:
       minmax:
         label: MinMaxScaler
         description: Scale to [0, 1] range
-        incompatible_with:
-          - model.svm
 
   model:
     label: Classification Model
@@ -111,8 +109,6 @@ decisions:
       svm:
         label: Support Vector Machine
         description: Maximum margin classifier
-        requires:
-          - scaling.standard
       random_forest:
         label: Random Forest
         description: Ensemble of decision trees
@@ -148,7 +144,7 @@ universes:
       random_seed: seed_42
 
   svm_focused:
-    description: Configuration optimized for SVM (requires standard scaling)
+    description: Configuration optimized for SVM, keeping standard scaling
     derived_from: baseline
     decisions:
       model: svm

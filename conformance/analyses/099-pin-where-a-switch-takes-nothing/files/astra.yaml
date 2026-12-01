@@ -8,9 +8,6 @@ outputs:
     format: csv
     recipe:
       command: python make.py output1 '{output}'
-  switch1:
-    switch: decision1
-    cases: {b: output1}
   output4:
     type: figure
     format: png
@@ -23,6 +20,10 @@ outputs:
     inputs: [output4#u1]
     recipe:
       command: python make.py '{inputs.output4#u1}' '{output}'
+switches:
+  switch1:
+    decision: decision1
+    cases: {b: output1}
 universes:
   u1:
     decisions: {decision1: a}

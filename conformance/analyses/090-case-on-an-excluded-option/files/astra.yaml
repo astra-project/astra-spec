@@ -1,0 +1,21 @@
+spec_version: "0.1.0"
+decisions:
+  decision1:
+    options:
+      a: {}
+      b: {}
+      c:
+        excluded: It needs data this analysis doesn't have.
+outputs:
+  output1:
+    type: data
+    format: csv
+    recipe:
+      command: python make.py output1 '{output}'
+switches:
+  switch1:
+    decision: decision1
+    cases: {a: output1, c: output1}
+universes:
+  u1:
+    decisions: {decision1: a}

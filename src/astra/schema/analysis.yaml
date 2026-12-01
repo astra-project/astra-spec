@@ -174,8 +174,7 @@ classes:
     description: >-
       An entry of `outputs`: an artefact the analysis makes, such as a
       metric, a figure or a table, with what it is, what it is made from and
-      how; or a switch, which has a `switch` and `cases`, makes nothing, and
-      is read as the case it takes.
+      how.
     attributes:
       id:
         key: true
@@ -194,26 +193,25 @@ classes:
         description: Keywords for grouping and finding the output.
       type:
         range: OutputType
-        description: >-
-          The kind of artefact the output is. Every output but a switch has
-          one.
+        required: true
+        description: The kind of artefact the output is.
       format:
+        required: true
         pattern: '^[a-z0-9][a-z0-9_.+-]*$'
         annotations:
           rule: INVALID_VALUE
         description: >-
           How the output's artefact is encoded, as a lowercase token: the
           extension of its results' files, without the leading dot, such as
-          `png`, `csv` or `parquet`. Every output but a switch has one.
+          `png`, `csv` or `parquet`.
       inputs:
         multivalued: true
         range: reference
         minimum_cardinality: 1
         description: >-
-          What the output is made from, in order: references to inputs and
-          outputs of the analysis or of analyses it declares, a switch read
-          as the case it takes. A reference can be pinned to a universe with
-          `#`.
+          What the output is made from, in order: the addresses of inputs,
+          outputs and switches, a switch read as the case it takes. An
+          address can be pinned to a universe with `#`.
       decisions:
         multivalued: true
         range: address
@@ -221,129 +219,57 @@ classes:
         description: >-
           The addresses of the decisions whose option the output is made with
           directly, not through what it reads: a different option for any of
-          them, in the universe being built, can give a different result.
+          them, in the result's universe, can give a different result.
       recipe:
         range: Recipe
         inlined: true
+        required: true
+        description: How the output is made.
+
+  Switch:
+    description: >-
+      An entry of `switches`: an alias that, in each universe, is read as
+      the case its decision selects there. It makes nothing.
+    attributes:
+      id:
+        key: true
+        range: id
+        description: The switch's id, written as its key in `switches`.
+      label:
         description: >-
-          How the output is made. Every output but a switch has one.
-      switch:
+          Short human-readable name for compact rendering
+          (margin glyphs, breadcrumbs, card titles). Optional;
+          tooling falls back to id when absent.
+      description:
+        description: Free-prose description of this switch.
+      tags:
+        multivalued: true
+        minimum_cardinality: 1
+        description: Keywords for grouping and finding the switch.
+      decision:
         range: address
+        required: true
         description: >-
-          For a switch, the address of the decision whose selected option
-          picks the case it takes, such as `decision1` or `stage.decision2`.
+          The address of the decision whose selected option picks the case
+          the switch takes, such as `decision1` or `stage.decision2`.
       cases:
         range: SwitchCase
         multivalued: true
         inlined: true
+        required: true
         minimum_cardinality: 1
         description: >-
-          For a switch, what it is read as where its decision selects each
-          option that has a case, as `<option>: <reference>`, such as
+          What the switch is read as where its decision selects each option
+          that has a case, as `<option>: <address>`, such as
           `b: stage.output3`. There is at least one, and several options can
-          name one reference. Where its decision selects an option with no
-          case, the switch isn't built, nor is anything that reads it without
-          a pin.
-    rules:
-      - description: An output that isn't a switch has a `type`, a `format` and a `recipe`.
-        annotations:
-          rule: MISSING_FIELD
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: ABSENT
-        postconditions:
-          slot_conditions:
-            type:
-              value_presence: PRESENT
-            format:
-              value_presence: PRESENT
-            recipe:
-              value_presence: PRESENT
-      - description: A switch has `cases`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            cases:
-              value_presence: PRESENT
-      - description: An entry with `cases` has a `switch`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            cases:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-      # Each absent field has a rule of its own: LinkML writes two absent
-      # fields in one postcondition as "not both".
-      - description: A switch has no `type`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            type:
-              value_presence: ABSENT
-      - description: A switch has no `format`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            format:
-              value_presence: ABSENT
-      - description: A switch has no `inputs`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            inputs:
-              value_presence: ABSENT
-      - description: A switch has no `decisions`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            decisions:
-              value_presence: ABSENT
-      - description: A switch has no `recipe`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            recipe:
-              value_presence: ABSENT
+          name one address. Where its decision selects an option with no
+          case, the switch takes none, and nothing that reads it without
+          a pin has a result there.
 
   SwitchCase:
     description: >-
       What a switch is read as where its decision selects one option,
-      written in the switch's `cases` as `<option>: <reference>`, such as
+      written in the switch's `cases` as `<option>: <address>`, such as
       `b: stage.output3`.
     attributes:
       case:
@@ -356,9 +282,10 @@ classes:
         range: reference
         required: true
         description: >-
-          A reference to the input, output or switch the switch is read as
-          where the option is selected, written as an entry of an output's
-          `inputs` is, such as `stage.output3` or `output1#u1`.
+          The address, pinned or not, of the input, output or switch the
+          switch is read as where the option is selected, written as an entry
+          of an output's `inputs` is, such as `stage.output3` or
+          `output1#u1`.
 
   # --- Decisions ---
 
@@ -382,25 +309,10 @@ classes:
         range: id
         minimum_cardinality: 1
         description: The ids of the prior insights that support the option.
-      requires:
-        multivalued: true
-        range: option_reference
-        minimum_cardinality: 1
-        description: >-
-          The options that are also selected wherever this option is, among
-          the decisions a universe uses: a decision it doesn't use selects
-          none.
-      incompatible_with:
-        multivalued: true
-        range: option_reference
-        minimum_cardinality: 1
-        description: >-
-          The options that are never selected together with this option,
-          among the decisions a universe uses.
       excluded:
         description: >-
           Why the option is ruled out. An option with a reason is excluded: no
-          effective selection selects it.
+          universe selects it.
 
   Decision:
     description: >-
@@ -434,20 +346,14 @@ classes:
   Universe:
     description: >-
       An entry of `universes`: a universe of the analysis, a selection of one
-      option for every decision it uses of the analysis and of every
-      analysis, declared directly or not, that the analysis's universes
-      drive, or an import, which has an `analysis` and a `universe`, names
-      one of another analysis's universes and selects nothing. A universe's
-      effective selection is the effective selection of the universe it is
-      derived from, if any, with its own `decisions` written over it decision
-      by decision.
+      option for every decision of the analysis and its sub-analyses. With
+      `derived_from`, it takes another universe's selections and changes the
+      decisions it sets.
     attributes:
       id:
         key: true
         range: id
-        description: >-
-          The entry's id, written as its key in `universes`: for an import,
-          the id the analysis gives the universe it imports.
+        description: The entry's id, written as its key in `universes`.
       label:
         description: A short display name for the universe.
       description:
@@ -459,10 +365,8 @@ classes:
       derived_from:
         range: id
         description: >-
-          The id of another universe of the analysis, never an import, whose
-          effective selection this universe's effective selection is built
-          on, so that this universe gives only the decisions it changes. The
-          universe inherits only that selection.
+          The id of another universe of the analysis whose selections this
+          universe takes, so that it gives only the decisions it changes.
       decisions:
         range: DecisionSelection
         multivalued: true
@@ -470,69 +374,8 @@ classes:
         description: >-
           The options the universe selects, as `<decision>: <option>`, one
           key per decision. Each key is the id of a decision of the analysis
-          or, for a decision of another analysis, a flat key: the decision's
-          address through the declarations, `<declaration>.<decision>`, such
-          as `subanalysis.decision1`, or another spelling of that address,
-          through no declaration back to an analysis already on its chain,
-          and none with a `commit`.
-      analysis:
-        range: address
-        description: >-
-          For an import, the address of the declaration that leads to the
-          analysis whose universe it imports, through as many declarations as
-          lead to it, such as `subanalysis` or `stage.inner`.
-      universe:
-        range: id
-        description: >-
-          For an import, the id of the universe it imports: a universe of the
-          analysis that `analysis` leads to, never an import of that analysis.
-    rules:
-      - description: An import has a `universe`.
-        annotations:
-          rule: INVALID_IMPORT
-        preconditions:
-          slot_conditions:
-            analysis:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            universe:
-              value_presence: PRESENT
-      # Each absent field has a rule of its own: LinkML writes two absent
-      # fields in one postcondition as "not both".
-      - description: An import has no `decisions`.
-        annotations:
-          rule: INVALID_IMPORT
-        preconditions:
-          slot_conditions:
-            analysis:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            decisions:
-              value_presence: ABSENT
-      - description: An import has no `derived_from`.
-        annotations:
-          rule: INVALID_IMPORT
-        preconditions:
-          slot_conditions:
-            analysis:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            derived_from:
-              value_presence: ABSENT
-      - description: An entry with a `universe` has an `analysis`.
-        annotations:
-          rule: INVALID_IMPORT
-        preconditions:
-          slot_conditions:
-            universe:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            analysis:
-              value_presence: PRESENT
+          or, for a decision of a sub-analysis, its address, such as
+          `stage.decision2`.
 
   DecisionSelection:
     description: >-
@@ -559,22 +402,22 @@ classes:
 
   AnalysisDeclaration:
     description: >-
-      An analysis that this analysis uses, found by exactly one of `path`
-      and `url`. Its elements are addressed through the declaration's id, as
-      `<declaration>.<element>`.
+      A sub-analysis or an analysis that this `astra.yaml` uses, found by
+      exactly one of `path` and `url`. Its elements are addressed through the
+      declaration's id, as `<declaration>.<element>`.
     attributes:
       id:
         key: true
         range: id
         description: >-
-          The id this analysis addresses the declared analysis by, written as
+          The id this `astra.yaml` addresses the declared one by, written as
           its key in `analyses`.
       path:
         pattern: '^[^/]'
         annotations:
           rule: INVALID_PATH
         description: >-
-          The directory of the declared analysis's `astra.yaml`, relative to
+          The directory of the declared `astra.yaml`, relative to
           the folder of this `astra.yaml`, with `/` between folders. It is
           non-empty and doesn't start with `/`.
       url:
@@ -596,9 +439,9 @@ classes:
         range: commit_id
         description: >-
           The full id of the commit the declared analysis is read at. A
-          declaration with a `url` has one; with a `path`, it declares the
-          analysis at that path as it was at that commit. The declared
-          analysis is read, never driven through this declaration.
+          declaration with a `url` has one; with a `path`, the path names the
+          top of the repository, and it declares the analysis there as it was
+          at that commit. The declared analysis is read only.
     # LinkML can't annotate the exactly_one_of list itself, so each branch
     # names the code, the same one.
     exactly_one_of:
@@ -630,9 +473,10 @@ classes:
   Analysis:
     tree_root: true
     description: >-
-      An analysis: the files it reads, the artefacts it makes and the
-      decisions it makes along the way. It is the content of an
-      `astra.yaml` file.
+      The content of an `astra.yaml` file: of the analysis, at the top of a
+      repository, or of a sub-analysis, a part of it. It gives the files it
+      reads, the artefacts it makes and the decisions it makes along the
+      way.
     attributes:
       spec_version:
         range: spec_version
@@ -663,8 +507,12 @@ classes:
         range: Output
         multivalued: true
         inlined: true
-        description: >-
-          The artefacts the analysis makes, and its switches, keyed by id.
+        description: The artefacts the analysis makes, keyed by id.
+      switches:
+        range: Switch
+        multivalued: true
+        inlined: true
+        description: The switches of the analysis, keyed by id.
       decisions:
         range: Decision
         multivalued: true
@@ -675,17 +523,15 @@ classes:
         multivalued: true
         inlined: true
         description: >-
-          The analyses this analysis uses, keyed by the id it addresses them
-          by.
+          The sub-analyses and analyses this `astra.yaml` uses, keyed by the
+          id it addresses them by.
       universes:
         range: Universe
         multivalued: true
         inlined: true
         description: >-
-          The universes of the analysis, and the universes of other analyses
-          it imports, keyed by id. An import has an `analysis` and a
-          `universe`. A sub-analysis, in a folder below the top of its
-          repository, has none.
+          The universes of the analysis, keyed by id. A sub-analysis has
+          none.
       prior_insights:
         range: Insight
         multivalued: true

@@ -7,6 +7,5 @@ outputs:
   output3:
     type: data
     format: csv
-    inputs: [upstream.output4]
     recipe:
-      command: python make.py '{inputs.upstream.output4}' '{output}'
+      command: python make.py '{output}'
