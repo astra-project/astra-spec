@@ -171,8 +171,6 @@ classes:
         required: true
         minimum_cardinality: 1
         description: What the claim rests on, as a list. There is at least one.
-      scope:
-        description: Applicability conditions
       tags:
         multivalued: true
         minimum_cardinality: 1

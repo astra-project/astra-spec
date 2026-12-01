@@ -45,7 +45,6 @@ findings:
     label: Forest accuracy
     claim: The random forest reaches 0.93 accuracy.
     description: Measured on the held-out tenth of the catalogue.
-    scope: Tabular data with fewer than 10 000 rows.
     tags: [accuracy, random-forest]
     evidence:
       - artifact: "result#u1"

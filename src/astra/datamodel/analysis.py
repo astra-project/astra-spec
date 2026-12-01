@@ -804,7 +804,6 @@ class Insight(YAMLRoot):
     evidence: Union[Union[dict, Evidence], list[Union[dict, Evidence]]] = None
     label: Optional[str] = None
     description: Optional[str] = None
-    scope: Optional[str] = None
     tags: Optional[Union[str, list[str]]] = empty_list()
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -829,9 +828,6 @@ class Insight(YAMLRoot):
 
         if self.description is not None and not isinstance(self.description, str):
             self.description = str(self.description)
-
-        if self.scope is not None and not isinstance(self.scope, str):
-            self.scope = str(self.scope)
 
         if not isinstance(self.tags, list):
             self.tags = [self.tags] if self.tags is not None else []
@@ -1114,9 +1110,6 @@ slots.insight__description = Slot(uri=ASTRA.description, name="insight__descript
 
 slots.insight__evidence = Slot(uri=ASTRA.evidence, name="insight__evidence", curie=ASTRA.curie('evidence'),
                    model_uri=ASTRA.insight__evidence, domain=None, range=Union[Union[dict, Evidence], list[Union[dict, Evidence]]])
-
-slots.insight__scope = Slot(uri=ASTRA.scope, name="insight__scope", curie=ASTRA.curie('scope'),
-                   model_uri=ASTRA.insight__scope, domain=None, range=Optional[str])
 
 slots.insight__tags = Slot(uri=ASTRA.tags, name="insight__tags", curie=ASTRA.curie('tags'),
                    model_uri=ASTRA.insight__tags, domain=None, range=Optional[Union[str, list[str]]])

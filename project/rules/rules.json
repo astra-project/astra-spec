@@ -66,7 +66,6 @@
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Insight__identifier_optional/properties/evidence/minItems": "EMPTY_COLLECTION",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Insight__identifier_optional/properties/evidence/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Insight__identifier_optional/properties/label/type": "WRONG_TYPE",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Insight__identifier_optional/properties/scope/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Insight__identifier_optional/properties/tags/items/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Insight__identifier_optional/properties/tags/minItems": "EMPTY_COLLECTION",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Insight__identifier_optional/properties/tags/type": "WRONG_TYPE",
