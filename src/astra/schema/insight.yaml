@@ -95,8 +95,8 @@ classes:
       artifact:
         range: reference
         description: >-
-          A reference to the cited output, written as in an output's
-          `inputs`. It may pin the output to a universe, the one the claim is
+          The address of the cited output, written as in an output's
+          `inputs`. It may be pinned to a universe, the one the claim is
           about, such as `output1#u1`.
       version:
         range: integer

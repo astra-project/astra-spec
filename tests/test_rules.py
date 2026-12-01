@@ -663,17 +663,17 @@ CODES = {
     ANALYSIS
     + "/$defs/Universe__identifier_optional/properties/decisions/additionalProperties/pattern": "INVALID_ID",
     ANALYSIS
-    + "/$defs/Output__identifier_optional/properties/inputs/items/pattern": "INVALID_REFERENCE",
+    + "/$defs/Output__identifier_optional/properties/inputs/items/pattern": "INVALID_ADDRESS",
     ANALYSIS
-    + "/$defs/Output__identifier_optional/properties/decisions/items/pattern": "INVALID_REFERENCE",
-    ANALYSIS + "/$defs/Evidence/properties/artifact/pattern": "INVALID_REFERENCE",
+    + "/$defs/Output__identifier_optional/properties/decisions/items/pattern": "INVALID_ADDRESS",
+    ANALYSIS + "/$defs/Evidence/properties/artifact/pattern": "INVALID_ADDRESS",
     ANALYSIS
-    + "/$defs/Switch__identifier_optional/properties/cases/additionalProperties/pattern": "INVALID_REFERENCE",
+    + "/$defs/Switch__identifier_optional/properties/cases/additionalProperties/pattern": "INVALID_ADDRESS",
     ANALYSIS + "/properties/spec_version/pattern": "INVALID_VALUE",
     RECORD + "/properties/content_hash/pattern": "INVALID_VALUE",
     RECORD + "/$defs/Generation/properties/started/pattern": "INVALID_VALUE",
     RECORD + "/$defs/Generation/properties/commit/pattern": "INVALID_COMMIT",
-    RECORD + "/properties/address/pattern": "INVALID_REFERENCE",
+    RECORD + "/properties/address/pattern": "INVALID_ADDRESS",
     # Map keys, whatever their key's type
     ANALYSIS + "/properties/outputs/propertyNames": "INVALID_ID",
     ANALYSIS + "/properties/outputs/propertyNames/pattern": "INVALID_ID",

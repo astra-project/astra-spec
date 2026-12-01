@@ -35,7 +35,7 @@
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Evidence/allOf/0/then/oneOf/1/required": "INVALID_EVIDENCE_SOURCE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Evidence/allOf/1/if": "INVALID_EVIDENCE_SOURCE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Evidence/allOf/1/then/not": "INVALID_EVIDENCE_SOURCE",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Evidence/properties/artifact/pattern": "INVALID_REFERENCE",
+    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Evidence/properties/artifact/pattern": "INVALID_ADDRESS",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Evidence/properties/artifact/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Evidence/properties/doi/pattern": "INVALID_VALUE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Evidence/properties/doi/type": "WRONG_TYPE",
@@ -90,7 +90,7 @@
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/OutputType/enum": "INVALID_VALUE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/OutputType/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/additionalProperties": "UNKNOWN_FIELD",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/items/pattern": "INVALID_REFERENCE",
+    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/items/pattern": "INVALID_ADDRESS",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/items/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/minItems": "EMPTY_COLLECTION",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/decisions/type": "WRONG_TYPE",
@@ -98,7 +98,7 @@
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/description/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/format/pattern": "INVALID_VALUE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/format/type": "WRONG_TYPE",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/items/pattern": "INVALID_REFERENCE",
+    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/items/pattern": "INVALID_ADDRESS",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/items/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/minItems": "EMPTY_COLLECTION",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Output__identifier_optional/properties/inputs/type": "WRONG_TYPE",
@@ -124,13 +124,13 @@
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Resources/properties/time_limit/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Resources/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/additionalProperties": "UNKNOWN_FIELD",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/additionalProperties/pattern": "INVALID_REFERENCE",
+    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/additionalProperties/pattern": "INVALID_ADDRESS",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/additionalProperties/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/minProperties": "EMPTY_COLLECTION",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/propertyNames": "INVALID_ID",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/propertyNames/pattern": "INVALID_ID",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/properties/cases/type": "WRONG_TYPE",
-    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/properties/decision/pattern": "INVALID_REFERENCE",
+    "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/properties/decision/pattern": "INVALID_ADDRESS",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/properties/decision/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/properties/description/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/analysis.schema.json#/$defs/Switch__identifier_optional/properties/label/type": "WRONG_TYPE",
@@ -211,7 +211,7 @@
     "https://w3id.org/astra/dev/provenance.open.schema.json#/$defs/Generation/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/provenance.open.schema.json#/$defs/RecordedInput/properties/content_hash/pattern": "INVALID_VALUE",
     "https://w3id.org/astra/dev/provenance.open.schema.json#/$defs/RecordedInput/properties/content_hash/type": "WRONG_TYPE",
-    "https://w3id.org/astra/dev/provenance.open.schema.json#/$defs/RecordedInput/properties/entry/pattern": "INVALID_REFERENCE",
+    "https://w3id.org/astra/dev/provenance.open.schema.json#/$defs/RecordedInput/properties/entry/pattern": "INVALID_ADDRESS",
     "https://w3id.org/astra/dev/provenance.open.schema.json#/$defs/RecordedInput/properties/entry/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/provenance.open.schema.json#/$defs/RecordedInput/properties/size/minimum": "INVALID_VALUE",
     "https://w3id.org/astra/dev/provenance.open.schema.json#/$defs/RecordedInput/properties/size/type": "WRONG_TYPE",
@@ -221,7 +221,7 @@
     "https://w3id.org/astra/dev/provenance.open.schema.json#/$defs/Runner/properties/version/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/provenance.open.schema.json#/$defs/Runner/required": "MISSING_FIELD",
     "https://w3id.org/astra/dev/provenance.open.schema.json#/$defs/Runner/type": "WRONG_TYPE",
-    "https://w3id.org/astra/dev/provenance.open.schema.json#/properties/address/pattern": "INVALID_REFERENCE",
+    "https://w3id.org/astra/dev/provenance.open.schema.json#/properties/address/pattern": "INVALID_ADDRESS",
     "https://w3id.org/astra/dev/provenance.open.schema.json#/properties/address/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/provenance.open.schema.json#/properties/content_hash/pattern": "INVALID_VALUE",
     "https://w3id.org/astra/dev/provenance.open.schema.json#/properties/content_hash/type": "WRONG_TYPE",
@@ -249,7 +249,7 @@
     "https://w3id.org/astra/dev/provenance.schema.json#/$defs/RecordedInput/additionalProperties": "UNKNOWN_FIELD",
     "https://w3id.org/astra/dev/provenance.schema.json#/$defs/RecordedInput/properties/content_hash/pattern": "INVALID_VALUE",
     "https://w3id.org/astra/dev/provenance.schema.json#/$defs/RecordedInput/properties/content_hash/type": "WRONG_TYPE",
-    "https://w3id.org/astra/dev/provenance.schema.json#/$defs/RecordedInput/properties/entry/pattern": "INVALID_REFERENCE",
+    "https://w3id.org/astra/dev/provenance.schema.json#/$defs/RecordedInput/properties/entry/pattern": "INVALID_ADDRESS",
     "https://w3id.org/astra/dev/provenance.schema.json#/$defs/RecordedInput/properties/entry/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/provenance.schema.json#/$defs/RecordedInput/properties/size/minimum": "INVALID_VALUE",
     "https://w3id.org/astra/dev/provenance.schema.json#/$defs/RecordedInput/properties/size/type": "WRONG_TYPE",
@@ -261,7 +261,7 @@
     "https://w3id.org/astra/dev/provenance.schema.json#/$defs/Runner/required": "MISSING_FIELD",
     "https://w3id.org/astra/dev/provenance.schema.json#/$defs/Runner/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/provenance.schema.json#/additionalProperties": "UNKNOWN_FIELD",
-    "https://w3id.org/astra/dev/provenance.schema.json#/properties/address/pattern": "INVALID_REFERENCE",
+    "https://w3id.org/astra/dev/provenance.schema.json#/properties/address/pattern": "INVALID_ADDRESS",
     "https://w3id.org/astra/dev/provenance.schema.json#/properties/address/type": "WRONG_TYPE",
     "https://w3id.org/astra/dev/provenance.schema.json#/properties/content_hash/pattern": "INVALID_VALUE",
     "https://w3id.org/astra/dev/provenance.schema.json#/properties/content_hash/type": "WRONG_TYPE",
@@ -322,10 +322,10 @@
       "statement": "Map keys and id-typed values are ids; a universe's `decisions` keys are addresses"
     },
     {
-      "code": "INVALID_REFERENCE",
+      "code": "INVALID_ADDRESS",
       "layer": "schema",
       "level": "MUST",
-      "statement": "Every address and reference, bar universe keys, matches its grammar"
+      "statement": "Every address, pinned or not, bar universe keys, matches its grammar"
     },
     {
       "code": "INVALID_PATH",
@@ -421,7 +421,7 @@
       "code": "UNRESOLVED_ADDRESS",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output; In an output's `decisions`, a switch's `decision` and universe keys, a decision of the analysis or of one of its sub-analyses; Through a declaration with a `commit`, a reference without a pin names only an input or an output built once"
+      "statement": "An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output; In an output's `decisions`, a switch's `decision` and universe keys, a decision of the analysis or of one of its sub-analyses; Through a declaration with a `commit`, an address without a pin names only an input or an output built once"
     },
     {
       "code": "AMBIGUOUS_ID",
@@ -493,7 +493,7 @@
       "code": "UNKNOWN_PIN_UNIVERSE",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Every pin names a universe of the analysis at the top of the repository its reference's element is read from, in the working tree or at the commit it is read at"
+      "statement": "Every pin names a universe of the analysis at the top of the repository its element is read from, in the working tree or at the commit it is read at"
     },
     {
       "code": "PIN_NOT_BUILT",

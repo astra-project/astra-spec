@@ -190,7 +190,7 @@ class Evidence(ConfiguredBaseModel):
 
     doi: Optional[str] = Field(default=None, description="""The DOI name of the cited work, under the `10` directory: `10.`, the registrant code, `/` and a non-empty suffix, such as `10.5555/12345678`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
          'domain_of': ['Evidence']} })
-    artifact: Optional[str] = Field(default=None, description="""A reference to the cited output, written as in an output's `inputs`. It may pin the output to a universe, the one the claim is about, such as `output1#u1`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
+    artifact: Optional[str] = Field(default=None, description="""The address of the cited output, written as in an output's `inputs`. It may be pinned to a universe, the one the claim is about, such as `output1#u1`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     version: Optional[int] = Field(default=None, description="""The version of the cited work, counted from 1, such as `2` for the second version of an arXiv paper.""", ge=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     quote: Optional[TextQuoteSelector] = Field(default=None, description="""The passage of the cited work or output the claim rests on. With a `location`, the passage is sought within that place.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     location: Optional[FragmentSelector] = Field(default=None, description="""The place in the cited work or output the claim rests on, such as `page=6`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
@@ -385,7 +385,7 @@ class Output(ConfiguredBaseModel):
     type: OutputType = Field(default=..., description="""The kind of artefact the output is.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
     format: str = Field(default=..., description="""How the output's artefact is encoded, as a lowercase token: the extension of its results' files, without the leading dot, such as `png`, `csv` or `parquet`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
          'domain_of': ['Output']} })
-    inputs: Optional[list[str]] = Field(default=None, description="""What the output is made from, in order: references to inputs, outputs and switches, its file's own or by address, a switch read as the case it takes. A reference can be pinned to a universe with `#`.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Analysis']} })
+    inputs: Optional[list[str]] = Field(default=None, description="""What the output is made from, in order: the addresses of inputs, outputs and switches, a switch read as the case it takes. An address can be pinned to a universe with `#`.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Analysis']} })
     decisions: Optional[list[str]] = Field(default=None, description="""The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the universe being built, can give a different result.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
     recipe: Recipe = Field(default=..., description="""How the output is made.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
 
@@ -441,17 +441,17 @@ class Switch(ConfiguredBaseModel):
                        'Universe',
                        'Analysis']} })
     decision: str = Field(default=..., description="""The address of the decision whose selected option picks the case the switch takes, such as `decision1` or `stage.decision2`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Switch', 'DecisionSelection']} })
-    cases: dict[str, Union[str, SwitchCase]] = Field(default=..., description="""What the switch is read as where its decision selects each option that has a case, as `<option>: <reference>`, such as `b: stage.output3`. There is at least one, and several options can name one reference. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Switch']} })
+    cases: dict[str, Union[str, SwitchCase]] = Field(default=..., description="""What the switch is read as where its decision selects each option that has a case, as `<option>: <address>`, such as `b: stage.output3`. There is at least one, and several options can name one address. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Switch']} })
 
 
 class SwitchCase(ConfiguredBaseModel):
     """
-    What a switch is read as where its decision selects one option, written in the switch's `cases` as `<option>: <reference>`, such as `b: stage.output3`.
+    What a switch is read as where its decision selects one option, written in the switch's `cases` as `<option>: <address>`, such as `b: stage.output3`.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis'})
 
     case: str = Field(default=..., description="""The id of an option of the switch's decision, written as its key in `cases`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['SwitchCase']} })
-    target: str = Field(default=..., description="""A reference to the input, output or switch the switch is read as where the option is selected, written as an entry of an output's `inputs` is, such as `stage.output3` or `output1#u1`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['SwitchCase']} })
+    target: str = Field(default=..., description="""The address, pinned or not, of the input, output or switch the switch is read as where the option is selected, written as an entry of an output's `inputs` is, such as `stage.output3` or `output1#u1`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['SwitchCase']} })
 
 
 class Option(ConfiguredBaseModel):

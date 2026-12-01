@@ -81,7 +81,7 @@ class Id(String):
 
 
 class Address(String):
-    """ The address of an element: the ids of the declared analyses that lead to it, if any, then the element's own id, joined by `.`, such as `subanalysis.decision1`. """
+    """ The address of an element: the ids of the declarations that lead to it, if any, then the element's own id, joined by `.`, such as `stage.decision2`. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "address"
@@ -89,7 +89,7 @@ class Address(String):
 
 
 class Reference(String):
-    """ A reference to an element: its address, optionally followed by `#` and a universe id, which pins the reference to that universe, such as `output1#u1`. In an `astra.yaml`, the id is that of a universe of the analysis at the top of the repository the element is read from, in the working tree or at the commit it is read at. """
+    """ An address, pinned or not: a pinned address is followed by `#` and a universe id, its pin, such as `output1#u1`. In an `astra.yaml`, the id is that of a universe of the analysis at the top of the repository the element is read from, in the working tree or at the commit it is read at. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "reference"

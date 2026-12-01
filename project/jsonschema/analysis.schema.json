@@ -193,7 +193,7 @@
       "description": "What a claim rests on: a published work, cited by its `doi`, or an output, cited as an `artifact`. It has exactly one of the two, and a `version` only with a `doi`.",
       "properties": {
         "artifact": {
-          "description": "A reference to the cited output, written as in an output's `inputs`. It may pin the output to a universe, the one the claim is about, such as `output1#u1`.",
+          "description": "The address of the cited output, written as in an output's `inputs`. It may be pinned to a universe, the one the claim is about, such as `output1#u1`.",
           "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
           "type": "string"
         },
@@ -393,7 +393,7 @@
           "type": "string"
         },
         "inputs": {
-          "description": "What the output is made from, in order: references to inputs, outputs and switches, its file's own or by address, a switch read as the case it takes. A reference can be pinned to a universe with `#`.",
+          "description": "What the output is made from, in order: the addresses of inputs, outputs and switches, a switch read as the case it takes. An address can be pinned to a universe with `#`.",
           "items": {
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
             "type": "string"
@@ -487,11 +487,11 @@
       "properties": {
         "cases": {
           "additionalProperties": {
-            "description": "A reference to the input, output or switch the switch is read as where the option is selected, written as an entry of an output's `inputs` is, such as `stage.output3` or `output1#u1`.",
+            "description": "The address, pinned or not, of the input, output or switch the switch is read as where the option is selected, written as an entry of an output's `inputs` is, such as `stage.output3` or `output1#u1`.",
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
             "type": "string"
           },
-          "description": "What the switch is read as where its decision selects each option that has a case, as `<option>: <reference>`, such as `b: stage.output3`. There is at least one, and several options can name one reference. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.",
+          "description": "What the switch is read as where its decision selects each option that has a case, as `<option>: <address>`, such as `b: stage.output3`. There is at least one, and several options can name one address. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.",
           "minProperties": 1,
           "propertyNames": {
             "pattern": "^[a-z][a-z0-9_]*$"

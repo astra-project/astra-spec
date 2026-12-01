@@ -209,10 +209,9 @@ classes:
         range: reference
         minimum_cardinality: 1
         description: >-
-          What the output is made from, in order: references to inputs,
-          outputs and switches, its file's own or by address, a switch read
-          as the case it takes. A reference can be pinned to a
-          universe with `#`.
+          What the output is made from, in order: the addresses of inputs,
+          outputs and switches, a switch read as the case it takes. An
+          address can be pinned to a universe with `#`.
       decisions:
         multivalued: true
         range: address
@@ -261,16 +260,16 @@ classes:
         minimum_cardinality: 1
         description: >-
           What the switch is read as where its decision selects each option
-          that has a case, as `<option>: <reference>`, such as
+          that has a case, as `<option>: <address>`, such as
           `b: stage.output3`. There is at least one, and several options can
-          name one reference. Where its decision selects an option with no
+          name one address. Where its decision selects an option with no
           case, the switch isn't built, nor is anything that reads it without
           a pin.
 
   SwitchCase:
     description: >-
       What a switch is read as where its decision selects one option,
-      written in the switch's `cases` as `<option>: <reference>`, such as
+      written in the switch's `cases` as `<option>: <address>`, such as
       `b: stage.output3`.
     attributes:
       case:
@@ -283,9 +282,10 @@ classes:
         range: reference
         required: true
         description: >-
-          A reference to the input, output or switch the switch is read as
-          where the option is selected, written as an entry of an output's
-          `inputs` is, such as `stage.output3` or `output1#u1`.
+          The address, pinned or not, of the input, output or switch the
+          switch is read as where the option is selected, written as an entry
+          of an output's `inputs` is, such as `stage.output3` or
+          `output1#u1`.
 
   # --- Decisions ---
 

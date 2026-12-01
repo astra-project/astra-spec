@@ -31,9 +31,9 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   - `previous`: `analysis/` itself at a commit
   - `upstream`: a remote repository at a commit
 
-  Elements of a declared analysis are obtained by **address** (declarations
-  followed by an element, joined by dots): `stage.output3` points to
-  `output3` defined in `stage`.
+  An element is named by its **address**: the declarations that lead to
+  it, if any, then its id, joined by dots. `stage.output3` names `output3`
+  of `stage`, and `output1` the file's own.
 
   A folder below the top that the analysis, or one of its sub-analyses,
   declares without a `commit`, such as `stage`, is a **sub-analysis**: a
@@ -99,7 +99,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
     `decision2`, by address
 
 - A **switch** has a `decision`, a decision's address, and `cases`, from
-  options of that decision to references. It makes nothing: in each
+  options of that decision to addresses, pinned or not (below). It makes nothing: in each
   universe it **takes** the case of the option its decision selects there,
   and reading it reads what that case names.
 
@@ -153,10 +153,10 @@ folder `analysis/`, the top of its repository, and its paths are relative.
     `stage.decision2` as `b` and `decision3` as `a`, though `output6` isn't
     built there
 
-- An entry of an output's `inputs`, or a switch's case, is a **reference**:
-  an address that may end in a **pin**, `#` and a universe's id, fixing the
-  universe it reads. `#u` names the universe `u` of the analysis at the top
-  of the repository the reference's element is read from, in the working
+- An entry of an output's `inputs`, a switch's case or an `artifact` can be
+  a **pinned address**: an address, `#` and a universe's id, its **pin**,
+  fixing the universe it reads. `#u` names the universe `u` of the analysis
+  at the top of the repository the element is read from, in the working
   tree or at the commit it is read at, else nothing, which breaks
   `UNKNOWN_PIN_UNIVERSE`.
 
@@ -189,7 +189,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 - No universe key, `decisions` entry or switch's `decision` names a
   decision through a declaration with a `commit`, such as `previous` or
   `upstream`: `previous.decision1: b` would break `UNRESOLVED_ADDRESS`.
-  Through them, a reference without a pin names only an input or an output
+  Through them, an address without a pin names only an input or an output
   built once.
 
 - A switch can choose between analyses. Were `analysis/astra.yaml` also
@@ -209,8 +209,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 - An **insight** is a `claim` whose `evidence` cites a `doi` or an output
   (`artifact`): `prior_insights` are what the analysis builds on, `findings`
-  what it concludes. An `artifact` is a reference to an output, like an
-  output's `inputs` entry, and may be pinned.
+  what it concludes. An `artifact` is an output's address, pinned or not.
 
   ```yaml
   prior_insights:
@@ -360,8 +359,8 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   analysis's universes: none means `missing`, several the worst status. A
   check covers a declared analysis's evidence only where it cites a result.
 
-- A result's **address** is its output's id then, for an output built per
-  universe, `#` and the universe's id (`output3#u1`). In the folder of its
+- A result's address is its output's id, pinned, for an output built per
+  universe, at its universe (`output3#u1`). In the folder of its
   output's `astra.yaml`, it has a **place** for its record,
   `.astra/records/{universe}/{id}.json`, and a **default place** for its
   bytes, `results/{universe}/{id}.{format}`; built once, neither has
@@ -407,7 +406,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `INVALID_VALUE` | MUST | Every `spec_version`, hash, IRI, time, `doi`, `url` and location `value` has its form |
 | `INVALID_VALUE` | MUST | `size` ≥ 0, evidence `version` ≥ 1, `resources.cpus` ≥ 0, `resources.gpus` ≥ 1 |
 | `INVALID_ID` | MUST | Map keys and id-typed values are ids; a universe's `decisions` keys are addresses |
-| `INVALID_REFERENCE` | MUST | Every address and reference, bar universe keys, matches its grammar |
+| `INVALID_ADDRESS` | MUST | Every address, pinned or not, bar universe keys, matches its grammar |
 | `INVALID_PATH` | MUST | Every input's and declaration's `path` is non-empty and doesn't start with `/` |
 | `INVALID_EVIDENCE_SOURCE` | MUST | Evidence has exactly one of `doi` and `artifact`, and `version` only with `doi` |
 | `INVALID_DECLARATION_SOURCE` | MUST | A declaration has exactly one of `path` and `url` |
@@ -426,7 +425,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `DECLARED_ANALYSIS_INVALID` | MUST | An analysis declared with a `commit` is valid at that commit |
 | `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output |
 | `UNRESOLVED_ADDRESS` | MUST | In an output's `decisions`, a switch's `decision` and universe keys, a decision of the analysis or of one of its sub-analyses |
-| `UNRESOLVED_ADDRESS` | MUST | Through a declaration with a `commit`, a reference without a pin names only an input or an output built once |
+| `UNRESOLVED_ADDRESS` | MUST | Through a declaration with a `commit`, an address without a pin names only an input or an output built once |
 | `AMBIGUOUS_ID` | MUST | No two inputs, outputs and switches of one `astra.yaml` share an id |
 | `UNKNOWN_OPTION` | MUST | Each option a selection or key of `cases` names is one of its decision's |
 | `INVALID_INSIGHT_REF` | MUST | An option's `insights` name prior insights of its `astra.yaml` |
@@ -440,7 +439,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `EXCLUDED_OPTION_SELECTED` | MUST | No effective selection selects an excluded option |
 | `DUPLICATE_ELEMENT` | MUST | No two keys of a universe's own `decisions` name one decision |
 | `DUPLICATE_ELEMENT` | MUST | A universe sets an inherited decision only under the key it inherits |
-| `UNKNOWN_PIN_UNIVERSE` | MUST | Every pin names a universe of the analysis at the top of the repository its reference's element is read from, in the working tree or at the commit it is read at |
+| `UNKNOWN_PIN_UNIVERSE` | MUST | Every pin names a universe of the analysis at the top of the repository its element is read from, in the working tree or at the commit it is read at |
 | `PIN_NOT_BUILT` | MUST | Every pinned output or switch is built in the universe it is pinned to |
 | **check** | | |
 | `MISSING_RECORD` | MUST | Every result has a record at its place → `missing` |
