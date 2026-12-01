@@ -297,6 +297,10 @@
           "description": "Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.",
           "type": "string"
         },
+        "scope": {
+          "description": "Applicability conditions",
+          "type": "string"
+        },
         "tags": {
           "description": "Categorization tags",
           "items": {

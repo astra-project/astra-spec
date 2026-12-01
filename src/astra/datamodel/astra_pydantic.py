@@ -240,6 +240,7 @@ class Insight(ConfiguredBaseModel):
                        'Universe',
                        'Analysis']} })
     evidence: list[Evidence] = Field(default=..., description="""What the claim rests on, as a list. There is at least one.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Insight']} })
+    scope: Optional[str] = Field(default=None, description="""Applicability conditions""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight']} })
     tags: Optional[list[str]] = Field(default=None, description="""Categorization tags""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',

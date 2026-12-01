@@ -341,6 +341,7 @@ NEGATIVE = [
     Case("insights", FINDING + "/label", 1, "WRONG_TYPE"),
     Case("insights", FINDING + "/claim", 1, "WRONG_TYPE"),
     Case("insights", FINDING + "/description", 1, "WRONG_TYPE"),
+    Case("insights", FINDING + "/scope", 1, "WRONG_TYPE"),
     Case("insights", FINDING + "/tags", "accuracy", "WRONG_TYPE"),
     Case("insights", FINDING + "/tags/0", 1, "WRONG_TYPE"),
     Case("insights", FINDING + "/tags", [], "EMPTY_COLLECTION"),

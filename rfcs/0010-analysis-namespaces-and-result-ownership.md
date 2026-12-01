@@ -340,9 +340,8 @@ universes, so it has one result and its paths have no universe folder.
     `INVALID_SWITCH`, and the second rows of `PIN_NOT_BUILT` and
     `DUPLICATE_ELEMENT`.
   - Fields removed: a universe's `analysis` and `universe`, an option's
-    `requires` and `incompatible_with`, an insight's `scope`, and an
-    output's `switch` and `cases`, which become a switch's `decision` and
-    `cases`.
+    `requires` and `incompatible_with`, and an output's `switch` and
+    `cases`, which become a switch's `decision` and `cases`.
   - Rules changed: `DECLARATION_OUTSIDE_REPOSITORY` (rule 2),
     `UNKNOWN_PIN_UNIVERSE` (rule 4), `MISSING_DECISION` (rule 7),
     `MISSING_DECLARED_ANALYSIS`, which reports a folder below the top
