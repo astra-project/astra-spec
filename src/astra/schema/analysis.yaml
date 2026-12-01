@@ -445,9 +445,9 @@ classes:
         range: commit_id
         description: >-
           The full id of the commit the declared analysis is read at. A
-          declaration with a `url` has one; with a `path`, it declares the
-          analysis at that path as it was at that commit. The declared
-          analysis is read only.
+          declaration with a `url` has one; with a `path`, the path names the
+          top of the repository, and it declares the analysis there as it was
+          at that commit. The declared analysis is read only.
     # LinkML can't annotate the exactly_one_of list itself, so each branch
     # names the code, the same one.
     exactly_one_of:

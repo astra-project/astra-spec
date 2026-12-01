@@ -397,7 +397,7 @@
       "code": "MISSING_DECLARED_ANALYSIS",
       "layer": "validator",
       "level": "MUST",
-      "statement": "A declared folder holds an `astra.yaml`, reached through no symlink"
+      "statement": "A declared folder holds an `astra.yaml`, reached through no symlink; with a `commit`, it is the top of its repository"
     },
     {
       "code": "DECLARATION_OUTSIDE_REPOSITORY",

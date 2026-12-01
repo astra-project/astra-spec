@@ -23,16 +23,17 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   analyses:
     stage: {path: stage}
     previous: {path: ., commit: <commit id>}
-    stage_before: {path: stage, commit: <commit id>}
     upstream: {url: <url of a git repository>, commit: <commit id>}
   ```
 
   - `stage`: the folder `analysis/stage/`, read from the working tree, which,
     once committed, lets it be built
   - `previous`: `analysis/` itself at a commit
-  - `stage_before`: the folder `analysis/stage/`, as `analysis`'s repository
-    holds it at that commit
   - `upstream`: a remote repository at a commit
+
+  With a `commit`, a declaration names the analysis at the top of a
+  repository; its sub-analyses are reached through it
+  (`previous.stage.output3`).
 
   Elements of a declared analysis are obtained by **address** (declarations
   followed by an element, joined by dots): `stage.output3` points to
@@ -426,7 +427,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `INPUT_NOT_TRACKED` | MUST | An input's file or stand-in is tracked in its analysis's repository |
 | `INPUT_IN_ANOTHER_ANALYSIS` | MUST | An input's file is in its analysis's folder, in no **nested analysis** (a folder below with an `astra.yaml`) |
 | `RESERVED_PATH` | MUST | No input or declaration `path` is, or lies inside, a stack analysis's `results/` or `.astra/` in its tree |
-| `MISSING_DECLARED_ANALYSIS` | MUST | A declared folder holds an `astra.yaml`, reached through no symlink |
+| `MISSING_DECLARED_ANALYSIS` | MUST | A declared folder holds an `astra.yaml`, reached through no symlink; with a `commit`, it is the top of its repository |
 | `DECLARATION_OUTSIDE_REPOSITORY` | MUST | A tidied declaration `path` doesn't go above the top of its analysis's repository, nor into another repository |
 | `COMMIT_NOT_FOUND` | MUST | In a file not read from a remote, a `path` and `commit` name a commit of the file's repository |
 | `DECLARED_ANALYSIS_INVALID` | MUST | An analysis declared with a `commit` is valid at that commit |
