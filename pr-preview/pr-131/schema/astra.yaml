@@ -1463,6 +1463,16 @@ slots:
     inlined: true
     inlined_as_list: true
     minimum_cardinality: 1
+  insight__scope:
+    name: insight__scope
+    description: Applicability conditions
+    from_schema: https://w3id.org/astra/insight
+    slot_uri: astra:scope
+    alias: scope
+    owner: Insight
+    domain_of:
+    - Insight
+    range: string
   insight__tags:
     name: insight__tags
     description: Categorization tags
@@ -2228,6 +2238,7 @@ classes:
     - insight__claim
     - insight__description
     - insight__evidence
+    - insight__scope
     - insight__tags
     attributes:
       id:
@@ -2254,6 +2265,9 @@ classes:
         multivalued: true
         inlined_as_list: true
         minimum_cardinality: 1
+      scope:
+        name: scope
+        description: Applicability conditions
       tags:
         name: tags
         description: Categorization tags
@@ -2262,6 +2276,6 @@ classes:
     class_uri: astra:Insight
 metamodel_version: 1.12.0
 source_file: analysis.yaml
-source_file_date: '2026-12-01T09:42:45'
+source_file_date: '2026-12-01T10:10:52'
 source_file_size: 19731
 
