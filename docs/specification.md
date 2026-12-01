@@ -101,9 +101,9 @@ dropped and each `..` cancelling the name before it.
     `decision2`, by address
 
 - A **switch** has a `decision`, a decision's address, and `cases`, from
-  options of that decision to addresses, pinned or not (below). It makes nothing: in each
-  universe it **takes** the case of the option its decision selects there,
-  and reading it reads what that case names.
+  options of that decision to addresses, pinned or not (below). It makes
+  nothing: in each universe it **takes** the case of the option its
+  decision selects there, and reading it reads what that case names.
 
   ```yaml
   switches:
@@ -128,8 +128,6 @@ dropped and each `..` cancelling the name before it.
     `{inputs.switch1}` is the path of `stage.output3`'s result there
   - `a` has no case: where `decision1` selects `a`, `switch1` isn't built
     (below), nor is `output6`, which reads it without a pin
-  - a case names an input, an output or a switch, of the analysis or by
-    address, and options may share a case
 
 - A **universe** selects an option for every decision of the analysis and
   its sub-analyses: the analysis's own by id, a sub-analysis's by address.
@@ -274,18 +272,12 @@ dropped and each `..` cancelling the name before it.
   └──────────────────────────────────────────────────────┘
   ```
 
-  - the build makes `output2`, `output1` in `u1` and `u2`, `output6` in `u1`
-    and `stage.output3` in `u1` and `u2`, and reads `upstream.output4` and
-    `upstream.output12` in `v1`; `output6` isn't built in `u2`, where
-    `switch1` has no case for `a`
-
 - A **runner** builds a result by running its output's recipe in
   a checkout of a commit, with no changes but records and results, and
   writes the result's bytes and a record of how it was made. Results of
   an analysis declared with a `commit`, and of its sub-analyses, are
-  **results from a commit**: never rebuilt, but read
-  through their records, and their bytes (or a stand-in), at their
-  analysis's commit.
+  **results from a commit**: never rebuilt, but read through their records,
+  and their bytes (or a stand-in), at their analysis's commit.
   - at its commit, `upstream` has an output `output4`, built once, and an
     output `output12`, built in its `v1`, with their results and records
     committed: the runner reads them and runs no recipe of `upstream`'s
@@ -315,13 +307,9 @@ dropped and each `..` cancelling the name before it.
   }
   ```
 
-- A **checker** gives each result it checks a record status:
-  - **missing** if there is no record, or one that doesn't parse or meet its
-    schema, names another address, or doesn't list exactly the inputs its
-    output had at the record's commit;
-  - else **stale** if anything it is **made from** has changed since the
-    record's commit;
-  - else **unchanged**.
+- A **checker** gives each result it checks a record status: **missing**
+  or **stale** where a check rule below gives one, `missing` first, else
+  **unchanged**.
 
 - A result is **made from** its output's command, `inputs` entries in order,
   `decisions` and `format`, as written; the options those decisions select
@@ -339,7 +327,7 @@ dropped and each `..` cancelling the name before it.
 
   | Edit | Effect |
   |---|---|
-  | `analysis/stage/data/input2.csv` changes | The six results built are stale; `upstream`'s stay unchanged |
+  | `analysis/stage/data/input2.csv` changes | Every result the build makes is stale; `upstream`'s stay unchanged |
   | `u2` selects `a` for `stage.decision2` | `stage.output3` and `output1` in `u2` are stale, and so is `output2`, which reads `output1#u2` |
   | `switch1`'s case for `b` becomes `upstream.output4` | `output6` in `u1` is stale |
   | `insight1`'s claim is reworded | Every result stays unchanged |
