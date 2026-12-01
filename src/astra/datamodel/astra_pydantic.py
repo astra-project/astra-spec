@@ -385,7 +385,7 @@ class Output(ConfiguredBaseModel):
     type: OutputType = Field(default=..., description="""The kind of artefact the output is.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
     format: str = Field(default=..., description="""How the output's artefact is encoded, as a lowercase token: the extension of its results' files, without the leading dot, such as `png`, `csv` or `parquet`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
          'domain_of': ['Output']} })
-    inputs: Optional[list[str]] = Field(default=None, description="""What the output is made from, in order: references to inputs, outputs and switches of the analysis or of analyses it declares, a switch read as the case it takes. A reference can be pinned to a universe with `#`.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Analysis']} })
+    inputs: Optional[list[str]] = Field(default=None, description="""What the output is made from, in order: references to inputs, outputs and switches, its file's own or by address, a switch read as the case it takes. A reference can be pinned to a universe with `#`.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Analysis']} })
     decisions: Optional[list[str]] = Field(default=None, description="""The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the universe being built, can give a different result.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
     recipe: Recipe = Field(default=..., description="""How the output is made.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
 
@@ -531,7 +531,7 @@ class Decision(ConfiguredBaseModel):
 
 class Universe(ConfiguredBaseModel):
     """
-    An entry of `universes`: a universe of the analysis, a selection of one option for every decision of the analysis and of the sub-analyses it declares, directly or not, through no declaration with a `commit`. A universe's effective selection is the effective selection of the universe it is derived from, if any, with its own `decisions` written over it decision by decision.
+    An entry of `universes`: a universe of the analysis, a selection of one option for every decision of the analysis and its sub-analyses. A universe's effective selection is the effective selection of the universe it is derived from, if any, with its own `decisions` written over it decision by decision.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis'})
 
@@ -567,7 +567,7 @@ class Universe(ConfiguredBaseModel):
                        'Universe',
                        'Analysis']} })
     derived_from: Optional[str] = Field(default=None, description="""The id of another universe of the analysis whose effective selection this universe's effective selection is built on, so that this universe gives only the decisions it changes. The universe inherits only that selection.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
-    decisions: Optional[dict[str, Union[str, DecisionSelection]]] = Field(default=None, description="""The options the universe selects, as `<decision>: <option>`, one key per decision. Each key is the id of a decision of the analysis or, for a decision of another analysis, a flat key: the decision's address through the declarations, `<declaration>.<decision>`, such as `subanalysis.decision1`, or another spelling of that address, through no declaration with a `commit`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
+    decisions: Optional[dict[str, Union[str, DecisionSelection]]] = Field(default=None, description="""The options the universe selects, as `<decision>: <option>`, one key per decision. Each key is the id of a decision of the analysis or, for a decision of a sub-analysis, its address, such as `stage.decision2`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
 
 
 class DecisionSelection(ConfiguredBaseModel):
@@ -583,7 +583,7 @@ class DecisionSelection(ConfiguredBaseModel):
 
 class AnalysisDeclaration(ConfiguredBaseModel):
     """
-    An analysis that this analysis uses, found by exactly one of `path` and `url`. Its elements are addressed through the declaration's id, as `<declaration>.<element>`.
+    A sub-analysis or an analysis that this `astra.yaml` uses, found by exactly one of `path` and `url`. Its elements are addressed through the declaration's id, as `<declaration>.<element>`.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'exactly_one_of': [{'annotations': {'rule': {'tag': 'rule',
                                                       'value': 'INVALID_DECLARATION_SOURCE'}},
@@ -602,7 +602,7 @@ class AnalysisDeclaration(ConfiguredBaseModel):
                     'preconditions': {'slot_conditions': {'url': {'name': 'url',
                                                                   'value_presence': 'PRESENT'}}}}]})
 
-    id: str = Field(default=..., description="""The id this analysis addresses the declared analysis by, written as its key in `analyses`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+    id: str = Field(default=..., description="""The id this `astra.yaml` addresses the declared one by, written as its key in `analyses`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
                        'Switch',
@@ -610,7 +610,7 @@ class AnalysisDeclaration(ConfiguredBaseModel):
                        'Decision',
                        'Universe',
                        'AnalysisDeclaration']} })
-    path: Optional[str] = Field(default=None, description="""The directory of the declared analysis's `astra.yaml`, relative to the folder of this `astra.yaml`, with `/` between folders. It is non-empty and doesn't start with `/`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_PATH'}},
+    path: Optional[str] = Field(default=None, description="""The directory of the declared `astra.yaml`, relative to the folder of this `astra.yaml`, with `/` between folders. It is non-empty and doesn't start with `/`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_PATH'}},
          'domain_of': ['Input', 'AnalysisDeclaration']} })
     url: Optional[str] = Field(default=None, description="""Where git fetches another repository from, as a remote with no ASCII space or control character, in one of two forms: `scheme://` and at least one character, where the scheme is an ASCII letter followed by any ASCII letters, digits, `+`, `.` and `-`, such as `https://example.org/remote.git` or `file:///srv/remote.git`; or scp-like, `[user@]host:path`, where `host`, `path` and any `user` are non-empty, `user` and `host` hold no `/`, `@` or `:`, and the value doesn't start with a scheme and `://`, such as `git@example.org:remote.git`. The declared analysis is the one at the top level of that repository, at `commit`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
          'domain_of': ['AnalysisDeclaration']} })
@@ -645,7 +645,7 @@ class AnalysisDeclaration(ConfiguredBaseModel):
 
 class Analysis(ConfiguredBaseModel):
     """
-    An analysis: the files it reads, the artefacts it makes and the decisions it makes along the way. It is the content of an `astra.yaml` file.
+    The content of an `astra.yaml` file: of the analysis, at the top of a repository, or of a sub-analysis, a part of it. It gives the files it reads, the artefacts it makes and the decisions it makes along the way.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis', 'tree_root': True})
 
@@ -677,8 +677,8 @@ class Analysis(ConfiguredBaseModel):
     outputs: Optional[dict[str, Output]] = Field(default=None, description="""The artefacts the analysis makes, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     switches: Optional[dict[str, Switch]] = Field(default=None, description="""The switches of the analysis, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     decisions: Optional[dict[str, Decision]] = Field(default=None, description="""The choices the analysis makes, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
-    analyses: Optional[dict[str, AnalysisDeclaration]] = Field(default=None, description="""The analyses this analysis uses, keyed by the id it addresses them by.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
-    universes: Optional[dict[str, Universe]] = Field(default=None, description="""The universes of the analysis, keyed by id. A sub-analysis, in a folder below the top of its repository, has none.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
+    analyses: Optional[dict[str, AnalysisDeclaration]] = Field(default=None, description="""The sub-analyses and analyses this `astra.yaml` uses, keyed by the id it addresses them by.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
+    universes: Optional[dict[str, Universe]] = Field(default=None, description="""The universes of the analysis, keyed by id. A sub-analysis has none.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     prior_insights: Optional[dict[str, Insight]] = Field(default=None, description="""What earlier work establishes and the analysis builds on, as insights keyed by id. Options cite them in their `insights`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     findings: Optional[dict[str, Insight]] = Field(default=None, description="""What the analysis concludes, as insights keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
 

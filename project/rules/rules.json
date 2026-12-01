@@ -385,13 +385,13 @@
       "code": "INPUT_IN_ANOTHER_ANALYSIS",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An input's file is in its analysis's folder, in no **nested analysis** (a folder below with an `astra.yaml`)"
+      "statement": "An input's file is in the folder of its `astra.yaml`, in no sub-analysis's folder"
     },
     {
       "code": "RESERVED_PATH",
       "layer": "validator",
       "level": "MUST",
-      "statement": "No input or declaration `path` is, or lies inside, a stack analysis's `results/` or `.astra/` in its tree"
+      "statement": "No input or declaration `path` is, or lies inside, the `results/` or `.astra/` of an `astra.yaml` of the stack, in its tree"
     },
     {
       "code": "MISSING_DECLARED_ANALYSIS",
@@ -421,13 +421,13 @@
       "code": "UNRESOLVED_ADDRESS",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output; In an output's `decisions`, a switch's `decision` and universe keys, a decision reached through no declaration with a `commit`; Through a declaration with a `commit`, a reference without a pin names only an input or an output built once"
+      "statement": "An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output; In an output's `decisions`, a switch's `decision` and universe keys, a decision of the analysis or of one of its sub-analyses; Through a declaration with a `commit`, a reference without a pin names only an input or an output built once"
     },
     {
       "code": "AMBIGUOUS_ID",
       "layer": "validator",
       "level": "MUST",
-      "statement": "No two inputs, outputs and switches of one analysis share an id"
+      "statement": "No two inputs, outputs and switches of one `astra.yaml` share an id"
     },
     {
       "code": "UNKNOWN_OPTION",
@@ -439,7 +439,7 @@
       "code": "INVALID_INSIGHT_REF",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An option's `insights` name prior insights of its analysis"
+      "statement": "An option's `insights` name prior insights of its `astra.yaml`"
     },
     {
       "code": "OUTPUT_CYCLE",
@@ -475,7 +475,7 @@
       "code": "MISSING_DECISION",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An effective selection sets every decision of its analysis and of the sub-analyses it declares, directly or not, through no declaration with a `commit`"
+      "statement": "An effective selection sets every decision of the analysis and its sub-analyses"
     },
     {
       "code": "EXCLUDED_OPTION_SELECTED",
@@ -578,7 +578,7 @@
       "code": "WRONG_WORKING_DIRECTORY",
       "layer": "runner",
       "level": "MUST",
-      "statement": "Each recipe runs in its own analysis's folder"
+      "statement": "Each recipe runs in the folder of its `astra.yaml`"
     },
     {
       "code": "REBUILT_FROM_COMMIT",
@@ -602,7 +602,7 @@
       "code": "CODE_OUTSIDE_ANALYSIS",
       "layer": "runner",
       "level": "SHOULD",
-      "statement": "Beyond its environment, a recipe runs only code its inputs give, or tracked in its analysis's folder outside nested analyses"
+      "statement": "Beyond its environment, a recipe runs only code its inputs give, or tracked in the folder of its `astra.yaml` outside sub-analyses' folders"
     }
   ]
 }

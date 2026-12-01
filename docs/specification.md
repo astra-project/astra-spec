@@ -2,9 +2,9 @@
 
 ASTRA records a research **analysis**, a git repository with an `astra.yaml`
 at its top, so that every choice in it is explicit and every result can be
-checked against how it was made. Its working tree can also hold
-sub-analyses, each in its own folder with its own `astra.yaml`. Analyses
-communicate natively, sharing inputs, outputs and decisions by address. A
+checked against how it was made. It can be split into sub-analyses, each
+a folder with its own `astra.yaml`, and read other analyses at a commit,
+sharing inputs, outputs and decisions with them by address. A
 **validator** checks the files against git, a **runner** builds the results
 from committed files and writes a **record** of how each was made, and a
 **checker** later compares each record with the analysis as it then is.
@@ -16,7 +16,7 @@ An `astra.yaml` (YAML 1.2) gives its `spec_version` (`"0.1.0"`) and maps of
 below are parts of `analysis/astra.yaml`, the file of the analysis in the
 folder `analysis/`, the top of its repository, and its paths are relative.
 
-- An analysis can **declare** other analyses:
+- An `astra.yaml` can **declare** sub-analyses and other analyses:
 
   ```yaml
   # analysis/astra.yaml
@@ -31,35 +31,32 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   - `previous`: `analysis/` itself at a commit
   - `upstream`: a remote repository at a commit
 
-  With a `commit`, a declaration names the analysis at the top of a
-  repository; its sub-analyses are reached through it
-  (`previous.stage.output3`).
-
   Elements of a declared analysis are obtained by **address** (declarations
   followed by an element, joined by dots): `stage.output3` points to
   `output3` defined in `stage`.
 
-  One folder at one commit, or in the working tree, is one analysis however
-  it is declared.
+  A folder below the top that the analysis, or one of its sub-analyses,
+  declares without a `commit`, such as `stage`, is a **sub-analysis**: a
+  part of the analysis. It has no `universes`: the analysis's set its
+  decisions (below). With a `commit`, a declaration names an analysis, at
+  the top of a repository, and its sub-analyses are reached through it
+  (`previous.stage.output3`).
 
-  An analysis in a folder below the top of its repository, such as `stage`,
-  is a **sub-analysis**. It has no `universes`: those of the analysis at
-  the top, here `analysis`, set its decisions (below).
+  One folder at one commit, or in the working tree, is one analysis or
+  sub-analysis however it is declared.
 
 - An **input** is one file, tracked in git with its analysis, at a `path`
-  from the analysis's folder; a **stand-in**, such as a large-file pointer,
-  may take its place where a tool recognises it.
+  from the folder of its `astra.yaml`; a **stand-in**, such as a large-file
+  pointer, may take its place where a tool recognises it.
 
   ```yaml
   inputs:
     input1: {path: data/input1.csv}
   ```
 
-  The `path` stays inside the analysis's folder, outside `results/`,
-  `.astra/` and any folder contained within the analysis's folder with its
-  own `astra.yaml`. Another analysis's input is read by address in an output
-  (`stage.input2`); other data, such as a download, comes in as an output
-  whose recipe gets it.
+  The `path` stays inside that folder, outside its `results/` and
+  `.astra/` and the folder of any sub-analysis. Other data, such as a
+  download, comes in as an output whose recipe gets it.
 
 - A **decision** lists the **options** of a scientific choice. An option may
   be **excluded** with a reason and cite prior `insights`.
@@ -82,7 +79,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 - An **output** has a `type`, a `format`
   (its file extension), the `decisions` it is made with, what it reads
   (`inputs`, ordered), and a **recipe**: a POSIX shell `command`, run in
-  its analysis's folder, whose **placeholders** `{inputs}`,
+  the folder of its `astra.yaml`, whose **placeholders** `{inputs}`,
   `{inputs.<entry>}`, `{decisions.<entry>}` and `{output}` become paths and
   selected options, verbatim. Its **result** is the one file the recipe
   writes.
@@ -98,11 +95,8 @@ folder `analysis/`, the top of its repository, and its paths are relative.
         command: python src/output1.py {inputs} {decisions.decision1} {decisions.stage.decision2} {output}
   ```
 
-  Another analysis's elements are read by address in an output's `inputs`
-  and `decisions`, a switch's `decision` and `cases`, or evidence, just as if
-  they were the analysis's own: `output1` reads `stage`'s `output3` and is
-  made with `stage`'s `decision2`, whatever option is selected where it is
-  built.
+  - `output1` reads `stage`'s `output3` and is made with `stage`'s
+    `decision2`, by address
 
 - A **switch** has a `decision`, a decision's address, and `cases`, from
   options of that decision to references. It makes nothing: in each
@@ -135,9 +129,9 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   - a case names an input, an output or a switch, of the analysis or by
     address, and options may share a case
 
-- A **universe** selects an option for every decision of its analysis and
-  of the sub-analyses it declares, directly or not, through no declaration
-  with a `commit`: its own analysis's by id, another's by address. With
+- A **universe** selects an option for every decision of the analysis and
+  its sub-analyses: the analysis's own by id, a sub-analysis's by address.
+  With
   `derived_from` it inherits another universe's selection, replacing what
   it sets: its **effective selection**.
 
@@ -194,10 +188,9 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 - No universe key, `decisions` entry or switch's `decision` names a
   decision through a declaration with a `commit`, such as `previous` or
-  `upstream`, nor through anything they declare: `previous.decision1: b` would break
-  `UNRESOLVED_ADDRESS`. Through them, an output reads only what doesn't
-  vary there: their inputs, their outputs built once, and their pinned
-  results.
+  `upstream`: `previous.decision1: b` would break `UNRESOLVED_ADDRESS`.
+  Through them, a reference without a pin names only an input or an output
+  built once.
 
 - A switch can choose between analyses. Were `analysis/astra.yaml` also
   to declare `fast` and `slow` like `stage`, each with an output `fit`
@@ -216,9 +209,8 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 - An **insight** is a `claim` whose `evidence` cites a `doi` or an output
   (`artifact`): `prior_insights` are what the analysis builds on, `findings`
-  what it concludes. An `artifact` is a reference, like an output's `inputs`
-  entry: it may be pinned, and by address it reads another analysis's
-  output.
+  what it concludes. An `artifact` is a reference to an output, like an
+  output's `inputs` entry, and may be pinned.
 
   ```yaml
   prior_insights:
@@ -290,8 +282,8 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 - A **runner** builds a result by running its output's recipe in
   a checkout of a commit, with no changes but records and results, and
   writes the result's bytes and a record of how it was made. Results of
-  an analysis declared with a `commit`, and of the analyses it declares,
-  directly or not, are **results from a commit**: never rebuilt, but read
+  an analysis declared with a `commit`, and of its sub-analyses, are
+  **results from a commit**: never rebuilt, but read
   through their records, and their bytes (or a stand-in), at their
   analysis's commit.
   - at its commit, `upstream` has an output `output4`, built once, and an
@@ -365,12 +357,12 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 - **Evidence** takes the status of the result it cites. Citing without a
   pin an output built per universe, it cites that output's results in the
-  analysis's universes: none means `missing`, several the worst status. A check covers a declared analysis's evidence
-  only where it cites a result.
+  analysis's universes: none means `missing`, several the worst status. A
+  check covers a declared analysis's evidence only where it cites a result.
 
 - A result's **address** is its output's id then, for an output built per
   universe, `#` and the universe's id (`output3#u1`). In the folder of its
-  output's analysis, it has a **place** for its record,
+  output's `astra.yaml`, it has a **place** for its record,
   `.astra/records/{universe}/{id}.json`, and a **default place** for its
   bytes, `results/{universe}/{id}.{format}`; built once, neither has
   `{universe}/`. The build above leaves:
@@ -389,12 +381,13 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 Each rule has a code, a level (MUST or SHOULD, as in BCP 14) and a layer, set
 by what its tool sees: one file (parse, schema), the stack's files and git
 (validator), also records and results (check), or its own runs (runner). An
-analysis's **stack** is it and every analysis it declares, directly or not.
+analysis's **stack** is every `astra.yaml` it reaches through declarations,
+its own included.
 In the first four layers a broken MUST is an error and a broken SHOULD a warning;
 a runner that breaks a MUST doesn't conform. A file is **valid** if it breaks
 no parse or schema rule, read by the schema of its `spec_version`'s minor
-version (`0.1` for `0.1.2`); an analysis is valid if no analysis of its stack
-breaks a MUST of the first three layers. A broken check rule gives the status
+version (`0.1` for `0.1.2`); an analysis is valid if no `astra.yaml` of its
+stack breaks a MUST of the first three layers. A broken check rule gives the status
 after the arrow. Rows that share a code are cases of one rule.
 
 | Code | Level | Rule |
@@ -425,25 +418,25 @@ after the arrow. Rows that share a code are cases of one rule.
 | `MISSING_TOP_ANALYSIS` | MUST | The top of the analysis's repository holds an `astra.yaml` file (no symlink or folder) |
 | `MISSING_INPUT_FILE` | MUST | An input's `path` names a file (no symlink or folder) or a stand-in |
 | `INPUT_NOT_TRACKED` | MUST | An input's file or stand-in is tracked in its analysis's repository |
-| `INPUT_IN_ANOTHER_ANALYSIS` | MUST | An input's file is in its analysis's folder, in no **nested analysis** (a folder below with an `astra.yaml`) |
-| `RESERVED_PATH` | MUST | No input or declaration `path` is, or lies inside, a stack analysis's `results/` or `.astra/` in its tree |
+| `INPUT_IN_ANOTHER_ANALYSIS` | MUST | An input's file is in the folder of its `astra.yaml`, in no sub-analysis's folder |
+| `RESERVED_PATH` | MUST | No input or declaration `path` is, or lies inside, the `results/` or `.astra/` of an `astra.yaml` of the stack, in its tree |
 | `MISSING_DECLARED_ANALYSIS` | MUST | A declared folder holds an `astra.yaml`, reached through no symlink; with a `commit`, it is the top of its repository |
 | `DECLARATION_OUTSIDE_REPOSITORY` | MUST | A tidied declaration `path` doesn't go above the top of its analysis's repository, nor into another repository |
 | `COMMIT_NOT_FOUND` | MUST | In a file not read from a remote, a `path` and `commit` name a commit of the file's repository |
 | `DECLARED_ANALYSIS_INVALID` | MUST | An analysis declared with a `commit` is valid at that commit |
 | `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output |
-| `UNRESOLVED_ADDRESS` | MUST | In an output's `decisions`, a switch's `decision` and universe keys, a decision reached through no declaration with a `commit` |
+| `UNRESOLVED_ADDRESS` | MUST | In an output's `decisions`, a switch's `decision` and universe keys, a decision of the analysis or of one of its sub-analyses |
 | `UNRESOLVED_ADDRESS` | MUST | Through a declaration with a `commit`, a reference without a pin names only an input or an output built once |
-| `AMBIGUOUS_ID` | MUST | No two inputs, outputs and switches of one analysis share an id |
+| `AMBIGUOUS_ID` | MUST | No two inputs, outputs and switches of one `astra.yaml` share an id |
 | `UNKNOWN_OPTION` | MUST | Each option a selection or key of `cases` names is one of its decision's |
-| `INVALID_INSIGHT_REF` | MUST | An option's `insights` name prior insights of its analysis |
+| `INVALID_INSIGHT_REF` | MUST | An option's `insights` name prior insights of its `astra.yaml` |
 | `OUTPUT_CYCLE` | MUST | No output or switch reads itself through `inputs` and `cases`, directly or not, pinned or not |
 | `UNDECLARED_TEMPLATE_REF` | MUST | Every brace of a `command`, read from the left, is in `{{`, `}}` or a placeholder |
 | `UNDECLARED_TEMPLATE_REF` | MUST | Placeholders are `{inputs}`, `{output}`, and `{inputs.<entry>}` or `{decisions.<entry>}` for entries as listed |
 | `UNIVERSES_IN_SUB_ANALYSIS` | MUST | A sub-analysis has no `universes` |
 | `UNKNOWN_DERIVED_FROM` | MUST | `derived_from` names a universe of its analysis |
 | `DERIVED_FROM_CYCLE` | MUST | No chain of `derived_from` loops back to its universe |
-| `MISSING_DECISION` | MUST | An effective selection sets every decision of its analysis and of the sub-analyses it declares, directly or not, through no declaration with a `commit` |
+| `MISSING_DECISION` | MUST | An effective selection sets every decision of the analysis and its sub-analyses |
 | `EXCLUDED_OPTION_SELECTED` | MUST | No effective selection selects an excluded option |
 | `DUPLICATE_ELEMENT` | MUST | No two keys of a universe's own `decisions` name one decision |
 | `DUPLICATE_ELEMENT` | MUST | A universe sets an inherited decision only under the key it inherits |
@@ -464,11 +457,11 @@ after the arrow. Rows that share a code are cases of one rule.
 | `UNRECREATABLE_ENVIRONMENT` | MUST | A runner records each recipe's environment as an IRI it can recreate at its version |
 | `UNCOMMITTED_CHANGES` | MUST | Each recipe runs in a commit's checkout changed only by records and recorded results |
 | `UNCOMMITTED_CHANGES` | MUST | There, untracked files count as changes; ignored files don't |
-| `WRONG_WORKING_DIRECTORY` | MUST | Each recipe runs in its own analysis's folder |
+| `WRONG_WORKING_DIRECTORY` | MUST | Each recipe runs in the folder of its `astra.yaml` |
 | `REBUILT_FROM_COMMIT` | MUST | A runner builds no result from a commit, and reads each through its record at its analysis's commit |
 | `STALE_INPUT` | MUST | A runner builds nothing from a result from a commit that is missing, stale or lacks its recorded bytes |
 | `UNDECLARED_READ` | SHOULD | A recipe reads input files and other results only through its output's `inputs` |
-| `CODE_OUTSIDE_ANALYSIS` | SHOULD | Beyond its environment, a recipe runs only code its inputs give, or tracked in its analysis's folder outside nested analyses |
+| `CODE_OUTSIDE_ANALYSIS` | SHOULD | Beyond its environment, a recipe runs only code its inputs give, or tracked in the folder of its `astra.yaml` outside sub-analyses' folders |
 
 Recommendations and a permission that no tool checks:
 

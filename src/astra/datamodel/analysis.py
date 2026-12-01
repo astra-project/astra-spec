@@ -520,9 +520,8 @@ class Decision(YAMLRoot):
 class Universe(YAMLRoot):
     """
     An entry of `universes`: a universe of the analysis, a selection of one option for every decision of the analysis
-    and of the sub-analyses it declares, directly or not, through no declaration with a `commit`. A universe's
-    effective selection is the effective selection of the universe it is derived from, if any, with its own
-    `decisions` written over it decision by decision.
+    and its sub-analyses. A universe's effective selection is the effective selection of the universe it is derived
+    from, if any, with its own `decisions` written over it decision by decision.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -595,8 +594,8 @@ class DecisionSelection(YAMLRoot):
 @dataclass(repr=False)
 class AnalysisDeclaration(YAMLRoot):
     """
-    An analysis that this analysis uses, found by exactly one of `path` and `url`. Its elements are addressed through
-    the declaration's id, as `<declaration>.<element>`.
+    A sub-analysis or an analysis that this `astra.yaml` uses, found by exactly one of `path` and `url`. Its elements
+    are addressed through the declaration's id, as `<declaration>.<element>`.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -631,8 +630,8 @@ class AnalysisDeclaration(YAMLRoot):
 @dataclass(repr=False)
 class Analysis(YAMLRoot):
     """
-    An analysis: the files it reads, the artefacts it makes and the decisions it makes along the way. It is the
-    content of an `astra.yaml` file.
+    The content of an `astra.yaml` file: of the analysis, at the top of a repository, or of a sub-analysis, a part of
+    it. It gives the files it reads, the artefacts it makes and the decisions it makes along the way.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
