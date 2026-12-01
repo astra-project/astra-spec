@@ -1,7 +1,7 @@
 ---
 rfc: "0010"
 title: Repository roots, analysis namespaces and result ownership
-status: Active
+status: Accepted
 authors:
   - Francois Lanusse (@EiffL)
   - Tom Charnock (@tomcharnock-lightcone)
