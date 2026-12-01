@@ -1,0 +1,14 @@
+spec_version: "0.1.0"
+analyses:
+  stage:
+    path: stage
+outputs:
+  output1:
+    type: metric
+    format: json
+    inputs: [stage.output4]
+    recipe:
+      command: python make.py '{inputs.stage.output4}' '{output}'
+universes:
+  u1:
+    decisions: {stage.decision2: a}
