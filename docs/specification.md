@@ -15,6 +15,8 @@ An `astra.yaml` (YAML 1.2) gives its `spec_version` (`"0.1.0"`) and maps of
 **elements**, each keyed by its **id** (`[a-z][a-z0-9_]*`). The snippets
 below are parts of `analysis/astra.yaml`, the file of the analysis in the
 folder `analysis/`, the top of its repository, and its paths are relative.
+A `path` is read as text, with `/` between names, each `.` and empty name
+dropped and each `..` cancelling the name before it.
 
 - An `astra.yaml` can **declare** sub-analyses and other analyses:
 
@@ -291,8 +293,8 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 - A **record** holds what its commit can't give: the result's address,
   content hash and size and, under `generated_by`, the commit it was made
-  from, the hash and size of each input by its entry, the environment it ran
-  in and the runner. The record of `output1` in `u1`:
+  from, the hash and size of what it read through each `inputs` entry, the
+  environment it ran in and the runner. The record of `output1` in `u1`:
 
   ```json
   {
@@ -321,11 +323,12 @@ folder `analysis/`, the top of its repository, and its paths are relative.
     record's commit;
   - else **unchanged**.
 
-- A result is **made from** its output's command, inputs in order, decisions
-  and format; the options those decisions select in its universe; for each
-  switch it reads through, the decision it switches on, the option selected
-  for it where it is read and the case it takes; its inputs' content, never
-  a stand-in's; and the results it reads. Code (fixed by the commit) and the
+- A result is **made from** its output's command, `inputs` entries in order,
+  `decisions` and `format`, as written; the options those decisions select
+  in its universe; for each switch it reads through, the decision it
+  switches on, the option selected for it where it is read and the case it
+  takes; the content of each input file it reads, never a stand-in's; and
+  the results it reads. Code (fixed by the commit) and the
   environment (installed software, container) are recorded, not compared:
   an edited script shows only once a rerun makes other bytes. A result made
   from a stale or missing one is stale until that one is rebuilt with the
@@ -343,15 +346,16 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   | `analysis/src/output1.py` is edited | Every result stays unchanged; once `output1` is rebuilt with other bytes, `output2` is stale |
 
 - A result's bytes are **present** if its default place (below) holds the
-  recorded ones, or a stand-in through which they are read there, else
-  **absent**. A stand-in may take their place as it may an input's: where
-  it stands for the recorded bytes and they aren't there, they are absent
-  and `ABSENT_RESULT` isn't broken. One that gives no hash is taken to
-  stand for them. The record of a result from a commit, at
-  the declared commit B, names an earlier commit A; the result is unchanged
-  if nothing compared changed between A and B and the results it was made
-  from are unchanged, and gets a bytes status, from what B holds, only if a
-  recipe reads it.
+  recorded ones, or a stand-in through which they can be read there, else
+  **absent**. `ABSENT_RESULT` asks only that something be there, so a
+  stand-in whose bytes aren't fetched leaves them absent without a warning.
+  A stand-in that gives no hash is taken to stand for them.
+
+- A result from a commit is judged at its declared commit B: its record
+  names the commit A it was made from, and it is unchanged if nothing it is
+  made from changed between A and B and the results it was made from are
+  unchanged. It gets a bytes status, from what B holds, only if a recipe
+  reads it.
 
 - **Evidence** takes the status of the result it cites. Citing without a
   pin an output built per universe, it cites that output's results in the
@@ -391,7 +395,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | Code | Level | Rule |
 |---|---|---|
 | **parse** | | |
-| `INVALID_SYNTAX` | MUST | An `astra.yaml` is a YAML 1.2 document holding a map |
+| `INVALID_SYNTAX` | MUST | An `astra.yaml` is YAML 1.2 with at most one document |
 | `INVALID_SYNTAX` | MUST | A record is UTF-8 JSON text, no object repeating a name |
 | **schema** | | |
 | `MISSING_FIELD` | MUST | `astra.yaml` has `spec_version`; an output, `type`, `format` and `recipe.command`; a switch, `decision` and `cases` |
@@ -416,10 +420,10 @@ after the arrow. Rows that share a code are cases of one rule.
 | `MISSING_TOP_ANALYSIS` | MUST | The top of the analysis's repository holds an `astra.yaml` file (no symlink or folder) |
 | `MISSING_INPUT_FILE` | MUST | An input's `path` names a file (no symlink or folder) or a stand-in |
 | `INPUT_NOT_TRACKED` | MUST | An input's file or stand-in is tracked in its analysis's repository |
-| `INPUT_IN_ANOTHER_ANALYSIS` | MUST | An input's file is in the folder of its `astra.yaml`, in no sub-analysis's folder |
-| `RESERVED_PATH` | MUST | No input or declaration `path` is, or lies inside, the `results/` or `.astra/` of an `astra.yaml` of the stack, in its tree |
+| `MISPLACED_INPUT` | MUST | An input's file is in the folder of its `astra.yaml`, outside its `results/` and `.astra/` and any sub-analysis's folder |
+| `RESERVED_PATH` | MUST | No declaration `path` is, or lies inside, the `results/` or `.astra/` of an `astra.yaml` of the stack, in its tree |
 | `MISSING_DECLARED_ANALYSIS` | MUST | A declared folder holds an `astra.yaml`, reached through no symlink; with a `commit`, it is the top of its repository |
-| `DECLARATION_OUTSIDE_REPOSITORY` | MUST | A tidied declaration `path` doesn't go above the top of its analysis's repository, nor into another repository |
+| `DECLARATION_OUTSIDE_REPOSITORY` | MUST | A declaration `path` doesn't go above the top of its analysis's repository, nor into another repository |
 | `COMMIT_NOT_FOUND` | MUST | In a file not read from a remote, a `path` and `commit` name a commit of the file's repository |
 | `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output |
 | `UNRESOLVED_ADDRESS` | MUST | In an output's `decisions`, a switch's `decision` and universe keys, a decision of the analysis or of one of its sub-analyses |
@@ -439,7 +443,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `UNKNOWN_PIN_UNIVERSE` | MUST | Every pin names a universe of the analysis at the top of the repository its element is read from, in the working tree or at the commit it is read at |
 | `PIN_NOT_BUILT` | MUST | Every pinned output or switch is built in the universe it is pinned to |
 | **check** | | |
-| `MISSING_RECORD` | MUST | Every result has a record at its place → `missing` |
+| `MISSING_RECORD` | MUST | Each result checked has a record at its place → `missing` |
 | `INVALID_RECORD` | MUST | The record at its place parses; its minor version has a record schema or exceeds the checker's → `missing` |
 | `INVALID_RECORD` | MUST | It meets that record schema or, if newer, the checker's open variant → `missing` |
 | `MISPLACED_RECORD` | MUST | Its `address` is the one its place is worked out from → `missing` |

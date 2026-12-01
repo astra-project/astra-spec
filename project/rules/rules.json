@@ -277,7 +277,7 @@
       "code": "INVALID_SYNTAX",
       "layer": "parse",
       "level": "MUST",
-      "statement": "An `astra.yaml` is a YAML 1.2 document holding a map; A record is UTF-8 JSON text, no object repeating a name"
+      "statement": "An `astra.yaml` is YAML 1.2 with at most one document; A record is UTF-8 JSON text, no object repeating a name"
     },
     {
       "code": "MISSING_FIELD",
@@ -382,16 +382,16 @@
       "statement": "An input's file or stand-in is tracked in its analysis's repository"
     },
     {
-      "code": "INPUT_IN_ANOTHER_ANALYSIS",
+      "code": "MISPLACED_INPUT",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An input's file is in the folder of its `astra.yaml`, in no sub-analysis's folder"
+      "statement": "An input's file is in the folder of its `astra.yaml`, outside its `results/` and `.astra/` and any sub-analysis's folder"
     },
     {
       "code": "RESERVED_PATH",
       "layer": "validator",
       "level": "MUST",
-      "statement": "No input or declaration `path` is, or lies inside, the `results/` or `.astra/` of an `astra.yaml` of the stack, in its tree"
+      "statement": "No declaration `path` is, or lies inside, the `results/` or `.astra/` of an `astra.yaml` of the stack, in its tree"
     },
     {
       "code": "MISSING_DECLARED_ANALYSIS",
@@ -403,7 +403,7 @@
       "code": "DECLARATION_OUTSIDE_REPOSITORY",
       "layer": "validator",
       "level": "MUST",
-      "statement": "A tidied declaration `path` doesn't go above the top of its analysis's repository, nor into another repository"
+      "statement": "A declaration `path` doesn't go above the top of its analysis's repository, nor into another repository"
     },
     {
       "code": "COMMIT_NOT_FOUND",
@@ -499,7 +499,7 @@
       "code": "MISSING_RECORD",
       "layer": "check",
       "level": "MUST",
-      "statement": "Every result has a record at its place",
+      "statement": "Each result checked has a record at its place",
       "status": "`missing`"
     },
     {
