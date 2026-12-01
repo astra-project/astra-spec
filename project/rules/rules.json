@@ -475,19 +475,19 @@
       "code": "MISSING_DECISION",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An effective selection sets every decision of the analysis and its sub-analyses"
+      "statement": "A universe sets every decision of the analysis and its sub-analyses"
     },
     {
       "code": "EXCLUDED_OPTION_SELECTED",
       "layer": "validator",
       "level": "MUST",
-      "statement": "No effective selection selects an excluded option"
+      "statement": "No universe selects an excluded option"
     },
     {
       "code": "DUPLICATE_ELEMENT",
       "layer": "validator",
       "level": "MUST",
-      "statement": "No two keys of a universe's own `decisions` name one decision; A universe sets an inherited decision only under the key it inherits"
+      "statement": "No two keys of a universe's own `decisions` name one decision"
     },
     {
       "code": "UNKNOWN_PIN_UNIVERSE",

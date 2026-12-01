@@ -312,7 +312,7 @@ classes:
       excluded:
         description: >-
           Why the option is ruled out. An option with a reason is excluded: no
-          effective selection selects it.
+          universe selects it.
 
   Decision:
     description: >-
@@ -346,10 +346,9 @@ classes:
   Universe:
     description: >-
       An entry of `universes`: a universe of the analysis, a selection of one
-      option for every decision of the analysis and its sub-analyses. A
-      universe's effective selection is the effective selection of the
-      universe it is derived from, if any, with its own `decisions` written
-      over it decision by decision.
+      option for every decision of the analysis and its sub-analyses. With
+      `derived_from`, it takes another universe's selections and changes the
+      decisions it sets.
     attributes:
       id:
         key: true
@@ -366,10 +365,8 @@ classes:
       derived_from:
         range: id
         description: >-
-          The id of another universe of the analysis whose
-          effective selection this universe's effective selection is built
-          on, so that this universe gives only the decisions it changes. The
-          universe inherits only that selection.
+          The id of another universe of the analysis whose selections this
+          universe takes, so that it gives only the decisions it changes.
       decisions:
         range: DecisionSelection
         multivalued: true

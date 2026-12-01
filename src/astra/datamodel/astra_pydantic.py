@@ -492,7 +492,7 @@ class Option(ConfiguredBaseModel):
                        'Universe',
                        'Analysis']} })
     insights: Optional[list[str]] = Field(default=None, description="""The ids of the prior insights that support the option.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Option']} })
-    excluded: Optional[str] = Field(default=None, description="""Why the option is ruled out. An option with a reason is excluded: no effective selection selects it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Option']} })
+    excluded: Optional[str] = Field(default=None, description="""Why the option is ruled out. An option with a reason is excluded: no universe selects it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Option']} })
 
 
 class Decision(ConfiguredBaseModel):
@@ -531,7 +531,7 @@ class Decision(ConfiguredBaseModel):
 
 class Universe(ConfiguredBaseModel):
     """
-    An entry of `universes`: a universe of the analysis, a selection of one option for every decision of the analysis and its sub-analyses. A universe's effective selection is the effective selection of the universe it is derived from, if any, with its own `decisions` written over it decision by decision.
+    An entry of `universes`: a universe of the analysis, a selection of one option for every decision of the analysis and its sub-analyses. With `derived_from`, it takes another universe's selections and changes the decisions it sets.
     """
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis'})
 
@@ -566,7 +566,7 @@ class Universe(ConfiguredBaseModel):
                        'Decision',
                        'Universe',
                        'Analysis']} })
-    derived_from: Optional[str] = Field(default=None, description="""The id of another universe of the analysis whose effective selection this universe's effective selection is built on, so that this universe gives only the decisions it changes. The universe inherits only that selection.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
+    derived_from: Optional[str] = Field(default=None, description="""The id of another universe of the analysis whose selections this universe takes, so that it gives only the decisions it changes.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Universe']} })
     decisions: Optional[dict[str, Union[str, DecisionSelection]]] = Field(default=None, description="""The options the universe selects, as `<decision>: <option>`, one key per decision. Each key is the id of a decision of the analysis or, for a decision of a sub-analysis, its address, such as `stage.decision2`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
 
 

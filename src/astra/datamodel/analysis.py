@@ -520,8 +520,8 @@ class Decision(YAMLRoot):
 class Universe(YAMLRoot):
     """
     An entry of `universes`: a universe of the analysis, a selection of one option for every decision of the analysis
-    and its sub-analyses. A universe's effective selection is the effective selection of the universe it is derived
-    from, if any, with its own `decisions` written over it decision by decision.
+    and its sub-analyses. With `derived_from`, it takes another universe's selections and changes the decisions it
+    sets.
     """
     _inherited_slots: ClassVar[list[str]] = []
 

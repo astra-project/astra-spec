@@ -327,7 +327,7 @@
           "type": "string"
         },
         "excluded": {
-          "description": "Why the option is ruled out. An option with a reason is excluded: no effective selection selects it.",
+          "description": "Why the option is ruled out. An option with a reason is excluded: no universe selects it.",
           "type": "string"
         },
         "insights": {
@@ -553,7 +553,7 @@
     },
     "Universe__identifier_optional": {
       "additionalProperties": false,
-      "description": "An entry of `universes`: a universe of the analysis, a selection of one option for every decision of the analysis and its sub-analyses. A universe's effective selection is the effective selection of the universe it is derived from, if any, with its own `decisions` written over it decision by decision.",
+      "description": "An entry of `universes`: a universe of the analysis, a selection of one option for every decision of the analysis and its sub-analyses. With `derived_from`, it takes another universe's selections and changes the decisions it sets.",
       "properties": {
         "decisions": {
           "additionalProperties": {
@@ -568,7 +568,7 @@
           "type": "object"
         },
         "derived_from": {
-          "description": "The id of another universe of the analysis whose effective selection this universe's effective selection is built on, so that this universe gives only the decisions it changes. The universe inherits only that selection.",
+          "description": "The id of another universe of the analysis whose selections this universe takes, so that it gives only the decisions it changes.",
           "pattern": "^[a-z][a-z0-9_]*$",
           "type": "string"
         },

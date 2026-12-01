@@ -131,9 +131,8 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 - A **universe** selects an option for every decision of the analysis and
   its sub-analyses: the analysis's own by id, a sub-analysis's by address.
-  With
-  `derived_from` it inherits another universe's selection, replacing what
-  it sets: its **effective selection**.
+  With `derived_from`, it takes another universe's selections and changes
+  the decisions it sets.
 
   ```yaml
   universes:
@@ -435,10 +434,9 @@ after the arrow. Rows that share a code are cases of one rule.
 | `UNIVERSES_IN_SUB_ANALYSIS` | MUST | A sub-analysis has no `universes` |
 | `UNKNOWN_DERIVED_FROM` | MUST | `derived_from` names a universe of its analysis |
 | `DERIVED_FROM_CYCLE` | MUST | No chain of `derived_from` loops back to its universe |
-| `MISSING_DECISION` | MUST | An effective selection sets every decision of the analysis and its sub-analyses |
-| `EXCLUDED_OPTION_SELECTED` | MUST | No effective selection selects an excluded option |
+| `MISSING_DECISION` | MUST | A universe sets every decision of the analysis and its sub-analyses |
+| `EXCLUDED_OPTION_SELECTED` | MUST | No universe selects an excluded option |
 | `DUPLICATE_ELEMENT` | MUST | No two keys of a universe's own `decisions` name one decision |
-| `DUPLICATE_ELEMENT` | MUST | A universe sets an inherited decision only under the key it inherits |
 | `UNKNOWN_PIN_UNIVERSE` | MUST | Every pin names a universe of the analysis at the top of the repository its element is read from, in the working tree or at the commit it is read at |
 | `PIN_NOT_BUILT` | MUST | Every pinned output or switch is built in the universe it is pinned to |
 | **check** | | |
