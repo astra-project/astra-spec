@@ -1350,19 +1350,19 @@ dropped and each <code>..</code> cancelling the name before it.</p>
 </li>
 <li>
 <p>A result's address is its output's id, pinned, for results per universe,
-  at its universe (<code>output3#u1</code>). In the folder of its
-  output's <code>astra.yaml</code>, it has a <strong>place</strong> for its record,
-  <code>.astra/records/{universe}/{id}.json</code>, and a <strong>default place</strong> for its
-  bytes, <code>results/{universe}/{id}.{format}</code>; for one result, neither has
-  <code>{universe}/</code>. A runner that builds every result above leaves:</p>
+  at its universe (<code>output3#u1</code>). In the folder of its output's
+  <code>astra.yaml</code>, it has a <strong>default place</strong> for its bytes,
+  <code>results/{universe}/{id}.{format}</code>, and a <strong>place</strong> for its record,
+  <code>.astra/records/{universe}/{id}.{format}.json</code>; for one result, neither
+  has <code>{universe}/</code>. A runner that builds every result above leaves:</p>
 </li>
 </ul>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>analysis/.astra/records/output2.json             analysis/results/output2.csv
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>analysis/.astra/records/u1/output1.json          analysis/results/u1/output1.json
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>analysis/.astra/records/u1/output6.json          analysis/results/u1/output6.png
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>analysis/stage/.astra/records/u1/output3.json    analysis/stage/results/u1/output3.csv
-</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>analysis/.astra/records/u2/output1.json          analysis/results/u2/output1.json
-</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>analysis/stage/.astra/records/u2/output3.json    analysis/stage/results/u2/output3.csv
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>analysis/.astra/records/output2.csv.json             analysis/results/output2.csv
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>analysis/.astra/records/u1/output1.json.json         analysis/results/u1/output1.json
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>analysis/.astra/records/u1/output6.png.json          analysis/results/u1/output6.png
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>analysis/stage/.astra/records/u1/output3.csv.json    analysis/stage/results/u1/output3.csv
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>analysis/.astra/records/u2/output1.json.json         analysis/results/u2/output1.json
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>analysis/stage/.astra/records/u2/output3.csv.json    analysis/stage/results/u2/output3.csv
 </span></code></pre></div>
 <h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
 <p>Each rule has a code, a level (MUST or SHOULD, as in BCP 14) and a layer, set
