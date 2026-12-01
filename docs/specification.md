@@ -78,7 +78,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   - `insight2` supports option `a`
   - `c` is excluded and never selected
 
-- An **output**, unless it is a switch (below), has a `type`, a `format`
+- An **output** has a `type`, a `format`
   (its file extension), the `decisions` it is made with, what it reads
   (`inputs`, ordered), and a **recipe**: a POSIX shell `command`, run in
   its analysis's folder, whose **placeholders** `{inputs}`,
@@ -97,24 +97,24 @@ folder `analysis/`, the top of its repository, and its paths are relative.
         command: python src/output1.py {inputs} {decisions.decision1} {decisions.stage.decision2} {output}
   ```
 
-  Another analysis's elements are read by address in an output's `inputs`,
-  `decisions`, `switch` and `cases`, or evidence, just as if
+  Another analysis's elements are read by address in an output's `inputs`
+  and `decisions`, a switch's `decision` and `cases`, or evidence, just as if
   they were the analysis's own: `output1` reads `stage`'s `output3` and is
   made with `stage`'s `decision2`, whatever option is selected where it is
   built.
 
-- A **switch** is an output with a `switch`, a decision's address, and
-  `cases`, from options of that decision to references; it has no `type`,
-  `format`, `inputs`, `decisions` or recipe, and no result, record or
-  place of its own. In each universe it **takes** the case of the option
-  its decision selects there, and reading it reads what that case names.
+- A **switch** has a `decision`, a decision's address, and `cases`, from
+  options of that decision to references. It makes nothing: in each
+  universe it **takes** the case of the option its decision selects there,
+  and reading it reads what that case names.
 
   ```yaml
-  outputs:
+  switches:
     switch1:
-      switch: decision1
+      decision: decision1
       cases:
         b: stage.output3
+  outputs:
     output6:
       type: figure
       format: png
@@ -180,7 +180,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   - a pinned switch reads as it is in its pin's universe: `switch1#u1`
     reads `stage.output3` as built in `u1`
 
-- An output other than a switch is **built per universe** if it lists
+- An output is **built per universe** if it lists
   `decisions`, or reads without a pin a switch or an output built per
   universe; it has a result in each universe where it is
   built (below). Otherwise it is **built once**, with one result:
@@ -191,9 +191,9 @@ folder `analysis/`, the top of its repository, and its paths are relative.
     `switch1` without a pin would be reason enough
   - an output reading `output1` without a pin would be built per universe too
 
-- No universe key, `decisions` entry or `switch` names a decision through
-  a declaration with a `commit`, such as `previous` or `upstream`, nor
-  through anything they declare: `previous.decision1: b` would break
+- No universe key, `decisions` entry or switch's `decision` names a
+  decision through a declaration with a `commit`, such as `previous` or
+  `upstream`, nor through anything they declare: `previous.decision1: b` would break
   `UNRESOLVED_ADDRESS`. Through them, an output reads only what doesn't
   vary there: their inputs, their outputs built once, and their pinned
   results.
@@ -203,9 +203,9 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   that lists a `decision5` of its own:
 
   ```yaml
-  outputs:
+  switches:
     switch2:
-      switch: decision1
+      decision: decision1
       cases: {a: fast.fit, b: slow.fit}
   ```
 
@@ -216,9 +216,8 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 - An **insight** is a `claim` whose `evidence` cites a `doi` or an output
   (`artifact`): `prior_insights` are what the analysis builds on, `findings`
   what it concludes. An `artifact` is a reference, like an output's `inputs`
-  entry: it may be pinned, by address it reads another analysis's output,
-  and it may name a switch each of whose cases names an output other than
-  a switch, or a switch like it.
+  entry: it may be pinned, and by address it reads another analysis's
+  output.
 
   ```yaml
   prior_insights:
@@ -236,7 +235,7 @@ folder `analysis/`, the top of its repository, and its paths are relative.
 
 ## Results
 
-- An output other than a switch is **built** in a universe if everything it
+- An output is **built** in a universe if everything it
   reads there without a pin is an input, an output built once, or built
   there; a switch is built there if its decision selects there an option
   with a case that names one of these or, pinned, something built in its
@@ -364,10 +363,8 @@ folder `analysis/`, the top of its repository, and its paths are relative.
   recipe reads it.
 
 - **Evidence** takes the status of the result it cites. Citing without a
-  pin an output built per universe, or a switch, it cites that output's
-  results in the analysis's universes or, for a switch, the result
-  in each of them of the case it takes there: none means `missing`,
-  several the worst status. A check covers a declared analysis's evidence
+  pin an output built per universe, it cites that output's results in the
+  analysis's universes: none means `missing`, several the worst status. A check covers a declared analysis's evidence
   only where it cites a result.
 
 - A result's **address** is its output's id then, for an output built per
@@ -405,7 +402,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `INVALID_SYNTAX` | MUST | An `astra.yaml` is a YAML 1.2 document holding a map |
 | `INVALID_SYNTAX` | MUST | A record is UTF-8 JSON text, no object repeating a name |
 | **schema** | | |
-| `MISSING_FIELD` | MUST | `astra.yaml` has `spec_version`; an output other than a switch, `type`, `format` and `recipe.command` |
+| `MISSING_FIELD` | MUST | `astra.yaml` has `spec_version`; an output, `type`, `format` and `recipe.command`; a switch, `decision` and `cases` |
 | `MISSING_FIELD` | MUST | An input has `path`; a decision, `options`; an insight, `claim`, `evidence`; `quote`, `exact`; `location`, `value` |
 | `MISSING_FIELD` | MUST | A record has every field but `started`, `finished` and `inputs` |
 | `UNKNOWN_FIELD` | MUST | Every field is one the schema defines |
@@ -418,7 +415,6 @@ after the arrow. Rows that share a code are cases of one rule.
 | `INVALID_ID` | MUST | Map keys and id-typed values are ids; a universe's `decisions` keys are addresses |
 | `INVALID_REFERENCE` | MUST | Every address and reference, bar universe keys, matches its grammar |
 | `INVALID_PATH` | MUST | Every input's and declaration's `path` is non-empty and doesn't start with `/` |
-| `INVALID_SWITCH` | MUST | An `outputs` entry with `switch` or `cases` has both, and no `type`, `format`, `inputs`, `decisions` or `recipe` |
 | `INVALID_EVIDENCE_SOURCE` | MUST | Evidence has exactly one of `doi` and `artifact`, and `version` only with `doi` |
 | `INVALID_DECLARATION_SOURCE` | MUST | A declaration has exactly one of `path` and `url` |
 | `URL_WITHOUT_COMMIT` | MUST | A declaration with a `url` has a `commit` |
@@ -434,13 +430,13 @@ after the arrow. Rows that share a code are cases of one rule.
 | `DECLARATION_OUTSIDE_REPOSITORY` | MUST | A tidied declaration `path` doesn't go above the top of its analysis's repository, nor into another repository |
 | `COMMIT_NOT_FOUND` | MUST | In a file not read from a remote, a `path` and `commit` name a commit of the file's repository |
 | `DECLARED_ANALYSIS_INVALID` | MUST | An analysis declared with a `commit` is valid at that commit |
-| `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input or output; in `artifact`, an output other than a switch, or a switch each of whose cases names one of these |
-| `UNRESOLVED_ADDRESS` | MUST | In `decisions`, `switch` and universe keys, a decision reached through no declaration with a `commit` |
+| `UNRESOLVED_ADDRESS` | MUST | An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output |
+| `UNRESOLVED_ADDRESS` | MUST | In an output's `decisions`, a switch's `decision` and universe keys, a decision reached through no declaration with a `commit` |
 | `UNRESOLVED_ADDRESS` | MUST | Through a declaration with a `commit`, a reference without a pin names only an input or an output built once |
-| `AMBIGUOUS_ID` | MUST | No input and output of one analysis share an id |
+| `AMBIGUOUS_ID` | MUST | No two inputs, outputs and switches of one analysis share an id |
 | `UNKNOWN_OPTION` | MUST | Each option a selection or key of `cases` names is one of its decision's |
 | `INVALID_INSIGHT_REF` | MUST | An option's `insights` name prior insights of its analysis |
-| `OUTPUT_CYCLE` | MUST | No output reads itself through `inputs` and `cases`, directly or not, pinned or not |
+| `OUTPUT_CYCLE` | MUST | No output or switch reads itself through `inputs` and `cases`, directly or not, pinned or not |
 | `UNDECLARED_TEMPLATE_REF` | MUST | Every brace of a `command`, read from the left, is in `{{`, `}}` or a placeholder |
 | `UNDECLARED_TEMPLATE_REF` | MUST | Placeholders are `{inputs}`, `{output}`, and `{inputs.<entry>}` or `{decisions.<entry>}` for entries as listed |
 | `UNIVERSES_IN_SUB_ANALYSIS` | MUST | A sub-analysis has no `universes` |
@@ -451,7 +447,7 @@ after the arrow. Rows that share a code are cases of one rule.
 | `DUPLICATE_ELEMENT` | MUST | No two keys of a universe's own `decisions` name one decision |
 | `DUPLICATE_ELEMENT` | MUST | A universe sets an inherited decision only under the key it inherits |
 | `UNKNOWN_PIN_UNIVERSE` | MUST | Every pin names a universe of the analysis at the top of the repository its reference's element is read from, in the working tree or at the commit it is read at |
-| `PIN_NOT_BUILT` | MUST | Every pinned output is built in the universe it is pinned to |
+| `PIN_NOT_BUILT` | MUST | Every pinned output or switch is built in the universe it is pinned to |
 | **check** | | |
 | `MISSING_RECORD` | MUST | Every result has a record at its place → `missing` |
 | `INVALID_RECORD` | MUST | The record at its place parses; its minor version has a record schema or exceeds the checker's → `missing` |

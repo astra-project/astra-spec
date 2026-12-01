@@ -16,11 +16,12 @@ outputs:
     decisions: [decision2]
     recipe:
       command: python make.py '{decisions.decision2}' '{output}'
+switches:
   switch2:
-    switch: decision2
+    decision: decision2
     cases: {x: output1, y: output2}
   switch1:
-    switch: decision1
+    decision: decision1
     cases: {a: output1, b: switch2}
 universes:
   u1:

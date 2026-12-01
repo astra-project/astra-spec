@@ -11,9 +11,9 @@ decisions:
     options:
       quick: {}
       careful: {}
-outputs:
+switches:
   fit:
-    switch: method
+    decision: method
     cases:
       quick: fast.fit
       careful: slow.fit

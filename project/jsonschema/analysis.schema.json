@@ -193,7 +193,7 @@
       "description": "What a claim rests on: a published work, cited by its `doi`, or an output, cited as an `artifact`. It has exactly one of the two, and a `version` only with a `doi`.",
       "properties": {
         "artifact": {
-          "description": "A reference to the cited output, written as in an output's `inputs`. It may pin the output to a universe, the one the claim is about, such as `output1#u1`. A switch is cited as the case it takes, and each of its cases names an output other than a switch, or a switch like it.",
+          "description": "A reference to the cited output, written as in an output's `inputs`. It may pin the output to a universe, the one the claim is about, such as `output1#u1`.",
           "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
           "type": "string"
         },
@@ -371,240 +371,8 @@
     },
     "Output__identifier_optional": {
       "additionalProperties": false,
-      "allOf": [
-        {
-          "if": {
-            "not": {
-              "properties": {
-                "switch": {}
-              },
-              "required": [
-                "switch"
-              ]
-            },
-            "properties": {
-              "format": {
-                "type": "string"
-              },
-              "recipe": {
-                "type": "object"
-              },
-              "switch": {
-                "type": "string"
-              },
-              "type": {
-                "type": "string"
-              }
-            },
-            "type": "object"
-          },
-          "then": {
-            "properties": {
-              "format": {},
-              "recipe": {},
-              "type": {}
-            },
-            "required": [
-              "type",
-              "format",
-              "recipe"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "cases": {
-                "type": "object"
-              },
-              "switch": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "switch"
-            ],
-            "type": "object"
-          },
-          "then": {
-            "properties": {
-              "cases": {}
-            },
-            "required": [
-              "cases"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "cases": {
-                "type": "object"
-              },
-              "switch": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "cases"
-            ],
-            "type": "object"
-          },
-          "then": {
-            "properties": {
-              "switch": {}
-            },
-            "required": [
-              "switch"
-            ]
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "switch": {
-                "type": "string"
-              },
-              "type": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "switch"
-            ],
-            "type": "object"
-          },
-          "then": {
-            "not": {
-              "properties": {
-                "type": {}
-              },
-              "required": [
-                "type"
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "format": {
-                "type": "string"
-              },
-              "switch": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "switch"
-            ],
-            "type": "object"
-          },
-          "then": {
-            "not": {
-              "properties": {
-                "format": {}
-              },
-              "required": [
-                "format"
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "inputs": {
-                "type": "array"
-              },
-              "switch": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "switch"
-            ],
-            "type": "object"
-          },
-          "then": {
-            "not": {
-              "properties": {
-                "inputs": {}
-              },
-              "required": [
-                "inputs"
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "decisions": {
-                "type": "array"
-              },
-              "switch": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "switch"
-            ],
-            "type": "object"
-          },
-          "then": {
-            "not": {
-              "properties": {
-                "decisions": {}
-              },
-              "required": [
-                "decisions"
-              ]
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "recipe": {
-                "type": "object"
-              },
-              "switch": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "switch"
-            ],
-            "type": "object"
-          },
-          "then": {
-            "not": {
-              "properties": {
-                "recipe": {}
-              },
-              "required": [
-                "recipe"
-              ]
-            }
-          }
-        }
-      ],
-      "description": "An entry of `outputs`: an artefact the analysis makes, such as a metric, a figure or a table, with what it is, what it is made from and how; or a switch, which has a `switch` and `cases`, makes nothing, and is read as the case it takes.",
+      "description": "An entry of `outputs`: an artefact the analysis makes, such as a metric, a figure or a table, with what it is, what it is made from and how.",
       "properties": {
-        "cases": {
-          "additionalProperties": {
-            "description": "A reference to the input, output or switch the switch is read as where the option is selected, written as an entry of an output's `inputs` is, such as `stage.output3` or `output1#u1`.",
-            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
-            "type": "string"
-          },
-          "description": "For a switch, what it is read as where its decision selects each option that has a case, as `<option>: <reference>`, such as `b: stage.output3`. There is at least one, and several options can name one reference. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.",
-          "minProperties": 1,
-          "propertyNames": {
-            "pattern": "^[a-z][a-z0-9_]*$"
-          },
-          "type": "object"
-        },
         "decisions": {
           "description": "The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the universe being built, can give a different result.",
           "items": {
@@ -620,12 +388,12 @@
           "type": "string"
         },
         "format": {
-          "description": "How the output's artefact is encoded, as a lowercase token: the extension of its results' files, without the leading dot, such as `png`, `csv` or `parquet`. Every output but a switch has one.",
+          "description": "How the output's artefact is encoded, as a lowercase token: the extension of its results' files, without the leading dot, such as `png`, `csv` or `parquet`.",
           "pattern": "^[a-z0-9][a-z0-9_.+-]*$",
           "type": "string"
         },
         "inputs": {
-          "description": "What the output is made from, in order: references to inputs and outputs of the analysis or of analyses it declares, a switch read as the case it takes. A reference can be pinned to a universe with `#`.",
+          "description": "What the output is made from, in order: references to inputs, outputs and switches of the analysis or of analyses it declares, a switch read as the case it takes. A reference can be pinned to a universe with `#`.",
           "items": {
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
             "type": "string"
@@ -640,12 +408,7 @@
         },
         "recipe": {
           "$ref": "#/$defs/Recipe",
-          "description": "How the output is made. Every output but a switch has one."
-        },
-        "switch": {
-          "description": "For a switch, the address of the decision whose selected option picks the case it takes, such as `decision1` or `stage.decision2`.",
-          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
-          "type": "string"
+          "description": "How the output is made."
         },
         "tags": {
           "description": "Keywords for grouping and finding the output.",
@@ -658,9 +421,14 @@
         },
         "type": {
           "$ref": "#/$defs/OutputType",
-          "description": "The kind of artefact the output is. Every output but a switch has one."
+          "description": "The kind of artefact the output is."
         }
       },
+      "required": [
+        "type",
+        "format",
+        "recipe"
+      ],
       "title": "Output",
       "type": "object"
     },
@@ -711,6 +479,53 @@
         }
       },
       "title": "Resources",
+      "type": "object"
+    },
+    "Switch__identifier_optional": {
+      "additionalProperties": false,
+      "description": "An entry of `switches`: an alias that, in each universe, is read as the case its decision selects there. It makes nothing.",
+      "properties": {
+        "cases": {
+          "additionalProperties": {
+            "description": "A reference to the input, output or switch the switch is read as where the option is selected, written as an entry of an output's `inputs` is, such as `stage.output3` or `output1#u1`.",
+            "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
+            "type": "string"
+          },
+          "description": "What the switch is read as where its decision selects each option that has a case, as `<option>: <reference>`, such as `b: stage.output3`. There is at least one, and several options can name one reference. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "type": "object"
+        },
+        "decision": {
+          "description": "The address of the decision whose selected option picks the case the switch takes, such as `decision1` or `stage.decision2`.",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
+          "type": "string"
+        },
+        "description": {
+          "description": "Free-prose description of this switch.",
+          "type": "string"
+        },
+        "label": {
+          "description": "Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.",
+          "type": "string"
+        },
+        "tags": {
+          "description": "Keywords for grouping and finding the switch.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "decision",
+        "cases"
+      ],
+      "title": "Switch",
       "type": "object"
     },
     "TextQuoteSelector": {
@@ -836,7 +651,7 @@
       "additionalProperties": {
         "$ref": "#/$defs/Output__identifier_optional"
       },
-      "description": "The artefacts the analysis makes, and its switches, keyed by id.",
+      "description": "The artefacts the analysis makes, keyed by id.",
       "propertyNames": {
         "pattern": "^[a-z][a-z0-9_]*$"
       },
@@ -856,6 +671,16 @@
       "description": "The version of the ASTRA specification the document is written against, such as `0.1.0`.",
       "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$",
       "type": "string"
+    },
+    "switches": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Switch__identifier_optional"
+      },
+      "description": "The switches of the analysis, keyed by id.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "type": "object"
     },
     "tags": {
       "description": "Tags for categorization",

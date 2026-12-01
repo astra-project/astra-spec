@@ -12,8 +12,9 @@ outputs:
     format: csv
     recipe:
       command: python make.py output1 '{output}'
+switches:
   switch1:
-    switch: decision1
+    decision: decision1
     cases: {a: output1, c: output1}
 universes:
   u1:

@@ -13,6 +13,7 @@ outputs:
     format: csv
     recipe:
       command: python make.py output4 '{output}'
+switches:
   switch3:
-    switch: decision2
+    decision: decision2
     cases: {a: output3, b: output4}

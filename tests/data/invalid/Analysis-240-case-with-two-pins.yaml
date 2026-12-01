@@ -1,5 +1,5 @@
 # rule: INVALID_REFERENCE
-# fails at: /outputs/estimator/cases/template
+# fails at: /switches/estimator/cases/template
 spec_version: "0.1.0"
 decisions:
   method:
@@ -17,8 +17,9 @@ outputs:
     format: csv
     recipe:
       command: python fit.py '{output}'
+switches:
   estimator:
-    switch: method
+    decision: method
     cases:
       neural_net: network
       template: templates#u1#u2

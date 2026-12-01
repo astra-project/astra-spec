@@ -37,11 +37,12 @@ outputs:
       command: >-
         python src/bias.py --estimates {inputs.estimates#baseline}
         --out {output}
+switches:
   chosen:
     label: Chosen estimates
     description: The estimates of the selected method, or the baseline's.
     tags: [redshifts]
-    switch: method
+    decision: method
     cases:
       neural_net: estimates
       template: estimates#baseline

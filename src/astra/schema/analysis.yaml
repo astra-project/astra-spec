@@ -174,8 +174,7 @@ classes:
     description: >-
       An entry of `outputs`: an artefact the analysis makes, such as a
       metric, a figure or a table, with what it is, what it is made from and
-      how; or a switch, which has a `switch` and `cases`, makes nothing, and
-      is read as the case it takes.
+      how.
     attributes:
       id:
         key: true
@@ -194,26 +193,26 @@ classes:
         description: Keywords for grouping and finding the output.
       type:
         range: OutputType
-        description: >-
-          The kind of artefact the output is. Every output but a switch has
-          one.
+        required: true
+        description: The kind of artefact the output is.
       format:
+        required: true
         pattern: '^[a-z0-9][a-z0-9_.+-]*$'
         annotations:
           rule: INVALID_VALUE
         description: >-
           How the output's artefact is encoded, as a lowercase token: the
           extension of its results' files, without the leading dot, such as
-          `png`, `csv` or `parquet`. Every output but a switch has one.
+          `png`, `csv` or `parquet`.
       inputs:
         multivalued: true
         range: reference
         minimum_cardinality: 1
         description: >-
-          What the output is made from, in order: references to inputs and
-          outputs of the analysis or of analyses it declares, a switch read
-          as the case it takes. A reference can be pinned to a universe with
-          `#`.
+          What the output is made from, in order: references to inputs,
+          outputs and switches of the analysis or of analyses it declares, a
+          switch read as the case it takes. A reference can be pinned to a
+          universe with `#`.
       decisions:
         multivalued: true
         range: address
@@ -225,120 +224,48 @@ classes:
       recipe:
         range: Recipe
         inlined: true
+        required: true
+        description: How the output is made.
+
+  Switch:
+    description: >-
+      An entry of `switches`: an alias that, in each universe, is read as
+      the case its decision selects there. It makes nothing.
+    attributes:
+      id:
+        key: true
+        range: id
+        description: The switch's id, written as its key in `switches`.
+      label:
         description: >-
-          How the output is made. Every output but a switch has one.
-      switch:
+          Short human-readable name for compact rendering
+          (margin glyphs, breadcrumbs, card titles). Optional;
+          tooling falls back to id when absent.
+      description:
+        description: Free-prose description of this switch.
+      tags:
+        multivalued: true
+        minimum_cardinality: 1
+        description: Keywords for grouping and finding the switch.
+      decision:
         range: address
+        required: true
         description: >-
-          For a switch, the address of the decision whose selected option
-          picks the case it takes, such as `decision1` or `stage.decision2`.
+          The address of the decision whose selected option picks the case
+          the switch takes, such as `decision1` or `stage.decision2`.
       cases:
         range: SwitchCase
         multivalued: true
         inlined: true
+        required: true
         minimum_cardinality: 1
         description: >-
-          For a switch, what it is read as where its decision selects each
-          option that has a case, as `<option>: <reference>`, such as
+          What the switch is read as where its decision selects each option
+          that has a case, as `<option>: <reference>`, such as
           `b: stage.output3`. There is at least one, and several options can
           name one reference. Where its decision selects an option with no
           case, the switch isn't built, nor is anything that reads it without
           a pin.
-    rules:
-      - description: An output that isn't a switch has a `type`, a `format` and a `recipe`.
-        annotations:
-          rule: MISSING_FIELD
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: ABSENT
-        postconditions:
-          slot_conditions:
-            type:
-              value_presence: PRESENT
-            format:
-              value_presence: PRESENT
-            recipe:
-              value_presence: PRESENT
-      - description: A switch has `cases`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            cases:
-              value_presence: PRESENT
-      - description: An entry with `cases` has a `switch`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            cases:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-      # Each absent field has a rule of its own: LinkML writes two absent
-      # fields in one postcondition as "not both".
-      - description: A switch has no `type`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            type:
-              value_presence: ABSENT
-      - description: A switch has no `format`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            format:
-              value_presence: ABSENT
-      - description: A switch has no `inputs`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            inputs:
-              value_presence: ABSENT
-      - description: A switch has no `decisions`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            decisions:
-              value_presence: ABSENT
-      - description: A switch has no `recipe`.
-        annotations:
-          rule: INVALID_SWITCH
-        preconditions:
-          slot_conditions:
-            switch:
-              value_presence: PRESENT
-        postconditions:
-          slot_conditions:
-            recipe:
-              value_presence: ABSENT
 
   SwitchCase:
     description: >-
@@ -585,8 +512,12 @@ classes:
         range: Output
         multivalued: true
         inlined: true
-        description: >-
-          The artefacts the analysis makes, and its switches, keyed by id.
+        description: The artefacts the analysis makes, keyed by id.
+      switches:
+        range: Switch
+        multivalued: true
+        inlined: true
+        description: The switches of the analysis, keyed by id.
       decisions:
         range: Decision
         multivalued: true

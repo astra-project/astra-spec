@@ -30,10 +30,6 @@ outputs:
     inputs: [output1#u1, output1#u2]
     recipe:
       command: python src/output2.py {inputs} '{output}'
-  switch1:
-    switch: decision1
-    cases:
-      b: stage.output3
   output6:
     type: figure
     format: png
@@ -43,6 +39,11 @@ outputs:
       command: >-
         python src/output6.py '{inputs.switch1}' '{decisions.decision3}'
         '{output}'
+switches:
+  switch1:
+    decision: decision1
+    cases:
+      b: stage.output3
 universes:
   u1:
     decisions:

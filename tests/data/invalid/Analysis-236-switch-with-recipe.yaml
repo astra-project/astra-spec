@@ -1,5 +1,5 @@
-# rule: INVALID_SWITCH
-# fails at: /outputs/estimator
+# rule: UNKNOWN_FIELD
+# fails at: /switches/estimator
 spec_version: "0.1.0"
 decisions:
   method:
@@ -17,8 +17,9 @@ outputs:
     format: csv
     recipe:
       command: python fit.py '{output}'
+switches:
   estimator:
-    switch: method
+    decision: method
     cases:
       neural_net: network
       template: templates

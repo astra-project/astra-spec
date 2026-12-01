@@ -190,7 +190,7 @@ class Evidence(ConfiguredBaseModel):
 
     doi: Optional[str] = Field(default=None, description="""The DOI name of the cited work, under the `10` directory: `10.`, the registrant code, `/` and a non-empty suffix, such as `10.5555/12345678`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
          'domain_of': ['Evidence']} })
-    artifact: Optional[str] = Field(default=None, description="""A reference to the cited output, written as in an output's `inputs`. It may pin the output to a universe, the one the claim is about, such as `output1#u1`. A switch is cited as the case it takes, and each of its cases names an output other than a switch, or a switch like it.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
+    artifact: Optional[str] = Field(default=None, description="""A reference to the cited output, written as in an output's `inputs`. It may pin the output to a universe, the one the claim is about, such as `output1#u1`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     version: Optional[int] = Field(default=None, description="""The version of the cited work, counted from 1, such as `2` for the second version of an arXiv paper.""", ge=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     quote: Optional[TextQuoteSelector] = Field(default=None, description="""The passage of the cited work or output the claim rests on. With a `location`, the passage is sought within that place.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
     location: Optional[FragmentSelector] = Field(default=None, description="""The place in the cited work or output the claim rests on, such as `page=6`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Evidence']} })
@@ -218,6 +218,7 @@ class Insight(ConfiguredBaseModel):
     id: str = Field(default=..., description="""The insight's id, written as its key in `prior_insights` or `findings`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -225,17 +226,25 @@ class Insight(ConfiguredBaseModel):
     label: Optional[str] = Field(default=None, description="""Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
                        'Analysis']} })
     claim: str = Field(default=..., description="""What the insight asserts.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight']} })
-    description: Optional[str] = Field(default=None, description="""The reasoning behind the claim, in free prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight', 'Input', 'Output', 'Option', 'Universe', 'Analysis']} })
+    description: Optional[str] = Field(default=None, description="""The reasoning behind the claim, in free prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+                       'Input',
+                       'Output',
+                       'Switch',
+                       'Option',
+                       'Universe',
+                       'Analysis']} })
     evidence: list[Evidence] = Field(default=..., description="""What the claim rests on, as a list. There is at least one.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Insight']} })
     scope: Optional[str] = Field(default=None, description="""Applicability conditions""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight']} })
     tags: Optional[list[str]] = Field(default=None, description="""Categorization tags""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -291,6 +300,7 @@ class Input(ConfiguredBaseModel):
     id: str = Field(default=..., description="""The input's id, written as its key in `inputs`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -298,14 +308,22 @@ class Input(ConfiguredBaseModel):
     label: Optional[str] = Field(default=None, description="""Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
                        'Analysis']} })
-    description: Optional[str] = Field(default=None, description="""Free-prose description of this input.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight', 'Input', 'Output', 'Option', 'Universe', 'Analysis']} })
+    description: Optional[str] = Field(default=None, description="""Free-prose description of this input.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+                       'Input',
+                       'Output',
+                       'Switch',
+                       'Option',
+                       'Universe',
+                       'Analysis']} })
     tags: Optional[list[str]] = Field(default=None, description="""Keywords for grouping and finding the input.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -329,66 +347,14 @@ class Input(ConfiguredBaseModel):
 
 class Output(ConfiguredBaseModel):
     """
-    An entry of `outputs`: an artefact the analysis makes, such as a metric, a figure or a table, with what it is, what it is made from and how; or a switch, which has a `switch` and `cases`, makes nothing, and is read as the case it takes.
+    An entry of `outputs`: an artefact the analysis makes, such as a metric, a figure or a table, with what it is, what it is made from and how.
     """
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis',
-         'rules': [{'annotations': {'rule': {'tag': 'rule', 'value': 'MISSING_FIELD'}},
-                    'description': "An output that isn't a switch has a `type`, a "
-                                   '`format` and a `recipe`.',
-                    'postconditions': {'slot_conditions': {'format': {'name': 'format',
-                                                                      'value_presence': 'PRESENT'},
-                                                           'recipe': {'name': 'recipe',
-                                                                      'value_presence': 'PRESENT'},
-                                                           'type': {'name': 'type',
-                                                                    'value_presence': 'PRESENT'}}},
-                    'preconditions': {'slot_conditions': {'switch': {'name': 'switch',
-                                                                     'value_presence': 'ABSENT'}}}},
-                   {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_SWITCH'}},
-                    'description': 'A switch has `cases`.',
-                    'postconditions': {'slot_conditions': {'cases': {'name': 'cases',
-                                                                     'value_presence': 'PRESENT'}}},
-                    'preconditions': {'slot_conditions': {'switch': {'name': 'switch',
-                                                                     'value_presence': 'PRESENT'}}}},
-                   {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_SWITCH'}},
-                    'description': 'An entry with `cases` has a `switch`.',
-                    'postconditions': {'slot_conditions': {'switch': {'name': 'switch',
-                                                                      'value_presence': 'PRESENT'}}},
-                    'preconditions': {'slot_conditions': {'cases': {'name': 'cases',
-                                                                    'value_presence': 'PRESENT'}}}},
-                   {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_SWITCH'}},
-                    'description': 'A switch has no `type`.',
-                    'postconditions': {'slot_conditions': {'type': {'name': 'type',
-                                                                    'value_presence': 'ABSENT'}}},
-                    'preconditions': {'slot_conditions': {'switch': {'name': 'switch',
-                                                                     'value_presence': 'PRESENT'}}}},
-                   {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_SWITCH'}},
-                    'description': 'A switch has no `format`.',
-                    'postconditions': {'slot_conditions': {'format': {'name': 'format',
-                                                                      'value_presence': 'ABSENT'}}},
-                    'preconditions': {'slot_conditions': {'switch': {'name': 'switch',
-                                                                     'value_presence': 'PRESENT'}}}},
-                   {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_SWITCH'}},
-                    'description': 'A switch has no `inputs`.',
-                    'postconditions': {'slot_conditions': {'inputs': {'name': 'inputs',
-                                                                      'value_presence': 'ABSENT'}}},
-                    'preconditions': {'slot_conditions': {'switch': {'name': 'switch',
-                                                                     'value_presence': 'PRESENT'}}}},
-                   {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_SWITCH'}},
-                    'description': 'A switch has no `decisions`.',
-                    'postconditions': {'slot_conditions': {'decisions': {'name': 'decisions',
-                                                                         'value_presence': 'ABSENT'}}},
-                    'preconditions': {'slot_conditions': {'switch': {'name': 'switch',
-                                                                     'value_presence': 'PRESENT'}}}},
-                   {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_SWITCH'}},
-                    'description': 'A switch has no `recipe`.',
-                    'postconditions': {'slot_conditions': {'recipe': {'name': 'recipe',
-                                                                      'value_presence': 'ABSENT'}}},
-                    'preconditions': {'slot_conditions': {'switch': {'name': 'switch',
-                                                                     'value_presence': 'PRESENT'}}}}]})
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis'})
 
     id: str = Field(default=..., description="""The output's id, written as its key in `outputs`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -396,26 +362,32 @@ class Output(ConfiguredBaseModel):
     label: Optional[str] = Field(default=None, description="""Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
                        'Analysis']} })
-    description: Optional[str] = Field(default=None, description="""Free-prose description of this output.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight', 'Input', 'Output', 'Option', 'Universe', 'Analysis']} })
+    description: Optional[str] = Field(default=None, description="""Free-prose description of this output.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+                       'Input',
+                       'Output',
+                       'Switch',
+                       'Option',
+                       'Universe',
+                       'Analysis']} })
     tags: Optional[list[str]] = Field(default=None, description="""Keywords for grouping and finding the output.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
                        'Analysis']} })
-    type: Optional[OutputType] = Field(default=None, description="""The kind of artefact the output is. Every output but a switch has one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
-    format: Optional[str] = Field(default=None, description="""How the output's artefact is encoded, as a lowercase token: the extension of its results' files, without the leading dot, such as `png`, `csv` or `parquet`. Every output but a switch has one.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
+    type: OutputType = Field(default=..., description="""The kind of artefact the output is.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
+    format: str = Field(default=..., description="""How the output's artefact is encoded, as a lowercase token: the extension of its results' files, without the leading dot, such as `png`, `csv` or `parquet`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
          'domain_of': ['Output']} })
-    inputs: Optional[list[str]] = Field(default=None, description="""What the output is made from, in order: references to inputs and outputs of the analysis or of analyses it declares, a switch read as the case it takes. A reference can be pinned to a universe with `#`.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Analysis']} })
+    inputs: Optional[list[str]] = Field(default=None, description="""What the output is made from, in order: references to inputs, outputs and switches of the analysis or of analyses it declares, a switch read as the case it takes. A reference can be pinned to a universe with `#`.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Analysis']} })
     decisions: Optional[list[str]] = Field(default=None, description="""The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the universe being built, can give a different result.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
-    recipe: Optional[Recipe] = Field(default=None, description="""How the output is made. Every output but a switch has one.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
-    switch: Optional[str] = Field(default=None, description="""For a switch, the address of the decision whose selected option picks the case it takes, such as `decision1` or `stage.decision2`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
-    cases: Optional[dict[str, Union[str, SwitchCase]]] = Field(default=None, description="""For a switch, what it is read as where its decision selects each option that has a case, as `<option>: <reference>`, such as `b: stage.output3`. There is at least one, and several options can name one reference. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
+    recipe: Recipe = Field(default=..., description="""How the output is made.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
 
     @field_validator('format')
     def pattern_format(cls, v):
@@ -429,6 +401,47 @@ class Output(ConfiguredBaseModel):
             err_msg = f"Invalid format format: {v}"
             raise ValueError(err_msg)
         return v
+
+
+class Switch(ConfiguredBaseModel):
+    """
+    An entry of `switches`: an alias that, in each universe, is read as the case its decision selects there. It makes nothing.
+    """
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis'})
+
+    id: str = Field(default=..., description="""The switch's id, written as its key in `switches`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+                       'Input',
+                       'Output',
+                       'Switch',
+                       'Option',
+                       'Decision',
+                       'Universe',
+                       'AnalysisDeclaration']} })
+    label: Optional[str] = Field(default=None, description="""Short human-readable name for compact rendering (margin glyphs, breadcrumbs, card titles). Optional; tooling falls back to id when absent.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+                       'Input',
+                       'Output',
+                       'Switch',
+                       'Option',
+                       'Decision',
+                       'Universe',
+                       'Analysis']} })
+    description: Optional[str] = Field(default=None, description="""Free-prose description of this switch.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+                       'Input',
+                       'Output',
+                       'Switch',
+                       'Option',
+                       'Universe',
+                       'Analysis']} })
+    tags: Optional[list[str]] = Field(default=None, description="""Keywords for grouping and finding the switch.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+                       'Input',
+                       'Output',
+                       'Switch',
+                       'Option',
+                       'Decision',
+                       'Universe',
+                       'Analysis']} })
+    decision: str = Field(default=..., description="""The address of the decision whose selected option picks the case the switch takes, such as `decision1` or `stage.decision2`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Switch', 'DecisionSelection']} })
+    cases: dict[str, Union[str, SwitchCase]] = Field(default=..., description="""What the switch is read as where its decision selects each option that has a case, as `<option>: <reference>`, such as `b: stage.output3`. There is at least one, and several options can name one reference. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Switch']} })
 
 
 class SwitchCase(ConfiguredBaseModel):
@@ -450,6 +463,7 @@ class Option(ConfiguredBaseModel):
     id: str = Field(default=..., description="""The option's id, written as its key in `options`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -457,14 +471,22 @@ class Option(ConfiguredBaseModel):
     label: Optional[str] = Field(default=None, description="""Human-readable name for the option""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
                        'Analysis']} })
-    description: Optional[str] = Field(default=None, description="""Free-prose description of this option.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight', 'Input', 'Output', 'Option', 'Universe', 'Analysis']} })
+    description: Optional[str] = Field(default=None, description="""Free-prose description of this option.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+                       'Input',
+                       'Output',
+                       'Switch',
+                       'Option',
+                       'Universe',
+                       'Analysis']} })
     tags: Optional[list[str]] = Field(default=None, description="""Keywords for grouping and finding the option.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -482,6 +504,7 @@ class Decision(ConfiguredBaseModel):
     id: str = Field(default=..., description="""The decision's id, written as its key in `decisions`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -489,6 +512,7 @@ class Decision(ConfiguredBaseModel):
     label: Optional[str] = Field(default=None, description="""Human-readable name for the decision""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -497,6 +521,7 @@ class Decision(ConfiguredBaseModel):
     tags: Optional[list[str]] = Field(default=None, description="""Tags for grouping and categorizing""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -513,6 +538,7 @@ class Universe(ConfiguredBaseModel):
     id: str = Field(default=..., description="""The entry's id, written as its key in `universes`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -520,14 +546,22 @@ class Universe(ConfiguredBaseModel):
     label: Optional[str] = Field(default=None, description="""A short display name for the universe.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
                        'Analysis']} })
-    description: Optional[str] = Field(default=None, description="""What the universe is, in free prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight', 'Input', 'Output', 'Option', 'Universe', 'Analysis']} })
+    description: Optional[str] = Field(default=None, description="""What the universe is, in free prose.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+                       'Input',
+                       'Output',
+                       'Switch',
+                       'Option',
+                       'Universe',
+                       'Analysis']} })
     tags: Optional[list[str]] = Field(default=None, description="""Keywords for grouping and finding the universe.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -543,7 +577,7 @@ class DecisionSelection(ConfiguredBaseModel):
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta({'from_schema': 'https://w3id.org/astra/analysis'})
 
     decision: str = Field(default=..., description="""The address of the decision, written as its key in the universe's `decisions`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_ID'}},
-         'domain_of': ['DecisionSelection']} })
+         'domain_of': ['Switch', 'DecisionSelection']} })
     option: str = Field(default=..., description="""The id of the option selected for the decision.""", json_schema_extra = { "linkml_meta": {'domain_of': ['DecisionSelection']} })
 
 
@@ -571,6 +605,7 @@ class AnalysisDeclaration(ConfiguredBaseModel):
     id: str = Field(default=..., description="""The id this analysis addresses the declared analysis by, written as its key in `analyses`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
@@ -618,20 +653,29 @@ class Analysis(ConfiguredBaseModel):
     label: Optional[str] = Field(default=None, description="""Human-readable name for the analysis""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
                        'Analysis']} })
-    description: Optional[str] = Field(default=None, description="""Free-prose description of this analysis — the same optional field every other content object carries (Input, Output, Option, Universe). A short human orientation lives here; richer write-ups (figures, citations, multi-page reports) are authored externally and reference analysis elements by address rather than restating them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight', 'Input', 'Output', 'Option', 'Universe', 'Analysis']} })
+    description: Optional[str] = Field(default=None, description="""Free-prose description of this analysis — the same optional field every other content object carries (Input, Output, Option, Universe). A short human orientation lives here; richer write-ups (figures, citations, multi-page reports) are authored externally and reference analysis elements by address rather than restating them.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
+                       'Input',
+                       'Output',
+                       'Switch',
+                       'Option',
+                       'Universe',
+                       'Analysis']} })
     tags: Optional[list[str]] = Field(default=None, description="""Tags for categorization""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Insight',
                        'Input',
                        'Output',
+                       'Switch',
                        'Option',
                        'Decision',
                        'Universe',
                        'Analysis']} })
     inputs: Optional[dict[str, Input]] = Field(default=None, description="""The files the analysis reads, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Analysis']} })
-    outputs: Optional[dict[str, Output]] = Field(default=None, description="""The artefacts the analysis makes, and its switches, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
+    outputs: Optional[dict[str, Output]] = Field(default=None, description="""The artefacts the analysis makes, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
+    switches: Optional[dict[str, Switch]] = Field(default=None, description="""The switches of the analysis, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     decisions: Optional[dict[str, Decision]] = Field(default=None, description="""The choices the analysis makes, keyed by id.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
     analyses: Optional[dict[str, AnalysisDeclaration]] = Field(default=None, description="""The analyses this analysis uses, keyed by the id it addresses them by.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
     universes: Optional[dict[str, Universe]] = Field(default=None, description="""The universes of the analysis, keyed by id. A sub-analysis, in a folder below the top of its repository, has none.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Analysis']} })
@@ -649,6 +693,7 @@ Resources.model_rebuild()
 Recipe.model_rebuild()
 Input.model_rebuild()
 Output.model_rebuild()
+Switch.model_rebuild()
 SwitchCase.model_rebuild()
 Option.model_rebuild()
 Decision.model_rebuild()

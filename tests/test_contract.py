@@ -192,7 +192,7 @@ TYPED = {
     ("Analysis", "spec_version"): "spec_version",
     ("Output", "inputs"): "reference",
     ("Output", "decisions"): "address",
-    ("Output", "switch"): "address",
+    ("Switch", "decision"): "address",
     ("SwitchCase", "target"): "reference",
     ("Option", "insights"): "id",
     ("Universe", "derived_from"): "id",

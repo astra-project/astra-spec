@@ -20,15 +20,16 @@ outputs:
     decisions: [nmo, ecl]
     recipe:
       command: python make.py '{decisions.nmo}' '{decisions.ecl}' '{output}'
-  study1:
-    switch: nmo
-    cases: {nmo1: study1_all, nmo2: study1_all}
   fig1:
     type: figure
     format: png
     inputs: [study1#u1, study1#u2]
     recipe:
       command: python make.py {inputs} '{output}'
+switches:
+  study1:
+    decision: nmo
+    cases: {nmo1: study1_all, nmo2: study1_all}
 universes:
   u1:
     decisions: {nmo: nmo1, ecl: ecl1}

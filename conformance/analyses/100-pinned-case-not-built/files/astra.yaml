@@ -8,20 +8,21 @@ outputs:
     format: csv
     recipe:
       command: python make.py output1 '{output}'
-  switch1:
-    switch: decision1
-    cases: {b: output1}
-  switch2:
-    switch: decision1
-    cases:
-      a: switch1#u1
-      b: output1
   result:
     type: metric
     format: json
     inputs: [switch2]
     recipe:
       command: python make.py '{inputs.switch2}' '{output}'
+switches:
+  switch1:
+    decision: decision1
+    cases: {b: output1}
+  switch2:
+    decision: decision1
+    cases:
+      a: switch1#u1
+      b: output1
 universes:
   u1:
     decisions: {decision1: a}

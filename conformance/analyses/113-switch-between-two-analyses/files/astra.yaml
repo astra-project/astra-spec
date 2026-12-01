@@ -7,9 +7,9 @@ analyses:
 decisions:
   decision1:
     options: {a: {}, b: {}}
-outputs:
+switches:
   switch2:
-    switch: decision1
+    decision: decision1
     cases: {a: fast.fit, b: slow.fit}
 universes:
   u1:
