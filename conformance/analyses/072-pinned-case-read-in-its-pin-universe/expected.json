@@ -1,5 +1,5 @@
 {
-  "about": "A switch's case pinned to u3 reads its output as built in u3, whichever universe takes the case.",
+  "about": "A switch's case pinned to u3 reads its output's result in u3, whichever universe takes the case.",
   "valid": true,
-  "must_not_report": ["MISSING_DECISION", "PIN_NOT_BUILT"]
+  "must_not_report": ["MISSING_DECISION", "PIN_NOT_IDENTIFIED"]
 }

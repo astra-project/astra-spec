@@ -414,7 +414,7 @@
       "code": "UNRESOLVED_ADDRESS",
       "layer": "validator",
       "level": "MUST",
-      "statement": "An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output; In an output's `decisions`, a switch's `decision` and universe keys, a decision of the analysis or of one of its sub-analyses; Through a declaration with a `commit`, an address without a pin names only an input or an output built once"
+      "statement": "An address in `inputs` or `cases` names an input, output or switch; in `artifact`, an output; In an output's `decisions`, a switch's `decision` and universe keys, a decision of the analysis or of one of its sub-analyses; Through a declaration with a `commit`, an address without a pin names only an input or an output identified once"
     },
     {
       "code": "AMBIGUOUS_ID",
@@ -489,10 +489,10 @@
       "statement": "Every pin names a universe of the analysis at the top of the repository its element is read from, in the working tree or at the commit it is read at"
     },
     {
-      "code": "PIN_NOT_BUILT",
+      "code": "PIN_NOT_IDENTIFIED",
       "layer": "validator",
       "level": "MUST",
-      "statement": "Every pinned output or switch is built in the universe it is pinned to"
+      "statement": "Every pinned output or switch is identified in the universe it is pinned to"
     },
     {
       "code": "MISSING_RECORD",

@@ -1,5 +1,5 @@
 {
   "about": "A sub-analysis's own file pins output3 to u1, a universe of the analysis at the top of its repository.",
   "valid": true,
-  "must_not_report": ["UNKNOWN_PIN_UNIVERSE", "PIN_NOT_BUILT"]
+  "must_not_report": ["UNKNOWN_PIN_UNIVERSE", "PIN_NOT_IDENTIFIED"]
 }

@@ -370,7 +370,7 @@
       "description": "An entry of `outputs`: an artefact the analysis makes, such as a metric, a figure or a table, with what it is, what it is made from and how.",
       "properties": {
         "decisions": {
-          "description": "The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the universe being built, can give a different result.",
+          "description": "The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the result's universe, can give a different result.",
           "items": {
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
             "type": "string"
@@ -487,7 +487,7 @@
             "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*(#[a-z][a-z0-9_]*)?$",
             "type": "string"
           },
-          "description": "What the switch is read as where its decision selects each option that has a case, as `<option>: <address>`, such as `b: stage.output3`. There is at least one, and several options can name one address. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.",
+          "description": "What the switch is read as where its decision selects each option that has a case, as `<option>: <address>`, such as `b: stage.output3`. There is at least one, and several options can name one address. Where its decision selects an option with no case, the switch isn't identified, nor is anything that reads it without a pin.",
           "minProperties": 1,
           "propertyNames": {
             "pattern": "^[a-z][a-z0-9_]*$"

@@ -1,5 +1,5 @@
 {
   "about": "A switch's cases name an input, an output, and a declared analysis's output.",
   "valid": true,
-  "must_not_report": ["UNRESOLVED_ADDRESS", "PIN_NOT_BUILT", "MISSING_DECISION"]
+  "must_not_report": ["UNRESOLVED_ADDRESS", "PIN_NOT_IDENTIFIED", "MISSING_DECISION"]
 }

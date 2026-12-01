@@ -385,7 +385,7 @@ class Output(ConfiguredBaseModel):
     format: str = Field(default=..., description="""How the output's artefact is encoded, as a lowercase token: the extension of its results' files, without the leading dot, such as `png`, `csv` or `parquet`.""", json_schema_extra = { "linkml_meta": {'annotations': {'rule': {'tag': 'rule', 'value': 'INVALID_VALUE'}},
          'domain_of': ['Output']} })
     inputs: Optional[list[str]] = Field(default=None, description="""What the output is made from, in order: the addresses of inputs, outputs and switches, a switch read as the case it takes. An address can be pinned to a universe with `#`.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Analysis']} })
-    decisions: Optional[list[str]] = Field(default=None, description="""The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the universe being built, can give a different result.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
+    decisions: Optional[list[str]] = Field(default=None, description="""The addresses of the decisions whose option the output is made with directly, not through what it reads: a different option for any of them, in the result's universe, can give a different result.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Output', 'Universe', 'Analysis']} })
     recipe: Recipe = Field(default=..., description="""How the output is made.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Output']} })
 
     @field_validator('format')
@@ -440,7 +440,7 @@ class Switch(ConfiguredBaseModel):
                        'Universe',
                        'Analysis']} })
     decision: str = Field(default=..., description="""The address of the decision whose selected option picks the case the switch takes, such as `decision1` or `stage.decision2`.""", json_schema_extra = { "linkml_meta": {'domain_of': ['Switch', 'DecisionSelection']} })
-    cases: dict[str, Union[str, SwitchCase]] = Field(default=..., description="""What the switch is read as where its decision selects each option that has a case, as `<option>: <address>`, such as `b: stage.output3`. There is at least one, and several options can name one address. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Switch']} })
+    cases: dict[str, Union[str, SwitchCase]] = Field(default=..., description="""What the switch is read as where its decision selects each option that has a case, as `<option>: <address>`, such as `b: stage.output3`. There is at least one, and several options can name one address. Where its decision selects an option with no case, the switch isn't identified, nor is anything that reads it without a pin.""", min_length=1, json_schema_extra = { "linkml_meta": {'domain_of': ['Switch']} })
 
 
 class SwitchCase(ConfiguredBaseModel):
