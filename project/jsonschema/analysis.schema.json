@@ -1,5 +1,5 @@
 {
-  "$comment": "analysis schema version 0.1.0rc3",
+  "$comment": "analysis schema version dev",
   "$defs": {
     "AnalysisDeclaration__identifier_optional": {
       "additionalProperties": false,
@@ -594,7 +594,7 @@
       "type": "object"
     }
   },
-  "$id": "https://w3id.org/astra/0.1.0rc3/analysis.schema.json",
+  "$id": "https://w3id.org/astra/dev/analysis.schema.json",
   "$schema": "https://json-schema.org/draft/2019-09/schema",
   "additionalProperties": false,
   "description": "The content of an `astra.yaml` file: of the analysis, at the top of a repository, or of a sub-analysis, a part of it. It gives the files it reads, the artefacts it makes and the decisions it makes along the way.",
