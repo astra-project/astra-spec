@@ -1,0 +1,1911 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="ASTRA — Agentic Schema for Transparent Research Analysis.">
+      
+      
+        <meta name="author" content="Lightcone Research">
+      
+      
+        <link rel="canonical" href="https://astra-spec.org/0.1.0rc3/specification/">
+      
+      
+        <link rel="prev" href="../about/">
+      
+      
+        <link rel="next" href="../elements/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/favicon.svg">
+      <meta name="generator" content="zensical-0.0.40">
+    
+    
+      
+        <title>The ASTRA specification - ASTRA</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.fba56155.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.dfe2e883.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/astra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  
+  <link rel="icon" href="../assets/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#F8F7F3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#221F20" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ASTRA">
+  <meta property="og:title" content="The ASTRA specification - ASTRA">
+  <meta property="og:description" content="ASTRA — Agentic Schema for Transparent Research Analysis.">
+  <meta property="og:image" content="https://astra-spec.org/latest/assets/brand/astra-social-card-1280x640.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta name="twitter:card" content="summary_large_image">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#the-astra-specification" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="ASTRA" class="md-header__button md-logo" aria-label="ASTRA" data-md-component="logo">
+      
+  <img src="../assets/brand/astra-compact.svg" alt="ASTRA">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ASTRA
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              The ASTRA specification
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/astra-project/astra-spec" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    astra-project/astra-spec
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="./.." class="md-tabs__link">
+          
+  
+  Documentation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="././" class="md-tabs__link">
+          
+  
+  Specification
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../community/" class="md-tabs__link">
+          
+  
+  Community
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="ASTRA" class="md-nav__button md-logo" aria-label="ASTRA" data-md-component="logo">
+      
+  <img src="../assets/brand/astra-compact.svg" alt="ASTRA">
+
+    </a>
+    ASTRA
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/astra-project/astra-spec" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    astra-project/astra-spec
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Documentation
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Documentation
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Installation
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Getting started
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  CLI reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Specification
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Specification
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Format reference
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Format reference
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Elements
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Results
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rules
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Schema files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../elements/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Field reference
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Community
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+  Community
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../community/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rfc-process/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  RFC process
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Governance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#elements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Elements
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Results
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Rules
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#schema-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Schema files
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+  
+
+
+<h1 id="the-astra-specification">The ASTRA specification<a class="headerlink" href="#the-astra-specification" title="Permanent link">&para;</a></h1>
+<p>ASTRA records a research <strong>analysis</strong>, a git repository with an <code>astra.yaml</code>
+at its top, so that every choice in it is explicit and every result can be
+checked against how it was made. It can be split into sub-analyses, each
+a folder with its own <code>astra.yaml</code>, and read other analyses at a commit,
+sharing inputs, outputs and decisions with them by address. A
+<strong>validator</strong> checks the files against git, a <strong>runner</strong> builds the results
+from committed files and writes a <strong>record</strong> of how each was made, and a
+<strong>checker</strong> later compares each record with the analysis as it then is.</p>
+<h2 id="elements">Elements<a class="headerlink" href="#elements" title="Permanent link">&para;</a></h2>
+<p>An <code>astra.yaml</code> (YAML 1.2) gives its <code>spec_version</code> (<code>"0.1.0"</code>) and maps of
+<strong>elements</strong>, each keyed by its <strong>id</strong> (<code>[a-z][a-z0-9_]*</code>). The snippets
+below are parts of <code>analysis/astra.yaml</code>, the file of the analysis in the
+folder <code>analysis/</code>, the top of its repository, and its paths are relative.
+A <code>path</code> is read as text, with <code>/</code> between names, each <code>.</code> and empty name
+dropped and each <code>..</code> cancelling the name before it.</p>
+<ul>
+<li>An <code>astra.yaml</code> can <strong>declare</strong> sub-analyses and other analyses:</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1"># analysis/astra.yaml</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">analyses</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">stage</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">stage</span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nt">previous</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">.</span><span class="p p-Indicator">,</span><span class="nt"> commit</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;commit id&gt;</span><span class="p p-Indicator">}</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">upstream</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">url</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;url of a git repository&gt;</span><span class="p p-Indicator">,</span><span class="nt"> commit</span><span class="p">:</span><span class="w"> </span><span class="nv">&lt;commit id&gt;</span><span class="p p-Indicator">}</span>
+</span></code></pre></div>
+<ul>
+<li><code>stage</code>: a sub-analysis in the folder <code>analysis/stage/</code> in the working tree</li>
+<li><code>previous</code>: <code>analysis/</code> itself at a commit</li>
+<li><code>upstream</code>: a remote repository at a commit</li>
+</ul>
+<p>An element is named by its <strong>address</strong>: the declarations that lead to
+  it, if any, then its id, joined by dots. <code>stage.output3</code> names <code>output3</code>
+  of <code>stage</code>, and <code>output1</code> the file's own.</p>
+<p>A folder within an analysis with its own <code>astra.yaml</code> and declared without
+  a <code>commit</code>, such as <code>stage</code>, is a <strong>sub-analysis</strong>: a part of the
+  analysis. A sub-analysis has no <code>universes</code> in its <code>astra.yaml</code>: any of
+  its decisions are set in the <code>universes</code> of the <code>astra.yaml</code> at the top of
+  its repository.</p>
+<p>With a <code>commit</code>, a declaration names an analysis at the top of a
+  repository, either itself (<code>path: .</code> here) or a remote (<code>url</code>), and its
+  sub-analyses are reached through it (<code>previous.stage.output3</code>).</p>
+<ul>
+<li>An <strong>input</strong> is one file, tracked in git with its analysis, at a <code>path</code>
+  from the folder of its <code>astra.yaml</code>; a <strong>stand-in</strong>, such as a large-file
+  pointer, may take its place where a tool recognises it.</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">inputs</span><span class="p">:</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nt">input1</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">data/input1.csv</span><span class="p p-Indicator">}</span>
+</span></code></pre></div>
+<p>The <code>path</code> stays inside that folder, outside its <code>results/</code> and
+  <code>.astra/</code> and the folder of any sub-analysis. Other data, such as a
+  download, comes in as an output whose recipe gets it.</p>
+<ul>
+<li>A <strong>decision</strong> lists the <strong>options</strong> of a scientific choice. An option may
+  be <strong>excluded</strong> with a reason and cite prior <code>insights</code>.</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">decisions</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nt">decision1</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nt">rationale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Both are reasonable, and they may give different results.</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span><span class="nt">options</span><span class="p">:</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="nt">a</span><span class="p">:</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">        </span><span class="nt">insights</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">insight2</span><span class="p p-Indicator">]</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nt">b</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">      </span><span class="nt">c</span><span class="p">:</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">        </span><span class="nt">excluded</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">It needs data this analysis doesn&#39;t have.</span>
+</span></code></pre></div>
+<ul>
+<li><code>insight2</code> supports option <code>a</code></li>
+<li>
+<p><code>c</code> is excluded and never selected</p>
+</li>
+<li>
+<p>An <strong>output</strong> has a <code>type</code>, a <code>format</code>
+  (its file extension), the <code>decisions</code> it is made with, what it reads
+  (<code>inputs</code>, ordered), and a <strong>recipe</strong>: a POSIX shell <code>command</code>, run in
+  the folder of its <code>astra.yaml</code>, whose <strong>placeholders</strong> <code>{inputs}</code>,
+  <code>{inputs.&lt;entry&gt;}</code>, <code>{decisions.&lt;entry&gt;}</code> and <code>{output}</code> become paths and
+  selected options, verbatim. Its <strong>result</strong> is the one file the recipe
+  writes.</p>
+</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nt">outputs</span><span class="p">:</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nt">output1</span><span class="p">:</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">metric</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">json</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">input1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">stage.output3</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">upstream.output4</span><span class="p p-Indicator">]</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">decision1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">stage.decision2</span><span class="p p-Indicator">]</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="nt">recipe</span><span class="p">:</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python src/output1.py {inputs} {decisions.decision1} {decisions.stage.decision2} {output}</span>
+</span></code></pre></div>
+<ul>
+<li>
+<p><code>output1</code> reads <code>stage</code>'s <code>output3</code> and is made with <code>stage</code>'s
+    <code>decision2</code>, by address</p>
+</li>
+<li>
+<p>A <strong>switch</strong> is an alias, with a <code>decision</code>, a decision's address, and
+  <code>cases</code>, from options of that decision to addresses, pinned or not
+  (below). A switch makes nothing: in each universe it <strong>takes</strong> the case of
+  the option its decision selects there, and reading it reads what that
+  case names.</p>
+</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">switches</span><span class="p">:</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">  </span><span class="nt">switch1</span><span class="p">:</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="nt">decision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision1</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="nt">cases</span><span class="p">:</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">      </span><span class="nt">b</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">stage.output3</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="nt">outputs</span><span class="p">:</span>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">  </span><span class="nt">output6</span><span class="p">:</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">figure</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">png</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">    </span><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">switch1</span><span class="p p-Indicator">]</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">decision3</span><span class="p p-Indicator">]</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">    </span><span class="nt">recipe</span><span class="p">:</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python src/output6.py {inputs.switch1} {decisions.decision3} {output}</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="nt">decisions</span><span class="p">:</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">  </span><span class="nt">decision3</span><span class="p">:</span>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="w">    </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">a</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{},</span><span class="nt"> b</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}}</span>
+</span></code></pre></div>
+<ul>
+<li>where <code>decision1</code> selects <code>b</code>, <code>switch1</code> takes <code>stage.output3</code>, and
+    <code>{inputs.switch1}</code> is the path of <code>stage.output3</code>'s result there</li>
+<li>
+<p><code>a</code> has no case: where <code>decision1</code> selects <code>a</code>, <code>switch1</code> takes no
+    case, and <code>output6</code>, which reads it without a pin, has no result</p>
+</li>
+<li>
+<p>A <strong>universe</strong> selects an option for every decision of the analysis and
+  its sub-analyses: the analysis's own by id, a sub-analysis's by address.
+  With <code>derived_from</code>, it takes another universe's selections and changes
+  the decisions it sets.</p>
+</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">universes</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">u1</span><span class="p">:</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">      </span><span class="nt">decision1</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">b</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">      </span><span class="nt">decision3</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">a</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">      </span><span class="nt">stage.decision2</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">b</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">  </span><span class="nt">u2</span><span class="p">:</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="nt">derived_from</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">u1</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">decision1</span><span class="p">:</span><span class="w"> </span><span class="nv">a</span><span class="p p-Indicator">}</span>
+</span></code></pre></div>
+<ul>
+<li><code>u1</code> sets <code>stage</code>'s <code>decision2</code>: the <code>stage.output3</code> that <code>output1</code>
+    reads is made with <code>b</code> in <code>u1</code></li>
+<li>
+<p><code>u2</code> changes <code>decision1</code> from <code>u1</code>'s <code>b</code> to <code>a</code>, and keeps
+    <code>stage.decision2</code> as <code>b</code> and <code>decision3</code> as <code>a</code>, though <code>output6</code> has no
+    result there</p>
+</li>
+<li>
+<p>An entry of an output's <code>inputs</code>, a switch's case or an <code>artifact</code> can be
+  a <strong>pinned address</strong>: an address, <code>#</code> and a universe's id, its <strong>pin</strong>,
+  fixing the universe it reads. <code>#u</code> names the universe <code>u</code> of the analysis
+  at the top of the repository the element is read from, in the working
+  tree or at the commit it is read at, else nothing, which breaks
+  <code>UNKNOWN_PIN_UNIVERSE</code>.</p>
+</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">outputs</span><span class="p">:</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nt">output2</span><span class="p">:</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">table</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">csv</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">output1#u1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">output1#u2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">upstream.output12#v1</span><span class="p p-Indicator">]</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="nt">recipe</span><span class="p">:</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python src/output2.py {inputs} {output}</span>
+</span></code></pre></div>
+<ul>
+<li><code>output2</code> reads <code>output1</code>'s results in <code>u1</code> and in <code>u2</code></li>
+<li><code>upstream.output12#v1</code> reads <code>upstream</code>'s own result in its <code>v1</code></li>
+<li>
+<p>a pinned switch reads as it is in its pin's universe: <code>switch1#u1</code>
+    reads <code>stage.output3</code>'s result in <code>u1</code></p>
+</li>
+<li>
+<p>An output has <strong>results per universe</strong> if it lists <code>decisions</code>, or reads
+  without a pin a switch or an output with results per universe; otherwise
+  it has <strong>one result</strong>. The specification gives each result an
+  <strong>identity</strong>: its output and, for results per universe, its universe,
+  which a pinned address names, such as <code>output1#u1</code>.</p>
+</li>
+<li>
+<p><code>output1</code> has results per universe because it lists decisions</p>
+</li>
+<li><code>output2</code> has one result because everything it reads is pinned</li>
+<li><code>output6</code> has results per universe because it lists <code>decision3</code>, and
+    also because it reads without a pin <code>switch1</code>, which depends on
+    <code>decision1</code></li>
+<li>
+<p>an output reading <code>output1</code> without a pin would have results per
+    universe too</p>
+</li>
+<li>
+<p>No universe key, <code>decisions</code> entry or switch's <code>decision</code> names a
+  decision through a declaration with a <code>commit</code>, such as <code>previous</code> or
+  <code>upstream</code>: <code>previous.decision1: b</code> would break <code>UNRESOLVED_ADDRESS</code>.
+  Through them, an address without a pin names only an input or an output
+  with one result.</p>
+</li>
+<li>
+<p>A switch can choose between analyses. Were <code>analysis/astra.yaml</code> also
+  to declare <code>fast</code> and <code>slow</code> like <code>stage</code>, each with an output <code>fit</code>
+  that lists a <code>decision5</code> of its own:</p>
+</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">switches</span><span class="p">:</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nt">switch2</span><span class="p">:</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="nt">decision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">decision1</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="nt">cases</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">a</span><span class="p">:</span><span class="w"> </span><span class="nv">fast.fit</span><span class="p p-Indicator">,</span><span class="nt"> b</span><span class="p">:</span><span class="w"> </span><span class="nv">slow.fit</span><span class="p p-Indicator">}</span>
+</span></code></pre></div>
+<p>every universe would set both <code>fast.decision5</code> and <code>slow.decision5</code>,
+  both <code>fit</code>s would have a result in every universe, and <code>switch2</code> would
+  pick which one is read.</p>
+<ul>
+<li>An <strong>insight</strong> is a <code>claim</code> whose <code>evidence</code> cites a <code>doi</code> or an output
+  (<code>artifact</code>): <code>prior_insights</code> are what the analysis builds on, <code>findings</code>
+  what it concludes. An <code>artifact</code> is an output's address, pinned or not.</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">prior_insights</span><span class="p">:</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nt">insight2</span><span class="p">:</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="nt">claim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">An earlier study found that decision1 changes the result.</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span><span class="nt">evidence</span><span class="p">:</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">doi</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">10.5555/12345678</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">        </span><span class="nt">location</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">value</span><span class="p">:</span><span class="w"> </span><span class="nv">page=6</span><span class="p p-Indicator">}</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="nt">findings</span><span class="p">:</span>
+</span><span id="__span-8-8"><a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="w">  </span><span class="nt">insight1</span><span class="p">:</span>
+</span><span id="__span-8-9"><a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a><span class="w">    </span><span class="nt">claim</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The two universes give different results.</span>
+</span><span id="__span-8-10"><a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a><span class="w">    </span><span class="nt">evidence</span><span class="p">:</span>
+</span><span id="__span-8-11"><a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">artifact</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">output2</span>
+</span></code></pre></div>
+<h2 id="results">Results<a class="headerlink" href="#results" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p>An output <strong>has a result</strong> in a universe if everything it reads there
+  without a pin is an input, an output with one result or with a result
+  there, or a switch that takes there a case naming an input, such an
+  output, a pinned address or another such switch.</p>
+</li>
+<li>
+<p><code>stage</code>'s own file is:</p>
+</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># analysis/stage/astra.yaml</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nt">spec_version</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;0.1.0&quot;</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nt">inputs</span><span class="p">:</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">  </span><span class="nt">input2</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="nv">data/input2.csv</span><span class="p p-Indicator">}</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="nt">decisions</span><span class="p">:</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">  </span><span class="nt">decision2</span><span class="p">:</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">    </span><span class="nt">options</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">a</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{},</span><span class="nt"> b</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{}}</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="nt">outputs</span><span class="p">:</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">  </span><span class="nt">output3</span><span class="p">:</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">    </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">data</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">    </span><span class="nt">format</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">csv</span>
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">    </span><span class="nt">inputs</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">input2</span><span class="p p-Indicator">]</span>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">    </span><span class="nt">decisions</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">decision2</span><span class="p p-Indicator">]</span>
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">    </span><span class="nt">recipe</span><span class="p">:</span>
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">      </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">python src/output3.py {inputs.input2} {decisions.decision2} {output}</span>
+</span></code></pre></div>
+<p>and these are the analysis's results:</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>┌─ u1 · analysis&#39;s own ────────────────────────────────┐
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>│  input1 ────────────────────────┐                    │
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>│  stage.output3 (decision2 = b) ─┼─► output1          │── #u1 ──┐
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>│  upstream.output4 ──────────────┘   (decision1 = b)  │         │
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>│  stage.output3 ─► switch1 (b) ────► output6          │         │
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>│                                     (decision3 = a)  │         │
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a>└──────────────────────────────────────────────────────┘         │
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>┌─ u2 · analysis&#39;s own ────────────────────────────────┐         │
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a>│  input1 ────────────────────────┐                    │         ▼
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>│  stage.output3 (decision2 = b) ─┼─► output1          │── #u2 ──► output2 ◄── insight1
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>│  upstream.output4 ──────────────┘   (decision1 = a)  │         ▲
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a>└──────────────────────────────────────────────────────┘         │
+</span><span id="__span-10-13"><a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a>┌─ v1 · upstream&#39;s own ────────────────────────────────┐         │
+</span><span id="__span-10-14"><a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a>│  output12, read at its commit                        │── #v1 ──┘
+</span><span id="__span-10-15"><a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a>└──────────────────────────────────────────────────────┘
+</span></code></pre></div>
+<ul>
+<li>A <strong>runner</strong> builds those of the analysis's results it sees fit, each by
+  running its output's recipe in a checkout of a commit, with no changes
+  but records and results, and writes the result's bytes and a record of
+  how it was made. Results of an analysis declared with a <code>commit</code>, and of
+  its sub-analyses, are <strong>results from a commit</strong>: never rebuilt, but read through their records,
+  and their bytes (or a stand-in), at their analysis's commit.</li>
+<li>at its commit, <code>upstream</code> has an output <code>output4</code>, with one result, and
+    an output <code>output12</code>, with a result in its <code>v1</code>, with their results and records
+    committed: the runner reads them and runs no recipe of <code>upstream</code>'s</li>
+<li>
+<p><code>previous</code> reads the analysis's own earlier results the same way</p>
+</li>
+<li>
+<p>A <strong>record</strong> holds what its commit can't give: the result's address,
+  content hash and size and, under <code>generated_by</code>, the commit it was made
+  from, the hash and size of what it read through each <code>inputs</code> entry, the
+  environment it ran in and the runner. The record of <code>output1</code> in <code>u1</code>:</p>
+</li>
+</ul>
+<div class="language-json highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">{</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nt">&quot;spec_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span><span class="p">,</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">  </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;output1#u1&quot;</span><span class="p">,</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">  </span><span class="nt">&quot;content_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:&lt;hash&gt;&quot;</span><span class="p">,</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">  </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;size&gt;</span><span class="p">,</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">  </span><span class="nt">&quot;generated_by&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">    </span><span class="nt">&quot;commit&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&lt;commit id&gt;&quot;</span><span class="p">,</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">    </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">      </span><span class="p">{</span><span class="nt">&quot;entry&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;input1&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:&lt;hash&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;size&gt;</span><span class="p">},</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">      </span><span class="p">{</span><span class="nt">&quot;entry&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;stage.output3&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:&lt;hash&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;size&gt;</span><span class="p">},</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">      </span><span class="p">{</span><span class="nt">&quot;entry&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;upstream.output4&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;content_hash&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;sha256:&lt;hash&gt;&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;size&quot;</span><span class="p">:</span><span class="w"> </span><span class="err">&lt;size&gt;</span><span class="p">}</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">    </span><span class="p">],</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">    </span><span class="nt">&quot;environment&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;iri&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;urn:example:environment1&quot;</span><span class="p">},</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">    </span><span class="nt">&quot;runner&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;example-runner&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;1.0.0&quot;</span><span class="p">}</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">  </span><span class="p">}</span>
+</span><span id="__span-11-16"><a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="p">}</span>
+</span></code></pre></div>
+<ul>
+<li>
+<p>A <strong>checker</strong> gives each result it checks a record status: <strong>missing</strong>
+  or <strong>stale</strong> where a check rule below gives one, <code>missing</code> first, else
+  <strong>unchanged</strong>.</p>
+</li>
+<li>
+<p>A result is <strong>made from</strong> its output's command, <code>inputs</code> entries in order,
+  <code>decisions</code> and <code>format</code>, as written; the options those decisions select
+  in its universe; for each switch it reads through, the decision it
+  switches on, the option selected for it where it is read and the case it
+  takes; the content of each input file it reads, never a stand-in's; and
+  the results it reads. Code (fixed by the commit) and the
+  environment (installed software, container) are recorded, not compared:
+  an edited script shows only once a rerun makes other bytes. A result made
+  from a stale or missing one is stale until that one is rebuilt with the
+  hash it recorded. A record otherwise in order leaves its result stale if
+  its commit can't be read (squashed or rebased away) or its output is gone
+  at that commit, where <code>MISSING_RECORD_INPUTS</code> isn't judged, or if an input
+  is behind a stand-in that gives no hash. In the example:</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Edit</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analysis/stage/data/input2.csv</code> changes</td>
+<td>Every result of <code>analysis</code> and <code>stage</code> is stale; <code>upstream</code>'s stay unchanged</td>
+</tr>
+<tr>
+<td><code>u2</code> selects <code>a</code> for <code>stage.decision2</code></td>
+<td><code>stage.output3</code> and <code>output1</code> in <code>u2</code> are stale, and so is <code>output2</code>, which reads <code>output1#u2</code></td>
+</tr>
+<tr>
+<td><code>switch1</code>'s case for <code>b</code> becomes <code>upstream.output4</code></td>
+<td><code>output6</code> in <code>u1</code> is stale</td>
+</tr>
+<tr>
+<td><code>insight1</code>'s claim is reworded</td>
+<td>Every result stays unchanged</td>
+</tr>
+<tr>
+<td><code>analysis/src/output1.py</code> is edited</td>
+<td>Every result stays unchanged; once <code>output1</code> is rebuilt with other bytes, <code>output2</code> is stale</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>
+<p>A result's bytes are <strong>present</strong> if its default place (below) holds the
+  recorded ones, or a stand-in through which they can be read there, else
+  <strong>absent</strong>. <code>ABSENT_RESULT</code> asks only that something be there, so a
+  stand-in whose bytes aren't fetched leaves them absent without a warning.
+  A stand-in that gives no hash is taken to stand for them.</p>
+</li>
+<li>
+<p>A result from a commit is judged at its declared commit B: its record
+  names the commit A it was made from, and it is unchanged if nothing it is
+  made from changed between A and B and the results it was made from are
+  unchanged. It gets a bytes status, from what B holds, only if a recipe
+  reads it.</p>
+</li>
+<li>
+<p><strong>Evidence</strong> takes the status of the result it cites. Citing without a
+  pin an output with results per universe, it cites those results in the
+  analysis's universes: none means <code>missing</code>, several the worst status. A
+  check covers the evidence of an analysis declared with a <code>commit</code> only
+  where it cites a result.</p>
+</li>
+<li>
+<p>A result's address is its output's id, pinned, for results per universe,
+  at its universe (<code>output3#u1</code>). In the folder of its output's
+  <code>astra.yaml</code>, it has a <strong>default place</strong> for its bytes,
+  <code>results/{universe}/{id}.{format}</code>, and a <strong>place</strong> for its record,
+  <code>.astra/records/{universe}/{id}.{format}.json</code>; for one result, neither
+  has <code>{universe}/</code>. A runner that builds every result above leaves:</p>
+</li>
+</ul>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>analysis/.astra/records/output2.csv.json             analysis/results/output2.csv
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>analysis/.astra/records/u1/output1.json.json         analysis/results/u1/output1.json
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>analysis/.astra/records/u1/output6.png.json          analysis/results/u1/output6.png
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>analysis/stage/.astra/records/u1/output3.csv.json    analysis/stage/results/u1/output3.csv
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>analysis/.astra/records/u2/output1.json.json         analysis/results/u2/output1.json
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>analysis/stage/.astra/records/u2/output3.csv.json    analysis/stage/results/u2/output3.csv
+</span></code></pre></div>
+<h2 id="rules">Rules<a class="headerlink" href="#rules" title="Permanent link">&para;</a></h2>
+<p>Each rule has a code, a level (MUST or SHOULD, as in BCP 14) and a layer, set
+by what its tool sees: one file (parse, schema), the stack's files and git
+(validator), also records and results (check), or its own runs (runner). An
+analysis's <strong>stack</strong> is every <code>astra.yaml</code> it reaches through declarations,
+its own included.
+In the first four layers a broken MUST is an error and a broken SHOULD a warning;
+a runner that breaks a MUST doesn't conform. A file is <strong>valid</strong> if it breaks
+no parse or schema rule, read by the schema of its <code>spec_version</code>'s minor
+version (<code>0.1</code> for <code>0.1.2</code>); an analysis is valid if no <code>astra.yaml</code> of its
+stack breaks a MUST of the first three layers. A broken check rule gives the status
+after the arrow. Rows that share a code are cases of one rule.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Level</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>parse</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>INVALID_SYNTAX</code></td>
+<td>MUST</td>
+<td>An <code>astra.yaml</code> is YAML 1.2 with at most one document</td>
+</tr>
+<tr>
+<td><code>INVALID_SYNTAX</code></td>
+<td>MUST</td>
+<td>A record is UTF-8 JSON text, no object repeating a name</td>
+</tr>
+<tr>
+<td><strong>schema</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>MISSING_FIELD</code></td>
+<td>MUST</td>
+<td><code>astra.yaml</code> has <code>spec_version</code>; an output, <code>type</code>, <code>format</code> and <code>recipe.command</code>; a switch, <code>decision</code> and <code>cases</code></td>
+</tr>
+<tr>
+<td><code>MISSING_FIELD</code></td>
+<td>MUST</td>
+<td>An input has <code>path</code>; a decision, <code>options</code>; an insight, <code>claim</code>, <code>evidence</code>; <code>quote</code>, <code>exact</code>; <code>location</code>, <code>value</code></td>
+</tr>
+<tr>
+<td><code>MISSING_FIELD</code></td>
+<td>MUST</td>
+<td>A record has every field but <code>started</code>, <code>finished</code> and <code>inputs</code></td>
+</tr>
+<tr>
+<td><code>UNKNOWN_FIELD</code></td>
+<td>MUST</td>
+<td>Every field is one the schema defines</td>
+</tr>
+<tr>
+<td><code>WRONG_TYPE</code></td>
+<td>MUST</td>
+<td>Every value has its field's JSON type, never null (leave an optional field out)</td>
+</tr>
+<tr>
+<td><code>EMPTY_COLLECTION</code></td>
+<td>MUST</td>
+<td><code>options</code>, <code>cases</code>, <code>evidence</code> and every list of strings in <code>astra.yaml</code> are non-empty</td>
+</tr>
+<tr>
+<td><code>DUPLICATE_ENTRY</code></td>
+<td>MUST</td>
+<td>No list of strings holds one entry twice</td>
+</tr>
+<tr>
+<td><code>INVALID_VALUE</code></td>
+<td>MUST</td>
+<td><code>type</code> is <code>metric</code>, <code>figure</code>, <code>table</code>, <code>data</code> or <code>report</code>; <code>format</code> matches <code>^[a-z0-9][a-z0-9_.+-]*$</code></td>
+</tr>
+<tr>
+<td><code>INVALID_VALUE</code></td>
+<td>MUST</td>
+<td>Every <code>spec_version</code>, hash, IRI, time, <code>doi</code>, <code>url</code> and location <code>value</code> has its form</td>
+</tr>
+<tr>
+<td><code>INVALID_VALUE</code></td>
+<td>MUST</td>
+<td><code>size</code> ≥ 0, evidence <code>version</code> ≥ 1, <code>resources.cpus</code> ≥ 0, <code>resources.gpus</code> ≥ 1</td>
+</tr>
+<tr>
+<td><code>INVALID_ID</code></td>
+<td>MUST</td>
+<td>Map keys and id-typed values are ids; a universe's <code>decisions</code> keys are addresses</td>
+</tr>
+<tr>
+<td><code>INVALID_ADDRESS</code></td>
+<td>MUST</td>
+<td>Every address, pinned or not, bar universe keys, matches its grammar</td>
+</tr>
+<tr>
+<td><code>INVALID_PATH</code></td>
+<td>MUST</td>
+<td>Every input's and declaration's <code>path</code> is non-empty and doesn't start with <code>/</code></td>
+</tr>
+<tr>
+<td><code>INVALID_EVIDENCE_SOURCE</code></td>
+<td>MUST</td>
+<td>Evidence has exactly one of <code>doi</code> and <code>artifact</code>, and <code>version</code> only with <code>doi</code></td>
+</tr>
+<tr>
+<td><code>INVALID_DECLARATION_SOURCE</code></td>
+<td>MUST</td>
+<td>A declaration has exactly one of <code>path</code> and <code>url</code></td>
+</tr>
+<tr>
+<td><code>URL_WITHOUT_COMMIT</code></td>
+<td>MUST</td>
+<td>A declaration with a <code>url</code> has a <code>commit</code></td>
+</tr>
+<tr>
+<td><code>INVALID_COMMIT</code></td>
+<td>MUST</td>
+<td>Every <code>commit</code> is a full commit id: 40 or 64 lowercase hex digits</td>
+</tr>
+<tr>
+<td><strong>validator</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>NOT_IN_REPOSITORY</code></td>
+<td>MUST</td>
+<td>The analysis is in a git repository's working tree</td>
+</tr>
+<tr>
+<td><code>MISSING_TOP_ANALYSIS</code></td>
+<td>MUST</td>
+<td>The top of the analysis's repository holds an <code>astra.yaml</code> file (no symlink or folder)</td>
+</tr>
+<tr>
+<td><code>MISSING_INPUT_FILE</code></td>
+<td>MUST</td>
+<td>An input's <code>path</code> names a file (no symlink or folder) or a stand-in</td>
+</tr>
+<tr>
+<td><code>INPUT_NOT_TRACKED</code></td>
+<td>MUST</td>
+<td>An input's file or stand-in is tracked in its analysis's repository</td>
+</tr>
+<tr>
+<td><code>MISPLACED_INPUT</code></td>
+<td>MUST</td>
+<td>An input's file is in the folder of its <code>astra.yaml</code>, outside its <code>results/</code> and <code>.astra/</code> and any sub-analysis's folder</td>
+</tr>
+<tr>
+<td><code>RESERVED_PATH</code></td>
+<td>MUST</td>
+<td>No declaration <code>path</code> is, or lies inside, the <code>results/</code> or <code>.astra/</code> of an <code>astra.yaml</code> of the stack, in its tree</td>
+</tr>
+<tr>
+<td><code>MISSING_DECLARED_ANALYSIS</code></td>
+<td>MUST</td>
+<td>A declared folder holds an <code>astra.yaml</code>, reached through no symlink; with a <code>commit</code>, it is the top of its repository</td>
+</tr>
+<tr>
+<td><code>DECLARATION_OUTSIDE_REPOSITORY</code></td>
+<td>MUST</td>
+<td>A declaration <code>path</code> doesn't go above the top of its analysis's repository, nor into another repository</td>
+</tr>
+<tr>
+<td><code>COMMIT_NOT_FOUND</code></td>
+<td>MUST</td>
+<td>In a file not read from a remote, a <code>path</code> and <code>commit</code> name a commit of the file's repository</td>
+</tr>
+<tr>
+<td><code>UNRESOLVED_ADDRESS</code></td>
+<td>MUST</td>
+<td>An address in <code>inputs</code> or <code>cases</code> names an input, output or switch; in <code>artifact</code>, an output</td>
+</tr>
+<tr>
+<td><code>UNRESOLVED_ADDRESS</code></td>
+<td>MUST</td>
+<td>In an output's <code>decisions</code>, a switch's <code>decision</code> and universe keys, a decision of the analysis or of one of its sub-analyses</td>
+</tr>
+<tr>
+<td><code>UNRESOLVED_ADDRESS</code></td>
+<td>MUST</td>
+<td>Through a declaration with a <code>commit</code>, an address without a pin names only an input or an output with one result</td>
+</tr>
+<tr>
+<td><code>AMBIGUOUS_ID</code></td>
+<td>MUST</td>
+<td>No two inputs, outputs and switches of one <code>astra.yaml</code> share an id</td>
+</tr>
+<tr>
+<td><code>UNKNOWN_OPTION</code></td>
+<td>MUST</td>
+<td>Each option a selection or key of <code>cases</code> names is one of its decision's</td>
+</tr>
+<tr>
+<td><code>INVALID_INSIGHT_REF</code></td>
+<td>MUST</td>
+<td>An option's <code>insights</code> name prior insights of its <code>astra.yaml</code></td>
+</tr>
+<tr>
+<td><code>OUTPUT_CYCLE</code></td>
+<td>MUST</td>
+<td>No output or switch reads itself through <code>inputs</code> and <code>cases</code>, directly or not, pinned or not</td>
+</tr>
+<tr>
+<td><code>UNDECLARED_TEMPLATE_REF</code></td>
+<td>MUST</td>
+<td>Every brace of a <code>command</code>, read from the left, is in <code>{{</code>, <code>}}</code> or a placeholder</td>
+</tr>
+<tr>
+<td><code>UNDECLARED_TEMPLATE_REF</code></td>
+<td>MUST</td>
+<td>Placeholders are <code>{inputs}</code>, <code>{output}</code>, and <code>{inputs.&lt;entry&gt;}</code> or <code>{decisions.&lt;entry&gt;}</code> for entries as listed</td>
+</tr>
+<tr>
+<td><code>UNIVERSES_IN_SUB_ANALYSIS</code></td>
+<td>MUST</td>
+<td>A sub-analysis has no <code>universes</code></td>
+</tr>
+<tr>
+<td><code>UNKNOWN_DERIVED_FROM</code></td>
+<td>MUST</td>
+<td><code>derived_from</code> names a universe of its analysis</td>
+</tr>
+<tr>
+<td><code>DERIVED_FROM_CYCLE</code></td>
+<td>MUST</td>
+<td>No chain of <code>derived_from</code> loops back to its universe</td>
+</tr>
+<tr>
+<td><code>MISSING_DECISION</code></td>
+<td>MUST</td>
+<td>A universe sets every decision of the analysis and its sub-analyses</td>
+</tr>
+<tr>
+<td><code>EXCLUDED_OPTION_SELECTED</code></td>
+<td>MUST</td>
+<td>No universe selects an excluded option</td>
+</tr>
+<tr>
+<td><code>DUPLICATE_ELEMENT</code></td>
+<td>MUST</td>
+<td>No two keys of a universe's own <code>decisions</code> name one decision</td>
+</tr>
+<tr>
+<td><code>UNKNOWN_PIN_UNIVERSE</code></td>
+<td>MUST</td>
+<td>Every pin names a universe of the analysis at the top of the repository its element is read from, in the working tree or at the commit it is read at</td>
+</tr>
+<tr>
+<td><code>PIN_NOT_IDENTIFIED</code></td>
+<td>MUST</td>
+<td>Every pinned address names, in its pin's universe, an input, an output with a result there, or a switch that takes there a case naming an input, such an output, a pinned address or another such switch</td>
+</tr>
+<tr>
+<td><strong>check</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>MISSING_RECORD</code></td>
+<td>MUST</td>
+<td>Each result checked has a record at its place → <code>missing</code></td>
+</tr>
+<tr>
+<td><code>INVALID_RECORD</code></td>
+<td>MUST</td>
+<td>The record at its place parses; its minor version has a record schema or exceeds the checker's → <code>missing</code></td>
+</tr>
+<tr>
+<td><code>INVALID_RECORD</code></td>
+<td>MUST</td>
+<td>It meets that record schema or, if newer, the checker's open variant → <code>missing</code></td>
+</tr>
+<tr>
+<td><code>MISPLACED_RECORD</code></td>
+<td>MUST</td>
+<td>Its <code>address</code> is the one its place is worked out from → <code>missing</code></td>
+</tr>
+<tr>
+<td><code>MISSING_RECORD_INPUTS</code></td>
+<td>MUST</td>
+<td>Its <code>inputs</code> hold one item per entry its output lists at its commit, by <code>entry</code>, no more → <code>missing</code></td>
+</tr>
+<tr>
+<td><code>STALE_RESULT</code></td>
+<td>MUST</td>
+<td>Nothing the result is made from has changed since its record's commit → <code>stale</code></td>
+</tr>
+<tr>
+<td><code>ABSENT_RESULT</code></td>
+<td>SHOULD</td>
+<td>Its recorded bytes, or a stand-in for them, are at its default place, bar an unread result from a commit → <code>absent</code></td>
+</tr>
+<tr>
+<td><code>STALE_EVIDENCE</code></td>
+<td>MUST</td>
+<td>Evidence citing a result cites an unchanged one → the result's record status</td>
+</tr>
+<tr>
+<td><strong>runner</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><code>UNRECORDED_RESULT</code></td>
+<td>MUST</td>
+<td>A runner writes each result it makes: a record at its place, bytes or a stand-in for them at its default place</td>
+</tr>
+<tr>
+<td><code>FALSE_RECORD</code></td>
+<td>MUST</td>
+<td>Every field of a record a runner writes is true of its run</td>
+</tr>
+<tr>
+<td><code>UNRECREATABLE_ENVIRONMENT</code></td>
+<td>MUST</td>
+<td>A runner records each recipe's environment as an IRI it can recreate at its version</td>
+</tr>
+<tr>
+<td><code>UNCOMMITTED_CHANGES</code></td>
+<td>MUST</td>
+<td>Each recipe runs in a commit's checkout changed only by records and recorded results</td>
+</tr>
+<tr>
+<td><code>UNCOMMITTED_CHANGES</code></td>
+<td>MUST</td>
+<td>There, untracked files count as changes; ignored files don't</td>
+</tr>
+<tr>
+<td><code>WRONG_WORKING_DIRECTORY</code></td>
+<td>MUST</td>
+<td>Each recipe runs in the folder of its <code>astra.yaml</code></td>
+</tr>
+<tr>
+<td><code>REBUILT_FROM_COMMIT</code></td>
+<td>MUST</td>
+<td>A runner builds no result from a commit, and reads each through its record at its analysis's commit</td>
+</tr>
+<tr>
+<td><code>STALE_INPUT</code></td>
+<td>MUST</td>
+<td>A runner builds nothing from a result from a commit that is missing, stale or lacks its recorded bytes</td>
+</tr>
+<tr>
+<td><code>UNDECLARED_READ</code></td>
+<td>SHOULD</td>
+<td>A recipe reads input files and other results only through its output's <code>inputs</code></td>
+</tr>
+<tr>
+<td><code>CODE_OUTSIDE_ANALYSIS</code></td>
+<td>SHOULD</td>
+<td>Beyond its environment, a recipe runs only code its inputs give, or tracked in the folder of its <code>astra.yaml</code> outside sub-analyses' folders</td>
+</tr>
+</tbody>
+</table>
+<p>Recommendations and a permission that no tool checks:</p>
+<table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Level</th>
+<th>Recommendation or permission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A published analysis</td>
+<td>SHOULD</td>
+<td>declare only remotes its readers can fetch</td>
+</tr>
+<tr>
+<td>Branches that hold records</td>
+<td>SHOULD</td>
+<td>be merged, not squashed or rebased</td>
+</tr>
+<tr>
+<td>A runner</td>
+<td>SHOULD</td>
+<td>let someone see what an environment it recorded holds</td>
+</tr>
+<tr>
+<td>A runner</td>
+<td>MAY</td>
+<td>enforce <code>UNDECLARED_READ</code> and <code>CODE_OUTSIDE_ANALYSIS</code>, failing a recipe that breaks one</td>
+</tr>
+</tbody>
+</table>
+<h2 id="schema-files">Schema files<a class="headerlink" href="#schema-files" title="Permanent link">&para;</a></h2>
+<p>The schema is written in <a href="https://linkml.io/">LinkML</a>; its descriptions of
+the fields are published as the field reference. These files are generated
+from it, each at <code>https://w3id.org/astra/&lt;minor version&gt;/&lt;file&gt;</code>, shared by
+every patch of that minor version:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analysis.schema.json</code></td>
+<td>the JSON Schema (2019-09) of <code>astra.yaml</code></td>
+</tr>
+<tr>
+<td><code>provenance.schema.json</code></td>
+<td>the JSON Schema of a record</td>
+</tr>
+<tr>
+<td><code>provenance.open.schema.json</code></td>
+<td>the same, but allowing fields it doesn't define, for records of a newer minor version</td>
+</tr>
+<tr>
+<td><code>provenance.context.jsonld</code></td>
+<td>the JSON-LD context that reads a record as W3C PROV-O</td>
+</tr>
+<tr>
+<td><code>rules.json</code></td>
+<td>every rule's code, layer, level and statement, and the code of each schema keyword whose error can fail a file</td>
+</tr>
+</tbody>
+</table>
+<p>A file breaks no schema rule exactly when a JSON Schema 2019-09 validator
+reports no error for it against its schema.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../about/" class="md-footer__link md-footer__link--prev" aria-label="Previous: About">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                About
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../elements/" class="md-footer__link md-footer__link--next" aria-label="Next: Field reference">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Field reference
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 ASTRA Contributors
+    </div>
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.tabs.link","content.tooltips","navigation.footer","navigation.instant","navigation.instant.prefetch","navigation.instant.progress","navigation.path","navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.tracking","search.highlight","search.suggest"],"search":"../assets/javascripts/workers/search.e2d2d235.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"provider":"mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.dbc0afdc.min.js"></script>
+      
+    
+  </body>
+</html>
