@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: >-
   If you use ASTRA in your research or tooling, please cite the
   GitHub repository as below.
-title: "ASTRA: Agentic Schema for Transparent Research Analysis"
+title: "ASTRA: Agentic Schema for Transparent Research Artifacts"
 abstract: >-
   ASTRA is a declarative YAML format for scientific analyses that
   separates what to learn from how to compute it. It captures inputs,

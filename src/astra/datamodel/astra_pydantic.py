@@ -87,7 +87,7 @@ class LinkMLMeta(RootModel):
 
 linkml_meta = LinkMLMeta({'default_prefix': 'astra',
      'default_range': 'string',
-     'description': 'Agentic Schema for Transparent Research Analysis.\n'
+     'description': 'Agentic Schema for Transparent Research Artifacts.\n'
                     'The analysis document, `astra.yaml`: the files an analysis '
                     'reads, the\n'
                     'artefacts it makes, and the decisions it makes along the way.',

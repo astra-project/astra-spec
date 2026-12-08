@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "astra-spec"
-description = "ASTRA — Agentic Schema for Transparent Research Analysis: a declarative YAML format for reproducible, auditable, and composable scientific analyses."
+description = "ASTRA — Agentic Schema for Transparent Research Artifacts: a declarative YAML format for reproducible, auditable, and composable scientific analyses."
 readme = "README.md"
 authors = [
   {name = "Francois Lanusse", email = "francois.lanusse@cnrs.fr"},

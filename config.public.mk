@@ -9,7 +9,7 @@
 LINKML_SCHEMA_NAME="astra"
 LINKML_SCHEMA_SOURCE_FILE="analysis"
 LINKML_SCHEMA_AUTHOR="Francois Lanusse <francois.lanusse@cnrs.fr>"
-LINKML_SCHEMA_DESCRIPTION="Agentic Schema for Transparent Research Analysis."
+LINKML_SCHEMA_DESCRIPTION="Agentic Schema for Transparent Research Artifacts."
 LINKML_SCHEMA_SOURCE_DIR="src/astra/schema"
 
 ###### linkml generator variables, used by justfile
