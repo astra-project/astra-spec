@@ -1,0 +1,5 @@
+{
+  "about": "The specification's switch between two analyses: switch2 picks fast.fit or slow.fit, and every universe sets both analyses' decision5.",
+  "valid": true,
+  "must_not_report": ["MISSING_DECISION"]
+}

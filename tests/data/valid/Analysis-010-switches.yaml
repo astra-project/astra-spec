@@ -28,21 +28,6 @@ outputs:
     inputs: [catalog]
     recipe:
       command: python make.py '{inputs.catalog}' '{output}'
-  survey_data:
-    label: Survey data
-    description: The selected survey's catalogue.
-    tags: [data]
-    switch: survey
-    cases:
-      local: catalog
-      remote: stage.catalog#v1
-      future: stage.future_catalog
-  training_data:
-    switch: model
-    cases:
-      svm: standardised
-      random_forest: survey_data
-      logistic: survey_data
   result:
     type: metric
     format: json
@@ -52,3 +37,19 @@ outputs:
       command: >-
         python make.py '{inputs.training_data}' '{decisions.model}'
         '{output}'
+switches:
+  survey_data:
+    label: Survey data
+    description: The selected survey's catalogue.
+    tags: [data]
+    decision: survey
+    cases:
+      local: catalog
+      remote: stage.catalog#v1
+      future: stage.future_catalog
+  training_data:
+    decision: model
+    cases:
+      svm: standardised
+      random_forest: survey_data
+      logistic: survey_data

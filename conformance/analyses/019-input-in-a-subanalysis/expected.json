@@ -1,8 +1,8 @@
 {
-  "about": "An input whose file is in a folder below the analysis that holds an astra.yaml of its own.",
+  "about": "An input whose file is in a sub-analysis's folder.",
   "valid": false,
   "must_report": [
-    {"code": "INPUT_IN_ANOTHER_ANALYSIS", "file": "astra.yaml"}
+    {"code": "MISPLACED_INPUT", "file": "astra.yaml"}
   ],
   "must_not_report": ["MISSING_INPUT_FILE", "INPUT_NOT_TRACKED"]
 }

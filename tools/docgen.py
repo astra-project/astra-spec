@@ -2,7 +2,7 @@
 linked to its type, each `<` and `&` of a description shown as written, and no two pages whose names differ only in
 case.
 
-`just gen-doc` runs this in place of `gen-doc`, with the same arguments. It changes four things:
+`just gen-doc` runs this in place of `gen-doc`, with the same arguments. It changes five things:
 
 1. A table of the field reference (on the index, a class's slots, a slot's classes) shows each element's description
    cut short. LinkML 1.12.1 cuts it at its first `.`, wherever it is (`the folder of the astra` for `astra.yaml`), and
@@ -21,6 +21,8 @@ case.
    of them. Here such a slot's page takes the suffix `-slot` (`decision-slot.md`), and each link to it follows. The
    class and type pages keep their names, which the specification links to. Pages that would still differ only in
    case fail the run.
+5. `gen-doc` writes a page for the schema itself, named as it is (`analysis`), which no page links to and whose name
+   differs only in case from the class `Analysis`'s. Here it isn't written.
 
 Usage: python tools/docgen.py <gen-doc's arguments>
 """
@@ -123,7 +125,14 @@ class DocGenerator(docgen.DocGenerator):
                 f"pages of the field reference whose names differ only in case: {twins}"
             )
 
+    def _get_template(self, element_type: str):
+        # `gen-doc` gets each kind's template before it writes that kind's pages.
+        self.kind = element_type
+        return super()._get_template(element_type)
+
     def _write(self, out_str: str, directory: str, name: str) -> None:
+        if self.kind == "schema":
+            return
         name = self.moved.get(name, name)
         self.written.add(name)
         linked = LINK.sub(lambda m: f"]({self.moved.get(m[1], m[1])}.md)", out_str)

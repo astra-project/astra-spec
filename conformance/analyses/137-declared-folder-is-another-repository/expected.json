@@ -1,0 +1,7 @@
+{
+  "about": "A declaration names a folder that is the top of another repository.",
+  "valid": false,
+  "must_report": [
+    {"code": "DECLARATION_OUTSIDE_REPOSITORY", "file": "astra.yaml"}
+  ]
+}

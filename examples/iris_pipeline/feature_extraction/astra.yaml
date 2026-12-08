@@ -22,8 +22,6 @@ decisions:
       mlp_encoder:
         label: MLP Encoder
         description: Bottleneck layer of a small autoencoder (4-8-k-8-4)
-        incompatible_with:
-          - n_components.three
 
   n_components:
     label: Number of Components

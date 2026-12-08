@@ -1,0 +1,5 @@
+{
+  "about": "An output reads by address a sub-analysis's switch on that analysis's own decision, which the universe sets.",
+  "valid": true,
+  "must_not_report": ["UNRESOLVED_ADDRESS", "MISSING_DECISION"]
+}

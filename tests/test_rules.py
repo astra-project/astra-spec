@@ -438,7 +438,7 @@ def test_a_malformed_codes_table_fails(old, new, message):
 
 def test_keywords_that_agree_with_the_level_are_allowed():
     """A keyword of the rule's own level is fine, and a code that contains a keyword's letters is not one."""
-    rule = "No input SHOULD have a pin, as `MISSING_REQUIRED_OPTION` says"
+    rule = "No input SHOULD have a pin, as `MISSING_REQUIRED_PIN` says"
     text = SPEC.replace("No input has a pin", rule)
     (found,) = [r for r in extract_rules(text) if r["code"] == "LOOSE_PIN"]
     assert found["statement"] == rule
@@ -663,19 +663,17 @@ CODES = {
     ANALYSIS
     + "/$defs/Universe__identifier_optional/properties/decisions/additionalProperties/pattern": "INVALID_ID",
     ANALYSIS
-    + "/$defs/Output__identifier_optional/properties/inputs/items/pattern": "INVALID_REFERENCE",
+    + "/$defs/Output__identifier_optional/properties/inputs/items/pattern": "INVALID_ADDRESS",
     ANALYSIS
-    + "/$defs/Output__identifier_optional/properties/decisions/items/pattern": "INVALID_REFERENCE",
+    + "/$defs/Output__identifier_optional/properties/decisions/items/pattern": "INVALID_ADDRESS",
+    ANALYSIS + "/$defs/Evidence/properties/artifact/pattern": "INVALID_ADDRESS",
     ANALYSIS
-    + "/$defs/Option__identifier_optional/properties/requires/items/pattern": "INVALID_REFERENCE",
-    ANALYSIS + "/$defs/Evidence/properties/artifact/pattern": "INVALID_REFERENCE",
-    ANALYSIS
-    + "/$defs/Output__identifier_optional/properties/cases/additionalProperties/pattern": "INVALID_REFERENCE",
+    + "/$defs/Switch__identifier_optional/properties/cases/additionalProperties/pattern": "INVALID_ADDRESS",
     ANALYSIS + "/properties/spec_version/pattern": "INVALID_VALUE",
     RECORD + "/properties/content_hash/pattern": "INVALID_VALUE",
     RECORD + "/$defs/Generation/properties/started/pattern": "INVALID_VALUE",
     RECORD + "/$defs/Generation/properties/commit/pattern": "INVALID_COMMIT",
-    RECORD + "/properties/address/pattern": "INVALID_REFERENCE",
+    RECORD + "/properties/address/pattern": "INVALID_ADDRESS",
     # Map keys, whatever their key's type
     ANALYSIS + "/properties/outputs/propertyNames": "INVALID_ID",
     ANALYSIS + "/properties/outputs/propertyNames/pattern": "INVALID_ID",
@@ -684,7 +682,7 @@ CODES = {
     ANALYSIS
     + "/$defs/Universe__identifier_optional/properties/decisions/propertyNames/pattern": "INVALID_ID",
     ANALYSIS
-    + "/$defs/Output__identifier_optional/properties/cases/propertyNames": "INVALID_ID",
+    + "/$defs/Switch__identifier_optional/properties/cases/propertyNames": "INVALID_ID",
     # Patterns, by their slot
     ANALYSIS
     + "/$defs/Input__identifier_optional/properties/path/pattern": "INVALID_PATH",
@@ -710,10 +708,6 @@ CODES = {
     ANALYSIS + "/$defs/Evidence/allOf/0/then/oneOf": "INVALID_EVIDENCE_SOURCE",
     ANALYSIS + "/$defs/Evidence/allOf/1/if": "INVALID_EVIDENCE_SOURCE",
     ANALYSIS + "/$defs/Evidence/allOf/1/then/not": "INVALID_EVIDENCE_SOURCE",
-    ANALYSIS
-    + "/$defs/Output__identifier_optional/allOf/0/then/required": "MISSING_FIELD",
-    ANALYSIS + "/$defs/Output__identifier_optional/allOf/1/if": "INVALID_SWITCH",
-    ANALYSIS + "/$defs/Output__identifier_optional/allOf/3/then/not": "INVALID_SWITCH",
     # Defaults
     ANALYSIS + "/required": "MISSING_FIELD",
     ANALYSIS + "/additionalProperties": "UNKNOWN_FIELD",
@@ -1089,7 +1083,7 @@ LOCATED = {
         {
             (
                 "/outputs/o",
-                ANALYSIS + "/$defs/Output__identifier_optional/allOf/0/then/required",
+                ANALYSIS + "/$defs/Output__identifier_optional/required",
             )
         },
     ),
@@ -1304,7 +1298,7 @@ def test_the_error_filter_gives_the_codes_jsonschema_gives(path, output_format):
     }
 
 
-SWITCH_LEAKS = {
+LEAKS = {
     # The `if`s of a switch's seven rules, which an ordinary output fails.
     *(
         ANALYSIS + "/$defs/Output__identifier_optional/allOf/" + f"{n}/if" + tail
@@ -1320,20 +1314,12 @@ LEAKS = {
     "Analysis-150-short-commit": {
         # The failing branch of a `oneOf` that passes: its entry's code would be wrong.
         ANALYSIS + DECLARATION + "/allOf/0/then/oneOf/0/required",
-        # The `if`s of an import's four rules, which an ordinary universe fails.
-        *(
-            ANALYSIS + "/$defs/Universe__identifier_optional/allOf/" + f"{n}/if" + tail
-            for n in range(4)
-            for tail in ("", "/required")
-        ),
-        *SWITCH_LEAKS,
     },
     "Analysis-166-doi-directory-not-10": {
         ANALYSIS + "/$defs/Evidence/allOf/0/then/oneOf/1/required",
         # An `if` whose `then` doesn't fail, and the `not` inside it, which has no entry.
         ANALYSIS + "/$defs/Evidence/allOf/1/if",
         ANALYSIS + "/$defs/Evidence/allOf/1/if/not",
-        *SWITCH_LEAKS,
     },
 }
 

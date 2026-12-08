@@ -82,7 +82,7 @@ class Id(String):
 
 
 class Address(String):
-    """ The address of an element: the ids of the declared analyses that lead to it, if any, then the element's own id, joined by `.`, such as `subanalysis.decision1`. """
+    """ The address of an element: the ids of the declarations that lead to it, if any, then the element's own id, joined by `.`, such as `stage.decision2`. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "address"
@@ -90,19 +90,11 @@ class Address(String):
 
 
 class Reference(String):
-    """ A reference to an element: its address, optionally followed by `#` and a universe id, which pins the reference to that universe, such as `output1#u1`. In an `astra.yaml`, the id is that of an entry of the file's `universes` or, where the file has no entry with that id, of a universe of the analysis whose element the reference names. """
+    """ An address, pinned or not: a pinned address is followed by `#` and a universe id, its pin, such as `output1#u1`. In an `astra.yaml`, the id is that of a universe of the analysis at the top of the repository the element is read from, in the working tree or at the commit it is read at. """
     type_class_uri = XSD["string"]
     type_class_curie = "xsd:string"
     type_name = "reference"
     type_model_uri = ASTRA.Reference
-
-
-class OptionReference(String):
-    """ A reference to an option: the address of its decision, then `.` and the option's id. The last segment is always the option, so `subanalysis.decision1.a` is the option `a` of the decision `decision1` of the declared analysis `subanalysis`. """
-    type_class_uri = XSD["string"]
-    type_class_curie = "xsd:string"
-    type_name = "option_reference"
-    type_model_uri = ASTRA.OptionReference
 
 
 class CommitId(String):
@@ -151,6 +143,10 @@ class InputId(Id):
 
 
 class OutputId(Id):
+    pass
+
+
+class SwitchId(Id):
     pass
 
 
@@ -295,8 +291,7 @@ class Input(YAMLRoot):
 class Output(YAMLRoot):
     """
     An entry of `outputs`: an artefact the analysis makes, such as a metric, a figure or a table, with what it is,
-    what it is made from and how; or a switch, which has a `switch` and `cases`, makes nothing, and is read as the
-    case it takes.
+    what it is made from and how.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -306,22 +301,35 @@ class Output(YAMLRoot):
     class_model_uri: ClassVar[URIRef] = ASTRA.Output
 
     id: Union[str, OutputId] = None
+    type: Union[str, "OutputType"] = None
+    format: str = None
+    recipe: Union[dict, Recipe] = None
     label: Optional[str] = None
     description: Optional[str] = None
     tags: Optional[Union[str, list[str]]] = empty_list()
-    type: Optional[Union[str, "OutputType"]] = None
-    format: Optional[str] = None
     inputs: Optional[Union[Union[str, Reference], list[Union[str, Reference]]]] = empty_list()
     decisions: Optional[Union[Union[str, Address], list[Union[str, Address]]]] = empty_list()
-    recipe: Optional[Union[dict, Recipe]] = None
-    switch: Optional[Union[str, Address]] = None
-    cases: Optional[Union[dict[Union[str, SwitchCaseCase], Union[dict, "SwitchCase"]], list[Union[dict, "SwitchCase"]]]] = empty_dict()
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
             self.MissingRequiredField("id")
         if not isinstance(self.id, OutputId):
             self.id = OutputId(self.id)
+
+        if self._is_empty(self.type):
+            self.MissingRequiredField("type")
+        if not isinstance(self.type, OutputType):
+            self.type = OutputType(self.type)
+
+        if self._is_empty(self.format):
+            self.MissingRequiredField("format")
+        if not isinstance(self.format, str):
+            self.format = str(self.format)
+
+        if self._is_empty(self.recipe):
+            self.MissingRequiredField("recipe")
+        if not isinstance(self.recipe, Recipe):
+            self.recipe = Recipe(**as_dict(self.recipe))
 
         if self.label is not None and not isinstance(self.label, str):
             self.label = str(self.label)
@@ -333,12 +341,6 @@ class Output(YAMLRoot):
             self.tags = [self.tags] if self.tags is not None else []
         self.tags = [v if isinstance(v, str) else str(v) for v in self.tags]
 
-        if self.type is not None and not isinstance(self.type, OutputType):
-            self.type = OutputType(self.type)
-
-        if self.format is not None and not isinstance(self.format, str):
-            self.format = str(self.format)
-
         if not isinstance(self.inputs, list):
             self.inputs = [self.inputs] if self.inputs is not None else []
         self.inputs = [v if isinstance(v, Reference) else Reference(v) for v in self.inputs]
@@ -347,13 +349,53 @@ class Output(YAMLRoot):
             self.decisions = [self.decisions] if self.decisions is not None else []
         self.decisions = [v if isinstance(v, Address) else Address(v) for v in self.decisions]
 
-        if self.recipe is not None and not isinstance(self.recipe, Recipe):
-            self.recipe = Recipe(**as_dict(self.recipe))
+        super().__post_init__(**kwargs)
 
-        if self.switch is not None and not isinstance(self.switch, Address):
-            self.switch = Address(self.switch)
 
+@dataclass(repr=False)
+class Switch(YAMLRoot):
+    """
+    An entry of `switches`: an alias that, in each universe, is read as the case its decision selects there. It makes
+    nothing.
+    """
+    _inherited_slots: ClassVar[list[str]] = []
+
+    class_class_uri: ClassVar[URIRef] = ASTRA["Switch"]
+    class_class_curie: ClassVar[str] = "astra:Switch"
+    class_name: ClassVar[str] = "Switch"
+    class_model_uri: ClassVar[URIRef] = ASTRA.Switch
+
+    id: Union[str, SwitchId] = None
+    decision: Union[str, Address] = None
+    cases: Union[dict[Union[str, SwitchCaseCase], Union[dict, "SwitchCase"]], list[Union[dict, "SwitchCase"]]] = empty_dict()
+    label: Optional[str] = None
+    description: Optional[str] = None
+    tags: Optional[Union[str, list[str]]] = empty_list()
+
+    def __post_init__(self, *_: str, **kwargs: Any):
+        if self._is_empty(self.id):
+            self.MissingRequiredField("id")
+        if not isinstance(self.id, SwitchId):
+            self.id = SwitchId(self.id)
+
+        if self._is_empty(self.decision):
+            self.MissingRequiredField("decision")
+        if not isinstance(self.decision, Address):
+            self.decision = Address(self.decision)
+
+        if self._is_empty(self.cases):
+            self.MissingRequiredField("cases")
         self._normalize_inlined_as_dict(slot_name="cases", slot_type=SwitchCase, key_name="case", keyed=True)
+
+        if self.label is not None and not isinstance(self.label, str):
+            self.label = str(self.label)
+
+        if self.description is not None and not isinstance(self.description, str):
+            self.description = str(self.description)
+
+        if not isinstance(self.tags, list):
+            self.tags = [self.tags] if self.tags is not None else []
+        self.tags = [v if isinstance(v, str) else str(v) for v in self.tags]
 
         super().__post_init__(**kwargs)
 
@@ -362,7 +404,7 @@ class Output(YAMLRoot):
 class SwitchCase(YAMLRoot):
     """
     What a switch is read as where its decision selects one option, written in the switch's `cases` as `<option>:
-    <reference>`, such as `b: stage.output3`.
+    <address>`, such as `b: stage.output3`.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -405,8 +447,6 @@ class Option(YAMLRoot):
     description: Optional[str] = None
     tags: Optional[Union[str, list[str]]] = empty_list()
     insights: Optional[Union[Union[str, Id], list[Union[str, Id]]]] = empty_list()
-    requires: Optional[Union[Union[str, OptionReference], list[Union[str, OptionReference]]]] = empty_list()
-    incompatible_with: Optional[Union[Union[str, OptionReference], list[Union[str, OptionReference]]]] = empty_list()
     excluded: Optional[str] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
@@ -428,14 +468,6 @@ class Option(YAMLRoot):
         if not isinstance(self.insights, list):
             self.insights = [self.insights] if self.insights is not None else []
         self.insights = [v if isinstance(v, Id) else Id(v) for v in self.insights]
-
-        if not isinstance(self.requires, list):
-            self.requires = [self.requires] if self.requires is not None else []
-        self.requires = [v if isinstance(v, OptionReference) else OptionReference(v) for v in self.requires]
-
-        if not isinstance(self.incompatible_with, list):
-            self.incompatible_with = [self.incompatible_with] if self.incompatible_with is not None else []
-        self.incompatible_with = [v if isinstance(v, OptionReference) else OptionReference(v) for v in self.incompatible_with]
 
         if self.excluded is not None and not isinstance(self.excluded, str):
             self.excluded = str(self.excluded)
@@ -487,11 +519,9 @@ class Decision(YAMLRoot):
 @dataclass(repr=False)
 class Universe(YAMLRoot):
     """
-    An entry of `universes`: a universe of the analysis, a selection of one option for every decision it uses of the
-    analysis and of every analysis, declared directly or not, that the analysis's universes drive, or an import, which
-    has an `analysis` and a `universe`, names one of another analysis's universes and selects nothing. A universe's
-    effective selection is the effective selection of the universe it is derived from, if any, with its own
-    `decisions` written over it decision by decision.
+    An entry of `universes`: a universe of the analysis, a selection of one option for every decision of the analysis
+    and its sub-analyses. With `derived_from`, it takes another universe's selections and changes the decisions it
+    sets.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -506,8 +536,6 @@ class Universe(YAMLRoot):
     tags: Optional[Union[str, list[str]]] = empty_list()
     derived_from: Optional[Union[str, Id]] = None
     decisions: Optional[Union[dict[Union[str, DecisionSelectionDecision], Union[dict, "DecisionSelection"]], list[Union[dict, "DecisionSelection"]]]] = empty_dict()
-    analysis: Optional[Union[str, Address]] = None
-    universe: Optional[Union[str, Id]] = None
 
     def __post_init__(self, *_: str, **kwargs: Any):
         if self._is_empty(self.id):
@@ -529,12 +557,6 @@ class Universe(YAMLRoot):
             self.derived_from = Id(self.derived_from)
 
         self._normalize_inlined_as_dict(slot_name="decisions", slot_type=DecisionSelection, key_name="decision", keyed=True)
-
-        if self.analysis is not None and not isinstance(self.analysis, Address):
-            self.analysis = Address(self.analysis)
-
-        if self.universe is not None and not isinstance(self.universe, Id):
-            self.universe = Id(self.universe)
 
         super().__post_init__(**kwargs)
 
@@ -572,8 +594,8 @@ class DecisionSelection(YAMLRoot):
 @dataclass(repr=False)
 class AnalysisDeclaration(YAMLRoot):
     """
-    An analysis that this analysis uses, found by exactly one of `path` and `url`. Its elements are addressed through
-    the declaration's id, as `<declaration>.<element>`.
+    A sub-analysis or an analysis that this `astra.yaml` uses, found by exactly one of `path` and `url`. Its elements
+    are addressed through the declaration's id, as `<declaration>.<element>`.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -608,8 +630,8 @@ class AnalysisDeclaration(YAMLRoot):
 @dataclass(repr=False)
 class Analysis(YAMLRoot):
     """
-    An analysis: the files it reads, the artefacts it makes and the decisions it makes along the way. It is the
-    content of an `astra.yaml` file.
+    The content of an `astra.yaml` file: of the analysis, at the top of a repository, or of a sub-analysis, a part of
+    it. It gives the files it reads, the artefacts it makes and the decisions it makes along the way.
     """
     _inherited_slots: ClassVar[list[str]] = []
 
@@ -624,6 +646,7 @@ class Analysis(YAMLRoot):
     tags: Optional[Union[str, list[str]]] = empty_list()
     inputs: Optional[Union[dict[Union[str, InputId], Union[dict, Input]], list[Union[dict, Input]]]] = empty_dict()
     outputs: Optional[Union[dict[Union[str, OutputId], Union[dict, Output]], list[Union[dict, Output]]]] = empty_dict()
+    switches: Optional[Union[dict[Union[str, SwitchId], Union[dict, Switch]], list[Union[dict, Switch]]]] = empty_dict()
     decisions: Optional[Union[dict[Union[str, DecisionId], Union[dict, Decision]], list[Union[dict, Decision]]]] = empty_dict()
     analyses: Optional[Union[dict[Union[str, AnalysisDeclarationId], Union[dict, AnalysisDeclaration]], list[Union[dict, AnalysisDeclaration]]]] = empty_dict()
     universes: Optional[Union[dict[Union[str, UniverseId], Union[dict, Universe]], list[Union[dict, Universe]]]] = empty_dict()
@@ -649,6 +672,8 @@ class Analysis(YAMLRoot):
         self._normalize_inlined_as_dict(slot_name="inputs", slot_type=Input, key_name="id", keyed=True)
 
         self._normalize_inlined_as_dict(slot_name="outputs", slot_type=Output, key_name="id", keyed=True)
+
+        self._normalize_inlined_as_dict(slot_name="switches", slot_type=Switch, key_name="id", keyed=True)
 
         self._normalize_inlined_as_dict(slot_name="decisions", slot_type=Decision, key_name="id", keyed=True)
 
@@ -818,27 +843,29 @@ class Insight(YAMLRoot):
 # Enumerations
 class OutputType(EnumDefinitionImpl):
     """
-    The kind of artefact an output is.
+    The kind of artefact an output is. A `metric` is one quantity, with its uncertainty, unit or label if it has them:
+    as JSON, a bare number or string, or an object with a `value` and optional `uncertainty`, `unit` and `label`.
+    Several quantities, such as the whole record of a fit, are `data` or a `table`.
     """
     metric = PermissibleValue(
         text="metric",
-        description="A metric or measurement")
+        description="A single quantity, such as a measurement, a fitted parameter or a score.")
     figure = PermissibleValue(
         text="figure",
-        description="A figure or visualization")
+        description="A plot, chart, map or other image.")
     table = PermissibleValue(
         text="table",
-        description="A table of data")
+        description="Records in rows and columns, such as a CSV file or a table for a paper.")
     data = PermissibleValue(
         text="data",
-        description="A data file or dataset")
+        description="Any other data, such as a dataset, a model or a record of several quantities.")
     report = PermissibleValue(
         text="report",
-        description="A report or document")
+        description="Prose for people to read, such as a paper, a notebook or a web page.")
 
     _defn = EnumDefinition(
         name="OutputType",
-        description="The kind of artefact an output is.",
+        description="""The kind of artefact an output is. A `metric` is one quantity, with its uncertainty, unit or label if it has them: as JSON, a bare number or string, or an object with a `value` and optional `uncertainty`, `unit` and `label`. Several quantities, such as the whole record of a fit, are `data` or a `table`.""",
     )
 
 # Slots
@@ -895,10 +922,10 @@ slots.output__tags = Slot(uri=ASTRA.tags, name="output__tags", curie=ASTRA.curie
                    model_uri=ASTRA.output__tags, domain=None, range=Optional[Union[str, list[str]]])
 
 slots.output__type = Slot(uri=ASTRA.type, name="output__type", curie=ASTRA.curie('type'),
-                   model_uri=ASTRA.output__type, domain=None, range=Optional[Union[str, "OutputType"]])
+                   model_uri=ASTRA.output__type, domain=None, range=Union[str, "OutputType"])
 
 slots.output__format = Slot(uri=ASTRA.format, name="output__format", curie=ASTRA.curie('format'),
-                   model_uri=ASTRA.output__format, domain=None, range=Optional[str],
+                   model_uri=ASTRA.output__format, domain=None, range=str,
                    pattern=re.compile(r'^[a-z0-9][a-z0-9_.+-]*$'))
 
 slots.output__inputs = Slot(uri=ASTRA.inputs, name="output__inputs", curie=ASTRA.curie('inputs'),
@@ -908,13 +935,25 @@ slots.output__decisions = Slot(uri=ASTRA.decisions, name="output__decisions", cu
                    model_uri=ASTRA.output__decisions, domain=None, range=Optional[Union[Union[str, Address], list[Union[str, Address]]]])
 
 slots.output__recipe = Slot(uri=ASTRA.recipe, name="output__recipe", curie=ASTRA.curie('recipe'),
-                   model_uri=ASTRA.output__recipe, domain=None, range=Optional[Union[dict, Recipe]])
+                   model_uri=ASTRA.output__recipe, domain=None, range=Union[dict, Recipe])
 
-slots.output__switch = Slot(uri=ASTRA.switch, name="output__switch", curie=ASTRA.curie('switch'),
-                   model_uri=ASTRA.output__switch, domain=None, range=Optional[Union[str, Address]])
+slots.switch__id = Slot(uri=ASTRA.id, name="switch__id", curie=ASTRA.curie('id'),
+                   model_uri=ASTRA.switch__id, domain=None, range=URIRef)
 
-slots.output__cases = Slot(uri=ASTRA.cases, name="output__cases", curie=ASTRA.curie('cases'),
-                   model_uri=ASTRA.output__cases, domain=None, range=Optional[Union[dict[Union[str, SwitchCaseCase], Union[dict, SwitchCase]], list[Union[dict, SwitchCase]]]])
+slots.switch__label = Slot(uri=ASTRA.label, name="switch__label", curie=ASTRA.curie('label'),
+                   model_uri=ASTRA.switch__label, domain=None, range=Optional[str])
+
+slots.switch__description = Slot(uri=ASTRA.description, name="switch__description", curie=ASTRA.curie('description'),
+                   model_uri=ASTRA.switch__description, domain=None, range=Optional[str])
+
+slots.switch__tags = Slot(uri=ASTRA.tags, name="switch__tags", curie=ASTRA.curie('tags'),
+                   model_uri=ASTRA.switch__tags, domain=None, range=Optional[Union[str, list[str]]])
+
+slots.switch__decision = Slot(uri=ASTRA.decision, name="switch__decision", curie=ASTRA.curie('decision'),
+                   model_uri=ASTRA.switch__decision, domain=None, range=Union[str, Address])
+
+slots.switch__cases = Slot(uri=ASTRA.cases, name="switch__cases", curie=ASTRA.curie('cases'),
+                   model_uri=ASTRA.switch__cases, domain=None, range=Union[dict[Union[str, SwitchCaseCase], Union[dict, SwitchCase]], list[Union[dict, SwitchCase]]])
 
 slots.switchCase__case = Slot(uri=ASTRA.case, name="switchCase__case", curie=ASTRA.curie('case'),
                    model_uri=ASTRA.switchCase__case, domain=None, range=URIRef)
@@ -936,12 +975,6 @@ slots.option__tags = Slot(uri=ASTRA.tags, name="option__tags", curie=ASTRA.curie
 
 slots.option__insights = Slot(uri=ASTRA.insights, name="option__insights", curie=ASTRA.curie('insights'),
                    model_uri=ASTRA.option__insights, domain=None, range=Optional[Union[Union[str, Id], list[Union[str, Id]]]])
-
-slots.option__requires = Slot(uri=ASTRA.requires, name="option__requires", curie=ASTRA.curie('requires'),
-                   model_uri=ASTRA.option__requires, domain=None, range=Optional[Union[Union[str, OptionReference], list[Union[str, OptionReference]]]])
-
-slots.option__incompatible_with = Slot(uri=ASTRA.incompatible_with, name="option__incompatible_with", curie=ASTRA.curie('incompatible_with'),
-                   model_uri=ASTRA.option__incompatible_with, domain=None, range=Optional[Union[Union[str, OptionReference], list[Union[str, OptionReference]]]])
 
 slots.option__excluded = Slot(uri=ASTRA.excluded, name="option__excluded", curie=ASTRA.curie('excluded'),
                    model_uri=ASTRA.option__excluded, domain=None, range=Optional[str])
@@ -978,12 +1011,6 @@ slots.universe__derived_from = Slot(uri=ASTRA.derived_from, name="universe__deri
 
 slots.universe__decisions = Slot(uri=ASTRA.decisions, name="universe__decisions", curie=ASTRA.curie('decisions'),
                    model_uri=ASTRA.universe__decisions, domain=None, range=Optional[Union[dict[Union[str, DecisionSelectionDecision], Union[dict, DecisionSelection]], list[Union[dict, DecisionSelection]]]])
-
-slots.universe__analysis = Slot(uri=ASTRA.analysis, name="universe__analysis", curie=ASTRA.curie('analysis'),
-                   model_uri=ASTRA.universe__analysis, domain=None, range=Optional[Union[str, Address]])
-
-slots.universe__universe = Slot(uri=ASTRA.universe, name="universe__universe", curie=ASTRA.curie('universe'),
-                   model_uri=ASTRA.universe__universe, domain=None, range=Optional[Union[str, Id]])
 
 slots.decisionSelection__decision = Slot(uri=ASTRA.decision, name="decisionSelection__decision", curie=ASTRA.curie('decision'),
                    model_uri=ASTRA.decisionSelection__decision, domain=None, range=URIRef)
@@ -1022,6 +1049,9 @@ slots.analysis__inputs = Slot(uri=ASTRA.inputs, name="analysis__inputs", curie=A
 
 slots.analysis__outputs = Slot(uri=ASTRA.outputs, name="analysis__outputs", curie=ASTRA.curie('outputs'),
                    model_uri=ASTRA.analysis__outputs, domain=None, range=Optional[Union[dict[Union[str, OutputId], Union[dict, Output]], list[Union[dict, Output]]]])
+
+slots.analysis__switches = Slot(uri=ASTRA.switches, name="analysis__switches", curie=ASTRA.curie('switches'),
+                   model_uri=ASTRA.analysis__switches, domain=None, range=Optional[Union[dict[Union[str, SwitchId], Union[dict, Switch]], list[Union[dict, Switch]]]])
 
 slots.analysis__decisions = Slot(uri=ASTRA.decisions, name="analysis__decisions", curie=ASTRA.curie('decisions'),
                    model_uri=ASTRA.analysis__decisions, domain=None, range=Optional[Union[dict[Union[str, DecisionId], Union[dict, Decision]], list[Union[dict, Decision]]]])

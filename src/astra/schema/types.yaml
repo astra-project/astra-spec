@@ -2,8 +2,8 @@
 id: https://w3id.org/astra/types
 name: types
 description: |-
-  The named types of ASTRA: the ids, addresses and references the format is
-  built from, and the forms of commit ids, content hashes, specification
+  The named types of ASTRA: the ids and addresses, pinned or not, the
+  format is built from, and the forms of commit ids, content hashes, specification
   versions, timestamps and IRIs.
 # Placeholder version. The real version is injected at build time: the tag at
 # HEAD, else `dev` (or RELEASE_VERSION) — see `_stage-versioned` in the justfile.
@@ -45,44 +45,30 @@ types:
   address:
     typeof: string
     description: >-
-      The address of an element: the ids of the declared analyses that lead to
-      it, if any, then the element's own id, joined by `.`, such as
-      `subanalysis.decision1`.
+      The address of an element: the ids of the declarations that lead to it,
+      if any, then the element's own id, joined by `.`, such as
+      `stage.decision2`.
     structured_pattern:
       syntax: '^{id}(\.{id})*$'
       interpolated: true
       partial_match: true
     annotations:
-      rule: INVALID_REFERENCE
+      rule: INVALID_ADDRESS
 
   reference:
     typeof: string
     description: >-
-      A reference to an element: its address, optionally followed by `#` and a
-      universe id, which pins the reference to that universe, such as
-      `output1#u1`. In an `astra.yaml`, the id is that of an entry of
-      the file's `universes` or, where the file has no entry with that id, of a
-      universe of the analysis whose element the reference names.
+      An address, pinned or not: a pinned address is followed by `#` and a
+      universe id, its pin, such as `output1#u1`. In an `astra.yaml`, the id
+      is that of a universe of the analysis at the top of the repository the
+      element is read from, in the working tree or at the commit it is read
+      at.
     structured_pattern:
       syntax: '^{id}(\.{id})*(#{id})?$'
       interpolated: true
       partial_match: true
     annotations:
-      rule: INVALID_REFERENCE
-
-  option_reference:
-    typeof: string
-    description: >-
-      A reference to an option: the address of its decision, then `.` and the
-      option's id. The last segment is always the option, so
-      `subanalysis.decision1.a` is the option `a` of the decision
-      `decision1` of the declared analysis `subanalysis`.
-    structured_pattern:
-      syntax: '^{id}(\.{id})+$'
-      interpolated: true
-      partial_match: true
-    annotations:
-      rule: INVALID_REFERENCE
+      rule: INVALID_ADDRESS
 
   commit_id:
     typeof: string

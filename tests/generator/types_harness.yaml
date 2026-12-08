@@ -31,9 +31,6 @@ classes:
       reference:
         description: A reference.
         range: reference
-      option_reference:
-        description: An option reference.
-        range: option_reference
       commit_id:
         description: A commit id.
         range: commit_id

@@ -1,4 +1,7 @@
 spec_version: "0.1.0"
+analyses:
+  stage:
+    path: stage
 inputs:
   input1:
     path: stage/data/input1.csv

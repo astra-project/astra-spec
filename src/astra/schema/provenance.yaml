@@ -43,10 +43,8 @@ classes:
         range: reference
         required: true
         description: >-
-          The result's address, as the analysis it belongs to names it: the
-          output's id after the ids of the driven declarations that lead to
-          it, then, for a result built in a universe, `#` and that universe's
-          own id, never an import's, such as `subanalysis.output1#u1`.
+          The result's address: the output's id then, for an output with results per
+          universe, `#` and the universe's id, such as `output1#u1`.
       content_hash:
         range: content_hash
         required: true
@@ -78,12 +76,9 @@ classes:
         required: true
         description: >-
           The full id of the git commit the recipe ran from: a commit of the
-          repository the record is committed in, the submodule's own commit for
-          a result that belongs to an analysis in a submodule (the driver's
-          commit for what a driver's universes build). It pins every file of
-          the code and every `astra.yaml` in that repository: an analysis in a
-          submodule of it through the commit the submodule is pinned at, and
-          an analysis from a commit through its declaration's `commit`.
+          repository the record is committed in. It pins every file of the
+          code and every `astra.yaml` in that repository, and an analysis from
+          a commit through its declaration's `commit`.
       inputs:
         range: RecordedInput
         multivalued: true

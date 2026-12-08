@@ -69,6 +69,10 @@ repository, and no path that astra-spec's `.gitignore` ignores, which that
 repository would leave out. `setup.sh` writes any such file in the working
 folder.
 
+The working folder has an `astra.yaml` file at its top, as the specification
+asks ([Rules](../docs/specification.md#rules)), unless the case is one of
+`MISSING_TOP_ANALYSIS`.
+
 **Building a case.**
 
 1. Make an empty working folder, in no git repository, and copy `files/`
@@ -93,35 +97,31 @@ only:
 | `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_EMAIL` | `conformance@astra.invalid` |
 | `GIT_AUTHOR_DATE`, `GIT_COMMITTER_DATE` | `2026-01-01T00:00:00Z` |
 | `GIT_CEILING_DIRECTORIES` | the working folder's parent |
-| `GIT_CONFIG_COUNT`, `GIT_CONFIG_KEY_0`, `GIT_CONFIG_VALUE_0` | `1`, `protocol.file.allow`, `always` |
 | `ASTRA_CASE_REMOTES` | an empty folder outside the working folder, removed with the case, where `setup.sh` makes any bare repository the case needs |
 
-So no configuration of the user's or the system's applies, git adds a
-submodule from a `file://` URL, which it otherwise refuses, and git looks for
+So no configuration of the user's or the system's applies, and git looks for
 no repository above the working folder. A case built twice in the same git
 object format has the same commit ids, unless a commit holds a remote's URL.
 
 A file can't hold the id of a commit that `setup.sh` makes, so it holds
 `@commit:<tag>@` in its place. The script tags the commit, then writes its id
 over the placeholder before it commits the file, as case
-`058-declared-analysis-invalid-at-its-commit`'s does. A remote's URL names
+`058-earlier-commit-lacks-an-input-file`'s does. A remote's URL names
 `ASTRA_CASE_REMOTES`, which differs from one build to the next, so a file
 that must hold it holds `@url:<name>@` in its place. The script makes the
 remote as the bare repository `$ASTRA_CASE_REMOTES/<name>`, and writes
 `file://$ASTRA_CASE_REMOTES/<name>` over the placeholder. No placeholder is
 left in the working folder.
 
-**Validating.** The validator validates the analysis in the folder `root` of
-the working folder, with `GIT_CEILING_DIRECTORIES` as above, the case's bare
-repositories still in `ASTRA_CASE_REMOTES`, and nothing kept from another
-case, such as a cache.
+**Validating.** The validator validates the analysis in the working folder,
+with `GIT_CEILING_DIRECTORIES` as above, the case's bare repositories still in
+`ASTRA_CASE_REMOTES`, and nothing kept from another case, such as a cache.
 
 **`expected.json`** follows `expected.schema.json`:
 
 | Field | Holds |
 |---|---|
 | `about` | what the case is, in one sentence |
-| `root` | the folder of the analysis to validate, from the top of the working folder; `.` when left out |
 | `valid` | whether the analysis is valid ([Rules](../docs/specification.md#rules)) |
 | `must_report` | the diagnostics that must be reported, each a `code` and, where they matter, a `file` and, for a parse or schema code, a `pointer` |
 | `must_not_report` | the codes that must be reported nowhere |

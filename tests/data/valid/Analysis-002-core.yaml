@@ -37,11 +37,12 @@ outputs:
       command: >-
         python src/bias.py --estimates {inputs.estimates#baseline}
         --out {output}
+switches:
   chosen:
     label: Chosen estimates
     description: The estimates of the selected method, or the baseline's.
     tags: [redshifts]
-    switch: method
+    decision: method
     cases:
       neural_net: estimates
       template: estimates#baseline
@@ -56,12 +57,10 @@ decisions:
         description: A neural network trained on a spectroscopic sample.
         tags: [machine-learning]
         insights: [nn_beats_templates]
-        requires: [training.large]
       template: {}
   training:
     label: Training set
     options:
       large: {}
       small:
-        incompatible_with: [method.neural_net]
         excluded: Too few galaxies to train a neural network.

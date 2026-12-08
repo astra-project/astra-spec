@@ -1,0 +1,7 @@
+{
+  "about": "An analysis declares at an earlier commit a folder below the top of its repository, not the analysis there.",
+  "valid": false,
+  "must_report": [
+    {"code": "MISSING_DECLARED_ANALYSIS", "file": "astra.yaml"}
+  ]
+}

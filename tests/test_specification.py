@@ -4,8 +4,7 @@ Its rule catalogue, the codes table of its Rules section, read by `tools/rules.p
 every layer, every code once, every fixture's rule a parse or schema code in it, and every parse and schema code with a
 fixture and a loader error or a place in the schema that enforces it. Its links to the field reference, if any, and
 every YAML or JSON block, once the commit ids, hashes, sizes and URL it shows as placeholders are filled: whole
-documents validated, the snippets of an `astra.yaml` validated over a stub, and those that leave fields out (a line
-`...`) validated over it but for the fields they leave out.
+documents validated, and the snippets of an `astra.yaml` validated over a stub.
 """
 
 import hashlib
@@ -34,12 +33,6 @@ LAYERS = ["parse", "schema", "validator", "check", "runner"]
 _REFERENCE_LINK = re.compile(r"\]\(elements/([^)#]+)\.md(?:#[^)]*)?\)")
 EXAMPLE_ROOTS = {"yaml": "Analysis", "json": "ProvenanceRecord"}
 """The document a whole example in each language is: an `astra.yaml` in YAML, a record in JSON."""
-
-ELISION = re.compile(r"^([ \t]*)\.\.\.[ \t]*$", re.MULTILINE)
-"""A line that is `...`: the snippet leaves out what would be there, such as an output's other fields."""
-
-ELIDED_KEY = "__elided__"
-"""The key a line `...` is read as, `true` at its indentation, to mark the map it leaves fields out of."""
 
 FRAGMENT_STUB = {
     "spec_version": "0.1.0",
@@ -127,9 +120,6 @@ class Example(NamedTuple):
     line: int
     """The line of its opening fence, from 1."""
     language: str
-    elided: tuple[tuple[Any, ...], ...]
-    """The paths of the maps it leaves fields out of, each on a line `...`; empty if it leaves nothing out. Those lines
-    are dropped from the document."""
     document: Any
     """Its text, its placeholders filled, read as its kind of file is."""
 
@@ -171,35 +161,15 @@ def fill_placeholders(text: str) -> str:
     return text
 
 
-def _elided_maps(node: Any, path: tuple[Any, ...] = ()) -> list[tuple[Any, ...]]:
-    """The paths, below `path`, of the maps in `node` that hold `ELIDED_KEY`, each key popped."""
-    found = []
-    if isinstance(node, dict):
-        if node.pop(ELIDED_KEY, None) is not None:
-            found.append(path)
-        for key, value in node.items():
-            found.extend(_elided_maps(value, (*path, key)))
-    elif isinstance(node, list):
-        for index, item in enumerate(node):
-            found.extend(_elided_maps(item, (*path, index)))
-    return found
-
-
 def examples() -> list[Example]:
-    """Every fenced YAML or JSON block of the specification, its placeholders filled (`fill_placeholders`) and, in
-    YAML, each line `...` dropped, the map it was in noted."""
+    """Every fenced YAML or JSON block of the specification, its placeholders filled (`fill_placeholders`)."""
     found = []
     for token in _tokens():
         if token.type != "fence" or _language(token) not in EXAMPLE_ROOTS:
             continue
-        if _language(token) == "json":
-            document = load_json(fill_placeholders(token.content))
-            elided: tuple[tuple[Any, ...], ...] = ()
-        else:
-            text = ELISION.sub(rf"\1{ELIDED_KEY}: true", token.content)
-            document = load_yaml(fill_placeholders(text))
-            elided = tuple(_elided_maps(document))
-        found.append(Example(token.map[0] + 1, _language(token), elided, document))
+        load = load_json if _language(token) == "json" else load_yaml
+        document = load(fill_placeholders(token.content))
+        found.append(Example(token.map[0] + 1, _language(token), document))
     return found
 
 
@@ -207,22 +177,14 @@ EXAMPLES = examples()
 
 
 def _whole(example: Example) -> bool:
-    """Whether an example is a whole document: one with a top-level `spec_version`, leaving nothing out."""
-    return (
-        not example.elided
-        and isinstance(example.document, dict)
-        and "spec_version" in example.document
-    )
+    """Whether an example is a whole document: one with a top-level `spec_version`."""
+    return isinstance(example.document, dict) and "spec_version" in example.document
 
 
 WHOLE_EXAMPLES = [example for example in EXAMPLES if _whole(example)]
 
 SNIPPETS = [example for example in EXAMPLES if not _whole(example)]
 """The examples that are part of an `astra.yaml`."""
-
-FRAGMENTS = [example for example in SNIPPETS if not example.elided]
-
-ELIDED = [example for example in SNIPPETS if example.elided]
 
 
 def _id(example: Example) -> str:
@@ -341,23 +303,12 @@ def _over_the_stub(example: Example) -> list:
     )
 
 
-@pytest.mark.parametrize("example", FRAGMENTS, ids=_id)
-def test_every_fragment_is_valid_over_the_stub(example):
-    """A snippet that leaves nothing out, over the stub, is valid.
+@pytest.mark.parametrize("example", SNIPPETS, ids=_id)
+def test_every_snippet_is_valid_over_the_stub(example):
+    """A snippet, over the stub, is valid.
 
     That checks the schema layer only: a snippet can name what the stub doesn't declare.
     """
     assert [
         f"{list(e.absolute_path)}: {e.message}" for e in _over_the_stub(example)
-    ] == []
-
-
-@pytest.mark.parametrize("example", ELIDED, ids=_id)
-def test_every_elided_snippet_is_valid_but_for_what_it_leaves_out(example):
-    """A snippet that leaves fields out, on a line `...`, is valid over the stub but for those fields: its only errors
-    are fields `required` and missing from a map that holds a line `...`."""
-    assert [
-        f"{list(e.absolute_path)}: {e.message}"
-        for e in _over_the_stub(example)
-        if not (e.validator == "required" and tuple(e.absolute_path) in example.elided)
     ] == []

@@ -1,0 +1,11 @@
+spec_version: "0.1.0"
+analyses:
+  upstream:
+    url: "@url:upstream@"
+    commit: "@commit:U@"
+outputs:
+  output3:
+    type: data
+    format: csv
+    recipe:
+      command: python make.py '{output}'

@@ -1,0 +1,7 @@
+{
+  "about": "A universe's key goes through a declaration by path, then the declared analysis's declaration by URL and commit.",
+  "valid": false,
+  "must_report": [
+    {"code": "UNRESOLVED_ADDRESS", "file": "astra.yaml"}
+  ]
+}

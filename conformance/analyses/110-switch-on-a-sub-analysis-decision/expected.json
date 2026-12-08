@@ -1,0 +1,5 @@
+{
+  "about": "A switch switches on a declared analysis's decision, which the universes set.",
+  "valid": true,
+  "must_not_report": ["MISSING_DECISION"]
+}
