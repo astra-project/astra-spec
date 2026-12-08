@@ -837,6 +837,6 @@ classes:
     class_uri: prov:SoftwareAgent
 metamodel_version: 1.12.0
 source_file: provenance.yaml
-source_file_date: '2026-12-08T13:57:06'
+source_file_date: '2026-12-08T14:00:26'
 source_file_size: 5724
 
