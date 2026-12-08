@@ -1,7 +1,7 @@
 [project]
 
 site_name = "ASTRA"
-site_description = "ASTRA — Agentic Schema for Transparent Research Analysis."
+site_description = "ASTRA — Agentic Schema for Transparent Research Artifacts."
 site_author = "Lightcone Research"
 site_url = "https://astra-spec.org/"
 copyright = "&copy; 2026 ASTRA Contributors"
