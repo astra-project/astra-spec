@@ -962,10 +962,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#what-an-rfc-is" class="md-nav__link">
+  <a href="#what-an-rfc-is-and-is-not" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What an RFC is
+        What an RFC is — and is not
       </span>
     </span>
   </a>
@@ -1011,10 +1011,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#versions-of-the-schema" class="md-nav__link">
+  <a href="#relationship-to-versioning" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Versions of the schema
+        Relationship to versioning
       </span>
     </span>
   </a>
@@ -1117,10 +1117,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#what-an-rfc-is" class="md-nav__link">
+  <a href="#what-an-rfc-is-and-is-not" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What an RFC is
+        What an RFC is — and is not
       </span>
     </span>
   </a>
@@ -1166,10 +1166,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#versions-of-the-schema" class="md-nav__link">
+  <a href="#relationship-to-versioning" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Versions of the schema
+        Relationship to versioning
       </span>
     </span>
   </a>
@@ -1204,89 +1204,108 @@
 
 
 <h1 id="rfc-process">RFC process<a class="headerlink" href="#rfc-process" title="Permanent link">&para;</a></h1>
-<p>The <strong>Request for Comments (RFC)</strong> process is how significant changes to ASTRA are proposed, discussed and decided in the open.
-It keeps major decisions transparent, lets people join in without knowing the whole history, and leaves a citable record of what changed and why, which is what ASTRA asks of the analyses it describes.</p>
+<p>The <strong>Request for Comments (RFC)</strong> process is how significant changes to ASTRA
+are proposed, discussed, and decided in the open. It exists to keep major
+decisions transparent, to invite participation without requiring deep prior
+context, and to leave a durable, citable record of <em>what</em> changed and <em>why</em> —
+the same values ASTRA asks of the analyses it describes.</p>
 <div class="admonition warning">
-<p class="admonition-title">A draft process, during alpha</p>
-<p>ASTRA is in alpha, and this page describes the full process as a draft.
-Until ASTRA reaches v0.1, decisions rest with the Lightcone Research core team, and all discussion happens in public issues and pull requests.
-The fixed review window and the approvals described under <a href="#acceptance-criteria">Acceptance criteria</a> become binding at v0.1, when the <a href="../governance/">Steering Council</a> grows beyond the core team.
-See <a href="../governance/">Governance</a> for details.</p>
+<p class="admonition-title">Draft process — alpha</p>
+<p>ASTRA is in <strong>alpha</strong>, and this process is published as a <em>full-featured
+draft</em>. Until ASTRA reaches <strong>v0.1</strong>, decisions rest with the <strong>Lightcone
+Research core team</strong>, with all discussion in public issues and pull requests.
+The time-boxed review window and multi-approver acceptance bar described
+below become <strong>binding at v0.1</strong>, when the <a href="../governance/">Steering Council</a>
+expands beyond the core team. See <a href="../governance/">Governance</a>.</p>
 </div>
-<p>The process is modelled on the <a href="https://mep.mystmd.org">MyST Enhancement Proposals</a>, and on the Python and Jupyter enhancement proposals before them.</p>
+<p>The process is modeled on <a href="https://mep.mystmd.org">MyST Enhancement Proposals</a>,
+and the PEP/Jupyter lineage behind it.</p>
 <h2 id="when-you-need-an-rfc">When you need an RFC<a class="headerlink" href="#when-you-need-an-rfc" title="Permanent link">&para;</a></h2>
-<p>Low-risk changes don't need an RFC: fixing a typo or the documentation, improving an error message, or adding an enum value that's clearly missing.
-For changes like these, open an <a href="https://github.com/astra-project/astra-spec/issues">issue</a> or a pull request directly.</p>
-<p>An RFC is for a change that's significant or contested, or whose reasoning is worth recording:</p>
+<p>You <strong>do not</strong> need an RFC for low-risk changes — typo and documentation fixes,
+tightened error messages, an obviously-missing enum value. Open an
+<a href="https://github.com/astra-project/astra-spec/issues">issue</a> or a pull
+request directly.</p>
+<p>You <strong>do</strong> want an RFC when a change is significant, contested, or worth
+recording the rationale for:</p>
 <ul>
-<li>a new concept in the schema, or a breaking change to an existing one;</li>
-<li>rules for versioning and compatibility;</li>
-<li>conventions for publishing, identifiers and metadata;</li>
-<li>changes to this process or to governance.</li>
+<li>new schema concepts or breaking changes to existing ones,</li>
+<li>versioning and compatibility rules,</li>
+<li>publishing, identifier, and metadata conventions,</li>
+<li>changes to the process or governance itself.</li>
 </ul>
-<h3 id="what-an-rfc-is">What an RFC is<a class="headerlink" href="#what-an-rfc-is" title="Permanent link">&para;</a></h3>
-<p>An ASTRA RFC is a written proposal for a significant change.
-It should be narrow enough to review and implement in a reasonable time, and grounded in real or expected use.
-It isn't a full system design, a complete ontology, or a substitute for implementing the change.
-Nor is it permanent: RFCs are working agreements that can be revised or superseded as ASTRA matures.</p>
+<h3 id="what-an-rfc-is-and-is-not">What an RFC is — and is not<a class="headerlink" href="#what-an-rfc-is-and-is-not" title="Permanent link">&para;</a></h3>
+<p>An ASTRA RFC <strong>is</strong> a written proposal for a significant change, scoped narrowly
+enough to review and implement in a reasonable timeframe, and grounded in real
+or anticipated use. It <strong>is not</strong> a full system design, a comprehensive
+ontology, a guarantee of permanence, or a substitute for implementation. RFCs
+are working agreements that may be revised or superseded as ASTRA matures.</p>
 <h2 id="lifecycle">Lifecycle<a class="headerlink" href="#lifecycle" title="Permanent link">&para;</a></h2>
-<p>RFCs live in the <a href="https://github.com/astra-project/astra-spec/tree/main/rfcs"><code>rfcs/</code></a> folder of the astra-spec repository, as numbered Markdown files.
-The process uses GitHub's own pull request states rather than custom labels: while the pull request is a draft, the RFC is being worked on, and marking it ready for review opens the decision window.
-The <code>status:</code> field in each RFC's front matter is the permanent record of the outcome.</p>
+<p>RFCs live in the <a href="https://github.com/astra-project/astra-spec/tree/main/rfcs"><code>rfcs/</code></a>
+directory of the <code>astra-spec</code> repository, as numbered Markdown files. The process
+leans on GitHub's native pull-request signals rather than a custom set of labels:
+<strong>a draft PR means the RFC is being worked on; marking it ready for review opens
+the decision window.</strong> Each RFC's own <code>status:</code> frontmatter field is the durable
+record of where it ended up.</p>
 <ol>
-<li><strong>Open an issue</strong> using the <em>RFC proposal</em> template, which adds the <code>RFC</code> label.
-   Describe the idea so others can react to it, and hear their views before writing a full draft.</li>
-<li><strong>Open a draft pull request</strong> that adds <code>rfcs/NNNN-short-slug.md</code>, where <code>NNNN</code> is the next free number.
-   Copy the file from <a href="https://github.com/astra-project/astra-spec/blob/main/rfcs/0000-template.md"><code>0000-template.md</code></a> and set <code>status: Draft</code>.
-   The template's sections are Context, Proposal, Examples, Implementation implications &amp; migration, Questions or objections, and References.</li>
-<li><strong>Discuss and revise.</strong>
-   While the pull request is a draft, invite discussion, take in feedback, and record objections and responses in the RFC.
-   Revising an RFC is the process working as intended.</li>
-<li><strong>Open the decision window.</strong>
-   Once the proposal has settled and you want to go ahead, mark the pull request ready for review and set the RFC to <code>status: Active</code>.
-   The review window starts at that point.</li>
-<li><strong>Decide.</strong>
-   The RFC is accepted or rejected, and its <code>status:</code> is set to <code>Accepted</code> or <code>Rejected</code>.
-   Either way it's merged: an accepted RFC records the agreement, and a rejected one records the reasons, so the same question isn't quietly reopened.
-   The author can also withdraw a proposal by closing its pull request.</li>
-<li><strong>Implement.</strong>
-   An accepted RFC is implemented like any other change, as described in <a href="https://github.com/astra-project/astra-spec/blob/main/CONTRIBUTING.md"><code>CONTRIBUTING.md</code></a>.</li>
+<li><strong>Open an issue.</strong> Describe the idea using the <em>RFC proposal</em> issue template
+   (which carries the <code>RFC</code> label), so others can react and you get an early
+   signal before investing in a full draft.</li>
+<li><strong>Open a draft pull request.</strong> Add <code>rfcs/NNNN-short-slug.md</code>, copied from
+   <a href="https://github.com/astra-project/astra-spec/blob/main/rfcs/0000-template.md"><code>0000-template.md</code></a>,
+   with <code>status: Draft</code>, and open the PR as a <strong>GitHub draft</strong>. The template's
+   sections are <strong>Context · Proposal · Examples · Implementation implications &amp;
+   migration · Questions or objections · References</strong>.</li>
+<li><strong>Discuss and iterate.</strong> While the PR is a draft, invite discussion, incorporate
+   feedback, and record objections and their responses in the RFC. Treat revisions
+   as success, not failure.</li>
+<li><strong>Open the decision window.</strong> When the proposal has stabilized and the author
+   wants to move forward, <strong>mark the PR ready for review</strong> and set the RFC to
+   <code>status: Active</code>. The ready-for-review timestamp starts the review clock.</li>
+<li><strong>Decide.</strong> The RFC is <strong>Accepted</strong> or <strong>Rejected</strong>, recorded by setting
+   <code>status:</code> accordingly in the frontmatter. <em>Both</em> outcomes are <strong>merged</strong>: an
+   accepted RFC records the agreement, a rejected RFC records the reasoning so the
+   question is not silently re-litigated. An author may instead <strong>close the PR</strong>
+   to withdraw a proposal.</li>
+<li><strong>Implement.</strong> Accepted RFCs move into implementation following the project's
+   normal development practices (schema change + regenerated artifacts + docs in
+   one reviewed pull request).</li>
 </ol>
 <h2 id="statuses">Statuses<a class="headerlink" href="#statuses" title="Permanent link">&para;</a></h2>
-<p>Each RFC's status is in the <code>status:</code> field of its front matter.
-The table shows the matching pull request state for each status, so no labels are needed to keep them in sync.</p>
+<p>A status lives in each RFC's <code>status:</code> frontmatter field; the table below maps it
+to the corresponding pull-request state, so the two never need separate labels to
+stay in sync.</p>
 <table>
 <thead>
 <tr>
 <th><code>status:</code></th>
 <th>Meaning</th>
-<th>Pull request state</th>
+<th>Pull-request state</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>Draft</code></td>
-<td>Being drafted and discussed, not yet up for a decision.</td>
-<td>Draft</td>
+<td><strong>Draft</strong></td>
+<td>Under active drafting and discussion; not yet up for a decision.</td>
+<td>Draft PR</td>
 </tr>
 <tr>
-<td><code>Active</code></td>
-<td>Settled, and in the open review window.</td>
+<td><strong>Active</strong></td>
+<td>Stabilized; in the open review window.</td>
 <td>Ready for review</td>
 </tr>
 <tr>
-<td><code>Accepted</code></td>
-<td>Approved; implementation may begin or has begun.</td>
+<td><strong>Accepted</strong></td>
+<td>Approved. Implementation may begin (or has begun).</td>
 <td>Merged</td>
 </tr>
 <tr>
-<td><code>Rejected</code></td>
-<td>Declined, and merged for the record with its reasons.</td>
+<td><strong>Rejected</strong></td>
+<td>Declined, but merged for the record with the rationale intact.</td>
 <td>Merged</td>
 </tr>
 <tr>
-<td><code>Superseded</code></td>
-<td>Replaced by a later RFC, named in the <code>superseded-by</code> field.</td>
+<td><strong>Superseded</strong></td>
+<td>Replaced by a later RFC (recorded in its <code>superseded-by</code> field).</td>
 <td>(set later)</td>
 </tr>
 </tbody>
@@ -1294,19 +1313,28 @@ The table shows the matching pull request state for each status, so no labels ar
 <h2 id="acceptance-criteria">Acceptance criteria<a class="headerlink" href="#acceptance-criteria" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
 <p class="admonition-title">Becomes binding at v0.1</p>
-<p>During alpha, the Lightcone Research core team accepts or rejects an RFC after open discussion, with no fixed quorum.
-From v0.1, an RFC can be accepted once all three of these hold:</p>
+<p>During alpha, the Lightcone Research core team accepts or rejects an RFC
+after open discussion; there is no fixed quorum. From <strong>v0.1</strong>, an RFC may be accepted
+when <strong>all</strong> of the following hold:</p>
 <ul>
-<li>it has been <code>Active</code> for a minimum review window (proposed: at least five weekdays);</li>
-<li>it has the number of approvals the Steering Council requires (proposed: at least two);</li>
-<li>no Steering Council member has an outstanding request for changes.</li>
+<li>it has been <strong>Active</strong> for a minimum open review window (proposed: at
+  least five weekdays),</li>
+<li>it has the required <strong>Steering Council approvals</strong> (proposed: at least
+  two), and</li>
+<li>there are <strong>no outstanding requests for changes</strong> from a Steering Council
+  member.</li>
 </ul>
-<p>If someone raises a blocking objection, the author can revise the RFC and restart the decision once the objection is addressed.
-The exact numbers can themselves be changed by RFC as the Steering Council grows.</p>
+<p>If a blocking objection is raised, the author may revise and restart the
+decision once the objection is addressed. The exact numbers are themselves
+subject to refinement by RFC as the Steering Council grows.</p>
 </div>
-<h2 id="versions-of-the-schema">Versions of the schema<a class="headerlink" href="#versions-of-the-schema" title="Permanent link">&para;</a></h2>
-<p>When an accepted RFC changes the schema, its <em>Implementation implications &amp; migration</em> section should say whether the change needs a new minor or major version, and what migration existing analyses need, if any.
-Each version of the schema has its own copy of this site, and its schema files are published at stable addresses under ASTRA's namespace, <code>https://w3id.org/astra/</code> (<a href="../about/#namespace">About</a>).</p>
+<h2 id="relationship-to-versioning">Relationship to versioning<a class="headerlink" href="#relationship-to-versioning" title="Permanent link">&para;</a></h2>
+<p>When an accepted RFC changes the schema, its <strong>Implementation implications &amp;
+migration</strong> section should state whether the change is a minor or major bump under ASTRA's
+<a href="../specification/#schema-files">versioning policy</a> and what migration (if any) existing analyses
+need. The mechanics of versioned schema hosting — per-version docs and
+machine-fetchable schemas at stable URLs — are already in place; see the
+<a href="../about/">About</a> page and the canonical <code>https://w3id.org/astra/</code> namespace.</p>
 
 
 
