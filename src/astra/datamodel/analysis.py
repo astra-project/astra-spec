@@ -2,7 +2,7 @@
 # Schema: analysis
 #
 # id: https://w3id.org/astra/analysis
-# description: Agentic Schema for Transparent Research Analysis.
+# description: Agentic Schema for Transparent Research Artifacts.
 #   The analysis document, `astra.yaml`: the files an analysis reads, the
 #   artefacts it makes, and the decisions it makes along the way.
 # license: https://creativecommons.org/licenses/by/4.0/
