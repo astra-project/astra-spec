@@ -64,7 +64,7 @@ Open a PR with the schema, generated artefacts, and any doc updates in a single 
 
 A useful issue includes:
 
-- The version of `astra-spec` and `astra-tools` (run `astra --version` and `astra schema show analysis | head -2`).
+- The version of `astra-tools` (run `astra --version`).
 - A minimal `astra.yaml` that reproduces the problem.
 - The full error output, copy-pasted from the terminal.
 - What you expected to happen instead.

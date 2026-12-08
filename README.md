@@ -1,6 +1,6 @@
 # ASTRA Specification
 
-**Agentic Schema for Transparent Research Analysis** — a declarative YAML format for scientific analyses that separates *what* you want to learn from *how* to compute it.
+**Agentic Schema for Transparent Research Artifacts** — a declarative YAML format for scientific analyses that separates *what* you want to learn from *how* to compute it.
 
 [![Build and test](https://github.com/astra-project/astra-spec/actions/workflows/main.yaml/badge.svg)](https://github.com/astra-project/astra-spec/actions/workflows/main.yaml)
 [![Docs](https://img.shields.io/badge/docs-astra--spec.org-334155.svg)](https://astra-spec.org)
@@ -15,8 +15,6 @@
 ## What is ASTRA?
 
 ASTRA is a structured format that captures every consequential choice in a scientific analysis — its inputs, outputs, decisions, and the evidence behind them — so the result is **reproducible**, **auditable**, and **composable**. An agent, a workflow runner, a notebook, or a human reads the spec and produces the results; ASTRA itself stays out of execution.
-
-For the longer argument that motivates the project — per-result trust in the agentic-AI era and why an open substrate matters — see the [Lightcone Research position paper](https://github.com/LightconeResearch/astra-paper).
 
 ## Quick example
 
@@ -134,8 +132,6 @@ Both are permissive; commercial and academic use are unrestricted. Schema reuse 
 ## Citing
 
 If you use ASTRA, please cite the repository — the easiest way is the **"Cite this repository"** button on this page (it generates APA and BibTeX from [`CITATION.cff`](CITATION.cff)). Include the schema version you targeted; it is recorded in the `$id` and `$comment` of each generated JSON Schema.
-
-For the broader context, the [Lightcone Research position paper](https://github.com/LightconeResearch/astra-paper) is a separate citation, not a replacement.
 
 ## Credits
 

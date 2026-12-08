@@ -50,7 +50,7 @@ the decision window.** Each RFC's own `status:` frontmatter field is the durable
 record of where it ended up.
 
 1. **Open an issue.** Describe the idea using the *RFC proposal* issue template
-   (which carries the `rfc` label), so others can react and you get an early
+   (which carries the `RFC` label), so others can react and you get an early
    signal before investing in a full draft.
 2. **Open a draft pull request.** Add `rfcs/NNNN-short-slug.md`, copied from
    [`0000-template.md`](https://github.com/astra-project/astra-spec/blob/main/rfcs/0000-template.md),

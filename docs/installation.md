@@ -1,12 +1,14 @@
 # Installation
 
-`astra` comes in the `astra-tools` package. It needs Python 3.11 or later and git, which it runs
-to read repositories.
+To work with ASTRA analyses, install astra-tools.
+It provides the `astra` command, which validates an analysis, shows it in each universe and checks its results against their records.
 
-## Install
+**Requirements**
 
-With [uv](https://docs.astral.sh/uv/), which keeps `astra` apart from your projects'
-environments:
+- Python 3.11 or later
+- git
+
+With [uv](https://docs.astral.sh/uv/), which installs `astra` in its own environment, separate from your projects:
 
 ```bash
 uv tool install astra-tools
@@ -18,37 +20,49 @@ With pip:
 pip install astra-tools
 ```
 
-While astra-tools for ASTRA 0.1 has only release candidates, uv and pip skip them. Ask for them
-with `uv tool install --prerelease allow astra-tools`, or `pip install --pre astra-tools`.
-
-To run it once without installing it, name the version:
+To run a particular version once without installing it, use `uvx`:
 
 ```bash
 uvx astra-tools@<version> validate
 ```
 
-Check that it works:
+`astra --version` shows the installed version, and `astra --help` lists the commands.
+
+astra-tools also provides `astra.api`, the Python library a runner uses to read an analysis and write records.
+
+## astra-spec
+
+astra-tools reads the specification's schema and rules from astra-spec, a package that installing astra-tools brings with it.
+astra-spec can also be installed on its own.
+It contains the schema files, under `astra.schema`: the LinkML sources, the JSON Schemas, the JSON-LD context and `rules.json`.
+It also contains Python classes generated from the schema, under `astra.datamodel`, so code can work with an `astra.yaml` or a record as typed objects.
+It needs Python 3.10 or later.
 
 ```bash
-astra --version
-astra --help
+pip install astra-spec
 ```
 
-## Which ASTRA it reads
+The two packages share the `astra` Python namespace, so `astra.schema` and `astra.api` can be imported side by side.
 
-astra-tools reads ASTRA 0.1 files, those whose `spec_version` is `0.1.x`. It installs the
-schemas and rules of the specification with it, as the `astra-spec` package. A file written for
-ASTRA 0.0.x states its version as `version:`, and fails the schema checks: `MISSING_FIELD` for
-`spec_version`, `UNKNOWN_FIELD` for `version`, and others. The 0.2 line of astra-tools reads such
-a file as it is:
+## Supported ASTRA versions
+
+astra-tools reads ASTRA 0.1 files, whose `spec_version` is `0.1.x`.
+Files written for ASTRA 0.0.x use `version:` instead, and fail the schema checks with `MISSING_FIELD` for `spec_version`, `UNKNOWN_FIELD` for `version`, and others.
+To read those files, use the 0.2 series of astra-tools, with the 0.0.x schema it reads:
 
 ```bash
-uv tool install 'astra-tools<0.3'
+uv tool install 'astra-tools<0.3' --with 'astra-spec<0.1'
 ```
 
-## Next
+With pip:
 
-- [Getting started](https://astra-spec.org/0.1/getting-started/) writes a first analysis and
-  validates it.
+```bash
+pip install 'astra-tools<0.3' 'astra-spec<0.1'
+```
+
+## Next steps
+
+- [Getting started](getting-started.md) walks through building a first analysis.
 - The [CLI reference](tools/cli.md) describes every command.
+- The [Python API](tools/api.md) of astra-tools describes what a runner can build on.
 - To work on astra-tools itself, see its [README](https://github.com/astra-project/astra-tools#readme).
