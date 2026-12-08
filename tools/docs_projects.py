@@ -10,7 +10,8 @@ path.
 `ref` needs the network. Only a tag is fetched, never a branch: what a build shows is what `zensical.toml` says.
 
 `<name>=<checkout>` as an argument mounts the `docs/` of a local checkout instead, to see pages that no tag holds yet:
-`just docs_local=tools=../astra-tools docs-serve`.
+`just docs_local=tools=../astra-tools docs-serve`. The checkout's `docs/` is copied when the command starts, and
+`docs-serve` watches the copy: an edit made in the checkout shows once the command is run again.
 
 A mounted page that the nav leaves out would be built and reached from nowhere, so it is an error: when a project adds
 a page, the commit that moves `ref` adds it to the nav.
@@ -79,7 +80,10 @@ def main() -> int:
         metavar="NAME=CHECKOUT",
         help="mount the docs/ of a local checkout, not of the project's tag",
     )
-    local = dict(item.split("=", 1) for item in parser.parse_args().local)
+    arguments = parser.parse_args().local
+    if malformed := [item for item in arguments if "=" not in item]:
+        parser.error(f"expected NAME=CHECKOUT, not {', '.join(malformed)}")
+    local = dict(item.split("=", 1) for item in arguments)
 
     project = tomllib.loads(CONFIG.read_text(encoding="utf-8"))["project"]
     projects = project["extra"]["projects"]
