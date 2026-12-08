@@ -14,6 +14,7 @@ in a pull request.
   * [Reporting issues and making requests](#reporting-issues)
   * [Proposing significant changes (RFCs)](#rfcs)
   * [Adding new elements yourself](#adding-elements)
+  * [Signing off your contribution (DCO)](#dco)
 * [Best Practices](#best-practices)
   * [How to write a great issue](#great-issues)
   * [How to create a great pull/merge request](#great-pulls)
@@ -25,7 +26,7 @@ in a pull request.
 The ASTRA team strives to create a
 welcoming environment for editors, users and other contributors.
 Please carefully read our organization-wide
-[Code of Conduct](https://github.com/LightconeResearch/.github/blob/master/CODE_OF_CONDUCT.md).
+[Code of Conduct](https://github.com/astra-project/.github/blob/main/CODE_OF_CONDUCT.md).
 
 <a id="contributions"></a>
 
@@ -56,6 +57,15 @@ low-risk changes do not need an RFC; open an issue or pull request directly.
 ### Adding new elements yourself
 
 Please submit a [Pull Request][pulls] to submit a new term for consideration.
+
+<a id="dco"></a>
+
+### Signing off your contribution (DCO)
+
+Contributions are accepted under the [Developer Certificate of Origin](https://developercertificate.org/).
+Once a pull request is approved, each of its authors signs it by posting the comment the DCO check asks for:
+"I have read the Developer Certificate of Origin and I hereby sign the DCO for this PR".
+A commit pushed after the approval needs a new approval and new sign-offs.
 
 <a id="best-practices"></a>
 
@@ -115,8 +125,8 @@ Core developers should read the material on the [LinkML site](https://linkml.io/
     - Any slot whose values could be constrained to a finite set should use an Enum
     - Non-categorical values, e.g. descriptive fields like `label` or `description` fall outside of this.
 - Reuse
-    - Existing scheme elements should be reused where appropriate, rather than making duplicative elements
-    - More specific classes can be created by refinining classes using inheritance (`is_a`)
+    - Existing schema elements should be reused where appropriate, rather than making duplicative elements
+    - More specific classes can be created by refining classes using inheritance (`is_a`)
 
 [about-branches]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches
 [about-issues]: https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues
