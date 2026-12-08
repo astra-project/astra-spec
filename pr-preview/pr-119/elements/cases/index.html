@@ -1086,7 +1086,7 @@
 
 
 <h1 id="slot-cases">Slot: cases<a class="headerlink" href="#slot-cases" title="Permanent link">&para;</a></h1>
-<p><em>For a switch, what it is read as where its decision selects each option that has a case, as <code>&lt;option&gt;: &lt;reference&gt;</code>, such as <code>b: stage.output3</code>. There is at least one, and several options can name one reference. Where its decision selects an option with no case, the switch isn't built, nor is anything that reads it without a pin.</em></p>
+<p><em>What the switch is read as where its decision selects each option that has a case, as <code>&lt;option&gt;: &lt;address&gt;</code>, such as <code>b: stage.output3</code>. There is at least one, and several options can name one address. Where its decision selects an option with no case, the switch takes none, and nothing that reads it without a pin has a result there.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/astra/cases">astra:cases</a></p>
 <!-- no inheritance hierarchy -->
@@ -1101,8 +1101,8 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../Output/">Output</a></td>
-<td>An entry of <code>outputs</code>: an artefact the analysis makes, such as a metric, a figure…</td>
+<td><a href="../Switch/">Switch</a></td>
+<td>An entry of <code>switches</code>: an alias that, in each universe, is read as the case its…</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1123,7 +1123,7 @@
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Output/">Output</a></td>
+<td><a href="../Switch/">Switch</a></td>
 </tr>
 </tbody>
 </table>
@@ -1136,6 +1136,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Required</td>
+<td>Yes</td>
+</tr>
 <tr>
 <td>Multivalued</td>
 <td>Yes</td>
@@ -1157,7 +1161,7 @@
 <tbody>
 <tr>
 <td>Owner</td>
-<td><a href="../Output/">Output</a></td>
+<td><a href="../Switch/">Switch</a></td>
 </tr>
 </tbody>
 </table>
@@ -1188,20 +1192,21 @@
 <h2 id="linkml-source">LinkML Source<a class="headerlink" href="#linkml-source" title="Permanent link">&para;</a></h2>
 <details>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">cases</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;For</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">switch,</span><span class="nv"> </span><span class="s">what</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">read</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">decision</span><span class="nv"> </span><span class="s">selects</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">option</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="s">that</span><span class="nv"> </span><span class="s">has</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">case,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">`&lt;option&gt;:</span><span class="nv"> </span><span class="s">&lt;reference&gt;`,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">`b:</span><span class="nv"> </span><span class="s">stage.output3`.</span><span class="nv"> </span><span class="s">There</span><span class="nv"> </span><span class="s">is</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="s">at</span><span class="nv"> </span><span class="s">least</span><span class="nv"> </span><span class="s">one,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">several</span><span class="nv"> </span><span class="s">options</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">reference.</span><span class="nv"> </span><span class="s">Where</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">decision</span><span class="nv"> </span><span class="s">selects</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="s">an</span><span class="nv"> </span><span class="s">option</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">case,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">switch</span><span class="nv"> </span><span class="s">isn</span><span class="se">&#39;&#39;</span><span class="s">t</span><span class="nv"> </span><span class="s">built,</span><span class="nv"> </span><span class="s">nor</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">anything</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">reads</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">without</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="s">a</span><span class="nv"> </span><span class="s">pin.&#39;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;What</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">switch</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">read</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">where</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">decision</span><span class="nv"> </span><span class="s">selects</span><span class="nv"> </span><span class="s">each</span><span class="nv"> </span><span class="s">option</span><span class="nv"> </span><span class="s">that</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="s">has</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">case,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">`&lt;option&gt;:</span><span class="nv"> </span><span class="s">&lt;address&gt;`,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">`b:</span><span class="nv"> </span><span class="s">stage.output3`.</span><span class="nv"> </span><span class="s">There</span><span class="nv"> </span><span class="s">is</span><span class="nv"> </span><span class="s">at</span><span class="nv"> </span><span class="s">least</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="s">one,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">several</span><span class="nv"> </span><span class="s">options</span><span class="nv"> </span><span class="s">can</span><span class="nv"> </span><span class="s">name</span><span class="nv"> </span><span class="s">one</span><span class="nv"> </span><span class="s">address.</span><span class="nv"> </span><span class="s">Where</span><span class="nv"> </span><span class="s">its</span><span class="nv"> </span><span class="s">decision</span><span class="nv"> </span><span class="s">selects</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">option</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="s">with</span><span class="nv"> </span><span class="s">no</span><span class="nv"> </span><span class="s">case,</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">switch</span><span class="nv"> </span><span class="s">takes</span><span class="nv"> </span><span class="s">none,</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">nothing</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">reads</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">without</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">pin</span><span class="nv"> </span><span class="s">has</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="s">a</span><span class="nv"> </span><span class="s">result</span><span class="nv"> </span><span class="s">there.&#39;</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/astra/analysis</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Output</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Switch</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nt">domain_of</span><span class="p">:</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Output</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Switch</span>
 </span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SwitchCase</span>
-</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nt">minimum_cardinality</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="nt">minimum_cardinality</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 </span></code></pre></div>
 </details>
 </div>

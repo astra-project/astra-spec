@@ -1040,6 +1040,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#authoredreference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>AuthoredReference</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>Switch</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evidencebinding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>EvidenceBinding</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#output" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1782,6 +1815,39 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#authoredreference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>AuthoredReference</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#switch" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>Switch</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#evidencebinding" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>EvidenceBinding</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#output" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2122,7 +2188,7 @@
                 
   
   
-    <a class="astra-project" href="https://github.com/astra-project/astra-tools/tree/v0.3.0rc2/docs">astra-tools <span>v0.3.0rc2</span>
+    <a class="astra-project" href="https://github.com/astra-project/astra-tools/tree/v0.3.0rc5/docs">astra-tools <span>v0.3.0rc5</span>
     </a>
   
   
@@ -2393,29 +2459,30 @@ astra-tools' own.</p>
 <h2 id="the-resolved-analysis">The resolved analysis<a class="headerlink" href="#the-resolved-analysis" title="Permanent link">&para;</a></h2>
 <p>A resolved analysis is an analysis with every rule of the specification already applied. Two
 rules decide what is in it.</p>
-<p>It holds <strong>what the rules give, not what they start from</strong>. Where an <code>astra.yaml</code> writes
-something only for a rule to act on, the model holds the outcome: a universe's effective
-selection and no <code>derived_from</code>, what each entry of an output's <code>inputs</code> reads and no switch,
-a command as it runs and no template. What a file writes for people to read stays as written:
+<p>The model holds each universe's effective selection, each result's effective inputs,
+and its rendered command. It also retains authored output dependencies and switch cases
+so consumers can inspect branches with no results. Universe inheritance and
+recipe templates are not retained. What a file writes for people to read stays as written:
 labels, descriptions, rationales, claims, quotes.</p>
-<p>It holds <strong>each fact once</strong>. A result carries its places, what it reads and its command. It
+<p>It holds <strong>each fact once</strong>. A result carries its place, what it reads and its command. It
 carries neither the options it is made with (its output's <code>decisions</code>, looked up in its
 universe's <code>selection</code>) nor the folder its recipe runs in (its output's analysis's <code>folder</code>).</p>
 <h3 id="references-ids-and-paths">References, ids and paths<a class="headerlink" href="#references-ids-and-paths" title="Permanent link">&para;</a></h3>
 <ul>
 <li>A <strong>ref</strong> names an element among all the analyses of the stack: its analysis's key, the
   collection the file writes it in, and its id, joined by dots. <code>outputs.fit</code> is an output of
-  the driving analysis, and <code>stage.decisions.method</code> a decision of the analysis <code>stage</code>.</li>
-<li>An analysis's <strong>key</strong> is its canonical address: the shortest chain of declarations that
-  reaches it from the driving analysis, the first in alphabetical order among equals, and <code>""</code>
-  for the driving analysis itself.</li>
-<li>A result's <strong>id</strong> is its address, as its record gives it (<code>fit#baseline</code>), after the key of
-  the analysis it belongs to and a colon where that isn't the driving analysis
-  (<code>stage:fit#v1</code>).</li>
-<li>Every <strong>path</strong> is a path from the driving analysis's folder, with <code>/</code> between folders and <code>.</code>
-  for that folder itself. A file of an analysis read at a commit is in that commit's tree, from
-  the top of the repository it is read in. A diagnostic's location isn't such a path: it names
-  its file from the top of the repository.</li>
+  the analysis at the top, and <code>stage.decisions.method</code> a decision of the sub-analysis <code>stage</code>.</li>
+<li>An analysis's <strong>key</strong> is its canonical address: the shortest address that leads to it from
+  the analysis at the top, the first in alphabetical order among equals, and <code>""</code> for the
+  analysis at the top itself.</li>
+<li>A result's <strong>id</strong> is its pinned address from the analysis at the top, as the specification
+  names it: its output's analysis's key, its output's id, and its universe after <code>#</code> for a
+  result per universe (<code>fit#baseline</code>, <code>stage.fit#baseline</code>, <code>stage.fit</code>, <code>upstream.fit#v1</code>).
+  It is what an <code>astra.yaml</code> writes to name the result from the top.</li>
+<li>Every <strong>path</strong> is a path from the top of the repository, the analysis's folder, with <code>/</code>
+  between folders and <code>.</code> for the top itself. A file of an analysis read at a commit is in that
+  commit's tree, from the top of the repository it is read in. A diagnostic's location names
+  its file the same way.</li>
 </ul>
 <h3 id="the-analysis-and-its-results">The analysis and its results<a class="headerlink" href="#the-analysis-and-its-results" title="Permanent link">&para;</a></h3>
 <pre class="mermaid"><code>classDiagram
@@ -2451,7 +2518,7 @@ universe's <code>selection</code>) nor the folder its recipe runs in (its output
   ResolvedAnalysis *-- "1..*" Analysis : analyses
   ResolvedAnalysis *-- "*" Result : results
   ResolvedAnalysis *-- "*" Diagnostic : notes
-  Result *-- "1..*" Place : places
+  Result *-- "1" Place : places
   Result *-- "*" Source : inputs
   Result *-- "0..1" Commit : commit
   Result o-- "1" Output : output
@@ -2560,7 +2627,7 @@ universe's <code>selection</code>) nor the folder its recipe runs in (its output
 <tr>
 <td><code>spec_version</code></td>
 <td><code>str</code></td>
-<td>The driving analysis's <code>spec_version</code></td>
+<td>The <code>spec_version</code> of the analysis at the top</td>
 </tr>
 <tr>
 <td><code>head</code></td>
@@ -2570,7 +2637,7 @@ universe's <code>selection</code>) nor the folder its recipe runs in (its output
 <tr>
 <td><code>analyses</code></td>
 <td>list of <a href="#analysis"><code>Analysis</code></a></td>
-<td>The driving analysis, then each it declares, directly or not, by key</td>
+<td>The analysis at the top, then each it declares, directly or not, by key</td>
 </tr>
 <tr>
 <td><code>results</code></td>
@@ -2589,8 +2656,9 @@ universe's <code>selection</code>) nor the folder its recipe runs in (its output
 </tr>
 </tbody>
 </table>
-<p>The notes are <code>FALLBACK_PIN</code>, <code>UNPLANNED_OUTPUT</code> and <code>NOT_BUILT</code>, at the level <code>note</code>, and the
-runner rule <code>CODE_OUTSIDE_ANALYSIS</code>, a warning.</p>
+<p>The notes are <code>UNPLANNED_OUTPUT</code>, an output of the working tree with no result in any universe,
+and <code>NOT_BUILT</code>, an output with no result in a universe, as a switch has no case there, both at
+the level <code>note</code>, and the runner rule <code>CODE_OUTSIDE_ANALYSIS</code>, a warning.</p>
 <p><code>head</code> names the commit, not the files: the analysis is read in the working tree, so where a
 file is edited and not committed, two readings at the same <code>head</code> can differ. A
 <a href="#statusreport"><code>StatusReport</code></a> has the same field, so a reader that asked for both can tell
@@ -2609,17 +2677,17 @@ that nothing was committed between the two.</p>
 <tr>
 <td><code>key</code></td>
 <td><code>str</code></td>
-<td>Its canonical address; <code>""</code> for the driving analysis</td>
+<td>Its canonical address; <code>""</code> for the analysis at the top</td>
 </tr>
 <tr>
 <td><code>folder</code></td>
 <td><code>str</code></td>
-<td>Its folder; <code>.</code> for the driving analysis</td>
+<td>Its folder; <code>.</code> for the analysis at the top</td>
 </tr>
 <tr>
 <td><code>commit</code></td>
 <td><a href="#commit"><code>Commit</code></a>, optional</td>
-<td>The commit it is read at, where it isn't read as the driving analysis is</td>
+<td>The commit it is read at; none for one in the working tree</td>
 </tr>
 <tr>
 <td><code>label</code></td>
@@ -2671,6 +2739,11 @@ that nothing was committed between the two.</p>
 <td>list of <a href="#universe"><code>Universe</code></a></td>
 <td></td>
 </tr>
+<tr>
+<td><code>switches</code></td>
+<td>list of <a href="#switch"><code>Switch</code></a>, optional</td>
+<td>Authored switches, including cases no result reads; absent in older reports</td>
+</tr>
 </tbody>
 </table>
 <h3 id="commit"><code>Commit</code><a class="headerlink" href="#commit" title="Permanent link">&para;</a></h3>
@@ -2692,7 +2765,7 @@ that nothing was committed between the two.</p>
 <tr>
 <td><code>repository</code></td>
 <td><code>str</code>, optional</td>
-<td>The URL of another repository; none for the one that holds the driving analysis</td>
+<td>The URL of another repository; none for the working tree's</td>
 </tr>
 </tbody>
 </table>
@@ -2815,6 +2888,103 @@ that nothing was committed between the two.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="authoredreference"><code>AuthoredReference</code><a class="headerlink" href="#authoredreference" title="Permanent link">&para;</a></h3>
+<p>An authored address resolved to a canonical target, without evaluating switches.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>entry</code></td>
+<td><code>str</code></td>
+<td>The address as written, including any pin</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td><code>str</code></td>
+<td>Canonical input, output or switch ref</td>
+</tr>
+<tr>
+<td><code>universe</code></td>
+<td><code>str</code>, optional</td>
+<td>The canonical universe named by the pin, when resolved</td>
+</tr>
+</tbody>
+</table>
+<h3 id="switch"><code>Switch</code><a class="headerlink" href="#switch" title="Permanent link">&para;</a></h3>
+<p>A separate authored graph node, never a result or a concrete output.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ref</code></td>
+<td><code>str</code></td>
+<td>Canonical ref in the <code>switches</code> collection</td>
+</tr>
+<tr>
+<td><code>decision</code></td>
+<td><code>str</code></td>
+<td>Canonical decision ref</td>
+</tr>
+<tr>
+<td><code>cases</code></td>
+<td>map of <code>str</code> to <a href="#authoredreference"><code>AuthoredReference</code></a></td>
+<td>All authored cases keyed by option ID, including inactive branches</td>
+</tr>
+</tbody>
+</table>
+<h3 id="evidencebinding"><code>EvidenceBinding</code><a class="headerlink" href="#evidencebinding" title="Permanent link">&para;</a></h3>
+<p>One evaluation of artifact evidence, which cites an output: <code>output</code> is always set, and is
+optional only for older reports. A target can exist without a result. <code>cites</code> remains the ordered unique
+list of result IDs in these bindings. A pinned artifact has one binding in its pinned
+universe; consumers must retain that binding regardless of their current selection.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>universe</code></td>
+<td><code>str</code>, optional</td>
+<td>Evaluation universe, or the artifact's pin; absent for universe-independent evidence</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td><code>str</code>, optional</td>
+<td>Effective canonical output ref</td>
+</tr>
+<tr>
+<td><code>target_universe</code></td>
+<td><code>str</code>, optional</td>
+<td>Effective output universe after following pins; absent for an output with one result</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td><code>str</code>, optional</td>
+<td>The id of the target's result, where it has one</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid"><code>classDiagram
+  Analysis *-- Switch
+  Switch *-- AuthoredReference
+  Output *-- AuthoredReference
+  Evidence *-- EvidenceBinding</code></pre>
 <h3 id="output"><code>Output</code><a class="headerlink" href="#output" title="Permanent link">&para;</a></h3>
 <p>What an analysis declares it makes. A switch isn't one: where a file writes a switch, each
 result that reads it names what it reads there, in its <code>inputs</code>.</p>
@@ -2866,6 +3036,11 @@ result that reads it names what it reads there, in its <code>inputs</code>.</p>
 <td><code>decisions</code></td>
 <td>list of <code>str</code></td>
 <td>The decisions it is made with, by ref</td>
+</tr>
+<tr>
+<td><code>inputs</code></td>
+<td>list of <a href="#authoredreference"><code>AuthoredReference</code></a>, optional</td>
+<td>Authored dependencies in input order, including outputs with no result; absent in older reports</td>
 </tr>
 </tbody>
 </table>
@@ -3001,11 +3176,16 @@ result that reads it names what it reads there, in its <code>inputs</code>.</p>
 <td><code>str</code>, optional</td>
 <td>The artifact address as authored, scoped to the analysis containing the insight</td>
 </tr>
+<tr>
+<td><code>bindings</code></td>
+<td>list of <a href="#evidencebinding"><code>EvidenceBinding</code></a>, optional</td>
+<td>Artifact evaluations before aggregating <code>cites</code>; absent for DOI evidence and older reports</td>
+</tr>
 </tbody>
 </table>
-<p><code>artifact</code> preserves a switch address and any <code>#universe</code> pin. It remains present when <code>cites</code>
-is empty, so a reader can identify what the author cited even where no result is planned. It
-is an authored address, not a canonical ref. Evidence citing a DOI has no <code>artifact</code>.</p>
+<p><code>artifact</code> preserves the authored address and any <code>#universe</code> pin. It remains present when
+<code>cites</code> is empty, so a reader can identify what the author cited even where it has no result.
+It is an authored address, not a canonical ref. Evidence citing a DOI has no <code>artifact</code>.</p>
 <h3 id="textquoteselector"><code>TextQuoteSelector</code><a class="headerlink" href="#textquoteselector" title="Permanent link">&para;</a></h3>
 <p>A passage quoted exactly.</p>
 <table>
@@ -3058,7 +3238,7 @@ is an authored address, not a canonical ref. Evidence citing a DOI has no <code>
 </tbody>
 </table>
 <h3 id="universe"><code>Universe</code><a class="headerlink" href="#universe" title="Permanent link">&para;</a></h3>
-<p>A universe of an analysis, with the option it selects for each decision it uses.</p>
+<p>A universe of an analysis, with the option it selects for each decision.</p>
 <table>
 <thead>
 <tr>
@@ -3076,7 +3256,7 @@ is an authored address, not a canonical ref. Evidence citing a DOI has no <code>
 <tr>
 <td><code>selection</code></td>
 <td>map of <code>str</code> to <code>str</code></td>
-<td>A decision's ref, and the id of the option selected: exactly the decisions the universe uses</td>
+<td>A decision's ref, and the id of the option selected, for each decision, as the specification gives them</td>
 </tr>
 <tr>
 <td><code>label</code></td>
@@ -3097,10 +3277,10 @@ is an authored address, not a canonical ref. Evidence citing a DOI has no <code>
 </table>
 <h3 id="result"><code>Result</code><a class="headerlink" href="#result" title="Permanent link">&para;</a></h3>
 <p>A result: one output, in one universe or once.</p>
-<p>The results are those of the outputs the driving analysis builds, each in every universe that
-builds it, and the results those read, in whatever analysis they belong to. The specification
-says the analysis <em>plans</em> these. An output with no result, such as one of a declared analysis
-that nothing reads, is named in the notes.</p>
+<p>The results are the analysis's results as the specification gives them: each output of the
+working tree, in each universe of the analysis at the top where it has a result, or once; and
+the results from a commit that those read, or that the working tree's evidence cites. An output
+of the working tree with no result in any universe is named in the notes.</p>
 <table>
 <thead>
 <tr>
@@ -3123,12 +3303,12 @@ that nothing reads, is named in the notes.</p>
 <tr>
 <td><code>places</code></td>
 <td>list of <a href="#place"><code>Place</code></a></td>
-<td>Where it is kept: one place, unless its analysis is driven through two chains of declarations</td>
+<td>Where it is kept: one place, in the folder of its output's analysis</td>
 </tr>
 <tr>
 <td><code>universe</code></td>
 <td><code>str</code>, optional</td>
-<td>Its universe, by ref; none for an output built once</td>
+<td>Its universe, by ref; none for an output with one result</td>
 </tr>
 <tr>
 <td><code>inputs</code></td>
@@ -3148,12 +3328,14 @@ that nothing reads, is named in the notes.</p>
 </tbody>
 </table>
 <p>A result has no <code>command</code> where it isn't built from the working tree alone: a result of an
-analysis read at a commit, one whose recipe runs on a commit's files, or one that reads a file
-at a commit.</p>
+analysis read at a commit, or one that reads a file at a commit, unless
+<a href="../api/#files-from-another-commit"><code>resolve</code></a> was given the folder a runner puts such files in.</p>
 <p>A result with a <code>commit</code> is a result from a commit: it is never built, its record is the one
 at that commit, and <code>write_records</code> refuses it.</p>
 <h3 id="place"><code>Place</code><a class="headerlink" href="#place" title="Permanent link">&para;</a></h3>
-<p>Where one name of a result is kept.</p>
+<p>Where a result is kept: in the folder of its output's analysis, its record at
+<code>.astra/records/{universe}/{id}.{format}.json</code> and its bytes at <code>results/{universe}/{id}.{format}</code>,
+where <code>{id}</code> is its output's id, each without <code>{universe}/</code> for an output with one result.</p>
 <table>
 <thead>
 <tr>
@@ -3166,7 +3348,7 @@ at that commit, and <code>write_records</code> refuses it.</p>
 <tr>
 <td><code>address</code></td>
 <td><code>str</code></td>
-<td>The name, then <code>#</code> and the universe's id for a result built in one</td>
+<td>Its output's id, then <code>#</code> and the universe's id for a result per universe</td>
 </tr>
 <tr>
 <td><code>record_path</code></td>
@@ -3241,60 +3423,94 @@ any pin and the case each switch on the way takes. It has <code>input</code> or 
 </span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="nt">&quot;label&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Example&quot;</span><span class="p">,</span>
 </span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">      </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
 </span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">      </span><span class="nt">&quot;declares&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
-</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">      </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">&quot;ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;inputs.catalog&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data/catalog.csv&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]}],</span>
-</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">      </span><span class="nt">&quot;decisions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">        </span><span class="p">{</span>
-</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">          </span><span class="nt">&quot;ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;decisions.method&quot;</span><span class="p">,</span>
-</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">          </span><span class="nt">&quot;options&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">            </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ols&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">&quot;insights&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]},</span>
-</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">            </span><span class="p">{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;robust&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span><span class="w"> </span><span class="nt">&quot;insights&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]}</span>
-</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">          </span><span class="p">],</span>
-</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">          </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
-</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">      </span><span class="p">],</span>
-</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">      </span><span class="nt">&quot;outputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">        </span><span class="p">{</span>
-</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">          </span><span class="nt">&quot;ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;outputs.fit&quot;</span><span class="p">,</span>
-</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="w">          </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;metric&quot;</span><span class="p">,</span>
-</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="w">          </span><span class="nt">&quot;format&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;json&quot;</span><span class="p">,</span>
-</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="w">          </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-</span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="w">          </span><span class="nt">&quot;decisions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;decisions.method&quot;</span><span class="p">]</span>
-</span><span id="__span-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-3-30"><a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="w">      </span><span class="p">],</span>
-</span><span id="__span-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="w">      </span><span class="nt">&quot;prior_insights&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-</span><span id="__span-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a><span class="w">      </span><span class="nt">&quot;findings&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-</span><span id="__span-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a><span class="w">      </span><span class="nt">&quot;universes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-3-34"><a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="w">        </span><span class="p">{</span><span class="nt">&quot;ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;universes.baseline&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;selection&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;decisions.method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ols&quot;</span><span class="p">},</span><span class="w"> </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]}</span>
-</span><span id="__span-3-35"><a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a><span class="w">      </span><span class="p">]</span>
-</span><span id="__span-3-36"><a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-3-37"><a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a><span class="w">  </span><span class="p">],</span>
-</span><span id="__span-3-38"><a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a><span class="w">  </span><span class="nt">&quot;results&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-3-39"><a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a><span class="w">    </span><span class="p">{</span>
-</span><span id="__span-3-40"><a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a><span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;fit#baseline&quot;</span><span class="p">,</span>
-</span><span id="__span-3-41"><a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a><span class="w">      </span><span class="nt">&quot;output&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;outputs.fit&quot;</span><span class="p">,</span>
-</span><span id="__span-3-42"><a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a><span class="w">      </span><span class="nt">&quot;places&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-</span><span id="__span-3-43"><a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a><span class="w">        </span><span class="p">{</span>
-</span><span id="__span-3-44"><a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a><span class="w">          </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;fit#baseline&quot;</span><span class="p">,</span>
-</span><span id="__span-3-45"><a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a><span class="w">          </span><span class="nt">&quot;record_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.astra/records/baseline/fit.json&quot;</span><span class="p">,</span>
-</span><span id="__span-3-46"><a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a><span class="w">          </span><span class="nt">&quot;file_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;results/baseline/fit.json&quot;</span>
-</span><span id="__span-3-47"><a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-3-48"><a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a><span class="w">      </span><span class="p">],</span>
-</span><span id="__span-3-49"><a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a><span class="w">      </span><span class="nt">&quot;universe&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;universes.baseline&quot;</span><span class="p">,</span>
-</span><span id="__span-3-50"><a id="__codelineno-3-50" name="__codelineno-3-50" href="#__codelineno-3-50"></a><span class="w">      </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="nt">&quot;entry&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;catalog&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;input&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;inputs.catalog&quot;</span><span class="p">}],</span>
-</span><span id="__span-3-51"><a id="__codelineno-3-51" name="__codelineno-3-51" href="#__codelineno-3-51"></a><span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;python fit.py data/catalog.csv ols results/baseline/fit.json&quot;</span>
-</span><span id="__span-3-52"><a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-3-53"><a id="__codelineno-3-53" name="__codelineno-3-53" href="#__codelineno-3-53"></a><span class="w">  </span><span class="p">],</span>
-</span><span id="__span-3-54"><a id="__codelineno-3-54" name="__codelineno-3-54" href="#__codelineno-3-54"></a><span class="w">  </span><span class="nt">&quot;notes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
-</span><span id="__span-3-55"><a id="__codelineno-3-55" name="__codelineno-3-55" href="#__codelineno-3-55"></a><span class="w">  </span><span class="nt">&quot;schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;astra-tools.resolved-analysis.v1&quot;</span>
-</span><span id="__span-3-56"><a id="__codelineno-3-56" name="__codelineno-3-56" href="#__codelineno-3-56"></a><span class="p">}</span>
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">      </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">        </span><span class="p">{</span>
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">          </span><span class="nt">&quot;ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;inputs.catalog&quot;</span><span class="p">,</span>
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">          </span><span class="nt">&quot;path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;data/catalog.csv&quot;</span><span class="p">,</span>
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">          </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">      </span><span class="p">],</span>
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">      </span><span class="nt">&quot;decisions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">        </span><span class="p">{</span>
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">          </span><span class="nt">&quot;ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;decisions.method&quot;</span><span class="p">,</span>
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">          </span><span class="nt">&quot;options&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">              </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ols&quot;</span><span class="p">,</span>
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">              </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="w">              </span><span class="nt">&quot;insights&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="w">            </span><span class="p">},</span>
+</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="w">              </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;robust&quot;</span><span class="p">,</span>
+</span><span id="__span-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="w">              </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+</span><span id="__span-3-30"><a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="w">              </span><span class="nt">&quot;insights&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+</span><span id="__span-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a><span class="w">          </span><span class="p">],</span>
+</span><span id="__span-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a><span class="w">          </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+</span><span id="__span-3-34"><a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-35"><a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a><span class="w">      </span><span class="p">],</span>
+</span><span id="__span-3-36"><a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a><span class="w">      </span><span class="nt">&quot;outputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-3-37"><a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a><span class="w">        </span><span class="p">{</span>
+</span><span id="__span-3-38"><a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a><span class="w">          </span><span class="nt">&quot;ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;outputs.fit&quot;</span><span class="p">,</span>
+</span><span id="__span-3-39"><a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a><span class="w">          </span><span class="nt">&quot;type&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;metric&quot;</span><span class="p">,</span>
+</span><span id="__span-3-40"><a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a><span class="w">          </span><span class="nt">&quot;format&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;json&quot;</span><span class="p">,</span>
+</span><span id="__span-3-41"><a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a><span class="w">          </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+</span><span id="__span-3-42"><a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a><span class="w">          </span><span class="nt">&quot;decisions&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-3-43"><a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a><span class="w">            </span><span class="s2">&quot;decisions.method&quot;</span>
+</span><span id="__span-3-44"><a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a><span class="w">          </span><span class="p">],</span>
+</span><span id="__span-3-45"><a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a><span class="w">          </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-3-46"><a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a><span class="w">            </span><span class="p">{</span>
+</span><span id="__span-3-47"><a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a><span class="w">              </span><span class="nt">&quot;entry&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;catalog&quot;</span><span class="p">,</span>
+</span><span id="__span-3-48"><a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a><span class="w">              </span><span class="nt">&quot;target&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;inputs.catalog&quot;</span>
+</span><span id="__span-3-49"><a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-3-50"><a id="__codelineno-3-50" name="__codelineno-3-50" href="#__codelineno-3-50"></a><span class="w">          </span><span class="p">]</span>
+</span><span id="__span-3-51"><a id="__codelineno-3-51" name="__codelineno-3-51" href="#__codelineno-3-51"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-52"><a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a><span class="w">      </span><span class="p">],</span>
+</span><span id="__span-3-53"><a id="__codelineno-3-53" name="__codelineno-3-53" href="#__codelineno-3-53"></a><span class="w">      </span><span class="nt">&quot;prior_insights&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+</span><span id="__span-3-54"><a id="__codelineno-3-54" name="__codelineno-3-54" href="#__codelineno-3-54"></a><span class="w">      </span><span class="nt">&quot;findings&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+</span><span id="__span-3-55"><a id="__codelineno-3-55" name="__codelineno-3-55" href="#__codelineno-3-55"></a><span class="w">      </span><span class="nt">&quot;universes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-3-56"><a id="__codelineno-3-56" name="__codelineno-3-56" href="#__codelineno-3-56"></a><span class="w">        </span><span class="p">{</span>
+</span><span id="__span-3-57"><a id="__codelineno-3-57" name="__codelineno-3-57" href="#__codelineno-3-57"></a><span class="w">          </span><span class="nt">&quot;ref&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;universes.baseline&quot;</span><span class="p">,</span>
+</span><span id="__span-3-58"><a id="__codelineno-3-58" name="__codelineno-3-58" href="#__codelineno-3-58"></a><span class="w">          </span><span class="nt">&quot;selection&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-59"><a id="__codelineno-3-59" name="__codelineno-3-59" href="#__codelineno-3-59"></a><span class="w">            </span><span class="nt">&quot;decisions.method&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;ols&quot;</span>
+</span><span id="__span-3-60"><a id="__codelineno-3-60" name="__codelineno-3-60" href="#__codelineno-3-60"></a><span class="w">          </span><span class="p">},</span>
+</span><span id="__span-3-61"><a id="__codelineno-3-61" name="__codelineno-3-61" href="#__codelineno-3-61"></a><span class="w">          </span><span class="nt">&quot;tags&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+</span><span id="__span-3-62"><a id="__codelineno-3-62" name="__codelineno-3-62" href="#__codelineno-3-62"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-63"><a id="__codelineno-3-63" name="__codelineno-3-63" href="#__codelineno-3-63"></a><span class="w">      </span><span class="p">],</span>
+</span><span id="__span-3-64"><a id="__codelineno-3-64" name="__codelineno-3-64" href="#__codelineno-3-64"></a><span class="w">      </span><span class="nt">&quot;switches&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
+</span><span id="__span-3-65"><a id="__codelineno-3-65" name="__codelineno-3-65" href="#__codelineno-3-65"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-3-66"><a id="__codelineno-3-66" name="__codelineno-3-66" href="#__codelineno-3-66"></a><span class="w">  </span><span class="p">],</span>
+</span><span id="__span-3-67"><a id="__codelineno-3-67" name="__codelineno-3-67" href="#__codelineno-3-67"></a><span class="w">  </span><span class="nt">&quot;results&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-3-68"><a id="__codelineno-3-68" name="__codelineno-3-68" href="#__codelineno-3-68"></a><span class="w">    </span><span class="p">{</span>
+</span><span id="__span-3-69"><a id="__codelineno-3-69" name="__codelineno-3-69" href="#__codelineno-3-69"></a><span class="w">      </span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;fit#baseline&quot;</span><span class="p">,</span>
+</span><span id="__span-3-70"><a id="__codelineno-3-70" name="__codelineno-3-70" href="#__codelineno-3-70"></a><span class="w">      </span><span class="nt">&quot;output&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;outputs.fit&quot;</span><span class="p">,</span>
+</span><span id="__span-3-71"><a id="__codelineno-3-71" name="__codelineno-3-71" href="#__codelineno-3-71"></a><span class="w">      </span><span class="nt">&quot;places&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-3-72"><a id="__codelineno-3-72" name="__codelineno-3-72" href="#__codelineno-3-72"></a><span class="w">        </span><span class="p">{</span>
+</span><span id="__span-3-73"><a id="__codelineno-3-73" name="__codelineno-3-73" href="#__codelineno-3-73"></a><span class="w">          </span><span class="nt">&quot;address&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;fit#baseline&quot;</span><span class="p">,</span>
+</span><span id="__span-3-74"><a id="__codelineno-3-74" name="__codelineno-3-74" href="#__codelineno-3-74"></a><span class="w">          </span><span class="nt">&quot;record_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.astra/records/baseline/fit.json.json&quot;</span><span class="p">,</span>
+</span><span id="__span-3-75"><a id="__codelineno-3-75" name="__codelineno-3-75" href="#__codelineno-3-75"></a><span class="w">          </span><span class="nt">&quot;file_path&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;results/baseline/fit.json&quot;</span>
+</span><span id="__span-3-76"><a id="__codelineno-3-76" name="__codelineno-3-76" href="#__codelineno-3-76"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-77"><a id="__codelineno-3-77" name="__codelineno-3-77" href="#__codelineno-3-77"></a><span class="w">      </span><span class="p">],</span>
+</span><span id="__span-3-78"><a id="__codelineno-3-78" name="__codelineno-3-78" href="#__codelineno-3-78"></a><span class="w">      </span><span class="nt">&quot;universe&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;universes.baseline&quot;</span><span class="p">,</span>
+</span><span id="__span-3-79"><a id="__codelineno-3-79" name="__codelineno-3-79" href="#__codelineno-3-79"></a><span class="w">      </span><span class="nt">&quot;inputs&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+</span><span id="__span-3-80"><a id="__codelineno-3-80" name="__codelineno-3-80" href="#__codelineno-3-80"></a><span class="w">        </span><span class="p">{</span>
+</span><span id="__span-3-81"><a id="__codelineno-3-81" name="__codelineno-3-81" href="#__codelineno-3-81"></a><span class="w">          </span><span class="nt">&quot;entry&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;catalog&quot;</span><span class="p">,</span>
+</span><span id="__span-3-82"><a id="__codelineno-3-82" name="__codelineno-3-82" href="#__codelineno-3-82"></a><span class="w">          </span><span class="nt">&quot;input&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;inputs.catalog&quot;</span>
+</span><span id="__span-3-83"><a id="__codelineno-3-83" name="__codelineno-3-83" href="#__codelineno-3-83"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-84"><a id="__codelineno-3-84" name="__codelineno-3-84" href="#__codelineno-3-84"></a><span class="w">      </span><span class="p">],</span>
+</span><span id="__span-3-85"><a id="__codelineno-3-85" name="__codelineno-3-85" href="#__codelineno-3-85"></a><span class="w">      </span><span class="nt">&quot;command&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;python fit.py data/catalog.csv ols results/baseline/fit.json&quot;</span>
+</span><span id="__span-3-86"><a id="__codelineno-3-86" name="__codelineno-3-86" href="#__codelineno-3-86"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-3-87"><a id="__codelineno-3-87" name="__codelineno-3-87" href="#__codelineno-3-87"></a><span class="w">  </span><span class="p">],</span>
+</span><span id="__span-3-88"><a id="__codelineno-3-88" name="__codelineno-3-88" href="#__codelineno-3-88"></a><span class="w">  </span><span class="nt">&quot;notes&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[],</span>
+</span><span id="__span-3-89"><a id="__codelineno-3-89" name="__codelineno-3-89" href="#__codelineno-3-89"></a><span class="w">  </span><span class="nt">&quot;schema_version&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;astra-tools.resolved-analysis.v1&quot;</span>
+</span><span id="__span-3-90"><a id="__codelineno-3-90" name="__codelineno-3-90" href="#__codelineno-3-90"></a><span class="p">}</span>
 </span></code></pre></div>
 <h2 id="the-status-report">The status report<a class="headerlink" href="#the-status-report" title="Permanent link">&para;</a></h2>
 <p>A status report says how the results of an analysis stand: one status for each result of the
 resolved analysis, with the records and bytes that are in the working tree. It holds none of
 the analysis itself. Each status is under its result's id, and <code>resolve</code> gives the result.</p>
-<p>A result is <code>unchanged</code> where it has a record at each of its places and nothing it is made from
-has changed since the commit the record names; <code>stale</code> where something has; and <code>missing</code> where
-a place has no record that is the result's own.</p>
+<p>A result is <code>unchanged</code> where it has a record at its place and nothing it is made from has
+changed since the commit the record names; <code>stale</code> where something has; and <code>missing</code> where its
+place has no record that is the result's own.</p>
 <p>Separately, the report says where the <a href="#bytes">bytes</a> of each result and of each input are:
 <code>present</code> where reading the file gives its content, and <code>absent</code> otherwise. A result's state
 doesn't depend on its bytes, so a clone that hasn't fetched what a large-file tool keeps reads
@@ -3370,7 +3586,7 @@ as up to date, with those bytes <code>absent</code>.</p>
 </tbody>
 </table>
 <h3 id="status"><code>Status</code><a class="headerlink" href="#status" title="Permanent link">&para;</a></h3>
-<p>A result's status: the worst of its places'.</p>
+<p>A result's status.</p>
 <table>
 <thead>
 <tr>
@@ -3393,7 +3609,7 @@ as up to date, with those bytes <code>absent</code>.</p>
 <tr>
 <td><code>record</code></td>
 <td><a href="#provenancerecord"><code>ProvenanceRecord</code></a>, optional</td>
-<td>Its record, where every place holds one that is the result's: the first place's</td>
+<td>Its record, where its place holds one that is the result's</td>
 </tr>
 <tr>
 <td><code>why</code></td>
@@ -3429,20 +3645,20 @@ which a runner that builds them can tell without a second check.</p>
 <tr>
 <td><code>kept_by</code></td>
 <td><code>str</code>, optional</td>
-<td>The tool whose stand-in is at the path: <code>git-annex</code>, <code>Git LFS</code> or <code>DVC</code></td>
+<td>The tool whose stand-in is at the path: <code>git-annex</code> or <code>Git LFS</code></td>
 </tr>
 </tbody>
 </table>
 <p><code>absent</code> with a <code>kept_by</code> means the content needs fetching, with that tool. astra-tools never
 fetches: when and how is a runner's to decide.</p>
-<p>A <strong>stand-in</strong> is what a large-file tool keeps in a file's place. astra-tools reads three:</p>
+<p>A <strong>stand-in</strong> is what a large-file tool keeps in a file's place, at the file's own path.
+astra-tools reads those of two tools:</p>
 <table>
 <thead>
 <tr>
 <th>Tool</th>
 <th>Its stand-in</th>
 <th>The content is here when</th>
-<th>Compared without the content</th>
 </tr>
 </thead>
 <tbody>
@@ -3450,43 +3666,34 @@ fetches: when and how is a runner's to decide.</p>
 <td>git-annex, locked file</td>
 <td>A link at the path, into an <code>annex/objects</code> folder</td>
 <td>The link leads to a file</td>
-<td>Yes, for a key of a SHA-256 backend, which is the default</td>
 </tr>
 <tr>
 <td>git-annex, unlocked file</td>
 <td>A pointer file at the path, only while the content isn't fetched</td>
 <td>The path holds the content</td>
-<td>Yes, the same</td>
 </tr>
 <tr>
 <td>Git LFS</td>
 <td>A pointer file at the path, only while the content isn't fetched</td>
 <td>The path holds the content</td>
-<td>Yes</td>
-</tr>
-<tr>
-<td>DVC</td>
-<td>A <code>.dvc</code> file beside the path</td>
-<td>A file is at the path, or a link from DVC's cache</td>
-<td>No: it gives an MD5, and a record a SHA-256</td>
 </tr>
 </tbody>
 </table>
-<p>So with git-annex and Git LFS, an analysis whose inputs and results aren't fetched validates,
-and its results read <code>unchanged</code>. With DVC, results that aren't fetched read <code>unchanged</code> too,
-but <strong>an input kept by DVC must be pulled</strong> for the results made from it to be compared: until
-then they read <code>stale</code>. The same holds for a git-annex key of a backend other than SHA-256.</p>
-<p>astra-tools follows a link only for a stand-in, as the operating system follows it:</p>
-<ul>
-<li>a git-annex link, to the file it leads to, where that file really is in an <code>annex/objects</code>
-  folder. So a submodule or a linked worktree works, whose object store is outside its tree,
-  and a link merely dressed as git-annex's leads nowhere;</li>
-<li>what is at the path beside a DVC file, wherever it leads, as DVC's cache can be anywhere.</li>
-</ul>
-<p>A link that is no stand-in's is never followed. This favours convenience: a repository can
-make <code>astra status</code> say whether a file is at a path of your machine, and whether it has a hash
-the repository gives, by a link beside a <code>.dvc</code> file. It never shows a file's content. That
-matters only where you run <code>astra</code> on a repository you don't trust and show its output.</p>
+<p>A Git LFS pointer gives the SHA-256 and the size of the content it stands for, which is what
+a record holds, and so does a git-annex link with a key of the <code>SHA256</code> or <code>SHA256E</code> backend,
+git-annex's default. With those, an analysis whose inputs and results aren't fetched validates,
+and its results read <code>unchanged</code>: nothing needs fetching to be compared.</p>
+<p><strong>Not every git-annex link gives a hash.</strong> A key of another backend gives none, and DataLad
+uses MD5E keys by default, so a DataLad dataset's are the common case. Such a link is a
+stand-in all the same, so the analysis validates. But <strong>an input kept that way must be
+fetched</strong> for the results made from it to be compared: once it is, its content is hashed where
+the link leads; until then they read <code>stale</code>. A result's bytes kept that way read <code>absent</code>
+until fetched, with no warning, as the link is taken to stand for the recorded bytes.</p>
+<p>astra-tools follows a link only for a stand-in, as the operating system follows it: a
+git-annex link, to the file it leads to, where that file really is in an <code>annex/objects</code>
+folder. So a submodule or a linked worktree works, whose object store is outside its tree, and
+a link merely dressed as git-annex's leads nowhere. A link that is no stand-in's is never
+followed.</p>
 <p><code>kept_by</code> names the stand-in that is on disk. A file whose content a tool has put in place of
 its pointer, as git-annex does for an unlocked file and Git LFS always, reads as a plain file.</p>
 <p><code>ABSENT_RESULT</code>, a warning, is for bytes that are neither at a result's file nor stood in for
@@ -3538,8 +3745,8 @@ cites, and <code>missing</code> where it cites none.</p>
 </span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">        </span><span class="p">{</span>
 </span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">          </span><span class="nt">&quot;code&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;MISSING_RECORD&quot;</span><span class="p">,</span>
 </span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">          </span><span class="nt">&quot;level&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;error&quot;</span><span class="p">,</span>
-</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">          </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;no record is at .astra/records/baseline/fit.json: build `fit#baseline`, and record it there&quot;</span><span class="p">,</span>
-</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">          </span><span class="nt">&quot;location&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.astra/records/baseline/fit.json&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;pointer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">},</span>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="w">          </span><span class="nt">&quot;message&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;no record is at .astra/records/baseline/fit.json.json: build `fit#baseline`, and record it there&quot;</span><span class="p">,</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="w">          </span><span class="nt">&quot;location&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;file&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;.astra/records/baseline/fit.json.json&quot;</span><span class="p">,</span><span class="w"> </span><span class="nt">&quot;pointer&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;&quot;</span><span class="p">},</span>
 </span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="w">          </span><span class="nt">&quot;related&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[]</span>
 </span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="w">        </span><span class="p">}</span>
 </span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a><span class="w">      </span><span class="p">],</span>

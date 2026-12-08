@@ -317,9 +317,9 @@ types:
     annotations:
       rule:
         tag: rule
-        value: INVALID_REFERENCE
-    description: 'The address of an element: the ids of the declared analyses that
-      lead to it, if any, then the element''s own id, joined by `.`, such as `subanalysis.decision1`.'
+        value: INVALID_ADDRESS
+    description: 'The address of an element: the ids of the declarations that lead
+      to it, if any, then the element''s own id, joined by `.`, such as `stage.decision2`.'
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
@@ -334,36 +334,17 @@ types:
     annotations:
       rule:
         tag: rule
-        value: INVALID_REFERENCE
-    description: 'A reference to an element: its address, optionally followed by `#`
-      and a universe id, which pins the reference to that universe, such as `output1#u1`.
-      In an `astra.yaml`, the id is that of an entry of the file''s `universes` or,
-      where the file has no entry with that id, of a universe of the analysis whose
-      element the reference names.'
+        value: INVALID_ADDRESS
+    description: 'An address, pinned or not: a pinned address is followed by `#` and
+      a universe id, its pin, such as `output1#u1`. In an `astra.yaml`, the id is
+      that of a universe of the analysis at the top of the repository the element
+      is read from, in the working tree or at the commit it is read at.'
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
     uri: xsd:string
     structured_pattern:
       syntax: ^{id}(\.{id})*(#{id})?$
-      interpolated: true
-      partial_match: true
-  option_reference:
-    name: option_reference
-    definition_uri: https://w3id.org/astra/OptionReference
-    annotations:
-      rule:
-        tag: rule
-        value: INVALID_REFERENCE
-    description: 'A reference to an option: the address of its decision, then `.`
-      and the option''s id. The last segment is always the option, so `subanalysis.decision1.a`
-      is the option `a` of the decision `decision1` of the declared analysis `subanalysis`.'
-    from_schema: https://w3id.org/astra/types
-    typeof: string
-    base: str
-    uri: xsd:string
-    structured_pattern:
-      syntax: ^{id}(\.{id})+$
       interpolated: true
       partial_match: true
   commit_id:
@@ -457,10 +438,8 @@ slots:
     required: true
   provenanceRecord__address:
     name: provenanceRecord__address
-    description: 'The result''s address, as the analysis it belongs to names it: the
-      output''s id after the ids of the driven declarations that lead to it, then,
-      for a result built in a universe, `#` and that universe''s own id, never an
-      import''s, such as `subanalysis.output1#u1`.'
+    description: 'The result''s address: the output''s id then, for an output with
+      results per universe, `#` and the universe''s id, such as `output1#u1`.'
     from_schema: https://w3id.org/astra/provenance
     slot_uri: astra:address
     alias: address
@@ -512,11 +491,8 @@ slots:
   generation__commit:
     name: generation__commit
     description: 'The full id of the git commit the recipe ran from: a commit of the
-      repository the record is committed in, the submodule''s own commit for a result
-      that belongs to an analysis in a submodule (the driver''s commit for what a
-      driver''s universes build). It pins every file of the code and every `astra.yaml`
-      in that repository: an analysis in a submodule of it through the commit the
-      submodule is pinned at, and an analysis from a commit through its declaration''s
+      repository the record is committed in. It pins every file of the code and every
+      `astra.yaml` in that repository, and an analysis from a commit through its declaration''s
       `commit`.'
     from_schema: https://w3id.org/astra/provenance
     slot_uri: astra:commit
@@ -699,10 +675,8 @@ classes:
         required: true
       address:
         name: address
-        description: 'The result''s address, as the analysis it belongs to names it:
-          the output''s id after the ids of the driven declarations that lead to it,
-          then, for a result built in a universe, `#` and that universe''s own id,
-          never an import''s, such as `subanalysis.output1#u1`.'
+        description: 'The result''s address: the output''s id then, for an output
+          with results per universe, `#` and the universe''s id, such as `output1#u1`.'
         range: reference
         required: true
       content_hash:
@@ -746,11 +720,8 @@ classes:
       commit:
         name: commit
         description: 'The full id of the git commit the recipe ran from: a commit
-          of the repository the record is committed in, the submodule''s own commit
-          for a result that belongs to an analysis in a submodule (the driver''s commit
-          for what a driver''s universes build). It pins every file of the code and
-          every `astra.yaml` in that repository: an analysis in a submodule of it
-          through the commit the submodule is pinned at, and an analysis from a commit
+          of the repository the record is committed in. It pins every file of the
+          code and every `astra.yaml` in that repository, and an analysis from a commit
           through its declaration''s `commit`.'
         range: commit_id
         required: true
@@ -866,6 +837,6 @@ classes:
     class_uri: prov:SoftwareAgent
 metamodel_version: 1.12.0
 source_file: provenance.yaml
-source_file_date: '2026-11-15T15:24:12'
-source_file_size: 6123
+source_file_date: '2026-12-08T09:43:18'
+source_file_size: 5724
 

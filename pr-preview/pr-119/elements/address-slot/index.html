@@ -1097,7 +1097,7 @@
 
 
 <h1 id="slot-address">Slot: address<a class="headerlink" href="#slot-address" title="Permanent link">&para;</a></h1>
-<p><em>The result's address, as the analysis it belongs to names it: the output's id after the ids of the driven declarations that lead to it, then, for a result built in a universe, <code>#</code> and that universe's own id, never an import's, such as <code>subanalysis.output1#u1</code>.</em></p>
+<p><em>The result's address: the output's id then, for an output with results per universe, <code>#</code> and the universe's id, such as <code>output1#u1</code>.</em></p>
 <div data-search-exclude="data-search-exclude">
 <p>URI: <a href="https://w3id.org/astra/address">astra:address</a></p>
 <!-- no inheritance hierarchy -->
@@ -1186,14 +1186,8 @@
 <td><a href="../Address/">Address</a></td>
 </tr>
 <tr>
-<td><a href="../Output/">Output</a></td>
-<td><a href="../switch/">switch</a></td>
-<td>range</td>
-<td><a href="../Address/">Address</a></td>
-</tr>
-<tr>
-<td><a href="../Universe/">Universe</a></td>
-<td><a href="../analysis-slot/">analysis</a></td>
+<td><a href="../Switch/">Switch</a></td>
+<td><a href="../decision-slot/">decision</a></td>
 <td>range</td>
 <td><a href="../Address/">Address</a></td>
 </tr>
@@ -1232,17 +1226,15 @@
 <h2 id="linkml-source">LinkML Source<a class="headerlink" href="#linkml-source" title="Permanent link">&para;</a></h2>
 <details>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">address</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;The</span><span class="nv"> </span><span class="s">result</span><span class="se">&#39;&#39;</span><span class="s">s</span><span class="nv"> </span><span class="s">address,</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">analysis</span><span class="nv"> </span><span class="s">it</span><span class="nv"> </span><span class="s">belongs</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">names</span><span class="nv"> </span><span class="s">it:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">output</span><span class="se">&#39;&#39;</span><span class="s">s</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="s">id</span><span class="nv"> </span><span class="s">after</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">ids</span><span class="nv"> </span><span class="s">of</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">driven</span><span class="nv"> </span><span class="s">declarations</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">lead</span><span class="nv"> </span><span class="s">to</span><span class="nv"> </span><span class="s">it,</span><span class="nv"> </span><span class="s">then,</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">result</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="s">built</span><span class="nv"> </span><span class="s">in</span><span class="nv"> </span><span class="s">a</span><span class="nv"> </span><span class="s">universe,</span><span class="nv"> </span><span class="s">`#`</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">that</span><span class="nv"> </span><span class="s">universe</span><span class="se">&#39;&#39;</span><span class="s">s</span><span class="nv"> </span><span class="s">own</span><span class="nv"> </span><span class="s">id,</span><span class="nv"> </span><span class="s">never</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">import</span><span class="se">&#39;&#39;</span><span class="s">s,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="s">`subanalysis.output1#u1`.&#39;</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/astra/analysis</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProvenanceRecord</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nt">domain_of</span><span class="p">:</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProvenanceRecord</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="s">&#39;The</span><span class="nv"> </span><span class="s">result</span><span class="se">&#39;&#39;</span><span class="s">s</span><span class="nv"> </span><span class="s">address:</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">output</span><span class="se">&#39;&#39;</span><span class="s">s</span><span class="nv"> </span><span class="s">id</span><span class="nv"> </span><span class="s">then,</span><span class="nv"> </span><span class="s">for</span><span class="nv"> </span><span class="s">an</span><span class="nv"> </span><span class="s">output</span><span class="nv"> </span><span class="s">with</span><span class="nv"> </span><span class="s">results</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="s">per</span><span class="nv"> </span><span class="s">universe,</span><span class="nv"> </span><span class="s">`#`</span><span class="nv"> </span><span class="s">and</span><span class="nv"> </span><span class="s">the</span><span class="nv"> </span><span class="s">universe</span><span class="se">&#39;&#39;</span><span class="s">s</span><span class="nv"> </span><span class="s">id,</span><span class="nv"> </span><span class="s">such</span><span class="nv"> </span><span class="s">as</span><span class="nv"> </span><span class="s">`output1#u1`.&#39;</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/astra/analysis</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProvenanceRecord</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nt">domain_of</span><span class="p">:</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">ProvenanceRecord</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reference</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nt">required</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span></code></pre></div>
 </details>
 </div>

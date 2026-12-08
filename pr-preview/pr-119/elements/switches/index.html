@@ -12,7 +12,7 @@
         <meta name="author" content="Lightcone Research">
       
       
-        <link rel="canonical" href="https://astra-spec.org/elements/analysis-slot/">
+        <link rel="canonical" href="https://astra-spec.org/elements/switches/">
       
       
       
@@ -25,7 +25,7 @@
     
     
       
-        <title>Slot: analysis - ASTRA</title>
+        <title>Slot: switches - ASTRA</title>
       
     
     
@@ -65,7 +65,7 @@
   <meta name="theme-color" content="#221F20" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ASTRA">
-  <meta property="og:title" content="Slot: analysis - ASTRA">
+  <meta property="og:title" content="Slot: switches - ASTRA">
   <meta property="og:description" content="ASTRA — Agentic Schema for Transparent Research Analysis.">
   <meta property="og:image" content="https://astra-spec.org/latest/assets/brand/astra-social-card-1280x640.png">
   <meta property="og:image:width" content="1280">
@@ -91,7 +91,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#slot-analysis" class="md-skip">
+        <a href="#slot-switches" class="md-skip">
           Skip to content
         </a>
       
@@ -130,7 +130,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Slot: analysis
+              Slot: switches
             
           </span>
         </div>
@@ -982,6 +982,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#cardinality-and-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cardinality and Requirements
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#slot-characteristics" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1074,10 +1085,10 @@
   
 
 
-<h1 id="slot-analysis">Slot: analysis<a class="headerlink" href="#slot-analysis" title="Permanent link">&para;</a></h1>
-<p><em>For an import, the address of the declaration that leads to the analysis whose universe it imports, through as many declarations as lead to it, such as <code>subanalysis</code> or <code>stage.inner</code>.</em></p>
+<h1 id="slot-switches">Slot: switches<a class="headerlink" href="#slot-switches" title="Permanent link">&para;</a></h1>
+<p><em>The switches of the analysis, keyed by id.</em></p>
 <div data-search-exclude="data-search-exclude">
-<p>URI: <a href="https://w3id.org/astra/analysis">astra:analysis</a></p>
+<p>URI: <a href="https://w3id.org/astra/switches">astra:switches</a></p>
 <!-- no inheritance hierarchy -->
 <h2 id="applicable-classes">Applicable Classes<a class="headerlink" href="#applicable-classes" title="Permanent link">&para;</a></h2>
 <table>
@@ -1090,8 +1101,8 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="../Universe/">Universe</a></td>
-<td>An entry of <code>universes</code>: a universe of the analysis, a selection of one option…</td>
+<td><a href="../Analysis/">Analysis</a></td>
+<td>The content of an <code>astra.yaml</code> file: of the analysis, at the top of a repository…</td>
 <td>no</td>
 </tr>
 </tbody>
@@ -1108,11 +1119,26 @@
 <tbody>
 <tr>
 <td>Range</td>
-<td><a href="../Address/">Address</a></td>
+<td><a href="../Switch/">Switch</a></td>
 </tr>
 <tr>
 <td>Domain Of</td>
-<td><a href="../Universe/">Universe</a></td>
+<td><a href="../Analysis/">Analysis</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="cardinality-and-requirements">Cardinality and Requirements<a class="headerlink" href="#cardinality-and-requirements" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multivalued</td>
+<td>Yes</td>
 </tr>
 </tbody>
 </table>
@@ -1127,7 +1153,7 @@
 <tbody>
 <tr>
 <td>Owner</td>
-<td><a href="../Universe/">Universe</a></td>
+<td><a href="../Analysis/">Analysis</a></td>
 </tr>
 </tbody>
 </table>
@@ -1147,26 +1173,26 @@
 <tbody>
 <tr>
 <td>self</td>
-<td>astra:analysis</td>
+<td>astra:switches</td>
 </tr>
 <tr>
 <td>native</td>
-<td>astra:analysis</td>
+<td>astra:switches</td>
 </tr>
 </tbody>
 </table>
 <h2 id="linkml-source">LinkML Source<a class="headerlink" href="#linkml-source" title="Permanent link">&para;</a></h2>
 <details>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">analysis</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">For an import, the address of the declaration that leads to the analysis</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">whose universe it imports, through as many declarations as lead to it, such as `subanalysis`</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="l l-Scalar l-Scalar-Plain">or `stage.inner`.</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/astra/analysis</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Universe</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nt">domain_of</span><span class="p">:</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Universe</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">address</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">switches</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">description</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">The switches of the analysis, keyed by id.</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nt">from_schema</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://w3id.org/astra/analysis</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nt">rank</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1000</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="nt">owner</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Analysis</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="nt">domain_of</span><span class="p">:</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Analysis</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="nt">range</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Switch</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="nt">multivalued</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="nt">inlined</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 </span></code></pre></div>
 </details>
 </div>

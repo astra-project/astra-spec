@@ -313,9 +313,9 @@ types:
     annotations:
       rule:
         tag: rule
-        value: INVALID_REFERENCE
-    description: 'The address of an element: the ids of the declared analyses that
-      lead to it, if any, then the element''s own id, joined by `.`, such as `subanalysis.decision1`.'
+        value: INVALID_ADDRESS
+    description: 'The address of an element: the ids of the declarations that lead
+      to it, if any, then the element''s own id, joined by `.`, such as `stage.decision2`.'
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
@@ -330,36 +330,17 @@ types:
     annotations:
       rule:
         tag: rule
-        value: INVALID_REFERENCE
-    description: 'A reference to an element: its address, optionally followed by `#`
-      and a universe id, which pins the reference to that universe, such as `output1#u1`.
-      In an `astra.yaml`, the id is that of an entry of the file''s `universes` or,
-      where the file has no entry with that id, of a universe of the analysis whose
-      element the reference names.'
+        value: INVALID_ADDRESS
+    description: 'An address, pinned or not: a pinned address is followed by `#` and
+      a universe id, its pin, such as `output1#u1`. In an `astra.yaml`, the id is
+      that of a universe of the analysis at the top of the repository the element
+      is read from, in the working tree or at the commit it is read at.'
     from_schema: https://w3id.org/astra/types
     typeof: string
     base: str
     uri: xsd:string
     structured_pattern:
       syntax: ^{id}(\.{id})*(#{id})?$
-      interpolated: true
-      partial_match: true
-  option_reference:
-    name: option_reference
-    definition_uri: https://w3id.org/astra/OptionReference
-    annotations:
-      rule:
-        tag: rule
-        value: INVALID_REFERENCE
-    description: 'A reference to an option: the address of its decision, then `.`
-      and the option''s id. The last segment is always the option, so `subanalysis.decision1.a`
-      is the option `a` of the decision `decision1` of the declared analysis `subanalysis`.'
-    from_schema: https://w3id.org/astra/types
-    typeof: string
-    base: str
-    uri: xsd:string
-    structured_pattern:
-      syntax: ^{id}(\.{id})+$
       interpolated: true
       partial_match: true
   commit_id:
@@ -442,24 +423,31 @@ enums:
   OutputType:
     name: OutputType
     definition_uri: https://w3id.org/astra/OutputType
-    description: The kind of artefact an output is.
+    description: 'The kind of artefact an output is. A `metric` is one quantity, with
+      its uncertainty, unit or label if it has them: as JSON, a bare number or string,
+      or an object with a `value` and optional `uncertainty`, `unit` and `label`.
+      Several quantities, such as the whole record of a fit, are `data` or a `table`.'
     from_schema: https://w3id.org/astra/analysis
     permissible_values:
       metric:
         text: metric
-        description: A metric or measurement
+        description: A single quantity, such as a measurement, a fitted parameter
+          or a score.
       figure:
         text: figure
-        description: A figure or visualization
+        description: A plot, chart, map or other image.
       table:
         text: table
-        description: A table of data
+        description: Records in rows and columns, such as a CSV file or a table for
+          a paper.
       data:
         text: data
-        description: A data file or dataset
+        description: Any other data, such as a dataset, a model or a record of several
+          quantities.
       report:
         text: report
-        description: A report or document
+        description: Prose for people to read, such as a paper, a notebook or a web
+          page.
 slots:
   resources__cpus:
     name: resources__cpus
@@ -665,8 +653,7 @@ slots:
     minimum_cardinality: 1
   output__type:
     name: output__type
-    description: The kind of artefact the output is. Every output but a switch has
-      one.
+    description: The kind of artefact the output is.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:type
     alias: type
@@ -674,6 +661,7 @@ slots:
     domain_of:
     - Output
     range: OutputType
+    required: true
   output__format:
     name: output__format
     annotations:
@@ -682,7 +670,7 @@ slots:
         value: INVALID_VALUE
     description: 'How the output''s artefact is encoded, as a lowercase token: the
       extension of its results'' files, without the leading dot, such as `png`, `csv`
-      or `parquet`. Every output but a switch has one.'
+      or `parquet`.'
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:format
     alias: format
@@ -690,12 +678,13 @@ slots:
     domain_of:
     - Output
     range: string
+    required: true
     pattern: ^[a-z0-9][a-z0-9_.+-]*$
   output__inputs:
     name: output__inputs
-    description: 'What the output is made from, in order: references to inputs and
-      outputs of the analysis or of analyses it declares, a switch read as the case
-      it takes. A reference can be pinned to a universe with `#`.'
+    description: 'What the output is made from, in order: the addresses of inputs,
+      outputs and switches, a switch read as the case it takes. An address can be
+      pinned to a universe with `#`.'
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:inputs
     alias: inputs
@@ -709,7 +698,7 @@ slots:
     name: output__decisions
     description: 'The addresses of the decisions whose option the output is made with
       directly, not through what it reads: a different option for any of them, in
-      the universe being built, can give a different result.'
+      the result''s universe, can give a different result.'
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:decisions
     alias: decisions
@@ -721,7 +710,7 @@ slots:
     minimum_cardinality: 1
   output__recipe:
     name: output__recipe
-    description: How the output is made. Every output but a switch has one.
+    description: How the output is made.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:recipe
     alias: recipe
@@ -729,33 +718,81 @@ slots:
     domain_of:
     - Output
     range: Recipe
+    required: true
     inlined: true
     inlined_as_list: true
-  output__switch:
-    name: output__switch
-    description: For a switch, the address of the decision whose selected option picks
-      the case it takes, such as `decision1` or `stage.decision2`.
+  switch__id:
+    name: switch__id
+    description: The switch's id, written as its key in `switches`.
     from_schema: https://w3id.org/astra/analysis
-    slot_uri: astra:switch
-    alias: switch
-    owner: Output
+    slot_uri: astra:id
+    key: true
+    alias: id
+    owner: Switch
     domain_of:
-    - Output
+    - Switch
+    range: id
+    required: true
+  switch__label:
+    name: switch__label
+    description: Short human-readable name for compact rendering (margin glyphs, breadcrumbs,
+      card titles). Optional; tooling falls back to id when absent.
+    from_schema: https://w3id.org/astra/analysis
+    slot_uri: astra:label
+    alias: label
+    owner: Switch
+    domain_of:
+    - Switch
+    range: string
+  switch__description:
+    name: switch__description
+    description: Free-prose description of this switch.
+    from_schema: https://w3id.org/astra/analysis
+    slot_uri: astra:description
+    alias: description
+    owner: Switch
+    domain_of:
+    - Switch
+    range: string
+  switch__tags:
+    name: switch__tags
+    description: Keywords for grouping and finding the switch.
+    from_schema: https://w3id.org/astra/analysis
+    slot_uri: astra:tags
+    alias: tags
+    owner: Switch
+    domain_of:
+    - Switch
+    range: string
+    multivalued: true
+    minimum_cardinality: 1
+  switch__decision:
+    name: switch__decision
+    description: The address of the decision whose selected option picks the case
+      the switch takes, such as `decision1` or `stage.decision2`.
+    from_schema: https://w3id.org/astra/analysis
+    slot_uri: astra:decision
+    alias: decision
+    owner: Switch
+    domain_of:
+    - Switch
     range: address
-  output__cases:
-    name: output__cases
-    description: 'For a switch, what it is read as where its decision selects each
-      option that has a case, as `<option>: <reference>`, such as `b: stage.output3`.
-      There is at least one, and several options can name one reference. Where its
-      decision selects an option with no case, the switch isn''t built, nor is anything
-      that reads it without a pin.'
+    required: true
+  switch__cases:
+    name: switch__cases
+    description: 'What the switch is read as where its decision selects each option
+      that has a case, as `<option>: <address>`, such as `b: stage.output3`. There
+      is at least one, and several options can name one address. Where its decision
+      selects an option with no case, the switch takes none, and nothing that reads
+      it without a pin has a result there.'
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:cases
     alias: cases
-    owner: Output
+    owner: Switch
     domain_of:
-    - Output
+    - Switch
     range: SwitchCase
+    required: true
     multivalued: true
     inlined: true
     inlined_as_list: false
@@ -775,9 +812,9 @@ slots:
     required: true
   switchCase__target:
     name: switchCase__target
-    description: A reference to the input, output or switch the switch is read as
-      where the option is selected, written as an entry of an output's `inputs` is,
-      such as `stage.output3` or `output1#u1`.
+    description: The address, pinned or not, of the input, output or switch the switch
+      is read as where the option is selected, written as an entry of an output's
+      `inputs` is, such as `stage.output3` or `output1#u1`.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:target
     alias: target
@@ -842,36 +879,10 @@ slots:
     range: id
     multivalued: true
     minimum_cardinality: 1
-  option__requires:
-    name: option__requires
-    description: 'The options that are also selected wherever this option is, among
-      the decisions a universe uses: a decision it doesn''t use selects none.'
-    from_schema: https://w3id.org/astra/analysis
-    slot_uri: astra:requires
-    alias: requires
-    owner: Option
-    domain_of:
-    - Option
-    range: option_reference
-    multivalued: true
-    minimum_cardinality: 1
-  option__incompatible_with:
-    name: option__incompatible_with
-    description: The options that are never selected together with this option, among
-      the decisions a universe uses.
-    from_schema: https://w3id.org/astra/analysis
-    slot_uri: astra:incompatible_with
-    alias: incompatible_with
-    owner: Option
-    domain_of:
-    - Option
-    range: option_reference
-    multivalued: true
-    minimum_cardinality: 1
   option__excluded:
     name: option__excluded
     description: 'Why the option is ruled out. An option with a reason is excluded:
-      no effective selection selects it.'
+      no universe selects it.'
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:excluded
     alias: excluded
@@ -941,8 +952,7 @@ slots:
     minimum_cardinality: 1
   universe__id:
     name: universe__id
-    description: 'The entry''s id, written as its key in `universes`: for an import,
-      the id the analysis gives the universe it imports.'
+    description: The entry's id, written as its key in `universes`.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:id
     key: true
@@ -986,10 +996,8 @@ slots:
     minimum_cardinality: 1
   universe__derived_from:
     name: universe__derived_from
-    description: The id of another universe of the analysis, never an import, whose
-      effective selection this universe's effective selection is built on, so that
-      this universe gives only the decisions it changes. The universe inherits only
-      that selection.
+    description: The id of another universe of the analysis whose selections this
+      universe takes, so that it gives only the decisions it changes.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:derived_from
     alias: derived_from
@@ -1001,10 +1009,7 @@ slots:
     name: universe__decisions
     description: 'The options the universe selects, as `<decision>: <option>`, one
       key per decision. Each key is the id of a decision of the analysis or, for a
-      decision of another analysis, a flat key: the decision''s address through the
-      declarations, `<declaration>.<decision>`, such as `subanalysis.decision1`, or
-      another spelling of that address, through no declaration back to an analysis
-      already on its chain.'
+      decision of a sub-analysis, its address, such as `stage.decision2`.'
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:decisions
     alias: decisions
@@ -1015,29 +1020,6 @@ slots:
     multivalued: true
     inlined: true
     inlined_as_list: false
-  universe__analysis:
-    name: universe__analysis
-    description: For an import, the address of the declaration that leads to the analysis
-      whose universe it imports, through as many declarations as lead to it, such
-      as `subanalysis` or `stage.inner`.
-    from_schema: https://w3id.org/astra/analysis
-    slot_uri: astra:analysis
-    alias: analysis
-    owner: Universe
-    domain_of:
-    - Universe
-    range: address
-  universe__universe:
-    name: universe__universe
-    description: 'For an import, the id of the universe it imports: a universe of
-      the analysis that `analysis` leads to, never an import of that analysis.'
-    from_schema: https://w3id.org/astra/analysis
-    slot_uri: astra:universe
-    alias: universe
-    owner: Universe
-    domain_of:
-    - Universe
-    range: id
   decisionSelection__decision:
     name: decisionSelection__decision
     annotations:
@@ -1068,8 +1050,8 @@ slots:
     required: true
   analysisDeclaration__id:
     name: analysisDeclaration__id
-    description: The id this analysis addresses the declared analysis by, written
-      as its key in `analyses`.
+    description: The id this `astra.yaml` addresses the declared one by, written as
+      its key in `analyses`.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:id
     key: true
@@ -1085,9 +1067,9 @@ slots:
       rule:
         tag: rule
         value: INVALID_PATH
-    description: The directory of the declared analysis's `astra.yaml`, relative to
-      the folder of this `astra.yaml`, with `/` between folders. It is non-empty and
-      doesn't start with `/`.
+    description: The directory of the declared `astra.yaml`, relative to the folder
+      of this `astra.yaml`, with `/` between folders. It is non-empty and doesn't
+      start with `/`.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:path
     alias: path
@@ -1121,8 +1103,9 @@ slots:
   analysisDeclaration__commit:
     name: analysisDeclaration__commit
     description: The full id of the commit the declared analysis is read at. A declaration
-      with a `url` has one; with a `path`, it declares the analysis at that path as
-      it was at that commit.
+      with a `url` has one; with a `path`, the path names the top of the repository,
+      and it declares the analysis there as it was at that commit. The declared analysis
+      is read only.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:commit
     alias: commit
@@ -1193,7 +1176,7 @@ slots:
     inlined_as_list: false
   analysis__outputs:
     name: analysis__outputs
-    description: The artefacts the analysis makes, and its switches, keyed by id.
+    description: The artefacts the analysis makes, keyed by id.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:outputs
     alias: outputs
@@ -1201,6 +1184,19 @@ slots:
     domain_of:
     - Analysis
     range: Output
+    multivalued: true
+    inlined: true
+    inlined_as_list: false
+  analysis__switches:
+    name: analysis__switches
+    description: The switches of the analysis, keyed by id.
+    from_schema: https://w3id.org/astra/analysis
+    slot_uri: astra:switches
+    alias: switches
+    owner: Analysis
+    domain_of:
+    - Analysis
+    range: Switch
     multivalued: true
     inlined: true
     inlined_as_list: false
@@ -1219,8 +1215,8 @@ slots:
     inlined_as_list: false
   analysis__analyses:
     name: analysis__analyses
-    description: The analyses this analysis uses, keyed by the id it addresses them
-      by.
+    description: The sub-analyses and analyses this `astra.yaml` uses, keyed by the
+      id it addresses them by.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:analyses
     alias: analyses
@@ -1233,8 +1229,7 @@ slots:
     inlined_as_list: false
   analysis__universes:
     name: analysis__universes
-    description: The universes of the analysis, and the universes of other analyses
-      it imports, keyed by id. An import has an `analysis` and a `universe`.
+    description: The universes of the analysis, keyed by id. A sub-analysis has none.
     from_schema: https://w3id.org/astra/analysis
     slot_uri: astra:universes
     alias: universes
@@ -1362,10 +1357,8 @@ slots:
     pattern: ^10\.[0-9]+(\.[0-9]+)*/(?!$)
   evidence__artifact:
     name: evidence__artifact
-    description: A reference to the cited output, written as in an output's `inputs`.
-      It may pin the output to a universe, the one the claim is about, such as `output1#u1`.
-      A switch is cited as the case it takes, and each of its cases names an output
-      other than a switch, or a switch like it.
+    description: The address of the cited output, written as in an output's `inputs`.
+      It may be pinned to a universe, the one the claim is about, such as `output1#u1`.
     from_schema: https://w3id.org/astra/insight
     slot_uri: astra:artifact
     alias: artifact
@@ -1616,9 +1609,7 @@ classes:
     name: Output
     definition_uri: https://w3id.org/astra/Output
     description: 'An entry of `outputs`: an artefact the analysis makes, such as a
-      metric, a figure or a table, with what it is, what it is made from and how;
-      or a switch, which has a `switch` and `cases`, makes nothing, and is read as
-      the case it takes.'
+      metric, a figure or a table, with what it is, what it is made from and how.'
     from_schema: https://w3id.org/astra/analysis
     slots:
     - output__id
@@ -1630,8 +1621,6 @@ classes:
     - output__inputs
     - output__decisions
     - output__recipe
-    - output__switch
-    - output__cases
     attributes:
       id:
         name: id
@@ -1652,9 +1641,9 @@ classes:
         minimum_cardinality: 1
       type:
         name: type
-        description: The kind of artefact the output is. Every output but a switch
-          has one.
+        description: The kind of artefact the output is.
         range: OutputType
+        required: true
       format:
         name: format
         annotations:
@@ -1663,13 +1652,14 @@ classes:
             value: INVALID_VALUE
         description: 'How the output''s artefact is encoded, as a lowercase token:
           the extension of its results'' files, without the leading dot, such as `png`,
-          `csv` or `parquet`. Every output but a switch has one.'
+          `csv` or `parquet`.'
+        required: true
         pattern: ^[a-z0-9][a-z0-9_.+-]*$
       inputs:
         name: inputs
-        description: 'What the output is made from, in order: references to inputs
-          and outputs of the analysis or of analyses it declares, a switch read as
-          the case it takes. A reference can be pinned to a universe with `#`.'
+        description: 'What the output is made from, in order: the addresses of inputs,
+          outputs and switches, a switch read as the case it takes. An address can
+          be pinned to a universe with `#`.'
         range: reference
         multivalued: true
         minimum_cardinality: 1
@@ -1677,164 +1667,72 @@ classes:
         name: decisions
         description: 'The addresses of the decisions whose option the output is made
           with directly, not through what it reads: a different option for any of
-          them, in the universe being built, can give a different result.'
+          them, in the result''s universe, can give a different result.'
         range: address
         multivalued: true
         minimum_cardinality: 1
       recipe:
         name: recipe
-        description: How the output is made. Every output but a switch has one.
+        description: How the output is made.
         range: Recipe
+        required: true
         inlined: true
-      switch:
-        name: switch
-        description: For a switch, the address of the decision whose selected option
-          picks the case it takes, such as `decision1` or `stage.decision2`.
+    class_uri: astra:Output
+  Switch:
+    name: Switch
+    definition_uri: https://w3id.org/astra/Switch
+    description: 'An entry of `switches`: an alias that, in each universe, is read
+      as the case its decision selects there. It makes nothing.'
+    from_schema: https://w3id.org/astra/analysis
+    slots:
+    - switch__id
+    - switch__label
+    - switch__description
+    - switch__tags
+    - switch__decision
+    - switch__cases
+    attributes:
+      id:
+        name: id
+        description: The switch's id, written as its key in `switches`.
+        key: true
+        range: id
+      label:
+        name: label
+        description: Short human-readable name for compact rendering (margin glyphs,
+          breadcrumbs, card titles). Optional; tooling falls back to id when absent.
+      description:
+        name: description
+        description: Free-prose description of this switch.
+      tags:
+        name: tags
+        description: Keywords for grouping and finding the switch.
+        multivalued: true
+        minimum_cardinality: 1
+      decision:
+        name: decision
+        description: The address of the decision whose selected option picks the case
+          the switch takes, such as `decision1` or `stage.decision2`.
         range: address
+        required: true
       cases:
         name: cases
-        description: 'For a switch, what it is read as where its decision selects
-          each option that has a case, as `<option>: <reference>`, such as `b: stage.output3`.
-          There is at least one, and several options can name one reference. Where
-          its decision selects an option with no case, the switch isn''t built, nor
-          is anything that reads it without a pin.'
+        description: 'What the switch is read as where its decision selects each option
+          that has a case, as `<option>: <address>`, such as `b: stage.output3`. There
+          is at least one, and several options can name one address. Where its decision
+          selects an option with no case, the switch takes none, and nothing that
+          reads it without a pin has a result there.'
         range: SwitchCase
+        required: true
         multivalued: true
         inlined: true
         minimum_cardinality: 1
-    class_uri: astra:Output
-    rules:
-    - preconditions:
-        slot_conditions:
-          switch:
-            name: switch
-            value_presence: ABSENT
-      postconditions:
-        slot_conditions:
-          type:
-            name: type
-            value_presence: PRESENT
-          format:
-            name: format
-            value_presence: PRESENT
-          recipe:
-            name: recipe
-            value_presence: PRESENT
-      annotations:
-        rule:
-          tag: rule
-          value: MISSING_FIELD
-      description: An output that isn't a switch has a `type`, a `format` and a `recipe`.
-    - preconditions:
-        slot_conditions:
-          switch:
-            name: switch
-            value_presence: PRESENT
-      postconditions:
-        slot_conditions:
-          cases:
-            name: cases
-            value_presence: PRESENT
-      annotations:
-        rule:
-          tag: rule
-          value: INVALID_SWITCH
-      description: A switch has `cases`.
-    - preconditions:
-        slot_conditions:
-          cases:
-            name: cases
-            value_presence: PRESENT
-      postconditions:
-        slot_conditions:
-          switch:
-            name: switch
-            value_presence: PRESENT
-      annotations:
-        rule:
-          tag: rule
-          value: INVALID_SWITCH
-      description: An entry with `cases` has a `switch`.
-    - preconditions:
-        slot_conditions:
-          switch:
-            name: switch
-            value_presence: PRESENT
-      postconditions:
-        slot_conditions:
-          type:
-            name: type
-            value_presence: ABSENT
-      annotations:
-        rule:
-          tag: rule
-          value: INVALID_SWITCH
-      description: A switch has no `type`.
-    - preconditions:
-        slot_conditions:
-          switch:
-            name: switch
-            value_presence: PRESENT
-      postconditions:
-        slot_conditions:
-          format:
-            name: format
-            value_presence: ABSENT
-      annotations:
-        rule:
-          tag: rule
-          value: INVALID_SWITCH
-      description: A switch has no `format`.
-    - preconditions:
-        slot_conditions:
-          switch:
-            name: switch
-            value_presence: PRESENT
-      postconditions:
-        slot_conditions:
-          inputs:
-            name: inputs
-            value_presence: ABSENT
-      annotations:
-        rule:
-          tag: rule
-          value: INVALID_SWITCH
-      description: A switch has no `inputs`.
-    - preconditions:
-        slot_conditions:
-          switch:
-            name: switch
-            value_presence: PRESENT
-      postconditions:
-        slot_conditions:
-          decisions:
-            name: decisions
-            value_presence: ABSENT
-      annotations:
-        rule:
-          tag: rule
-          value: INVALID_SWITCH
-      description: A switch has no `decisions`.
-    - preconditions:
-        slot_conditions:
-          switch:
-            name: switch
-            value_presence: PRESENT
-      postconditions:
-        slot_conditions:
-          recipe:
-            name: recipe
-            value_presence: ABSENT
-      annotations:
-        rule:
-          tag: rule
-          value: INVALID_SWITCH
-      description: A switch has no `recipe`.
+    class_uri: astra:Switch
   SwitchCase:
     name: SwitchCase
     definition_uri: https://w3id.org/astra/SwitchCase
     description: 'What a switch is read as where its decision selects one option,
-      written in the switch''s `cases` as `<option>: <reference>`, such as `b: stage.output3`.'
+      written in the switch''s `cases` as `<option>: <address>`, such as `b: stage.output3`.'
     from_schema: https://w3id.org/astra/analysis
     slots:
     - switchCase__case
@@ -1848,9 +1746,9 @@ classes:
         range: id
       target:
         name: target
-        description: A reference to the input, output or switch the switch is read
-          as where the option is selected, written as an entry of an output's `inputs`
-          is, such as `stage.output3` or `output1#u1`.
+        description: The address, pinned or not, of the input, output or switch the
+          switch is read as where the option is selected, written as an entry of an
+          output's `inputs` is, such as `stage.output3` or `output1#u1`.
         range: reference
         required: true
     class_uri: astra:SwitchCase
@@ -1865,8 +1763,6 @@ classes:
     - option__description
     - option__tags
     - option__insights
-    - option__requires
-    - option__incompatible_with
     - option__excluded
     attributes:
       id:
@@ -1891,25 +1787,10 @@ classes:
         range: id
         multivalued: true
         minimum_cardinality: 1
-      requires:
-        name: requires
-        description: 'The options that are also selected wherever this option is,
-          among the decisions a universe uses: a decision it doesn''t use selects
-          none.'
-        range: option_reference
-        multivalued: true
-        minimum_cardinality: 1
-      incompatible_with:
-        name: incompatible_with
-        description: The options that are never selected together with this option,
-          among the decisions a universe uses.
-        range: option_reference
-        multivalued: true
-        minimum_cardinality: 1
       excluded:
         name: excluded
         description: 'Why the option is ruled out. An option with a reason is excluded:
-          no effective selection selects it.'
+          no universe selects it.'
     class_uri: astra:Option
   Decision:
     name: Decision
@@ -1954,12 +1835,9 @@ classes:
     name: Universe
     definition_uri: https://w3id.org/astra/Universe
     description: 'An entry of `universes`: a universe of the analysis, a selection
-      of one option for every decision it uses of the analysis and of every analysis,
-      declared directly or not, that the analysis''s universes drive, or an import,
-      which has an `analysis` and a `universe`, names one of another analysis''s universes
-      and selects nothing. A universe''s effective selection is the effective selection
-      of the universe it is derived from, if any, with its own `decisions` written
-      over it decision by decision.'
+      of one option for every decision of the analysis and its sub-analyses. With
+      `derived_from`, it takes another universe''s selections and changes the decisions
+      it sets.'
     from_schema: https://w3id.org/astra/analysis
     slots:
     - universe__id
@@ -1968,13 +1846,10 @@ classes:
     - universe__tags
     - universe__derived_from
     - universe__decisions
-    - universe__analysis
-    - universe__universe
     attributes:
       id:
         name: id
-        description: 'The entry''s id, written as its key in `universes`: for an import,
-          the id the analysis gives the universe it imports.'
+        description: The entry's id, written as its key in `universes`.
         key: true
         range: id
       label:
@@ -1990,95 +1865,18 @@ classes:
         minimum_cardinality: 1
       derived_from:
         name: derived_from
-        description: The id of another universe of the analysis, never an import,
-          whose effective selection this universe's effective selection is built on,
-          so that this universe gives only the decisions it changes. The universe
-          inherits only that selection.
+        description: The id of another universe of the analysis whose selections this
+          universe takes, so that it gives only the decisions it changes.
         range: id
       decisions:
         name: decisions
         description: 'The options the universe selects, as `<decision>: <option>`,
           one key per decision. Each key is the id of a decision of the analysis or,
-          for a decision of another analysis, a flat key: the decision''s address
-          through the declarations, `<declaration>.<decision>`, such as `subanalysis.decision1`,
-          or another spelling of that address, through no declaration back to an analysis
-          already on its chain.'
+          for a decision of a sub-analysis, its address, such as `stage.decision2`.'
         range: DecisionSelection
         multivalued: true
         inlined: true
-      analysis:
-        name: analysis
-        description: For an import, the address of the declaration that leads to the
-          analysis whose universe it imports, through as many declarations as lead
-          to it, such as `subanalysis` or `stage.inner`.
-        range: address
-      universe:
-        name: universe
-        description: 'For an import, the id of the universe it imports: a universe
-          of the analysis that `analysis` leads to, never an import of that analysis.'
-        range: id
     class_uri: astra:Universe
-    rules:
-    - preconditions:
-        slot_conditions:
-          analysis:
-            name: analysis
-            value_presence: PRESENT
-      postconditions:
-        slot_conditions:
-          universe:
-            name: universe
-            value_presence: PRESENT
-      annotations:
-        rule:
-          tag: rule
-          value: INVALID_IMPORT
-      description: An import has a `universe`.
-    - preconditions:
-        slot_conditions:
-          analysis:
-            name: analysis
-            value_presence: PRESENT
-      postconditions:
-        slot_conditions:
-          decisions:
-            name: decisions
-            value_presence: ABSENT
-      annotations:
-        rule:
-          tag: rule
-          value: INVALID_IMPORT
-      description: An import has no `decisions`.
-    - preconditions:
-        slot_conditions:
-          analysis:
-            name: analysis
-            value_presence: PRESENT
-      postconditions:
-        slot_conditions:
-          derived_from:
-            name: derived_from
-            value_presence: ABSENT
-      annotations:
-        rule:
-          tag: rule
-          value: INVALID_IMPORT
-      description: An import has no `derived_from`.
-    - preconditions:
-        slot_conditions:
-          universe:
-            name: universe
-            value_presence: PRESENT
-      postconditions:
-        slot_conditions:
-          analysis:
-            name: analysis
-            value_presence: PRESENT
-      annotations:
-        rule:
-          tag: rule
-          value: INVALID_IMPORT
-      description: An entry with a `universe` has an `analysis`.
   DecisionSelection:
     name: DecisionSelection
     definition_uri: https://w3id.org/astra/DecisionSelection
@@ -2108,8 +1906,9 @@ classes:
   AnalysisDeclaration:
     name: AnalysisDeclaration
     definition_uri: https://w3id.org/astra/AnalysisDeclaration
-    description: An analysis that this analysis uses, found by exactly one of `path`
-      and `url`. Its elements are addressed through the declaration's id, as `<declaration>.<element>`.
+    description: A sub-analysis or an analysis that this `astra.yaml` uses, found
+      by exactly one of `path` and `url`. Its elements are addressed through the declaration's
+      id, as `<declaration>.<element>`.
     from_schema: https://w3id.org/astra/analysis
     slots:
     - analysisDeclaration__id
@@ -2119,7 +1918,7 @@ classes:
     attributes:
       id:
         name: id
-        description: The id this analysis addresses the declared analysis by, written
+        description: The id this `astra.yaml` addresses the declared one by, written
           as its key in `analyses`.
         key: true
         range: id
@@ -2129,9 +1928,9 @@ classes:
           rule:
             tag: rule
             value: INVALID_PATH
-        description: The directory of the declared analysis's `astra.yaml`, relative
-          to the folder of this `astra.yaml`, with `/` between folders. It is non-empty
-          and doesn't start with `/`.
+        description: The directory of the declared `astra.yaml`, relative to the folder
+          of this `astra.yaml`, with `/` between folders. It is non-empty and doesn't
+          start with `/`.
         pattern: ^[^/]
       url:
         name: url
@@ -2152,8 +1951,9 @@ classes:
       commit:
         name: commit
         description: The full id of the commit the declared analysis is read at. A
-          declaration with a `url` has one; with a `path`, it declares the analysis
-          at that path as it was at that commit.
+          declaration with a `url` has one; with a `path`, the path names the top
+          of the repository, and it declares the analysis there as it was at that
+          commit. The declared analysis is read only.
         range: commit_id
     class_uri: astra:AnalysisDeclaration
     rules:
@@ -2192,8 +1992,9 @@ classes:
   Analysis:
     name: Analysis
     definition_uri: https://w3id.org/astra/Analysis
-    description: 'An analysis: the files it reads, the artefacts it makes and the
-      decisions it makes along the way. It is the content of an `astra.yaml` file.'
+    description: 'The content of an `astra.yaml` file: of the analysis, at the top
+      of a repository, or of a sub-analysis, a part of it. It gives the files it reads,
+      the artefacts it makes and the decisions it makes along the way.'
     from_schema: https://w3id.org/astra/analysis
     slots:
     - analysis__spec_version
@@ -2202,6 +2003,7 @@ classes:
     - analysis__tags
     - analysis__inputs
     - analysis__outputs
+    - analysis__switches
     - analysis__decisions
     - analysis__analyses
     - analysis__universes
@@ -2237,9 +2039,14 @@ classes:
         inlined: true
       outputs:
         name: outputs
-        description: The artefacts the analysis makes, and its switches, keyed by
-          id.
+        description: The artefacts the analysis makes, keyed by id.
         range: Output
+        multivalued: true
+        inlined: true
+      switches:
+        name: switches
+        description: The switches of the analysis, keyed by id.
+        range: Switch
         multivalued: true
         inlined: true
       decisions:
@@ -2250,15 +2057,15 @@ classes:
         inlined: true
       analyses:
         name: analyses
-        description: The analyses this analysis uses, keyed by the id it addresses
-          them by.
+        description: The sub-analyses and analyses this `astra.yaml` uses, keyed by
+          the id it addresses them by.
         range: AnalysisDeclaration
         multivalued: true
         inlined: true
       universes:
         name: universes
-        description: The universes of the analysis, and the universes of other analyses
-          it imports, keyed by id. An import has an `analysis` and a `universe`.
+        description: The universes of the analysis, keyed by id. A sub-analysis has
+          none.
         range: Universe
         multivalued: true
         inlined: true
@@ -2364,10 +2171,8 @@ classes:
         pattern: ^10\.[0-9]+(\.[0-9]+)*/(?!$)
       artifact:
         name: artifact
-        description: A reference to the cited output, written as in an output's `inputs`.
-          It may pin the output to a universe, the one the claim is about, such as
-          `output1#u1`. A switch is cited as the case it takes, and each of its cases
-          names an output other than a switch, or a switch like it.
+        description: The address of the cited output, written as in an output's `inputs`.
+          It may be pinned to a universe, the one the claim is about, such as `output1#u1`.
         range: reference
       version:
         name: version
@@ -2471,6 +2276,6 @@ classes:
     class_uri: astra:Insight
 metamodel_version: 1.12.0
 source_file: analysis.yaml
-source_file_date: '2026-11-15T15:24:12'
-source_file_size: 24367
+source_file_date: '2026-12-08T09:43:18'
+source_file_size: 19731
 
