@@ -350,8 +350,9 @@ dropped and each `..` cancelling the name before it.
 - **Evidence** takes the status of the result it cites. Citing without a
   pin an output with results per universe, it cites those results in the
   analysis's universes: none means `missing`, several the worst status. A
-  check covers the evidence of an analysis declared with a `commit` only
-  where it cites a result.
+  check covers only the evidence of the analysis and its sub-analyses: the
+  evidence of an analysis declared with a `commit` is that analysis's own,
+  and gets no status.
 
 - A result's address is its output's id, pinned, for results per universe,
   at its universe (`output3#u1`). In the folder of its output's
