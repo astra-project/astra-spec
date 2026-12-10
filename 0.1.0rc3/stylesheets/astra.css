@@ -465,6 +465,30 @@
   }
 }
 
+/* ---------- Pages of another project ---------- */
+
+/* The eyebrow above the title of a page mounted from another project: the
+   project and its release (overrides/main.html). */
+.md-typeset .astra-project {
+  display: block;
+  margin-bottom: -0.2rem;
+  font-family: var(--astra-ui);
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: var(--astra-eyebrow);
+  text-decoration: none;
+}
+.md-typeset .astra-project:is(:hover, :focus) {
+  color: var(--md-accent-fg-color);
+}
+/* The release keeps its case and figures: in small caps `0rc2` reads `ORC2`. */
+.md-typeset .astra-project span {
+  font-variant-caps: normal;
+  letter-spacing: 0.02em;
+}
+
 /* ---------- Details ---------- */
 
 /* YAML keys in Blue Ink, as in the brand guide's specimen. */
@@ -481,4 +505,144 @@
 .md-nav__link code {
   font-variant-caps: normal;
   letter-spacing: 0;
+}
+
+/* ---------- The home page's At a glance ---------- */
+
+/* Each part of astra.yaml beside what it is: text on the left, the file on
+   the right, one row a part. The file's cells share one background and
+   border, so the right column reads as one file; each part but the head is
+   a <details>, folded to its key. On a narrow screen each part goes under
+   its text. */
+.md-typeset .astra-glance {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 1.2rem;
+  margin: 1.2em 0 1.6em;
+}
+.md-typeset .astra-glance__text {
+  padding: 0.35em 0 0.9em;
+}
+.md-typeset .astra-glance__text > p {
+  margin: 0 0 0.5em;
+}
+.md-typeset .astra-glance__file {
+  background-color: var(--md-code-bg-color);
+  border: 1px solid var(--astra-rule);
+  border-width: 0 1px;
+  padding: 0.15em 0;
+}
+.md-typeset .astra-glance > .astra-glance__file:nth-child(2) {
+  border-top-width: 1px;
+  border-radius: 3px 3px 0 0;
+  padding-top: 0.5em;
+}
+.md-typeset .astra-glance > .astra-glance__file:last-child {
+  border-bottom-width: 1px;
+  border-radius: 0 0 3px 3px;
+  padding-bottom: 0.5em;
+}
+.md-typeset .astra-glance__file pre {
+  margin: 0;
+}
+.md-typeset .astra-glance__file pre > code {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding-top: 0.1em;
+  padding-bottom: 0.1em;
+}
+.md-typeset .astra-glance__file .md-code__nav {
+  display: none;
+}
+
+/* A folded part: the theme's collapsible box, undone into a line of code. */
+.md-typeset .astra-glance details {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: inherit;
+  display: block;
+  font-size: inherit;
+  margin: 0;
+  padding: 0;
+}
+.md-typeset .astra-glance details > :last-child {
+  margin-bottom: 0;
+}
+.md-typeset .astra-glance summary {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--md-code-fg-color);
+  font-family: var(--md-code-font-family);
+  font-size: 0.85em;
+  font-variant-caps: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  list-style: none;
+  margin: 0;
+  min-height: 0;
+  padding: 0.1em 1.1764705882em;
+}
+.md-typeset .astra-glance summary::-webkit-details-marker {
+  display: none;
+}
+.md-typeset .astra-glance summary::before {
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  color: var(--md-code-hl-comment-color);
+  content: "▸";
+  height: auto;
+  left: 0.35em;
+  position: absolute;
+  top: 0.1em;
+  transition: transform 0.15s;
+  width: auto;
+}
+.md-typeset .astra-glance details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.md-typeset .astra-glance summary::after {
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  color: var(--md-code-hl-comment-color);
+  content: "";
+  height: auto;
+  position: static;
+  transform: none;
+  width: auto;
+}
+.md-typeset .astra-glance details:not([open]) > summary::after {
+  content: " …";
+}
+.md-typeset .astra-glance summary:hover .nt {
+  text-decoration: underline;
+  text-decoration-color: var(--md-code-hl-comment-color);
+  text-underline-offset: 0.2em;
+}
+.md-typeset .astra-glance summary .nt {
+  color: var(--md-code-hl-keyword-color);
+}
+.md-typeset .astra-glance summary .p {
+  color: var(--md-code-hl-punctuation-color);
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .astra-glance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .md-typeset .astra-glance__text {
+    padding-bottom: 0.4em;
+  }
+  .md-typeset .astra-glance .astra-glance__file {
+    border-width: 1px;
+    border-radius: 3px;
+    margin-bottom: 1em;
+    padding: 0.5em 0;
+  }
 }

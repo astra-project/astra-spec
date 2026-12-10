@@ -10,7 +10,7 @@
         <loc>https://astra-spec.org/0.1.0rc3/getting-started/</loc>
       </url>
       <url>
-        <loc>https://astra-spec.org/0.1.0rc3/cli/</loc>
+        <loc>https://astra-spec.org/0.1.0rc3/going-further/</loc>
       </url>
       <url>
         <loc>https://astra-spec.org/0.1.0rc3/about/</loc>
@@ -20,6 +20,18 @@
       </url>
       <url>
         <loc>https://astra-spec.org/0.1.0rc3/elements/</loc>
+      </url>
+      <url>
+        <loc>https://astra-spec.org/0.1.0rc3/tools/</loc>
+      </url>
+      <url>
+        <loc>https://astra-spec.org/0.1.0rc3/tools/cli/</loc>
+      </url>
+      <url>
+        <loc>https://astra-spec.org/0.1.0rc3/tools/api/</loc>
+      </url>
+      <url>
+        <loc>https://astra-spec.org/0.1.0rc3/tools/data-model/</loc>
       </url>
       <url>
         <loc>https://astra-spec.org/0.1.0rc3/community/</loc>
