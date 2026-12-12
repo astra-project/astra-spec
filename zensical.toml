@@ -73,25 +73,18 @@ provider = "mike"
 # reference in the docs/ folder of its own repository: `just docs` mounts that
 # folder at `ref` (tag or full commit ID) under docs/<name>/ (tools/docs_projects.py),
 # and the nav above lists its pages under a tab. To show a new release of a
-# project, move its `ref`. The installation and tutorial links point back to
-# the guides on this site from each reference page (overrides/main.html).
+# project, move its `ref`.
 [project.extra.projects.tools]
 repo = "https://github.com/astra-project/astra-tools"
 ref = "ab868bd8f0a7cd85c00fc9f278a53cee80c541ca"
-installation = "installation/#python"
-tutorial = "getting-started/"
 
 [project.extra.projects.typescript]
 repo = "https://github.com/astra-project/astra-typescript"
 ref = "3ad7344abfdef1aa9a24bb83572ce4f2c9c938cc"
-installation = "installation/#typescript"
-tutorial = "getting-started/#read-the-plan-in-code"
 
 [project.extra.projects.mystra]
 repo = "https://github.com/astra-project/MySTRA"
 ref = "6df0262f8f9583f8b1dc82a37335456207084f0b"
-installation = "installation/#myst-and-mystra"
-tutorial = "write-a-report/"
 
 [project.theme]
 

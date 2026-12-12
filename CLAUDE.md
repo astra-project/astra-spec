@@ -16,7 +16,7 @@ After any schema change, run `just gen-schema gen-python gen-doc` and commit `pr
 
 The site documents the whole ASTRA ecosystem. Its prose is written here: installation (`docs/installation.md`), getting started, and any guide. Each other project keeps its reference in the `docs/` folder of its own repository, beside the code it describes, and the site shows it under a tab:
 
-- `zensical.toml` pins each project to a tag or a full commit ID under `[project.extra.projects.<name>]` (`repo`, `ref`) and lists its pages in the nav. The `installation` and `tutorial` fields give the site-relative URLs of the guides linked above each reference page.
+- `zensical.toml` pins each project to a tag or a full commit ID under `[project.extra.projects.<name>]` (`repo`, `ref`) and lists its pages in the nav.
 - `just docs` mounts that revision's `docs/` under `docs/<name>/` (`tools/docs_projects.py`). The folder is git-ignored: never edit a page there, change it in its project.
 - `tools` (astra-tools) supplies the CLI reference, Python API and data model under "Python SDK".
 - `typescript` (astra-typescript) supplies the SDK, report contract and repository readers under "TypeScript SDK".

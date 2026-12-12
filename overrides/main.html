@@ -23,20 +23,7 @@
   <meta name="twitter:card" content="summary_large_image">
 {% endblock %}
 
-{#- A page of another project (zensical.toml's [project.extra.projects], mounted
-    under the folder of its name) says, above its title, which revision of the
-    project it describes. Show the version when a release tag is available. -#}
 {% block content %}
-  {% set mounted = config.extra.projects[page.url | split("/") | first] %}
-  {% if mounted %}
-    <div class="astra-project">
-      <a href="{{ mounted.repo }}/tree/{{ mounted.ref }}/docs" title="{{ mounted.repo | split("/") | last }} @ {{ mounted.ref }}">
-        Source{% if mounted.ref | length != 40 %} <span>{{ mounted.ref }}</span>{% endif %}
-      </a>
-      <a href="{{ mounted.installation | url }}">Installation</a>
-      <a href="{{ mounted.tutorial | url }}">Tutorial</a>
-    </div>
-  {% endif %}
   {% if page.url == "" %}
     {# Render the introduction directly so the theme doesn't insert a heading. #}
     <div class="astra-home">{{ page.content }}</div>

@@ -436,33 +436,6 @@ body:has(.astra-home) .md-header__topic {
   aspect-ratio: auto 16 / 9;
 }
 
-/* ---------- Pages of another project ---------- */
-
-/* Release and links back to the guides on each reference page. */
-.md-typeset .astra-project {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.1rem 0.8rem;
-  margin-bottom: -0.2rem;
-  font-family: var(--astra-ui);
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.08em;
-  font-weight: 500;
-  font-size: 0.82rem;
-}
-.md-typeset .astra-project a {
-  color: var(--astra-eyebrow);
-  text-decoration: none;
-}
-.md-typeset .astra-project a:is(:hover, :focus) {
-  color: var(--md-accent-fg-color);
-}
-/* The release keeps its case and figures: in small caps `0rc2` reads `ORC2`. */
-.md-typeset .astra-project span {
-  font-variant-caps: normal;
-  letter-spacing: 0.02em;
-}
-
 /* ---------- Details ---------- */
 
 /* YAML keys in Blue Ink, as in the brand guide's specimen. */

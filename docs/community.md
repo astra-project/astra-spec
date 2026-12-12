@@ -16,7 +16,6 @@ Share an analysis, ask a question or propose a change using the channels below.
 | Pull requests | Code, schema and documentation changes. |
 
 The tutorials live in `astra-spec`. Each package maintains its own reference pages.
-The **Source** link above each reference page opens the corresponding revision on GitHub.
 
 ## How to help
 
