@@ -1,5 +1,13 @@
 {% extends "base.html" %}
 
+{% block htmltitle %}
+  {% if page.url == "" %}
+    <title>{{ config.site_name }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   <link rel="icon" href="{{ 'assets/favicon.ico' | url }}" sizes="48x48">
@@ -7,7 +15,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ config.site_name }}">
-  <meta property="og:title" content="{% if page and page.title and not page.is_homepage %}{{ page.title | striptags }} - {% endif %}{{ config.site_name }}">
+  <meta property="og:title" content="{% if page.url and page.title %}{{ page.title | striptags }} - {% endif %}{{ config.site_name }}">
   <meta property="og:description" content="{{ config.site_description }}">
   <meta property="og:image" content="https://astra-spec.org/latest/assets/brand/astra-social-card-1280x640.png">
   <meta property="og:image:width" content="1280">
@@ -29,5 +37,10 @@
       <a href="{{ mounted.tutorial | url }}">Tutorial</a>
     </div>
   {% endif %}
-  {{ super() }}
+  {% if page.url == "" %}
+    {# Render the introduction directly so the theme doesn't insert a heading. #}
+    <div class="astra-home">{{ page.content }}</div>
+  {% else %}
+    {{ super() }}
+  {% endif %}
 {% endblock %}

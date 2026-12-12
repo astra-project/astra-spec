@@ -427,16 +427,11 @@
   color: var(--md-default-fg-color--light);
 }
 
-/* The header already names the site. Keep a page heading for screen readers. */
-.md-typeset .astra-home-title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
+/* Keep the compact mark and header controls in place on the landing page. */
+body:has(.astra-home) .md-header__topic {
+  visibility: hidden;
 }
-.md-typeset .astra-home-title + p {
+.astra-home > p:first-child {
   margin-top: 0;
 }
 
