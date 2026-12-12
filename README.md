@@ -28,7 +28,7 @@ Before comparing two accuracy scores, a reviewer might ask whether the classifie
 Use Python 3.11+, Git, curl and [uv](https://docs.astral.sh/uv/). In a new, empty directory, download the analysis and compare the two training plans.
 
 ```bash
-uv tool install 'astra-tools==0.3.0rc5'
+uv tool install 'astra-tools'
 git init
 curl -fsSLo astra.yaml https://raw.githubusercontent.com/astra-project/astra-spec/v0.1.0rc3/examples/iris/astra.yaml
 astra validate
