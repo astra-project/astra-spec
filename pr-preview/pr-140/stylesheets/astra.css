@@ -432,37 +432,17 @@
   color: var(--md-default-fg-color--light);
 }
 
-/* ---------- Landing page hero ---------- */
-
-.md-typeset h1.astra-hero {
-  margin: 0.4em 0 1.4em;
-  line-height: 0;
+/* The header already names the site. Keep a page heading for screen readers. */
+.md-typeset .astra-home-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
-.astra-hero img {
-  width: min(100%, 34rem);
-  height: auto;
-}
-.astra-hero .astra-hero--narrow {
-  width: min(100%, 16rem);
-}
-/* Match the lockup to the viewport and colour scheme. */
-.astra-hero img,
-[data-md-color-scheme="default"] .astra-hero .astra-hero--dark,
-[data-md-color-scheme="slate"] .astra-hero .astra-hero--light {
-  display: none;
-}
-[data-md-color-scheme="default"] .astra-hero .astra-hero--light.astra-hero--wide,
-[data-md-color-scheme="slate"] .astra-hero .astra-hero--dark.astra-hero--wide {
-  display: inline;
-}
-@media screen and (max-width: 29.99em) {
-  [data-md-color-scheme] .astra-hero .astra-hero--wide:is(.astra-hero--light, .astra-hero--dark) {
-    display: none;
-  }
-  [data-md-color-scheme="default"] .astra-hero .astra-hero--light.astra-hero--narrow,
-  [data-md-color-scheme="slate"] .astra-hero .astra-hero--dark.astra-hero--narrow {
-    display: inline;
-  }
+.md-typeset .astra-home-title + p {
+  margin-top: 0;
 }
 
 /* ---------- Pages of another project ---------- */
