@@ -7,8 +7,9 @@
 # ============== ASTRA ==============
 
 # Each JSON Schema's $id is this, the series of the version it is generated
-# with (X.Y for a release X.Y.Z, a pre-release's whole version, or dev), `/`,
-# then its file name
+# with (a release's or pre-release's whole version, or dev), `/schema/`, then
+# its file name: the w3id redirects pass `X.Y.Z/` through to that version's
+# site, where the files are under `schema/`
 schema_namespace := "https://w3id.org/astra/"
 # Every generated file that is committed, which `release` regenerates and
 # commits: the contract (`gen-schema`) and the Python datamodels
@@ -21,18 +22,18 @@ generated_files := dest / "jsonschema" + " " + dest / "jsonld" + " " + dest / "r
 # it doesn't know) in jsonschema/, the record's JSON-LD context (LinkML's, with
 # every IRI in full and no term a prefix) in jsonld/, and the rule catalogue
 # in rules/. Each JSON Schema's `$id` is the URI of its own file under its
-# series (`{series}`, filled in by the generator: `0.1` for every 0.1.x, a
-# pre-release's whole version, or `dev`), so the closed and open record
-# schemas are distinct, and so are two minor versions. `rules.json` holds the
+# series (`{series}`, filled in by the generator: a release's or pre-release's
+# whole version, or `dev`) and `schema/`, so the closed and open record
+# schemas are distinct, and so are two versions. `rules.json` holds the
 # rules extracted from the codes table of the specification's Rules section,
 # and the code of each JSON Schema keyword that can fail.
 # Generate the contract: the JSON Schemas, JSON-LD context and rules.json
 [group('model development')]
 gen-schema: _stage-versioned
   mkdir -p {{dest}}/jsonschema {{dest}}/jsonld {{dest}}/rules
-  uv run python tools/jsonschema_generator.py --id {{schema_namespace}}{series}/analysis.schema.json {{staged_schema_dir}}/analysis.yaml > {{dest}}/jsonschema/analysis.schema.json
-  uv run python tools/jsonschema_generator.py --id {{schema_namespace}}{series}/provenance.schema.json {{staged_schema_dir}}/provenance.yaml > {{dest}}/jsonschema/provenance.schema.json
-  uv run python tools/jsonschema_generator.py --not-closed --id {{schema_namespace}}{series}/provenance.open.schema.json {{staged_schema_dir}}/provenance.yaml > {{dest}}/jsonschema/provenance.open.schema.json
+  uv run python tools/jsonschema_generator.py --id {{schema_namespace}}{series}/schema/analysis.schema.json {{staged_schema_dir}}/analysis.yaml > {{dest}}/jsonschema/analysis.schema.json
+  uv run python tools/jsonschema_generator.py --id {{schema_namespace}}{series}/schema/provenance.schema.json {{staged_schema_dir}}/provenance.yaml > {{dest}}/jsonschema/provenance.schema.json
+  uv run python tools/jsonschema_generator.py --not-closed --id {{schema_namespace}}{series}/schema/provenance.open.schema.json {{staged_schema_dir}}/provenance.yaml > {{dest}}/jsonschema/provenance.open.schema.json
   uv run python tools/jsonld_context.py {{staged_schema_dir}}/provenance.yaml > {{dest}}/jsonld/provenance.context.jsonld
   uv run python tools/rules.py docs/specification.md {{staged_schema_dir}}/analysis.yaml {{staged_schema_dir}}/provenance.yaml --schemas {{dest}}/jsonschema/analysis.schema.json {{dest}}/jsonschema/provenance.schema.json {{dest}}/jsonschema/provenance.open.schema.json > {{dest}}/rules/rules.json
 

@@ -66,8 +66,9 @@ jobs:
           git config user.email github-actions[bot]@users.noreply.github.com
 
       # A release X.Y.Z deploys at /X.Y.Z/ and moves the aliases X.Y and
-      # latest: X.Y serves the latest patch's schema/ files, which is where
-      # https://w3id.org/astra/X.Y/ redirects. A pre-release (X.Y.Z followed
+      # latest: /X.Y.Z/schema/ holds the files that
+      # https://w3id.org/astra/X.Y.Z/schema/ redirects to, and X.Y serves the
+      # latest patch's. A pre-release (X.Y.Z followed
       # by aN, bN or rcN) deploys at its own version and moves none.
       - name: Resolve version and aliases
         id: version
