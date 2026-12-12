@@ -12,9 +12,7 @@
   <a href="https://opensource.org/license/bsd-3-clause"><img alt="Code license: BSD 3-Clause" src="https://img.shields.io/badge/code-BSD_3--Clause-blue.svg"></a>
 </p>
 
-**Would your conclusions change if you made a different analysis choice?**
-
-ASTRA is an **open standard for reproducible research**. A single YAML file, `astra.yaml`, connects each finding to the data, code and decisions behind it. A colleague or an AI agent can follow the same steps or explore a different choice.
+ASTRA is an **open standard for reproducible and inspectable research**. A single YAML file, `astra.yaml`, connects each finding to the data, code and decisions behind it. A colleague or an AI agent can follow the same steps or explore a different choice.
 
 [Quick start](#quick-start) · [Examples](https://github.com/astra-project/astra-spec/tree/main/examples) · [Specification](https://github.com/astra-project/astra-spec/blob/main/docs/specification.md) · [Contribute](#help-shape-the-standard)
 
