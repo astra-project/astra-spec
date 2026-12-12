@@ -384,12 +384,7 @@
   font-weight: 500;
 }
 
-/* Keep all four example tabs in view on phones. */
 @media screen and (max-width: 30em) {
-  .md-typeset #try-it ~ .tabbed-set .tabbed-labels > label {
-    font-size: 0.78rem;
-    letter-spacing: 0.03em;
-  }
   .md-typeset .tabbed-labels:not(.tabbed-labels--linked) > label,
   .md-typeset .tabbed-labels--linked > label > a {
     padding-inline: clamp(0.25rem, 2vw, 0.55rem);
