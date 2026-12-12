@@ -4,12 +4,7 @@ hide:
   - toc
 ---
 
-<h1 class="astra-hero">
-  <img class="astra-hero--light astra-hero--wide" src="assets/brand/astra-lockup.svg" alt="ASTRA">
-  <img class="astra-hero--dark astra-hero--wide" src="assets/brand/astra-lockup-dark.svg" alt="ASTRA">
-  <img class="astra-hero--light astra-hero--narrow" src="assets/brand/astra-lockup.svg" alt="ASTRA">
-  <img class="astra-hero--dark astra-hero--narrow" src="assets/brand/astra-lockup-dark.svg" alt="ASTRA">
-</h1>
+<h1 class="astra-home-title">ASTRA</h1>
 
 ASTRA (Agentic Schema for Transparent Research Artifacts) describes a research analysis in a YAML file, `astra.yaml`: the data that is read, the code that produces each result, and the choices made along the way, along with the alternatives that were considered.
 Any result can be traced back to how it was made, and running the analysis under each alternative shows how much a choice matters.
