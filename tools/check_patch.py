@@ -8,7 +8,7 @@ version already has a release, against that minor version's greatest release `<t
   dropped;
 - `rules/rules.json`'s `errors`, keys and codes.
 
-The series a file's ids carry is set aside, so that a pre-release (whose ids carry its whole version) is compared too.
+The series a file's ids carry is set aside, since each version's ids carry its own.
 Any other difference is printed as a diff, and the exit status is 1. The check covers the schema layer: the validator
 and check layers rest on review.
 """

@@ -472,21 +472,16 @@ def test_the_harness_refuses_what_ecma_262_reads_otherwise(pattern):
         ecma_262(pattern)
 
 
-def series(version: str) -> str:
-    """The series of a stamped `version`: the whole version, a release's as much as a pre-release's (Schema files)."""
-    return version
-
-
 def test_each_schema_is_identified_by_its_own_file_uri():
-    """Each JSON Schema's `$id` is its published URI: the namespace, the series of the version in its `$comment`,
-    `/schema/` and its file name. So the closed and open record schemas are distinct, and so are two versions."""
+    """Each JSON Schema's `$id` is its published URI: the namespace, the whole version in its `$comment` (Schema
+    files), `/schema/` and its file name. So the closed and open record schemas are distinct, and so are two versions."""
     ids, expected = {}, {}
     for name in ROOTS:
         schema = load(name)
         stamp = STAMP.fullmatch(schema.get("$comment", ""))
         assert stamp, f"{name}: no version in its $comment"
         ids[name] = schema.get("$id")
-        expected[name] = NAMESPACE + series(stamp[1]) + "/schema/" + name
+        expected[name] = NAMESPACE + stamp[1] + "/schema/" + name
     assert ids == expected
 
 

@@ -47,9 +47,11 @@ keys step 2 drops from the entries' definitions, in ``after_generate_schema``.
 Through :func:`generate`, optional fields also reject null (``include_null=False``),
 and the schema's ``$id`` can be set, so that each generated file is identified
 by its own URI. In that ``$id``, ``{series}`` stands for the series of the
-schema's version (:func:`series`): the whole version for a release ``X.Y.Z``
-or a pre-release such as ``0.1.0rc1``, which the w3id redirects pass through
-to that version's site, and ``dev`` between releases.
+schema's version (:func:`series`): the whole version for a release ``X.Y.Z``,
+which the w3id redirects pass through to that version's site, the whole
+version for a pre-release such as ``0.1.0rc1``, and ``dev`` between releases.
+w3id has no rule for a pre-release or for ``dev``: their ``$id`` names the
+file without resolving to it.
 """
 
 import argparse
@@ -68,7 +70,7 @@ DEF_PREFIX = "#/$defs/"
 SERIES = "{series}"
 """The placeholder in a schema's `$id` for the series of its version."""
 
-RELEASE = re.compile(r"([0-9]+\.[0-9]+)\.[0-9]+")
+RELEASE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 """A release's version, `X.Y.Z`, its own series."""
 
 PRE_RELEASE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(?:a|b|rc)[0-9]+")
