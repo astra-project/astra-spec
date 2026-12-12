@@ -111,12 +111,14 @@ That file is a **result**, and for now `my_result` has just one.
 
 ## A decision and its universes
 
-A **decision** is a choice made in the analysis, with an **option** for each alternative considered:
+A **decision** is a choice that could affect the result. For example, the [report tutorial](write-a-report.md) compares the mean and median of a sample with one unusually large measurement.
+Here we call the alternatives A and B. Record each as an **option** and use `rationale` to explain why the choice matters.
 
 ```yaml
 decisions:
   method:
     label: Method
+    rationale: Check how much the largest measurement affects the estimate.
     options:
       a: { label: Method A }
       b: { label: Method B }
@@ -181,6 +183,7 @@ inputs:
 decisions:
   method:
     label: Method
+    rationale: Check how much the largest measurement affects the estimate.
     options:
       a: { label: Method A }
       b: { label: Method B }
@@ -460,7 +463,8 @@ The commit captures the code, but a change only shows up once the recipe runs ag
 
 An **insight** is a claim together with the evidence it rests on.
 `prior_insights` holds what the analysis builds on, such as a paper cited by its DOI, with a quote from it.
-`findings` holds the analysis's own conclusions, and its evidence cites results:
+`findings` holds the analysis's own conclusions and cites the results that support them.
+The DOI, quotation and claims below are placeholders. In your analysis, use the actual passage that informed the decision.
 
 ```yaml
 prior_insights:
@@ -486,6 +490,7 @@ An option can cite a prior insight as the reason for it:
 decisions:
   method:
     label: Method
+    rationale: Check how much the largest measurement affects the estimate.
     options:
       a: { label: Method A }
       b:
@@ -518,6 +523,13 @@ findings.example evidence 1  unchanged
 ```
 
 [`astra validate --verify-evidence`](tools/cli.md#astra-validate) also looks for each quote in the paper it cites, which [`astra paper add`](tools/cli.md#astra-paper) keeps in a local cache.
+
+### Review the finding
+
+The two `findings.example` lines show that both cited results are `unchanged` according to their records.
+To assess the claim, compare `results/with_a/my_result.json` and `results/with_b/my_result.json`.
+Does the conclusion hold for both methods? If it depends on method B, say so in the finding and explain why you chose that method.
+You can then follow `insights: [background]` to the passage that motivated the choice and judge whether it applies to these data.
 
 ## Viewing an analysis
 

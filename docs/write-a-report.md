@@ -1,9 +1,9 @@
 # Write a report with MyST and MySTRA
 
 How much does one large measurement affect a summary? For the values **2, 4 and 18**, the mean is **8** and the median is **4**.
-In this example you'll write a report that reads both the names of the methods and their results from the analysis.
 
-[MyST](https://mystmd.org/) builds a website from Markdown. [MySTRA](mystra/index.md) is a MyST plugin that fills in references to ASTRA decisions, numbers and figures when you build the site.
+You write the scientific argument in [MyST Markdown](https://mystmd.org/) and refer to decisions, numbers and figures by name.
+When MyST builds the site, [MySTRA](mystra/index.md) reads those values from the analysis and its result files.
 
 ## Set up the analysis
 
@@ -36,6 +36,7 @@ label: A typical measurement
 decisions:
   statistic:
     label: Summary statistic
+    rationale: Check how much the largest measurement affects the estimate.
     options:
       mean: {label: mean}
       median: {label: median}
@@ -120,6 +121,9 @@ The paragraph above the decision should read as follows.
 Try changing 18 to 24 in `summary.py` and rerunning both commands in a second terminal.
 Save `index.md` again or restart MyST to refresh the page.
 The mean rises to 10 and the median stays at 4. The Markdown stays the same.
+
+Now consider the sentence “The mean is twice the median.” It was true for the original data, but the new numbers contradict it.
+MySTRA updates the values when you rebuild the page. You decide whether the interpretation still holds.
 
 Stop the preview with Ctrl+C. Run `myst build --html` to write a static site to `_build/html/`.
 

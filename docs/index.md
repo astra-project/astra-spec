@@ -9,26 +9,27 @@ hide:
   Your browser does not support the video tag.
 </video>
 
-ASTRA (Agentic Schema for Transparent Research Artifacts) describes a research analysis in a YAML file, `astra.yaml`: the data that is read, the code that produces each result, and the choices made along the way, along with the alternatives that were considered.
-Any result can be traced back to how it was made, and running the analysis under each alternative shows how much a choice matters.
+ASTRA (Agentic Schema for Transparent Research Artifacts) is an **open standard for reproducible and inspectable research**.
+It connects scientific claims to their evidence so that researchers and AI agents can trace a result back to the data, code and decisions behind it.
 
 [:lucide-rocket: **Get started**](getting-started.md){ .md-button .md-button--primary }
 [:lucide-book-open: Read the specification](specification.md){ .md-button }
 
 ## Why ASTRA?
 
-Scientific results depend on methodological choices: which data to include, how to handle outliers, which prior to assume.
-In research code, those choices are scattered across scripts, notebooks, comments and memory, which makes results hard to reproduce, audit and extend.
+AI agents can produce analyses faster than researchers can review them.
+When a colleague or an agent hands you a plot, you need to know which observations went into it, why a particular model was chosen and whether a different choice would change the conclusion.
 
-Agents are increasing the scale and speed of research, which moves the bottleneck from producing results to trusting them.
-An `astra.yaml` gives an agent a structured record to work to, with its assumptions, choices and evidence kept explicit, and anyone can check the agent's results against that record.
+An ASTRA analysis keeps those choices and their rationale in a [shared scientific record](about.md#a-shared-scientific-record) alongside the code.
+You can start with a finding, follow it to a specific result and inspect the steps that produced it.
+To test how much one assumption matters, you can rerun the analysis with that choice changed and the others held fixed.
 
-ASTRA doesn't depend on what runs an analysis, so agents, workflow tools and people can all read and act on the same file.
+The [standard](specification.md) defines what to record. Different tools can run the analysis, check its results or [use them in a paper](write-a-report.md).
 
 ## At a glance
 
-An ASTRA analysis is a git repository with an `astra.yaml` at the top.
-Below is an example `astra.yaml`, beside what each of its parts is.
+An ASTRA analysis is a Git repository with an `astra.yaml` file at the top.
+In this illustrative example we fit a line relating the pulsation period of Cepheid stars to their brightness. How sensitive is the slope to the fitting method?
 
 <div class="astra-glance" markdown>
 
@@ -70,7 +71,8 @@ label: Period-luminosity fit
 
 <div class="astra-glance__text" markdown>
 
-**Decisions** are the choices that could change the results, each with the options that were considered.
+**Decisions** name the choices that could change the results.
+Here, a few unusual stars might influence the fit. We record why we want to compare two methods and link the robust option to the study that motivated it.
 
 </div>
 
@@ -82,11 +84,15 @@ label: Period-luminosity fit
 ```yaml
   fit_method:
     label: Line fitting method
+    rationale: >-
+      Test how strongly a few stars
+      influence the fitted slope.
     options:
       ordinary_least_squares:
         label: Ordinary least squares
       robust_linear:
         label: Robust linear fit
+        insights: [influential_stars]
   outlier_handling:
     label: Outlier handling
     options:
@@ -151,10 +157,10 @@ When a recipe runs, the placeholders in braces become file paths and the options
 
 <div class="astra-glance__text" markdown>
 
-A **universe** picks one option for every decision: a complete set of choices.
-An output that depends on a decision has a **result** in each universe, so `fit_params` has two, `fit_params#baseline` and `fit_params#robust`.
-`pl_plot` reads `fit_params`, so it has a result in each universe too.
-An input can also name a universe: `fit_comparison` reads `fit_params#baseline` and `fit_params#robust`, so it has one result, which sets the two fits side by side.
+A **universe** selects one option for every decision.
+The `robust` universe inherits the baseline choices and changes only the fitting method. Both fits keep all the stars.
+
+Each universe has its own table and plot. The comparison table reads both results, `fit_params#baseline` and `fit_params#robust`, so you can compare the slopes side by side.
 
 </div>
 
@@ -167,11 +173,11 @@ An input can also name a universe: `fit_comparison` reads `fit_params#baseline` 
   baseline:
     decisions:
       fit_method: ordinary_least_squares
-      outlier_handling: sigma_clip
+      outlier_handling: keep_all
   robust:
+    derived_from: baseline
     decisions:
       fit_method: robust_linear
-      outlier_handling: keep_all
 ```
 
 </details>
@@ -180,8 +186,10 @@ An input can also name a universe: `fit_comparison` reads `fit_params#baseline` 
 
 <div class="astra-glance__text" markdown>
 
-**Insights** are claims, each with its evidence.
-**Prior insights** are what the analysis builds on, such as a paper cited by its DOI, and **findings** are its own conclusions, which cite its results.
+**Insights** pair claims with evidence.
+Here, a **prior insight** from [a study of Cepheid stars](https://doi.org/10.3847/0004-637X/824/2/74) motivates the choice of a robust fit.
+
+The **finding** in this example cites both tables. A reviewer can check the sign of each slope, then compare their magnitudes to see how much the estimate changed.
 
 </div>
 
@@ -191,10 +199,12 @@ An input can also name a universe: `fit_comparison` reads `fit_params#baseline` 
 <summary><span class="nt">prior_insights</span><span class="p">:</span></summary>
 
 ```yaml
-  calibration_reference:
-    claim: An external calibration can shift the relation.
+  influential_stars:
+    claim: >-
+      Individual stars can strongly
+      influence a least-squares fit.
     evidence:
-      - doi: "10.1051/0004-6361/202244775"
+      - doi: "10.3847/0004-637X/824/2/74"
 ```
 
 </details>
@@ -203,12 +213,13 @@ An input can also name a universe: `fit_comparison` reads `fit_params#baseline` 
 <summary><span class="nt">findings</span><span class="p">:</span></summary>
 
 ```yaml
-  cleaned_fit:
-    claim: The cleaned-data universe reduced the fit scatter.
+  slope_direction:
+    claim: >-
+      The fitted slope is negative
+      with both methods.
     evidence:
       - artifact: fit_params#baseline
-        quote:
-          exact: "scatter = 0.18 mag"
+      - artifact: fit_params#robust
 ```
 
 </details>
@@ -219,14 +230,13 @@ An input can also name a universe: `fit_comparison` reads `fit_params#baseline` 
 
 ## Building and checking results
 
-ASTRA itself doesn't run anything.
-Results are built by a **runner**, which might be a tool built for ASTRA such as [lightcone-cli](https://github.com/LightconeResearch/lightcone-cli), a notebook, or a person.
-A runner builds each result by executing its recipe in a clean checkout of a commit, and writes a **record** of the result's provenance alongside it: the commit, the hash of each input it read, and the environment it ran in.
+The example above describes a plan. A **runner**, such as [lightcone-cli](https://github.com/LightconeResearch/lightcone-cli), executes each recipe in a clean checkout and writes a **provenance record** alongside the result.
+That record identifies the commit, the hash of each input and the environment used for the run.
 
-A **checker**, such as `astra status`, compares those records with the analysis as it is now.
-If any input or output changes, every result built from it is **stale**.
+[`astra status`](tools/cli.md#astra-status) checks those records against the current analysis.
+It can flag a fit as **stale** after the catalogue changes. Judging whether the stars in that catalogue are representative remains a scientific question.
 
-A larger analysis can be split into **sub-analyses**, folders with their own `astra.yaml`, and can read another group's analysis from its repository at a fixed commit.
+Another group can [refer to the fit at a specific commit](going-further.md#analyses-at-a-commit) and use it in a new analysis while preserving the link to the original work.
 
 ## Where to go next
 
