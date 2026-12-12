@@ -18,7 +18,7 @@
         <link rel="prev" href="../elements/">
       
       
-        <link rel="next" href="./cli/">
+        <link rel="next" href="./api/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>astra-tools - ASTRA</title>
+        <title>Python SDK - ASTRA</title>
       
     
     
@@ -54,6 +54,8 @@
       
     
     
+      <link rel="stylesheet" href="../assets/brand/colors.css">
+    
       <link rel="stylesheet" href="../stylesheets/astra.css">
     
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
@@ -65,11 +67,10 @@
   
   <link rel="icon" href="../assets/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#F8F7F3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#221F20" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ASTRA">
-  <meta property="og:title" content="astra-tools - ASTRA">
+  <meta property="og:title" content="Python SDK - ASTRA">
   <meta property="og:description" content="ASTRA — Agentic Schema for Transparent Research Artifacts.">
   <meta property="og:image" content="https://astra-spec.org/latest/assets/brand/astra-social-card-1280x640.png">
   <meta property="og:image:width" content="1280">
@@ -95,7 +96,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#astra-tools" class="md-skip">
+        <a href="#python-sdk" class="md-skip">
           Skip to content
         </a>
       
@@ -134,7 +135,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              astra-tools
+              Python SDK
             
           </span>
         </div>
@@ -217,7 +218,7 @@
         <a href="./.." class="md-tabs__link">
           
   
-  Documentation
+  Guides
 
         </a>
       </li>
@@ -257,7 +258,7 @@
         <a href="././" class="md-tabs__link">
           
   
-  Python & CLI
+  Python SDK
 
         </a>
       </li>
@@ -276,7 +277,7 @@
         <a href="../typescript/" class="md-tabs__link">
           
   
-  TypeScript
+  TypeScript SDK
 
         </a>
       </li>
@@ -402,7 +403,7 @@
   <span class="md-ellipsis">
     
   
-  Documentation
+  Guides
 
     
   </span>
@@ -417,7 +418,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Documentation
+  Guides
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -545,33 +546,6 @@
     
   
   Going further
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../about/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  About
 
     
   </span>
@@ -737,7 +711,7 @@
   <span class="md-ellipsis">
     
   
-  Python & CLI
+  Python SDK
 
     
   </span>
@@ -752,7 +726,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Python & CLI
+  Python SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -823,10 +797,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#install" class="md-nav__link">
+  <a href="#working-with-reports" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Install
+        Working with reports
       </span>
     </span>
   </a>
@@ -834,21 +808,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#where-to-look" class="md-nav__link">
+  <a href="#building-results" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Where to look
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-first-look" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        A first look
+        Building results
       </span>
     </span>
   </a>
@@ -871,14 +834,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./cli/" class="md-nav__link">
+      <a href="./api/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  CLI reference
+  API reference
 
     
   </span>
@@ -898,14 +861,14 @@
   
   
     <li class="md-nav__item">
-      <a href="./api/" class="md-nav__link">
+      <a href="./cli/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Python API
+  CLI reference
 
     
   </span>
@@ -982,7 +945,7 @@
   <span class="md-ellipsis">
     
   
-  TypeScript
+  TypeScript SDK
 
     
   </span>
@@ -997,7 +960,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  TypeScript
+  TypeScript SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -1017,6 +980,33 @@
     
   
   Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../typescript/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
 
     
   </span>
@@ -1125,33 +1115,6 @@
     
   
   Repository sources
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../typescript/api/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  API reference
 
     
   </span>
@@ -1339,7 +1302,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Roles and directives
 
     
   </span>
@@ -1586,7 +1549,7 @@
   <span class="md-ellipsis">
     
   
-  Theming
+  Theme integration
 
     
   </span>
@@ -1745,6 +1708,33 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1793,10 +1783,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#install" class="md-nav__link">
+  <a href="#working-with-reports" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Install
+        Working with reports
       </span>
     </span>
   </a>
@@ -1804,21 +1794,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#where-to-look" class="md-nav__link">
+  <a href="#building-results" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Where to look
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#a-first-look" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        A first look
+        Building results
       </span>
     </span>
   </a>
@@ -1847,9 +1826,10 @@
   
   
     <div class="astra-project">
-      <a href="https://github.com/astra-project/astra-tools/tree/v0.3.0rc5/docs">astra-tools <span>v0.3.0rc5</span>
+      <a href="https://github.com/astra-project/astra-tools/tree/ab868bd8f0a7cd85c00fc9f278a53cee80c541ca/docs" title="astra-tools @ ab868bd8f0a7cd85c00fc9f278a53cee80c541ca">
+        Source
       </a>
-      <a href="../installation/#command-line">Installation</a>
+      <a href="../installation/#python">Installation</a>
       <a href="../getting-started/">Tutorial</a>
     </div>
   
@@ -1859,98 +1839,43 @@
   
 
 
-<h1 id="astra-tools">astra-tools<a class="headerlink" href="#astra-tools" title="Permanent link">&para;</a></h1>
-<p>astra-tools is the validator, resolver and checker of <a href="https://astra-spec.org/">ASTRA</a> 0.1
-analyses. It comes as a command line, <code>astra</code>, and as a Python module, <code>astra.api</code>.</p>
-<p>It answers three questions of an analysis, from its files and git alone:</p>
+<h1 id="python-sdk">Python SDK<a class="headerlink" href="#python-sdk" title="Permanent link">&para;</a></h1>
+<p>The <code>astra-tools</code> package provides the Python module <code>astra.api</code> and the <code>astra</code> command.
+Both read ASTRA 0.1 analyses from Git repositories.</p>
 <table>
 <thead>
 <tr>
-<th>Question</th>
-<th>Command</th>
 <th>Function</th>
-<th>Answer</th>
+<th>What the report tells you</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Is it valid?</td>
-<td><a href="cli/#astra-validate"><code>astra validate</code></a></td>
 <td><a href="api/#validate"><code>validate</code></a></td>
-<td><a href="data-model/#validationreport"><code>ValidationReport</code></a></td>
+<td><a href="data-model/#validationreport"><code>ValidationReport</code></a> lists errors and warnings in the analysis.</td>
 </tr>
 <tr>
-<td>What does it mean?</td>
-<td><a href="cli/#astra-info"><code>astra info</code></a>, <a href="cli/#astra-view"><code>astra view</code></a></td>
 <td><a href="api/#resolve"><code>resolve</code></a></td>
-<td><a href="data-model/#resolvedanalysis"><code>ResolvedAnalysis</code></a></td>
+<td><a href="data-model/#resolvedanalysis"><code>ResolvedAnalysis</code></a> shows results, dependencies and commands across universes.</td>
 </tr>
 <tr>
-<td>How do its results stand?</td>
-<td><a href="cli/#astra-status"><code>astra status</code></a></td>
 <td><a href="api/#status"><code>status</code></a></td>
-<td><a href="data-model/#statusreport"><code>StatusReport</code></a></td>
+<td><a href="data-model/#statusreport"><code>StatusReport</code></a> shows which files are available and whether their provenance records are current.</td>
 </tr>
 </tbody>
 </table>
-<p>Each answer is plain data that writes as JSON, and a command's <code>--json</code> prints exactly what the
-function returns.</p>
-<p>astra-tools runs no recipe. A runner, such as
-<a href="https://github.com/LightconeResearch/lightcone-cli">lightcone-cli</a>, decides what to build, in
-what order and where, builds it, and writes each result's record with
-<a href="api/#write_records"><code>write_records</code></a>. The <a href="https://astra-spec.org/0.1/">specification</a> says
-what an analysis means and what each rule asks.</p>
-<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
-<p>astra-tools needs Python 3.11 or later, and git, which it runs to read repositories.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>astra-tools<span class="w">   </span><span class="c1"># or: pip install astra-tools</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>astra<span class="w"> </span>--version
-</span></code></pre></div>
-<p>While astra-tools for ASTRA 0.1 has only release candidates, uv and pip skip them. Ask for them
-with <code>uv tool install --prerelease allow astra-tools</code>, or <code>pip install --pre astra-tools</code>.</p>
-<p>To run it once without installing it, name the version:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uvx<span class="w"> </span>astra-tools@&lt;version&gt;<span class="w"> </span>validate
-</span></code></pre></div>
-<p>It reads ASTRA 0.1 files, those whose <code>spec_version</code> is <code>0.1.x</code>. Files written for ASTRA 0.0.x
-need the 0.2 line of astra-tools (<code>astra-tools&lt;0.3</code>).</p>
-<h2 id="where-to-look">Where to look<a class="headerlink" href="#where-to-look" title="Permanent link">&para;</a></h2>
-<table>
-<thead>
-<tr>
-<th>Page</th>
-<th>What it holds</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="cli/">CLI reference</a></td>
-<td>Every <code>astra</code> command: its arguments, options, output and exit codes</td>
-</tr>
-<tr>
-<td><a href="api/">Python API</a></td>
-<td>The functions of <code>astra.api</code>, and what they raise</td>
-</tr>
-<tr>
-<td><a href="data-model/">Data model</a></td>
-<td>Every class the functions return, field by field, and how each writes as JSON</td>
-</tr>
-</tbody>
-</table>
-<h2 id="a-first-look">A first look<a class="headerlink" href="#a-first-look" title="Permanent link">&para;</a></h2>
-<div class="language-console highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="gp">$ </span>astra<span class="w"> </span>init<span class="w"> </span>my-analysis
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="go">✓ created astra.yaml</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="go">✓ created .gitignore</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="go">✓ created .git</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="go">✓ Converged ASTRA analysis scaffold: my-analysis</span>
-</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="gp">$ </span>astra<span class="w"> </span>validate<span class="w"> </span>my-analysis
-</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="go">astra.yaml: valid, 0 error(s), 0 warning(s)</span>
-</span></code></pre></div>
-<p>The same from Python:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">astra</span><span class="w"> </span><span class="kn">import</span> <span class="n">api</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">report</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">validate</span><span class="p">(</span><span class="s2">&quot;my-analysis&quot;</span><span class="p">)</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">assert</span> <span class="n">report</span><span class="o">.</span><span class="n">valid</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="n">analysis</span> <span class="o">=</span> <span class="n">api</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="s2">&quot;my-analysis&quot;</span><span class="p">)</span>
-</span></code></pre></div>
+<h2 id="working-with-reports">Working with reports<a class="headerlink" href="#working-with-reports" title="Permanent link">&para;</a></h2>
+<p>The <a href="api/">Python API</a> returns typed objects. Use <code>report.to_json()</code> to get a dictionary
+with the same fields the CLI and TypeScript SDK use. See the <a href="data-model/">data model</a>
+for field definitions, relationships and example JSON.</p>
+<p>The <a href="cli/">CLI reference</a> covers commands, options and exit codes.
+For a single report, use <code>astra validate astra.yaml --json</code>, <code>astra info --json</code> or
+<code>astra status --json</code>. Without a file argument, <code>astra validate --json</code> returns a list
+of reports, one per repository.</p>
+<h2 id="building-results">Building results<a class="headerlink" href="#building-results" title="Permanent link">&para;</a></h2>
+<p>The SDK resolves recipes without executing them. A <a href="api/#a-runner-in-brief">runner</a>
+chooses which results to build, runs the commands and calls
+<a href="api/#write_records"><code>write_records</code></a> to record the inputs, environment and output of each run.</p>
 
 
 
@@ -2008,13 +1933,13 @@ need the 0.2 line of astra-tools (<code>astra-tools&lt;0.3</code>).</p>
         
         
           
-          <a href="./cli/" class="md-footer__link md-footer__link--next" aria-label="Next: CLI reference">
+          <a href="./api/" class="md-footer__link md-footer__link--next" aria-label="Next: API reference">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                CLI reference
+                API reference
               </div>
             </div>
             <div class="md-footer__button md-icon">

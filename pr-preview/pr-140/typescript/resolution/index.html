@@ -29,7 +29,7 @@
     
     
       
-        <title>Resolve, inspect status, and read resources - ASTRA</title>
+        <title>Resolution and status - ASTRA</title>
       
     
     
@@ -54,6 +54,8 @@
       
     
     
+      <link rel="stylesheet" href="../../assets/brand/colors.css">
+    
       <link rel="stylesheet" href="../../stylesheets/astra.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
@@ -65,11 +67,10 @@
   
   <link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#F8F7F3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#221F20" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ASTRA">
-  <meta property="og:title" content="Resolve, inspect status, and read resources - ASTRA">
+  <meta property="og:title" content="Resolution and status - ASTRA">
   <meta property="og:description" content="ASTRA — Agentic Schema for Transparent Research Artifacts.">
   <meta property="og:image" content="https://astra-spec.org/latest/assets/brand/astra-social-card-1280x640.png">
   <meta property="og:image:width" content="1280">
@@ -95,7 +96,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#resolve-inspect-status-and-read-resources" class="md-skip">
+        <a href="#resolution-and-status" class="md-skip">
           Skip to content
         </a>
       
@@ -134,7 +135,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Resolve, inspect status, and read resources
+              Resolution and status
             
           </span>
         </div>
@@ -217,7 +218,7 @@
         <a href="../.." class="md-tabs__link">
           
   
-  Documentation
+  Guides
 
         </a>
       </li>
@@ -255,7 +256,7 @@
         <a href="../../tools/" class="md-tabs__link">
           
   
-  Python & CLI
+  Python SDK
 
         </a>
       </li>
@@ -276,7 +277,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  TypeScript
+  TypeScript SDK
 
         </a>
       </li>
@@ -402,7 +403,7 @@
   <span class="md-ellipsis">
     
   
-  Documentation
+  Guides
 
     
   </span>
@@ -417,7 +418,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Documentation
+  Guides
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -545,33 +546,6 @@
     
   
   Going further
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../about/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  About
 
     
   </span>
@@ -732,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-  Python & CLI
+  Python SDK
 
     
   </span>
@@ -747,7 +721,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Python & CLI
+  Python SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -786,14 +760,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/cli/" class="md-nav__link">
+      <a href="../../tools/api/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  CLI reference
+  API reference
 
     
   </span>
@@ -813,14 +787,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/api/" class="md-nav__link">
+      <a href="../../tools/cli/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Python API
+  CLI reference
 
     
   </span>
@@ -902,7 +876,7 @@
   <span class="md-ellipsis">
     
   
-  TypeScript
+  TypeScript SDK
 
     
   </span>
@@ -917,7 +891,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  TypeScript
+  TypeScript SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -937,6 +911,33 @@
     
   
   Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
 
     
   </span>
@@ -1050,6 +1051,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Resolved data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-from-other-commits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Files from other commits
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1071,6 +1089,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Resource reads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#batch-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Batch reads
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1125,33 +1160,6 @@
     
   
   Repository sources
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  API reference
 
     
   </span>
@@ -1339,7 +1347,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Roles and directives
 
     
   </span>
@@ -1586,7 +1594,7 @@
   <span class="md-ellipsis">
     
   
-  Theming
+  Theme integration
 
     
   </span>
@@ -1745,6 +1753,33 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1801,6 +1836,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Resolved data">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#files-from-other-commits" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Files from other commits
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1822,6 +1874,23 @@
       </span>
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="Resource reads">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#batch-reads" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Batch reads
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -1847,7 +1916,8 @@
   
   
     <div class="astra-project">
-      <a href="https://github.com/astra-project/astra-typescript/tree/v0.2.0rc3/docs">astra-typescript <span>v0.2.0rc3</span>
+      <a href="https://github.com/astra-project/astra-typescript/tree/3ad7344abfdef1aa9a24bb83572ce4f2c9c938cc/docs" title="astra-typescript @ 3ad7344abfdef1aa9a24bb83572ce4f2c9c938cc">
+        Source
       </a>
       <a href="../../installation/#typescript">Installation</a>
       <a href="../../getting-started/#read-the-plan-in-code">Tutorial</a>
@@ -1859,72 +1929,143 @@
   
 
 
-<h1 id="resolve-inspect-status-and-read-resources">Resolve, inspect status, and read resources<a class="headerlink" href="#resolve-inspect-status-and-read-resources" title="Permanent link">&para;</a></h1>
-<div class="language-ts highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">resolve</span><span class="p">,</span><span class="w"> </span><span class="nx">status</span><span class="p">,</span><span class="w"> </span><span class="nx">readResult</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@astra-spec/sdk/node&quot;</span><span class="p">;</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">indexResolvedAnalysis</span><span class="p">,</span><span class="w"> </span><span class="nx">selectResult</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@astra-spec/sdk&quot;</span><span class="p">;</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kd">const</span><span class="w"> </span><span class="nx">folder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/path/to/analysis&quot;</span><span class="p">;</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kd">const</span><span class="w"> </span><span class="nx">analysis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">resolve</span><span class="p">(</span><span class="nx">folder</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">offline</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kd">const</span><span class="w"> </span><span class="nx">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">indexResolvedAnalysis</span><span class="p">(</span><span class="nx">analysis</span><span class="p">);</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="kd">const</span><span class="w"> </span><span class="nx">selected</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">selectResult</span><span class="p">(</span><span class="nx">index</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;outputs.fit&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;universes.baseline&quot;</span><span class="p">);</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="kd">const</span><span class="w"> </span><span class="nx">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">status</span><span class="p">(</span><span class="nx">folder</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">offline</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">selected</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">selected</span><span class="p">.</span><span class="nx">command</span><span class="p">,</span><span class="w"> </span><span class="nx">selected</span><span class="p">.</span><span class="nx">places</span><span class="p">,</span><span class="w"> </span><span class="nx">report</span><span class="p">.</span><span class="nx">statuses</span><span class="p">[</span><span class="nx">selected</span><span class="p">.</span><span class="nx">id</span><span class="p">]);</span>
-</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">bytes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">readResult</span><span class="p">(</span><span class="nx">folder</span><span class="p">,</span><span class="w"> </span><span class="nx">selected</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">offline</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">}</span>
-</span></code></pre></div>
+<h1 id="resolution-and-status">Resolution and status<a class="headerlink" href="#resolution-and-status" title="Permanent link">&para;</a></h1>
+<p>Use <code>resolve</code> to see which results the analysis describes, <code>status</code> to check
+their provenance, and the resource functions to read available files.</p>
 <h2 id="resolved-data">Resolved data<a class="headerlink" href="#resolved-data" title="Permanent link">&para;</a></h2>
-<p><code>resolve</code> returns the same JSON shape as Python's <code>astra.api.resolve</code>. Analyses
-form a flat declaration graph with <code>""</code> as the root key. Declaration cycles
-and aliases are retained, while canonical keys choose the shortest declaration
-chain with alphabetical tie-breaking. Planned results are ordered after their
-result dependencies.</p>
-<p>Each working-tree output has one result, or one per root universe in which
-its selected branch exists. The report also includes results at commits that
-working-tree recipes or evidence need, with their dependencies. Runners choose
-which results to build.</p>
-<p>For example, the result <code>stage.fit#baseline</code> has the local record address
-<code>fit#baseline</code>. With a JSON output in the <code>stage</code> folder, the bytes are at
-<code>stage/results/baseline/fit.json</code> and the record is at
-<code>stage/.astra/records/baseline/fit.json.json</code>. A second declaration pointing
-to the same folder leads to the same result.</p>
+<p><code>resolve</code> returns a <code>ResolvedAnalysis</code> covering all universes. Its <code>analyses</code>
+array is a flat graph of declarations. The root has key <code>""</code>. Aliases and cycles
+are preserved. Each analysis has a canonical key derived from the shortest
+chain of declarations, with ties broken alphabetically.</p>
+<p>The <code>results</code> array lists each result after its dependencies. An output that
+varies with a decision has a result in each root universe where the selected
+branch exists. An independent output has a single result. Resolution also
+includes results at commits needed by working-tree recipes or evidence, along
+with their dependencies. A runner decides which results to build.</p>
+<p>For example, select the fit from the <code>stage</code> sub-analysis in the root
+<code>baseline</code> universe using the <a href="../reports/#lookups-and-selections">report index</a>.</p>
+<div class="language-ts highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">resolve</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@astra-spec/sdk/node&quot;</span><span class="p">;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">indexResolvedAnalysis</span><span class="p">,</span><span class="w"> </span><span class="nx">selectResult</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@astra-spec/sdk/reports&quot;</span><span class="p">;</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="kd">const</span><span class="w"> </span><span class="nx">analysis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">resolve</span><span class="p">();</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="kd">const</span><span class="w"> </span><span class="nx">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">indexResolvedAnalysis</span><span class="p">(</span><span class="nx">analysis</span><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kd">const</span><span class="w"> </span><span class="nx">fit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">selectResult</span><span class="p">(</span><span class="nx">index</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;stage.outputs.fit&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;universes.baseline&quot;</span><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">fit</span><span class="p">)</span><span class="w"> </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">fit</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">fit</span><span class="p">.</span><span class="nx">places</span><span class="p">[</span><span class="mf">0</span><span class="p">],</span><span class="w"> </span><span class="nx">fit</span><span class="p">.</span><span class="nx">command</span><span class="p">);</span>
+</span></code></pre></div>
+<p>For a JSON output in the <code>stage</code> folder, the selected result has these identifiers
+and paths.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>stage.fit#baseline</code></td>
+</tr>
+<tr>
+<td><code>places[0].address</code></td>
+<td><code>fit#baseline</code></td>
+</tr>
+<tr>
+<td><code>places[0].file_path</code></td>
+<td><code>stage/results/baseline/fit.json</code></td>
+</tr>
+<tr>
+<td><code>places[0].record_path</code></td>
+<td><code>stage/.astra/records/baseline/fit.json.json</code></td>
+</tr>
+</tbody>
+</table>
 <p><code>Result.inputs</code> lists the effective inputs after resolving switches and pins.
-<code>Output.inputs</code> and <code>Analysis.switches</code> preserve the authored references.
-Evidence cites an output, optionally pinned to a universe.</p>
-<p>For runners that stage historical files, <code>resolve(folder, { commits: ".cache/commits" })</code>
-renders working-tree commands using files at
-<code>.cache/commits/&lt;commit&gt;/&lt;repository-relative path&gt;</code>. Each command's paths are
-relative to its recipe's folder. Without this option, a working-tree recipe
-that needs a historical file has no rendered command. Committed results are
-read-only.</p>
+Use the <a href="../reports/#authored-dependencies">authored dependencies</a> to inspect
+other branches.</p>
+<h3 id="files-from-other-commits">Files from other commits<a class="headerlink" href="#files-from-other-commits" title="Permanent link">&para;</a></h3>
+<p>If a recipe needs a historical file, <code>resolve</code> omits its command unless
+the runner supplies a staging folder. For example,
+<code>resolve(".", { commits: ".cache/commits" })</code> renders commands that expect files
+at <code>.cache/commits/&lt;commit&gt;/&lt;repository-relative path&gt;</code>. The runner must put
+the files there. Command paths are relative to the recipe's folder.
+Results from a commit are read-only.</p>
 <h2 id="status">Status<a class="headerlink" href="#status" title="Permanent link">&para;</a></h2>
-<p><code>status</code> returns <code>StatusReport</code>. Each planned result is <code>unchanged</code>, <code>stale</code>, or
-<code>missing</code>; its byte availability is independently <code>present</code> or <code>absent</code>.
-For results, <code>present</code> means the recorded content is available, rather than
-merely that some file exists at the result path.</p>
-<p>The checker validates records, reads the analysis at each record's generation
-commit, compares the declaration and directly selected decisions/switch steps,
-checks input content, and propagates stale upstream results. Cosmetic label and
-description changes do not stale a result. Records retain the recorded execution
-environment and runner; the checker never executes recipes.</p>
-<p>Missing or unfetched result bytes do not alone stale its record. Git LFS pointers
-and git-annex SHA256 or SHA256E keys identify input content without a fetch.
-For other git-annex keys, such as MD5E, the runner must fetch the input before
-its content can be compared. A DVC sidecar is an ordinary file. An analysis
-that declares the data file as an input needs that file at its tracked path.</p>
-<p><code>resolve</code> and <code>status</code> currently open separate reads. Their <code>head</code> fields identify
-the Git commit, not uncommitted file contents; equal HEAD does not establish a
-single working-tree snapshot.</p>
+<p><code>status</code> returns a <code>StatusReport</code>. Look up <code>statuses</code> by result ID. Each entry
+answers two separate questions.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it tells you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>state</code></td>
+<td>Whether the provenance record is <code>unchanged</code>, <code>stale</code> or <code>missing</code></td>
+</tr>
+<tr>
+<td><code>bytes.state</code></td>
+<td>Whether content matching the record is <code>present</code> or <code>absent</code>, when checked</td>
+</tr>
+</tbody>
+</table>
+<p>A result can be unchanged even if its file is absent. The checker omits
+<code>bytes</code> for a result at a commit that no recipe reads. The report also includes
+<code>inputs</code> keyed by input reference and an <code>evidence</code> array with the insight
+reference and evidence index of each entry.</p>
+<div class="language-ts highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">status</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@astra-spec/sdk/node&quot;</span><span class="p">;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kd">const</span><span class="w"> </span><span class="nx">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">status</span><span class="p">();</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="p">[</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="p">]</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nb">Object</span><span class="p">.</span><span class="nx">entries</span><span class="p">(</span><span class="nx">report</span><span class="p">.</span><span class="nx">statuses</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">state</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">bytes</span><span class="o">?</span><span class="p">.</span><span class="nx">state</span><span class="p">,</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">why</span><span class="p">);</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>The checker validates records against the analysis at each generation commit.
+It compares the declaration, selected options, switch cases and input content,
+and propagates stale dependencies. Changes to labels and descriptions alone
+leave results unchanged. <code>why</code> lists diagnostics and <code>stale_inputs</code> identifies
+affected inputs.</p>
+<p>Git LFS pointers and git-annex SHA256 or SHA256E keys identify input content
+without a fetch. For other git-annex keys such as MD5E, fetch the input before
+comparing its content. A DVC sidecar is an ordinary file. The data file must
+be available at its tracked path if the analysis declares it as an input.</p>
+<p><code>resolve</code> and <code>status</code> read the working tree separately. Even if both reports
+give the same <code>head</code> commit, uncommitted files may have changed between calls.</p>
 <h2 id="resource-reads">Resource reads<a class="headerlink" href="#resource-reads" title="Permanent link">&para;</a></h2>
-<p><code>readInput(folder, inputRef, options?)</code> and <code>readResult(folder, resultId, options?)</code>
-return actual content bytes. They follow the model's owning repository/commit,
-so historical paths are read from Git objects rather than accidentally from the
-current working tree. A stand-in whose content is unavailable returns
-<code>undefined</code>; pointer text is never returned as content.</p>
-<p>Each result has one place at <code>placeIndex: 0</code>. Resource access
-validates/resolves the analysis internally. It reads available content independently
-of provenance state; use <code>status</code> when deciding whether that content is suitable
-for publication or downstream work.</p>
+<p><code>readInput(path, inputRef)</code> takes an element reference such as <code>inputs.catalog</code>.
+<code>readResult(path, resultId)</code> takes a result ID such as <code>stage.fit#baseline</code>.
+Each returns a <code>Uint8Array</code> from the appropriate working tree or Git commit.
+An unknown reference, missing file, unavailable stand-in or absent place
+returns <code>undefined</code>. Each result has one place at index <code>0</code>.</p>
+<p>Resource reads return available content even when the record is stale or
+missing. Check <a href="#status">status</a> before publishing a result.</p>
+<h3 id="batch-reads">Batch reads<a class="headerlink" href="#batch-reads" title="Permanent link">&para;</a></h3>
+<p>Both batch functions resolve once and skip unavailable content. They visit
+results in report order and accept a <a href="../api/#options">filter</a>.</p>
+<ul>
+<li><code>readResults</code> buffers one file at a time. Each <code>ResultContent</code> holds
+  <code>result</code>, <code>placeIndex</code> and <code>bytes</code>.</li>
+<li><code>resultResources</code> yields a <code>ResultResource</code> with <code>result</code>, <code>placeIndex</code>,
+  <code>read()</code> for the whole file and <code>chunks()</code> for a stream of byte arrays.</li>
+</ul>
+<p>This example counts the bytes of each fit without holding the entire file
+in memory.</p>
+<div class="language-ts highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">resultResources</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@astra-spec/sdk/node&quot;</span><span class="p">;</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">resource</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">resultResources</span><span class="p">(</span><span class="s2">&quot;.&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">  </span><span class="nx">filter</span><span class="o">:</span><span class="w"> </span><span class="kt">result</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">output</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">&quot;stage.outputs.fit&quot;</span><span class="p">,</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="p">}))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">  </span><span class="kd">let</span><span class="w"> </span><span class="nx">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">chunk</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">resource</span><span class="p">.</span><span class="nx">chunks</span><span class="p">())</span><span class="w"> </span><span class="nx">size</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="nx">chunk</span><span class="p">.</span><span class="nx">byteLength</span><span class="p">;</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">  </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">resource</span><span class="p">.</span><span class="nx">result</span><span class="p">.</span><span class="nx">id</span><span class="p">,</span><span class="w"> </span><span class="nx">size</span><span class="p">);</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>Enumeration can read a small prefix to identify stand-ins. Handles remain
+usable after enumeration. A later read sees working-tree changes and fails
+if the content is no longer available. Stopping a Node stream early closes
+the file or Git process. Chunk sizes can vary.</p>
 
 
 

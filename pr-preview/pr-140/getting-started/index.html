@@ -54,6 +54,8 @@
       
     
     
+      <link rel="stylesheet" href="../assets/brand/colors.css">
+    
       <link rel="stylesheet" href="../stylesheets/astra.css">
     
     <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
@@ -65,8 +67,7 @@
   
   <link rel="icon" href="../assets/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#F8F7F3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#221F20" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ASTRA">
   <meta property="og:title" content="Getting started - ASTRA">
@@ -219,7 +220,7 @@
         <a href="./.." class="md-tabs__link">
           
   
-  Documentation
+  Guides
 
         </a>
       </li>
@@ -257,7 +258,7 @@
         <a href="../tools/" class="md-tabs__link">
           
   
-  Python & CLI
+  Python SDK
 
         </a>
       </li>
@@ -276,7 +277,7 @@
         <a href="../typescript/" class="md-tabs__link">
           
   
-  TypeScript
+  TypeScript SDK
 
         </a>
       </li>
@@ -407,7 +408,7 @@
   <span class="md-ellipsis">
     
   
-  Documentation
+  Guides
 
     
   </span>
@@ -422,7 +423,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Documentation
+  Guides
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -730,33 +731,6 @@
 
               
             
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../about/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  About
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
           </ul>
         </nav>
       
@@ -905,7 +879,7 @@
   <span class="md-ellipsis">
     
   
-  Python & CLI
+  Python SDK
 
     
   </span>
@@ -920,7 +894,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Python & CLI
+  Python SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -959,14 +933,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../tools/cli/" class="md-nav__link">
+      <a href="../tools/api/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  CLI reference
+  API reference
 
     
   </span>
@@ -986,14 +960,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../tools/api/" class="md-nav__link">
+      <a href="../tools/cli/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Python API
+  CLI reference
 
     
   </span>
@@ -1070,7 +1044,7 @@
   <span class="md-ellipsis">
     
   
-  TypeScript
+  TypeScript SDK
 
     
   </span>
@@ -1085,7 +1059,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  TypeScript
+  TypeScript SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -1105,6 +1079,33 @@
     
   
   Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../typescript/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
 
     
   </span>
@@ -1213,33 +1214,6 @@
     
   
   Repository sources
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../typescript/api/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  API reference
 
     
   </span>
@@ -1427,7 +1401,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Roles and directives
 
     
   </span>
@@ -1674,7 +1648,7 @@
   <span class="md-ellipsis">
     
   
-  Theming
+  Theme integration
 
     
   </span>
@@ -1821,6 +1795,33 @@
     
   
   Governance
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
 
     
   </span>
@@ -2230,7 +2231,8 @@ Run either example from <code>my-analysis/</code>. Both libraries validate the a
 <p>The <a href="../tools/api/#resolve">Python API</a> and <a href="../typescript/resolution/#resolved-data">TypeScript SDK</a> return the same <a href="../tools/data-model/#result">result fields</a>.
 If you only need the JSON, run <a href="../tools/cli/#astra-info"><code>astra info --json</code></a>.</p>
 <h2 id="results-and-records">Results and records<a class="headerlink" href="#results-and-records" title="Permanent link">&para;</a></h2>
-<p>So far nothing has been built, and ASTRA itself doesn't build anything.
+<p>The rest of this walkthrough illustrates what a runner would produce with your own <code>compute.py</code> and <code>plot.py</code>.
+For a complete example with a script you can run, see <a href="../write-a-report/">Write a report</a>.
 Results are built by a <strong>runner</strong>, which runs each recipe in a clean checkout of a commit, then writes the result and a <strong>record</strong> of how it was made.
 A runner might be a tool built for ASTRA such as <a href="https://github.com/LightconeResearch/lightcone-cli">lightcone-cli</a>, a notebook, or a person.
 astra-tools' <a href="../tools/api/">Python API</a> gives a runner what it needs to read an analysis and write records.</p>

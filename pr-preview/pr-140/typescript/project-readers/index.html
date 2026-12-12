@@ -18,7 +18,7 @@
         <link rel="prev" href="../reports/">
       
       
-        <link rel="next" href="../api/">
+        <link rel="next" href="../../mystra/">
       
       
         
@@ -54,6 +54,8 @@
       
     
     
+      <link rel="stylesheet" href="../../assets/brand/colors.css">
+    
       <link rel="stylesheet" href="../../stylesheets/astra.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
@@ -65,8 +67,7 @@
   
   <link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#F8F7F3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#221F20" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ASTRA">
   <meta property="og:title" content="Repository sources - ASTRA">
@@ -217,7 +218,7 @@
         <a href="../.." class="md-tabs__link">
           
   
-  Documentation
+  Guides
 
         </a>
       </li>
@@ -255,7 +256,7 @@
         <a href="../../tools/" class="md-tabs__link">
           
   
-  Python & CLI
+  Python SDK
 
         </a>
       </li>
@@ -276,7 +277,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  TypeScript
+  TypeScript SDK
 
         </a>
       </li>
@@ -402,7 +403,7 @@
   <span class="md-ellipsis">
     
   
-  Documentation
+  Guides
 
     
   </span>
@@ -417,7 +418,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Documentation
+  Guides
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -545,33 +546,6 @@
     
   
   Going further
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../about/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  About
 
     
   </span>
@@ -732,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-  Python & CLI
+  Python SDK
 
     
   </span>
@@ -747,7 +721,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Python & CLI
+  Python SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -786,14 +760,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/cli/" class="md-nav__link">
+      <a href="../../tools/api/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  CLI reference
+  API reference
 
     
   </span>
@@ -813,14 +787,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/api/" class="md-nav__link">
+      <a href="../../tools/cli/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Python API
+  CLI reference
 
     
   </span>
@@ -902,7 +876,7 @@
   <span class="md-ellipsis">
     
   
-  TypeScript
+  TypeScript SDK
 
     
   </span>
@@ -917,7 +891,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  TypeScript
+  TypeScript SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -937,6 +911,33 @@
     
   
   Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
 
     
   </span>
@@ -1046,6 +1047,23 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Repository sources
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="././" class="md-nav__link md-nav__link--active">
         
   
@@ -1062,33 +1080,59 @@
 
       </a>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../api/" class="md-nav__link">
         
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
-  <span class="md-ellipsis">
+  
     
   
-  API reference
-
-    
-  </span>
   
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#analysis-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Analysis source
+      </span>
+    </span>
+  </a>
   
-
-      </a>
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#node-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Node provider
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#git-history-and-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Git history and cache
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -1269,7 +1313,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Roles and directives
 
     
   </span>
@@ -1516,7 +1560,7 @@
   <span class="md-ellipsis">
     
   
-  Theming
+  Theme integration
 
     
   </span>
@@ -1675,6 +1719,33 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1699,6 +1770,11 @@
                       
                     
                     
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
                   
                   <div class="md-sidebar__inner">
                     
@@ -1710,6 +1786,47 @@
   
     
   
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#analysis-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Analysis source
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#node-provider" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Node provider
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#git-history-and-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Git history and cache
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
   
 </nav>
                   </div>
@@ -1731,7 +1848,8 @@
   
   
     <div class="astra-project">
-      <a href="https://github.com/astra-project/astra-typescript/tree/v0.2.0rc3/docs">astra-typescript <span>v0.2.0rc3</span>
+      <a href="https://github.com/astra-project/astra-typescript/tree/3ad7344abfdef1aa9a24bb83572ce4f2c9c938cc/docs" title="astra-typescript @ 3ad7344abfdef1aa9a24bb83572ce4f2c9c938cc">
+        Source
       </a>
       <a href="../../installation/#typescript">Installation</a>
       <a href="../../getting-started/#read-the-plan-in-code">Tutorial</a>
@@ -1744,47 +1862,90 @@
 
 
 <h1 id="repository-sources">Repository sources<a class="headerlink" href="#repository-sources" title="Permanent link">&para;</a></h1>
-<p>The host-neutral engine takes an <code>AnalysisSource</code>:</p>
+<p>The <a href="../api/#node-workflows">Node functions</a> use <code>NodeSourceProvider</code> to read
+files and Git history. Applications such as browser editors and Jupyter
+extensions can supply a provider backed by their own repository service.</p>
+<h2 id="analysis-source">Analysis source<a class="headerlink" href="#analysis-source" title="Permanent link">&para;</a></h2>
+<p>The <a href="../api/#host-neutral-workflows">host-neutral functions</a> accept an
+<code>AnalysisSource</code>. The source interfaces are exported from <code>@astra-spec/sdk</code>
+and <code>@astra-spec/sdk/resolver</code>.</p>
 <div class="language-ts highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kd">interface</span><span class="w"> </span><span class="nx">AnalysisSource</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="k">readonly</span><span class="w"> </span><span class="nx">reader</span><span class="o">:</span><span class="w"> </span><span class="kt">Tree</span><span class="p">;</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="k">readonly</span><span class="w"> </span><span class="nx">folder</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="k">readonly</span><span class="w"> </span><span class="nx">provider</span><span class="o">:</span><span class="w"> </span><span class="kt">SourceProvider</span><span class="p">;</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">}</span>
 </span></code></pre></div>
-<p><code>folder</code> is the requested directory relative to the tree root. Workflows read
-<code>astra.yaml</code> at that root, including when invoked from a sub-analysis. Paths use POSIX separators.
-A <code>Tree</code> represents a working tree or commit
-snapshot and supplies binary reads, exact entry kinds, tracked paths, the
-repository and commit it reads, and stand-in content through <code>follow</code>. It distinguishes
-files, folders, symlinks and Git links. Regular source reads never follow symlinks.</p>
-<p><code>SourceProvider</code> supplies declaration resolution, historical trees, remote commits
-and offline behavior. <code>Repository</code> supplies HEAD/commit queries, ancestry,
-default remote, an optional shallow-clone edge, and tracked paths. <code>FollowedFile</code>
-supports content reads and an optional streaming digest; <code>Tree</code> can also supply streaming digests.</p>
-<p>Browser and Jupyter hosts can implement these interfaces using their repository
-service. A filesystem-only Contents API cannot provide commit, tracking and
-submodule facts by itself. The engine applies ASTRA semantics in TypeScript;
-the provider supplies bytes and Git facts.</p>
-<p>For Node, use the built-in provider:</p>
+<p><code>folder</code> is the requested directory relative to the tree root. Paths use POSIX
+separators. The SDK reads the root <code>astra.yaml</code> even when the request starts
+in a sub-analysis.</p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Responsibilities</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SourceProvider</code></td>
+<td>Open working trees and commits, resolve declarations and control offline access</td>
+</tr>
+<tr>
+<td><code>Tree</code></td>
+<td>Read files in a working tree or commit, inspect entries and tracking, and follow recognised stand-ins</td>
+</tr>
+<tr>
+<td><code>Repository</code></td>
+<td>Query HEAD, commits, ancestry, the default remote, shallow history boundaries and tracked paths</td>
+</tr>
+<tr>
+<td><code>Entry</code></td>
+<td>Identify a file, folder, symlink or Git link by <code>EntryKind</code></td>
+</tr>
+<tr>
+<td><code>FollowedFile</code></td>
+<td>Read the content behind a stand-in</td>
+</tr>
+<tr>
+<td><code>Digest</code></td>
+<td>Give a content hash and size</td>
+</tr>
+</tbody>
+</table>
+<p>A provider resolves a <code>Declaration</code> to a <code>DeclarationSource</code>. Its
+<code>DeclarationOutcome</code> is <code>reached</code>, <code>outside</code>, <code>missing</code>, <code>absent</code> or
+<code>unreachable</code>. A filesystem-only service also needs Git metadata to determine
+commit ancestry, file tracking and submodule boundaries.</p>
+<p>Ordinary source reads never follow symlinks. Implement <code>Tree.follow</code> for
+recognised large-file stand-ins. Both <code>Tree</code> and <code>FollowedFile</code> can supply
+streaming digests and optional <code>chunks</code> methods. Without <code>chunks</code>, the SDK
+falls back to a whole-file read.</p>
+<h2 id="node-provider">Node provider<a class="headerlink" href="#node-provider" title="Permanent link">&para;</a></h2>
+<p>Use the built-in provider directly to pass a working tree to host-neutral code.</p>
 <div class="language-ts highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">NodeSourceProvider</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@astra-spec/sdk/node&quot;</span><span class="p">;</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">resolve</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@astra-spec/sdk/resolver&quot;</span><span class="p">;</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kd">const</span><span class="w"> </span><span class="nx">provider</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">NodeSourceProvider</span><span class="p">({</span><span class="w"> </span><span class="nx">offline</span><span class="o">:</span><span class="w"> </span><span class="kt">true</span><span class="w"> </span><span class="p">});</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="kd">const</span><span class="w"> </span><span class="nx">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">provider</span><span class="p">.</span><span class="nx">worktree</span><span class="p">(</span><span class="s2">&quot;/path/to/analysis&quot;</span><span class="p">);</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="kd">const</span><span class="w"> </span><span class="nx">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">provider</span><span class="p">.</span><span class="nx">worktree</span><span class="p">();</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="kd">const</span><span class="w"> </span><span class="nx">analysis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">resolve</span><span class="p">(</span><span class="nx">source</span><span class="p">);</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">analysis</span><span class="p">.</span><span class="nx">results</span><span class="p">);</span>
 </span></code></pre></div>
-<p>The Node provider uses Git directly, reads commit objects without checking them
-out, and fetches declared remote roots into the cache. Local declarations stay
-inside one repository. A declaration with a commit must reach a repository root.
-A clone made a few commits deep (<code>git clone --depth 1</code>, as CI checkouts and
-hosted builds make) lacks earlier commits: the provider reads a commit it lacks,
-and the history needed to check that it is an ancestor, from the clone's default
-remote into the cache, unless offline. The clone itself is left unchanged.
-The provider recognizes Git LFS and git-annex stand-ins at the declared file path.
-It reads bounded prefixes to identify pointers and streams file content for hashing.</p>
-<p>Source instances cache directory/object lookups for one operation. Open a fresh
-source to observe structural file changes; a provider is not an atomic filesystem
-snapshot.</p>
+<p>The Node provider recognises Git LFS and git-annex stand-ins at the declared
+file path. It reads bounded prefixes to identify pointers and streams files
+for hashing. A source caches directory and object lookups during an operation.
+Open a fresh source after structural changes to the working tree.</p>
+<h2 id="git-history-and-cache">Git history and cache<a class="headerlink" href="#git-history-and-cache" title="Permanent link">&para;</a></h2>
+<p>Local declarations stay within one repository. A declaration with a commit
+must reach a repository root. The provider reads Git objects without checking
+out the commit. It uses the user's Git authentication settings with interactive
+password prompts disabled.</p>
+<p>For remote declarations the provider fetches commits into a cache. In a
+shallow clone, it can also fetch a missing commit and the history needed to
+check its ancestry from the default remote. The local clone stays unchanged.
+Use <a href="../api/#options"><code>offline</code></a> to restrict reads to local and cached objects.</p>
+<p>The cache supports both SHA-1 and SHA-256 repositories. An existing cache with
+the wrong Git object format raises <code>CacheError</code>. Choose a fresh directory
+with <code>cacheDir</code> or <code>ASTRA_CACHE_DIR</code>.</p>
 
 
 
@@ -1842,13 +2003,13 @@ snapshot.</p>
         
         
           
-          <a href="../api/" class="md-footer__link md-footer__link--next" aria-label="Next: API reference">
+          <a href="../../mystra/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                API reference
+                Overview
               </div>
             </div>
             <div class="md-footer__button md-icon">

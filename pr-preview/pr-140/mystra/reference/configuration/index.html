@@ -54,6 +54,8 @@
       
     
     
+      <link rel="stylesheet" href="../../../assets/brand/colors.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/astra.css">
     
     <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
@@ -65,8 +67,7 @@
   
   <link rel="icon" href="../../../assets/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#F8F7F3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#221F20" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ASTRA">
   <meta property="og:title" content="Configuration - ASTRA">
@@ -217,7 +218,7 @@
         <a href="../../.." class="md-tabs__link">
           
   
-  Documentation
+  Guides
 
         </a>
       </li>
@@ -255,7 +256,7 @@
         <a href="../../../tools/" class="md-tabs__link">
           
   
-  Python & CLI
+  Python SDK
 
         </a>
       </li>
@@ -274,7 +275,7 @@
         <a href="../../../typescript/" class="md-tabs__link">
           
   
-  TypeScript
+  TypeScript SDK
 
         </a>
       </li>
@@ -402,7 +403,7 @@
   <span class="md-ellipsis">
     
   
-  Documentation
+  Guides
 
     
   </span>
@@ -417,7 +418,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Documentation
+  Guides
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -545,33 +546,6 @@
     
   
   Going further
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../about/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  About
 
     
   </span>
@@ -732,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-  Python & CLI
+  Python SDK
 
     
   </span>
@@ -747,7 +721,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Python & CLI
+  Python SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -786,14 +760,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tools/cli/" class="md-nav__link">
+      <a href="../../../tools/api/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  CLI reference
+  API reference
 
     
   </span>
@@ -813,14 +787,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tools/api/" class="md-nav__link">
+      <a href="../../../tools/cli/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Python API
+  CLI reference
 
     
   </span>
@@ -897,7 +871,7 @@
   <span class="md-ellipsis">
     
   
-  TypeScript
+  TypeScript SDK
 
     
   </span>
@@ -912,7 +886,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  TypeScript
+  TypeScript SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -932,6 +906,33 @@
     
   
   Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../typescript/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
 
     
   </span>
@@ -1040,33 +1041,6 @@
     
   
   Repository sources
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../typescript/api/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  API reference
 
     
   </span>
@@ -1262,7 +1236,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Roles and directives
 
     
   </span>
@@ -1571,28 +1545,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#live-reload" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Live reload
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#rendering-and-bibliography" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Rendering and bibliography
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1616,7 +1568,7 @@
   <span class="md-ellipsis">
     
   
-  Theming
+  Theme integration
 
     
   </span>
@@ -1775,6 +1727,33 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1855,28 +1834,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#live-reload" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Live reload
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#rendering-and-bibliography" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Rendering and bibliography
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -1942,7 +1899,8 @@
   
   
     <div class="astra-project">
-      <a href="https://github.com/astra-project/MySTRA/tree/v0.1.0rc2/docs">MySTRA <span>v0.1.0rc2</span>
+      <a href="https://github.com/astra-project/MySTRA/tree/6df0262f8f9583f8b1dc82a37335456207084f0b/docs" title="MySTRA @ 6df0262f8f9583f8b1dc82a37335456207084f0b">
+        Source
       </a>
       <a href="../../../installation/#myst-and-mystra">Installation</a>
       <a href="../../../write-a-report/">Tutorial</a>
@@ -1955,79 +1913,64 @@
 
 
 <h1 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h1>
-<p>MySTRA needs an ASTRA 0.1 analysis in a Git repository. The plugin supports
-Node.js 20+ and bundles its TypeScript SDK. The documented <code>mystmd</code> 1.15.0 build
-requires Node.js 22+. See <a href="../../getting-started/#prerequisites">getting started</a>.</p>
 <h2 id="mystyml"><code>myst.yml</code><a class="headerlink" href="#mystyml" title="Permanent link">&para;</a></h2>
-<p>MyST loads the single plugin file referenced in its configuration:</p>
-<div class="language-yaml highlight"><span class="filename">myst.yml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">project</span><span class="p">:</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">plugins</span><span class="p">:</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/astra-project/MySTRA/releases/download/v0.1.0rc2/mystra.mjs</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">toc</span><span class="p">:</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">index.md</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="nt">site</span><span class="p">:</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%402.1.1/book-theme.zip</span>
+<p>Add the plugin URL to <code>project.plugins</code> in the <a href="../../getting-started/">project root</a>.
+MyST fetches the bundled file on the first build. Pin the plugin and theme versions
+to make the build reproducible.</p>
+<div class="language-yaml highlight"><span class="filename">myst.yml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">project</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">plugins</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/astra-project/MySTRA/releases/download/v0.1.0rc2/mystra.mjs</span>
 </span></code></pre></div>
-<p>The plugin URL pins a release tag, here <code>v0.1.0rc2</code>, which reads ASTRA 0.1 as of
-astra-spec 0.1.0rc3. MyST fetches and caches the file on the first build. Keep a
-pinned tag for a reproducible publication. <code>…/releases/latest/download/mystra.mjs</code> tracks the
-newest stable release instead; GitHub's <code>latest</code> skips release candidates, so it
-reads ASTRA 0.1 analyses only from v0.1.0 on. All other <code>myst.yml</code> settings are
-<a href="https://mystmd.org/guide/frontmatter">standard MyST project configuration</a>.</p>
+<p>Set <code>site.template</code> to a <a href="https://github.com/jupyter-book/myst-theme/releases">book theme release</a>.
+Theme 2 requires MyST CLI 1.11.0 or later.
+For CLI 1.10.1 use <a href="https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%401.4.1/book-theme.zip">book theme 1.4.1</a>.
+MyST manages the <a href="https://mystmd.org/guide/frontmatter">project settings</a>, including the
+bibliography and <a href="../../authoring/multi-page/">table of contents</a>.</p>
 <h2 id="project-root-and-universe">Project root and universe<a class="headerlink" href="#project-root-and-universe" title="Permanent link">&para;</a></h2>
-<p>Run MyST from the folder containing the root <code>astra.yaml</code>. Authored universes
-are entries of <code>universes</code> in that file. MySTRA resolves every universe together,
-then selects the first root universe in authored order for page presentation.
-Only the root has universes, and they set the decisions of every sub-analysis,
-so a page scoped to a sub-analysis uses them too. If the root has none, a page
-has no universe. An analysis declared at a commit keeps the universes of that
-commit. A page never defaults to one; name it explicitly, as in
-<code>astra_universe: previous.universes.baseline</code>, to show the decisions selected
-there.</p>
-<p>Set a page default explicitly with frontmatter:</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">astra_scope</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">stage</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">astra_universe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">universes.alternate</span>
-</span></code></pre></div>
-<p>Override it on a block with <code>:universe: universes.alternate</code>, or on a role with
-<code>{astra:value universe=universes.alternate}</code>. The option is a complete SDK universe
-ref. Unknown refs produce an authoring diagnostic. Values and output blocks use
-the selected result; a once-built result is shared across universes.</p>
-<p>The SDK validates the complete analysis before rendering. Errors include the
-source file, JSON Pointer and validation code. The plugin emits visible fallback
-text rather than a partial publication payload when resolution fails.</p>
+<p>MySTRA resolves the full analysis before selecting the result to show for each
+reference. The first matching setting below determines the universe.</p>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Setting</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Option on an individual role or directive</td>
+<td><code>universe=universes.robust</code> or <code>:universe: universes.robust</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Page frontmatter</td>
+<td><code>astra_universe: universes.robust</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Analysis default</td>
+<td>The first universe listed in the root <code>astra.yaml</code>, if any</td>
+</tr>
+</tbody>
+</table>
+<p>Use a complete universe reference. An unknown reference produces a diagnostic.
+A result built once is available across universes.</p>
+<p>The root universe also selects options in every sub-analysis. The page's
+<a href="../../authoring/multi-page/#page-scope"><code>astra_scope</code></a> tells the theme which analysis
+to highlight. It leaves the universe selection and paths unchanged.</p>
+<p>An analysis declared at a commit retains its own universes. Select one explicitly,
+for example with <code>astra_universe: previous.universes.baseline</code>.
+The SDK can fetch missing history from a shallow clone's remote into its cache
+(<code>ASTRA_CACHE_DIR</code>) without changing the clone.</p>
 <h2 id="result-content">Result content<a class="headerlink" href="#result-content" title="Permanent link">&para;</a></h2>
-<p>The SDK owns result planning and repository-relative places. MySTRA streams the
-actual bytes of every result a page can display (figures, tables, metrics and
-reports) through <code>resultResources</code>, including historical commit trees and
-large-file stand-ins. Each result has one place, beside the recipe that makes
-it. MySTRA streams chunks to a temporary file while hashing, then atomically
-materializes a content-hashed file under <code>_build/astra-resources/</code> for MyST's
-asset pipeline.
-Unchanged bytes keep their existing file, so MyST does not copy them again. It
-never scans result directories or derives result paths itself.</p>
-<p><code>data</code> outputs are datasets that no page displays, so MySTRA neither reads nor
-publishes their bytes. Their results stay in the published reports with their
-places, and a placed data output, or evidence citing one, renders as its label
-and the file path of its result. <code>{astra:value}</code> reads metric and table outputs,
-not data outputs.</p>
-<p>Resources for all resolved universes are included in publication v2. Rich themes
-can switch universes with SDK selectors and the resource map, without a server
-round trip. Provenance state comes from <code>StatusReport</code>; actual content can remain
-available when its provenance record is missing or stale.</p>
-<h2 id="live-reload">Live reload<a class="headerlink" href="#live-reload" title="Permanent link">&para;</a></h2>
-<p>Concurrent document transforms share in-flight project work. Completed reports
-are refreshed on the next document pass: Git HEAD, dirty inputs, nested analyses,
-records and actual result bytes can all change independently of file metadata.
-There is no completed-project cache.</p>
-<p>MyST still needs a document rebuild to invoke the plugin. After changing ASTRA
-or result files during <code>myst start</code>, re-save a Markdown page or restart the server
-if that edit does not itself trigger a rebuild.</p>
-<h2 id="rendering-and-bibliography">Rendering and bibliography<a class="headerlink" href="#rendering-and-bibliography" title="Permanent link">&para;</a></h2>
-<p>Stock MyST themes render the neutral figures, tables, decisions and findings.
-The ASTRA theme adds shared interactive UI using the versioned
-<a href="../theming/">publication transport</a>. Literature citations use MyST's citation
-pipeline and the project's normal bibliography configuration.</p>
+<p>The TypeScript SDK locates each result in the working tree or at its declared
+commit. MySTRA includes available figures, tables, metrics and reports from <strong>all</strong>
+resolved universes in the <a href="../theming/#browser-asset-urls">resources sent to the theme</a>.
+Check which files the site will include before publishing it.</p>
+<p>For a <code>data</code> output, MySTRA publishes the label and result path only.
+Use a metric or a table to <a href="../../authoring/live-values/">insert a value</a> in a sentence.</p>
 
 
 
@@ -2085,13 +2028,13 @@ pipeline and the project's normal bibliography configuration.</p>
         
         
           
-          <a href="../theming/" class="md-footer__link md-footer__link--next" aria-label="Next: Theming">
+          <a href="../theming/" class="md-footer__link md-footer__link--next" aria-label="Next: Theme integration">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Theming
+                Theme integration
               </div>
             </div>
             <div class="md-footer__button md-icon">

@@ -15,10 +15,10 @@
         <link rel="canonical" href="https://astra-spec.org/typescript/api/">
       
       
-        <link rel="prev" href="../project-readers/">
+        <link rel="prev" href="../">
       
       
-        <link rel="next" href="../../mystra/">
+        <link rel="next" href="../validation/">
       
       
         
@@ -29,7 +29,7 @@
     
     
       
-        <title>Public API reference - ASTRA</title>
+        <title>TypeScript API - ASTRA</title>
       
     
     
@@ -54,6 +54,8 @@
       
     
     
+      <link rel="stylesheet" href="../../assets/brand/colors.css">
+    
       <link rel="stylesheet" href="../../stylesheets/astra.css">
     
     <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
@@ -65,11 +67,10 @@
   
   <link rel="icon" href="../../assets/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#F8F7F3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#221F20" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ASTRA">
-  <meta property="og:title" content="Public API reference - ASTRA">
+  <meta property="og:title" content="TypeScript API - ASTRA">
   <meta property="og:description" content="ASTRA — Agentic Schema for Transparent Research Artifacts.">
   <meta property="og:image" content="https://astra-spec.org/latest/assets/brand/astra-social-card-1280x640.png">
   <meta property="og:image:width" content="1280">
@@ -95,7 +96,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#public-api-reference" class="md-skip">
+        <a href="#typescript-api" class="md-skip">
           Skip to content
         </a>
       
@@ -134,7 +135,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Public API reference
+              TypeScript API
             
           </span>
         </div>
@@ -217,7 +218,7 @@
         <a href="../.." class="md-tabs__link">
           
   
-  Documentation
+  Guides
 
         </a>
       </li>
@@ -255,7 +256,7 @@
         <a href="../../tools/" class="md-tabs__link">
           
   
-  Python & CLI
+  Python SDK
 
         </a>
       </li>
@@ -276,7 +277,7 @@
         <a href="../" class="md-tabs__link">
           
   
-  TypeScript
+  TypeScript SDK
 
         </a>
       </li>
@@ -402,7 +403,7 @@
   <span class="md-ellipsis">
     
   
-  Documentation
+  Guides
 
     
   </span>
@@ -417,7 +418,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Documentation
+  Guides
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -545,33 +546,6 @@
     
   
   Going further
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../about/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  About
 
     
   </span>
@@ -732,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-  Python & CLI
+  Python SDK
 
     
   </span>
@@ -747,7 +721,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Python & CLI
+  Python SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -786,14 +760,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/cli/" class="md-nav__link">
+      <a href="../../tools/api/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  CLI reference
+  API reference
 
     
   </span>
@@ -813,14 +787,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../tools/api/" class="md-nav__link">
+      <a href="../../tools/cli/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Python API
+  CLI reference
 
     
   </span>
@@ -902,7 +876,7 @@
   <span class="md-ellipsis">
     
   
-  TypeScript
+  TypeScript SDK
 
     
   </span>
@@ -917,7 +891,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  TypeScript
+  TypeScript SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -944,6 +918,141 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#node-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Node workflows
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Node workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Options
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#host-neutral-workflows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Host-neutral workflows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Errors
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#migrating-from-sdk-01" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Migrating from SDK 0.1
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
     </li>
   
 
@@ -1052,124 +1161,6 @@
   
 
       </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-    
-  
-  
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  API reference
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="././" class="md-nav__link md-nav__link--active">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  API reference
-
-    
-  </span>
-  
-  
-
-      </a>
-      
-        
-
-
-<nav class="md-nav md-nav--secondary" aria-label="On this page">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      On this page
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
-      
-        <li class="md-nav__item">
-  <a href="#node-workflows" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Node workflows
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#host-neutral-workflows" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Host-neutral workflows
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#errors" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Errors
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#breaking-changes-from-sdk-01" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Breaking changes from SDK 0.1
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -1350,7 +1341,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Roles and directives
 
     
   </span>
@@ -1597,7 +1588,7 @@
   <span class="md-ellipsis">
     
   
-  Theming
+  Theme integration
 
     
   </span>
@@ -1756,6 +1747,33 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1812,6 +1830,23 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Node workflows">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Options
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -1837,10 +1872,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#breaking-changes-from-sdk-01" class="md-nav__link">
+  <a href="#migrating-from-sdk-01" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        Breaking changes from SDK 0.1
+        Migrating from SDK 0.1
       </span>
     </span>
   </a>
@@ -1869,7 +1904,8 @@
   
   
     <div class="astra-project">
-      <a href="https://github.com/astra-project/astra-typescript/tree/v0.2.0rc3/docs">astra-typescript <span>v0.2.0rc3</span>
+      <a href="https://github.com/astra-project/astra-typescript/tree/3ad7344abfdef1aa9a24bb83572ce4f2c9c938cc/docs" title="astra-typescript @ 3ad7344abfdef1aa9a24bb83572ce4f2c9c938cc">
+        Source
       </a>
       <a href="../../installation/#typescript">Installation</a>
       <a href="../../getting-started/#read-the-plan-in-code">Tutorial</a>
@@ -1881,14 +1917,16 @@
   
 
 
-<h1 id="public-api-reference">Public API reference<a class="headerlink" href="#public-api-reference" title="Permanent link">&para;</a></h1>
+<h1 id="typescript-api">TypeScript API<a class="headerlink" href="#typescript-api" title="Permanent link">&para;</a></h1>
 <h2 id="node-workflows">Node workflows<a class="headerlink" href="#node-workflows" title="Permanent link">&para;</a></h2>
-<p>Import these functions from <code>@astra-spec/sdk/node</code>:</p>
+<p>Import these functions from <code>@astra-spec/sdk/node</code>. They require Node.js 20 or later
+and Git. The <code>path</code> argument accepts any folder in the working tree. Functions
+with an optional path default to the current directory.</p>
 <table>
 <thead>
 <tr>
-<th>Export</th>
-<th>Result</th>
+<th>Function</th>
+<th>Return type</th>
 </tr>
 </thead>
 <tbody>
@@ -1922,74 +1960,83 @@
 </tr>
 </tbody>
 </table>
-<p><code>path</code> is any folder in the repository. Calls that omit the path use the current folder.
-<code>NodeSourceOptions</code> has <code>offline?: boolean</code> and <code>cacheDir?: string</code>.
-<code>resolve</code> also accepts <code>commits?: string</code>, the repository-relative staging folder
-for files from commits. Empty paths, absolute paths and paths that resolve to
-or above the repository root raise <code>RangeError</code>.</p>
-<p><code>readResult</code> accepts <code>placeIndex?: number</code>, defaulting to zero. A missing
-resource, unknown ref/result, unfetched stand-in, or absent place returns
-<code>undefined</code>. Invalid negative/noninteger place indices throw <code>RangeError</code>.</p>
-<p><code>readResults</code> validates and resolves once, then streams available content in
-resolved-result order. Each item is <code>{ result: Result, placeIndex: number,
-bytes: Uint8Array }</code>. It yields available files from each result’s single
-place, with <code>placeIndex: 0</code>. This supports publication/resource builds
-without resolving the analysis again for every file or retaining all bytes in
-memory. Definitions come from one resolved plan; worktree bytes are read as the
-iterator advances, rather than captured as an atomic filesystem snapshot.</p>
-<p>Both batch APIs accept <code>filter?: (result: Result) =&gt; boolean</code>, applied before
-content lookup. <code>readResults</code> buffers one whole file per yielded item.
-<code>resultResources</code> instead yields <code>{ result, placeIndex, read, chunks }</code> handles:
-<code>read()</code> returns the whole file; <code>chunks()</code> yields <code>Uint8Array</code> chunks with
-backpressure. Handles remain usable after enumeration. Content lookup can read
-a small prefix to recognize large-file pointers, but full content is deferred.
-Worktree changes after enumeration are visible; deleting content can make a later
-read fail. Each read checks stand-ins again; content that became unfetched fails
-instead of returning pointer bytes. Missing/unfetched content is omitted when
-enumerating, as in <code>readResults</code>.</p>
-<div class="language-ts highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">resultResources</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@astra-spec/sdk/node&quot;</span><span class="p">;</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">resource</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">resultResources</span><span class="p">(</span><span class="nx">folder</span><span class="p">,</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">  </span><span class="nx">filter</span><span class="o">:</span><span class="w"> </span><span class="kt">result</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="nx">result</span><span class="p">.</span><span class="nx">output</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="s2">&quot;outputs.catalog&quot;</span><span class="p">,</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="p">}))</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="p">(</span><span class="kd">const</span><span class="w"> </span><span class="nx">chunk</span><span class="w"> </span><span class="k">of</span><span class="w"> </span><span class="nx">resource</span><span class="p">.</span><span class="nx">chunks</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">destination</span><span class="p">.</span><span class="nx">write</span><span class="p">(</span><span class="nx">chunk</span><span class="p">);</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">  </span><span class="p">}</span>
-</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="p">}</span>
-</span></code></pre></div>
-<p>The Node provider streams ordinary files, available stand-in content and historical
-Git blobs without buffering whole files. Stopping iteration early closes the file
-or Git process. Custom providers may implement optional <code>Tree.chunks(path)</code> and
-<code>FollowedFile.chunks()</code>; without them, chunk iteration falls back to a whole-file
-read. Chunk boundaries are not part of the API contract.</p>
-<p><code>offline</code> prevents remote/lazy object fetching. Git authentication follows the
-user's Git setup, with interactive password prompting disabled. The remote cache
-defaults to astra-tools' platform convention, respects <code>ASTRA_CACHE_DIR</code>, and can
-be overridden with an absolute <code>cacheDir</code>.</p>
-<p>Native remote caches support SHA-1 and SHA-256 repositories. An existing cache
-with the wrong object format raises <code>CacheError</code>; choose a fresh cache directory.
-SHA-256 remote support is a deliberate improvement over the pinned Python
-reference, which initializes remote caches as SHA-1. The shared JSON model is
-unchanged.</p>
-<p><code>NodeSourceProvider</code> is exported for integrations that want to open sources
-explicitly. Its <code>worktree(path?)</code> returns an <code>AnalysisSource</code>.</p>
+<h3 id="options">Options<a class="headerlink" href="#options" title="Permanent link">&para;</a></h3>
+<p>Every Node function accepts <code>NodeSourceOptions</code>. Pass any additional options in
+the same object.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Applies to</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>offline?: boolean</code></td>
+<td>All</td>
+<td>Disable remote fetches, including lazy Git object fetches. Defaults to <code>false</code>.</td>
+</tr>
+<tr>
+<td><code>cacheDir?: string</code></td>
+<td>All</td>
+<td>Absolute path to the Git cache. Overrides <code>ASTRA_CACHE_DIR</code> and the platform default.</td>
+</tr>
+<tr>
+<td><code>commits?: string</code></td>
+<td><code>resolve</code></td>
+<td>Folder where a runner stages <a href="../resolution/#resolved-data">files from other commits</a>. Must be a relative path below the repository root. An empty, absolute or out-of-bounds staging path raises <code>RangeError</code>.</td>
+</tr>
+<tr>
+<td><code>placeIndex?: number</code></td>
+<td><code>readResult</code></td>
+<td>Zero-based place index. Defaults to <code>0</code>. Values other than non-negative safe integers raise <code>RangeError</code>.</td>
+</tr>
+<tr>
+<td><code>filter?: (result: Result) =&gt; boolean</code></td>
+<td><code>readResults</code>, <code>resultResources</code></td>
+<td>Select results before looking up file content.</td>
+</tr>
+</tbody>
+</table>
+<p>See <a href="../resolution/#resource-reads">resource reads</a> for file availability, streaming and the
+difference between <code>ResultContent</code> and <code>ResultResource</code>.</p>
 <h2 id="host-neutral-workflows">Host-neutral workflows<a class="headerlink" href="#host-neutral-workflows" title="Permanent link">&para;</a></h2>
-<p>The root <code>@astra-spec/sdk</code> and <code>@astra-spec/sdk/resolver</code> expose:</p>
-<div class="language-ts highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nx">validate</span><span class="p">(</span><span class="nx">source</span><span class="o">:</span><span class="w"> </span><span class="kt">AnalysisSource</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">ValidationReport</span><span class="o">&gt;</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nx">resolve</span><span class="p">(</span><span class="nx">source</span><span class="o">:</span><span class="w"> </span><span class="kt">AnalysisSource</span><span class="p">,</span><span class="w"> </span><span class="nx">options?</span><span class="o">:</span><span class="w"> </span><span class="kt">ResolveOptions</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">ResolvedAnalysis</span><span class="o">&gt;</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="nx">status</span><span class="p">(</span><span class="nx">source</span><span class="o">:</span><span class="w"> </span><span class="kt">AnalysisSource</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nx">StatusReport</span><span class="o">&gt;</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nx">readInput</span><span class="p">(</span><span class="nx">source</span><span class="o">:</span><span class="w"> </span><span class="kt">AnalysisSource</span><span class="p">,</span><span class="w"> </span><span class="nx">inputRef</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nb">Uint8Array</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="o">&gt;</span>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nx">readResult</span><span class="p">(</span><span class="nx">source</span><span class="o">:</span><span class="w"> </span><span class="kt">AnalysisSource</span><span class="p">,</span><span class="w"> </span><span class="nx">resultId</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="nx">placeIndex?</span><span class="o">:</span><span class="w"> </span><span class="kt">number</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nb">Promise</span><span class="o">&lt;</span><span class="nb">Uint8Array</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="kc">undefined</span><span class="o">&gt;</span>
-</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="nx">readResults</span><span class="p">(</span><span class="nx">source</span><span class="o">:</span><span class="w"> </span><span class="kt">AnalysisSource</span><span class="p">,</span><span class="w"> </span><span class="nx">options?</span><span class="o">:</span><span class="w"> </span><span class="kt">ResultReadOptions</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">AsyncGenerator</span><span class="o">&lt;</span><span class="nx">ResultContent</span><span class="o">&gt;</span>
-</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nx">resultResources</span><span class="p">(</span><span class="nx">source</span><span class="o">:</span><span class="w"> </span><span class="kt">AnalysisSource</span><span class="p">,</span><span class="w"> </span><span class="nx">options?</span><span class="o">:</span><span class="w"> </span><span class="kt">ResultReadOptions</span><span class="p">)</span><span class="o">:</span><span class="w"> </span><span class="nx">AsyncGenerator</span><span class="o">&lt;</span><span class="nx">ResultResource</span><span class="o">&gt;</span>
-</span></code></pre></div>
-<p>An <code>AnalysisSource</code> holds <code>reader</code>, <code>folder</code>, and <code>provider</code>. The public source
-interfaces are <code>SourceProvider</code>, <code>Tree</code>, <code>Repository</code>, <code>Entry</code>, <code>EntryKind</code>,
-<code>FollowedFile</code>, <code>Digest</code>, <code>Declaration</code>, <code>DeclarationSource</code>, and
-<code>DeclarationOutcome</code>; see <a href="../project-readers/">Sources</a>.</p>
-<p>The root also exports <code>ASTRA_SPEC_VERSION</code>, the supported authored specification
-version, and all <a href="../reports/">report types, decoders and graph helpers</a>.
-<code>@astra-spec/sdk/reports</code> exposes the report contract alone.</p>
+<p>Import the following functions from <code>@astra-spec/sdk/resolver</code> or <code>@astra-spec/sdk</code>.
+They take an <a href="../project-readers/"><code>AnalysisSource</code></a> instead of a folder.
+The source provider controls Git access and caching.</p>
+<p>The function names and return types match the <a href="#node-workflows">Node workflows</a>.
+Replace the first argument with <code>source</code>. The remaining arguments are as follows.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Arguments after <code>source</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>validate</code>, <code>status</code></td>
+<td>None</td>
+</tr>
+<tr>
+<td><code>resolve</code></td>
+<td>Optional <code>ResolveOptions</code> with <code>commits</code></td>
+</tr>
+<tr>
+<td><code>readInput</code></td>
+<td><code>inputRef</code></td>
+</tr>
+<tr>
+<td><code>readResult</code></td>
+<td><code>resultId</code>, then an optional numeric <code>placeIndex</code></td>
+</tr>
+<tr>
+<td><code>readResults</code>, <code>resultResources</code></td>
+<td>Optional <code>ResultReadOptions</code> with <code>filter</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2001,42 +2048,40 @@ version, and all <a href="../reports/">report types, decoders and graph helpers<
 <tbody>
 <tr>
 <td><code>InvalidAnalysisError</code></td>
-<td><code>resolve</code>, <code>status</code>, or resource access found an invalid analysis; <code>report</code> contains validation diagnostics</td>
+<td>Resolution, status or a file read failed validation. Inspect <code>report</code> for <a href="../validation/#diagnostics">diagnostics</a>.</td>
 </tr>
 <tr>
 <td><code>NoAnalysisError</code></td>
-<td>The path is not a folder, or the folder is outside Git and lacks a regular <code>astra.yaml</code></td>
+<td>The path is not a folder, or the folder is outside Git and lacks a regular <code>astra.yaml</code>.</td>
 </tr>
 <tr>
 <td><code>GitError</code></td>
-<td>Git cannot be invoked or complete a required operation</td>
+<td>Git could not start or complete a required operation.</td>
 </tr>
 <tr>
 <td><code>CacheError</code></td>
-<td>Cache configuration/storage is unusable</td>
+<td>The cache configuration or storage is unusable.</td>
 </tr>
 <tr>
 <td><code>ReportValidationError</code></td>
-<td>Transported report structure is invalid; <code>issues</code> contains JSON Pointer diagnostics</td>
+<td>The <a href="../reports/#decode-a-report">report decoder</a> found invalid data. Inspect <code>issues</code> for JSON Pointer locations.</td>
 </tr>
 <tr>
 <td><code>ReportIndexError</code></td>
-<td>Duplicate analysis keys, element refs or result IDs would make an index ambiguous</td>
+<td>Duplicate analysis keys, element references or result IDs would make an <a href="../reports/#lookups-and-selections">index</a> ambiguous.</td>
 </tr>
 </tbody>
 </table>
-<p>The first four errors are exported by the root and <code>/node</code>; report errors and
-helpers are exported by the root and <code>/reports</code>.</p>
-<p>Numeric fields use JavaScript <code>number</code>, with its finite precision. Integers
-larger than 2^53-1 may lose precision. This is the normal JSON/number
-boundary in TypeScript; the Python model permits arbitrary-size integers.</p>
-<h2 id="breaking-changes-from-sdk-01">Breaking changes from SDK 0.1<a class="headerlink" href="#breaking-changes-from-sdk-01" title="Permanent link">&para;</a></h2>
-<p>The old authored types, <code>ProjectReader</code>, <code>createNodeProjectReader</code>,
-<code>validateAnalysis</code>, <code>resolveAnalysis</code>, recursive bundle decoder, and artifact
-bindings are removed. Use the shared report types and repository-aware APIs.
-Universe selection is a lookup over the resolved report; it is no longer a
-resolver option. Root analysis identity is <code>""</code>, and evidence identity is its
-insight ref plus zero-based array index.</p>
+<p>The root package exports all six error classes. The Node entry point exports
+the first four and the reports entry point exports the last two.</p>
+<h2 id="migrating-from-sdk-01">Migrating from SDK 0.1<a class="headerlink" href="#migrating-from-sdk-01" title="Permanent link">&para;</a></h2>
+<p>SDK 0.2 reads the ASTRA 0.1 format. Replace <code>createNodeProjectReader</code> and
+<code>ProjectReader</code> with a Node path or an <code>AnalysisSource</code>. Replace
+<code>validateAnalysis</code> and <code>resolveAnalysis</code> with <code>validate</code> and <code>resolve</code>.
+The <a href="../reports/">report types and decoders</a> replace the old authored types,
+recursive bundle decoder and artifact bindings. Select a universe with
+<code>selectResult</code> after resolution. The root analysis key is <code>""</code>, and an
+evidence item is identified by its insight reference and zero-based index.</p>
 
 
 
@@ -2077,7 +2122,7 @@ insight ref plus zero-based array index.</p>
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../project-readers/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Repository sources">
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Overview">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -2087,20 +2132,20 @@ insight ref plus zero-based array index.</p>
                 Previous
               </span>
               <div class="md-ellipsis">
-                Repository sources
+                Overview
               </div>
             </div>
           </a>
         
         
           
-          <a href="../../mystra/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../validation/" class="md-footer__link md-footer__link--next" aria-label="Next: Validation">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                Validation
               </div>
             </div>
             <div class="md-footer__button md-icon">

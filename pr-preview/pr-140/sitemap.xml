@@ -16,9 +16,6 @@
         <loc>https://astra-spec.org/going-further/</loc>
       </url>
       <url>
-        <loc>https://astra-spec.org/about/</loc>
-      </url>
-      <url>
         <loc>https://astra-spec.org/specification/</loc>
       </url>
       <url>
@@ -28,16 +25,19 @@
         <loc>https://astra-spec.org/tools/</loc>
       </url>
       <url>
-        <loc>https://astra-spec.org/tools/cli/</loc>
+        <loc>https://astra-spec.org/tools/api/</loc>
       </url>
       <url>
-        <loc>https://astra-spec.org/tools/api/</loc>
+        <loc>https://astra-spec.org/tools/cli/</loc>
       </url>
       <url>
         <loc>https://astra-spec.org/tools/data-model/</loc>
       </url>
       <url>
         <loc>https://astra-spec.org/typescript/</loc>
+      </url>
+      <url>
+        <loc>https://astra-spec.org/typescript/api/</loc>
       </url>
       <url>
         <loc>https://astra-spec.org/typescript/validation/</loc>
@@ -50,9 +50,6 @@
       </url>
       <url>
         <loc>https://astra-spec.org/typescript/project-readers/</loc>
-      </url>
-      <url>
-        <loc>https://astra-spec.org/typescript/api/</loc>
       </url>
       <url>
         <loc>https://astra-spec.org/mystra/</loc>
@@ -92,5 +89,8 @@
       </url>
       <url>
         <loc>https://astra-spec.org/governance/</loc>
+      </url>
+      <url>
+        <loc>https://astra-spec.org/about/</loc>
       </url>
 </urlset>

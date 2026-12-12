@@ -54,6 +54,8 @@
       
     
     
+      <link rel="stylesheet" href="../../../assets/brand/colors.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/astra.css">
     
     <script>__md_scope=new URL("../../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
@@ -65,8 +67,7 @@
   
   <link rel="icon" href="../../../assets/favicon.ico" sizes="48x48">
   <link rel="apple-touch-icon" href="../../../assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#F8F7F3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#221F20" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ASTRA">
   <meta property="og:title" content="Multi-page reports - ASTRA">
@@ -217,7 +218,7 @@
         <a href="../../.." class="md-tabs__link">
           
   
-  Documentation
+  Guides
 
         </a>
       </li>
@@ -255,7 +256,7 @@
         <a href="../../../tools/" class="md-tabs__link">
           
   
-  Python & CLI
+  Python SDK
 
         </a>
       </li>
@@ -274,7 +275,7 @@
         <a href="../../../typescript/" class="md-tabs__link">
           
   
-  TypeScript
+  TypeScript SDK
 
         </a>
       </li>
@@ -402,7 +403,7 @@
   <span class="md-ellipsis">
     
   
-  Documentation
+  Guides
 
     
   </span>
@@ -417,7 +418,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Documentation
+  Guides
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -545,33 +546,6 @@
     
   
   Going further
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../about/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  About
 
     
   </span>
@@ -732,7 +706,7 @@
   <span class="md-ellipsis">
     
   
-  Python & CLI
+  Python SDK
 
     
   </span>
@@ -747,7 +721,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  Python & CLI
+  Python SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -786,14 +760,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tools/cli/" class="md-nav__link">
+      <a href="../../../tools/api/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  CLI reference
+  API reference
 
     
   </span>
@@ -813,14 +787,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../../tools/api/" class="md-nav__link">
+      <a href="../../../tools/cli/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-  Python API
+  CLI reference
 
     
   </span>
@@ -897,7 +871,7 @@
   <span class="md-ellipsis">
     
   
-  TypeScript
+  TypeScript SDK
 
     
   </span>
@@ -912,7 +886,7 @@
             <span class="md-nav__icon md-icon"></span>
             
   
-  TypeScript
+  TypeScript SDK
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
@@ -932,6 +906,33 @@
     
   
   Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../typescript/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  API reference
 
     
   </span>
@@ -1040,33 +1041,6 @@
     
   
   Repository sources
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../../../typescript/api/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-  API reference
 
     
   </span>
@@ -1264,7 +1238,7 @@
   <span class="md-ellipsis">
     
   
-  Overview
+  Roles and directives
 
     
   </span>
@@ -1451,10 +1425,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-dotted-filename-convention" class="md-nav__link">
+  <a href="#page-scope" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The dotted-filename convention
+        Page scope
       </span>
     </span>
   </a>
@@ -1473,32 +1447,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-the-scope-changes-and-what-it-doesnt" class="md-nav__link">
+  <a href="#links-between-pages" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What the scope changes — and what it doesn't
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#sub-analysis-summaries" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Sub-analysis summaries
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#results-for-sub-analyses" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Results for sub-analyses
+        Links between pages
       </span>
     </span>
   </a>
@@ -1616,7 +1568,7 @@
   <span class="md-ellipsis">
     
   
-  Theming
+  Theme integration
 
     
   </span>
@@ -1775,6 +1727,33 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  About
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1823,10 +1802,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#the-dotted-filename-convention" class="md-nav__link">
+  <a href="#page-scope" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        The dotted-filename convention
+        Page scope
       </span>
     </span>
   </a>
@@ -1845,32 +1824,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#what-the-scope-changes-and-what-it-doesnt" class="md-nav__link">
+  <a href="#links-between-pages" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
-        What the scope changes — and what it doesn't
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#sub-analysis-summaries" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Sub-analysis summaries
-      </span>
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#results-for-sub-analyses" class="md-nav__link">
-    <span class="md-ellipsis">
-      <span class="md-typeset">
-        Results for sub-analyses
+        Links between pages
       </span>
     </span>
   </a>
@@ -1942,7 +1899,8 @@
   
   
     <div class="astra-project">
-      <a href="https://github.com/astra-project/MySTRA/tree/v0.1.0rc2/docs">MySTRA <span>v0.1.0rc2</span>
+      <a href="https://github.com/astra-project/MySTRA/tree/6df0262f8f9583f8b1dc82a37335456207084f0b/docs" title="MySTRA @ 6df0262f8f9583f8b1dc82a37335456207084f0b">
+        Source
       </a>
       <a href="../../../installation/#myst-and-mystra">Installation</a>
       <a href="../../../write-a-report/">Tutorial</a>
@@ -1955,73 +1913,58 @@
 
 
 <h1 id="multi-page-reports">Multi-page reports<a class="headerlink" href="#multi-page-reports" title="Permanent link">&para;</a></h1>
-<p>A report can mirror the analysis tree: one page for the root analysis, and one page per sub-analysis. Pages are ordinary MyST pages — you list them in <code>myst.yml</code>'s <code>toc:</code> — and MySTRA maps each page to an active ASTRA <strong>scope</strong> for rich-theme context.</p>
-<h2 id="the-dotted-filename-convention">The dotted-filename convention<a class="headerlink" href="#the-dotted-filename-convention" title="Permanent link">&para;</a></h2>
-<p>A page's scope is derived from its file name: each <code>.</code>-separated segment is one analysis level.</p>
+<p>List the pages under <code>project.toc</code> in <a href="../../reference/configuration/#mystyml"><code>myst.yml</code></a>.
+This example gives each level of a nested analysis its own page.</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">project</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nt">toc</span><span class="p">:</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">index.md</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preparation.md</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">preparation.calibration.md</span>
+</span></code></pre></div>
+<h2 id="page-scope">Page scope<a class="headerlink" href="#page-scope" title="Permanent link">&para;</a></h2>
+<p>A page's <strong>scope</strong> tells a <a href="../../reference/theming/">theme</a> which analysis to display as the active one.
+MySTRA reads the filename as a sequence of declaration IDs, with a dot between levels.</p>
 <table>
 <thead>
 <tr>
 <th>File</th>
-<th>Scope</th>
+<th>Active analysis</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>index.md</code></td>
-<td>The root analysis</td>
+<td>Root</td>
 </tr>
 <tr>
-<td><code>reconstruction.md</code></td>
-<td>The <code>reconstruction</code> sub-analysis</td>
+<td><code>preparation.md</code></td>
+<td>The root's <code>preparation</code> analysis</td>
 </tr>
 <tr>
-<td><code>reconstruction.features.md</code></td>
-<td><code>features</code> inside <code>reconstruction</code></td>
+<td><code>preparation.calibration.md</code></td>
+<td>The <code>calibration</code> analysis declared by <code>preparation</code></td>
 </tr>
 </tbody>
 </table>
-<div class="language-yaml highlight"><span class="filename">myst.yml</span><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nt">project</span><span class="p">:</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="nt">plugins</span><span class="p">:</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/astra-project/MySTRA/releases/download/v0.1.0rc2/mystra.mjs</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">  </span><span class="nt">toc</span><span class="p">:</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">index.md</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reconstruction.md</span>
-</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reconstruction.features.md</span>
-</span></code></pre></div>
+<p>Every page has access to the full analysis. <a href="../paths/">Paths</a> always start at the root.
+For example, use <code>preparation.outputs.catalog</code> on both <code>index.md</code> and <code>preparation.md</code>.
+The <a href="../../reference/configuration/#project-root-and-universe">page universe</a> independently determines which result to display.</p>
 <h2 id="overriding-the-scope">Overriding the scope<a class="headerlink" href="#overriding-the-scope" title="Permanent link">&para;</a></h2>
-<p>A page whose name doesn't follow the convention can declare its scope explicitly with the <code>astra_scope</code> frontmatter key — either dotted or as a list:</p>
+<p>Set <code>astra_scope</code> in page frontmatter to use a different filename, such as <code>methods.md</code>.</p>
 <div class="language-markdown highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>---
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="gu">astra_scope: reconstruction.features</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="gu">astra_scope: preparation.calibration</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="gu">---</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>
-</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="gh"># Feature extraction</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="gh"># Calibration methods</span>
 </span></code></pre></div>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>---
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>astra_scope:
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">  </span><span class="k">-</span><span class="w"> </span>reconstruction
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="gu">  - features</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="gu">---</span>
-</span></code></pre></div>
-<p>Use <code>astra_scope: ""</code> to map a page onto the <strong>root</strong> analysis.</p>
-<p>A page whose filename does not name an analysis (for example, an appendix) uses the root as its active scope. An explicit <code>astra_scope</code> that names an unknown analysis is reported as an error and also falls back to the root. The complete <a href="../../reference/theming/">publication bundle</a> is available on every page either way.</p>
-<h2 id="what-the-scope-changes-and-what-it-doesnt">What the scope changes — and what it doesn't<a class="headerlink" href="#what-the-scope-changes-and-what-it-doesnt" title="Permanent link">&para;</a></h2>
-<ul>
-<li><strong>Roles and directives always resolve from the root analysis</strong>, on every page. <code>{astra}`reconstruction.outputs.xi`</code> means the same thing everywhere.</li>
-<li><strong>The scope selects <code>activeAnalysisKey</code> in the <a href="../../reference/theming/">publication bundle</a></strong> — rich themes can use it as page context. The bundle itself always contains the complete resolved project.</li>
-<li><strong>Analysis-reference links come only from this configured page map.</strong> If exactly one concrete <code>file:</code> entry in <code>project.toc</code> maps to a sub-analysis, <code>{astra}`reconstruction`</code> exposes that page's MyST route to a rich theme. Unlisted, multiply mapped, or pattern-expanded pages remain unlinked; MySTRA never turns an analysis id into a guessed URL.</li>
-<li><strong>Cross-page links remain ordinary MyST:</strong> give a placed block an explicit <code>:label:</code> and reference that label with <code>{ref}</code>.</li>
-</ul>
-<h2 id="sub-analysis-summaries">Sub-analysis summaries<a class="headerlink" href="#sub-analysis-summaries" title="Permanent link">&para;</a></h2>
-<p>Embed a sub-analysis by its bare path to get a neutral summary card, or embed the whole <code>analyses</code> registry for one card per sub-analysis. Summary cards remain neutral content; page navigation itself stays in MyST's table of contents:</p>
-<div class="language-markdown highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>:::{astra} reconstruction
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>:::
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>:::{astra} analyses
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>:::
-</span></code></pre></div>
-<h2 id="results-for-sub-analyses">Results for sub-analyses<a class="headerlink" href="#results-for-sub-analyses" title="Permanent link">&para;</a></h2>
-<p>Result content comes through the SDK's repository-aware <code>resultResources</code> API. A sub-analysis is a folder below the root, declared in <code>analyses</code>, and its results live beside its own <code>astra.yaml</code>. An analysis declared at a commit, such as the root's earlier self (<code>previous: {path: ., commit: &lt;id&gt;}</code>), is read from that commit. MySTRA never reconstructs result paths; see <a href="../../reference/configuration/#result-content">configuration</a>.</p>
+<p>The list form <code>astra_scope: [preparation, calibration]</code> is equivalent.
+Use <code>astra_scope: ""</code> to select the root explicitly.</p>
+<p>An unmatched filename defaults to the root. An unknown explicit scope also falls back to the root and reports an error.</p>
+<h2 id="links-between-pages">Links between pages<a class="headerlink" href="#links-between-pages" title="Permanent link">&para;</a></h2>
+<p>To link to a placed figure or table on another page, use a <a href="../inline-references/#numbered-references">numbered reference</a>.</p>
+<p>For an inline analysis reference such as <code>{astra}`preparation`</code>, MySTRA gives the theme a page link when exactly one listed page maps to that analysis.
+Unlisted analyses or those with several matching pages have no link.
+If the table of contents uses file patterns, MySTRA leaves these links unset for the whole project.</p>
 
 
 
