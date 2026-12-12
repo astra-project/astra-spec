@@ -293,60 +293,86 @@
   background-color: var(--astra-surface);
 }
 
-/* The same repository link appears in the header and the mobile drawer. */
-.astra-repo,
-.astra-repo__details {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
+/* Reserve room for the count while Zensical loads it from GitHub. */
+.md-header__source {
+  width: 10.5rem;
+}
+[dir] .md-header__source {
+  margin-inline-start: 0.8rem;
 }
 .astra-repo {
-  min-height: 2.4rem;
-  padding-inline: 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 1.6rem;
+  padding-inline: 0.5rem;
+  gap: 0.35rem;
+  border: 1px solid var(--astra-rule-strong);
+  border-radius: 0.25rem;
   white-space: nowrap;
-  font: 500 0.68rem/1.2 var(--astra-ui);
+  font: 550 0.7rem/1 var(--astra-ui);
   color: var(--astra-ink);
+  transition: background-color 150ms, border-color 150ms;
 }
-.astra-repo__details {
-  min-width: 0;
-  flex: 1;
+.astra-repo > .md-icon svg {
+  width: 0.8rem;
+  height: 0.8rem;
 }
-.astra-repo__name {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.astra-repo:is(:hover, :focus-visible) {
+  border-color: var(--astra-gold);
+  background-color: color-mix(in srgb, var(--astra-gold) 8%, transparent);
 }
-.astra-repo .md-icon svg {
-  width: 1rem;
-  height: 1rem;
+
+/* Both labels occupy the same space so the button stays still on hover. */
+.astra-repo__label {
+  display: grid;
+  place-items: center;
 }
-.astra-repo .md-source__facts {
-  width: auto;
-  margin: 0;
-  margin-inline-start: auto;
-  opacity: 1;
-  font-size: inherit;
-  font-variant-numeric: lining-nums;
+.astra-repo__label > span {
+  grid-area: 1 / 1;
 }
-.astra-repo .md-source__fact--stars::before {
-  background-color: var(--astra-gold);
-  width: 1em;
-  height: 1em;
+.astra-repo__label > :last-child,
+.astra-repo:is(:hover, :focus-visible) .astra-repo__label > :first-child {
+  visibility: hidden;
 }
-.astra-repo .md-source__fact:not(.md-source__fact--stars),
-.astra-repo__invite,
-.astra-repo:is(:hover, :focus-visible) .astra-repo__name {
+.astra-repo:is(:hover, :focus-visible) .astra-repo__label > :last-child {
+  visibility: visible;
+}
+
+/* Show the divider and star only when Zensical has a count. */
+.astra-repo__count {
   display: none;
 }
-.astra-repo:is(:hover, :focus-visible) .astra-repo__invite {
-  display: inline;
+.astra-repo__count:has(.md-source__fact--stars) {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-inline-start: 0.1rem;
+  padding-inline-start: 0.45rem;
+  border-inline-start: 1px solid var(--astra-rule-strong);
 }
-@media (hover: none) {
-  .astra-repo__name {
-    display: none;
-  }
-  .astra-repo__invite {
-    display: inline;
-  }
+.astra-repo__count .md-icon svg {
+  color: var(--astra-gold);
+  width: 0.7rem;
+  height: 0.7rem;
+}
+.astra-repo .md-source__facts {
+  margin: 0;
+  opacity: 1;
+  font: 550 0.65rem/1 system-ui, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.astra-repo .md-source__fact:not(.md-source__fact--stars),
+.astra-repo .md-source__fact--stars::before {
+  display: none;
+}
+.md-nav__source {
+  border: 0;
+}
+.md-nav__source .astra-repo {
+  width: 100%;
+  min-height: 2.2rem;
 }
 
 /* ---------- Navigation ---------- */
