@@ -1,0 +1,14 @@
+{% set repo = config.repo_name | split("/") | last %}
+<a class="astra-repo" data-md-component="source" href="{{ config.repo_url }}"
+   target="_blank" rel="noopener noreferrer"
+   aria-label="Star {{ repo }} on GitHub (opens in a new tab)">
+  <span class="md-icon" aria-hidden="true">{% include ".icons/simple/github.svg" %}</span>
+  <span class="astra-repo__label">
+    <span>Star {{ repo }}</span>
+    <span>Star on GitHub</span>
+  </span>
+  {# Zensical appends the cached repository facts to the last child of the link. #}
+  <div class="astra-repo__count" aria-hidden="true">
+    <span class="md-icon">{% include ".icons/octicons/star-fill-16.svg" %}</span>
+  </div>
+</a>
