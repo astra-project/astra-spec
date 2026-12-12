@@ -14,9 +14,9 @@
 
 **Would your conclusions change if you made a different analysis choice?**
 
-ASTRA is a YAML format for reproducible research. An `astra.yaml` file connects each finding to the data, code and decisions behind it. A colleague or an AI agent can follow the same steps or explore a different choice.
+ASTRA is an **open standard for reproducible research**. A single YAML file, `astra.yaml`, connects each finding to the data, code and decisions behind it. A colleague or an AI agent can follow the same steps or explore a different choice.
 
-[Quick start](#quick-start) · [Examples](https://github.com/astra-project/astra-spec/tree/main/examples) · [Specification](https://github.com/astra-project/astra-spec/blob/main/docs/specification.md)
+[Quick start](#quick-start) · [Examples](https://github.com/astra-project/astra-spec/tree/main/examples) · [Specification](https://github.com/astra-project/astra-spec/blob/main/docs/specification.md) · [Contribute](#help-shape-the-standard)
 
 The [Iris example](https://github.com/astra-project/astra-spec/blob/main/examples/iris/astra.yaml) asks what happens when you switch classifiers but keep the training data, scaling, test split and random seed fixed. Each set of choices is called a **universe**.
 
@@ -66,6 +66,12 @@ Try changing `model: svm` to `model: logistic` and running `astra view svm_focus
 - Inspect the Iris example with the [Python SDK and CLI](https://github.com/astra-project/astra-tools) or the [TypeScript SDK](https://github.com/astra-project/astra-typescript).
 - [Compute two measurements and publish them](https://github.com/astra-project/astra-spec/blob/main/docs/write-a-report.md) in MyST Markdown with [MySTRA](https://github.com/astra-project/MySTRA).
 - [Install the schema package](https://github.com/astra-project/astra-spec/blob/main/docs/installation.md#astra-spec) for the LinkML sources, JSON Schemas and Python models.
+
+## Help shape the standard
+
+Anyone can propose a change to ASTRA. If a step in your analysis is hard to describe in `astra.yaml`, share a small example and explain what you wanted to express.
+
+The [community guide](https://astra-spec.org/latest/community/#contributing) explains where to open an issue and how to contribute. Significant or contested changes go through a public [request for comments (RFC)](https://astra-spec.org/latest/rfc-process/).
 
 If ASTRA helps your research, **star this repository** to help other researchers find it.
 
