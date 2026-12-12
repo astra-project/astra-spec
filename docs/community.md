@@ -10,11 +10,14 @@ If you find ASTRA useful, awkward, surprising, missing something, or just adjace
 |---------|-----------|
 | [`astra-spec` issues](https://github.com/astra-project/astra-spec/issues) | Schema bugs, proposed schema changes, doc issues. |
 | [`astra-tools` issues](https://github.com/astra-project/astra-tools/issues) | CLI bugs, validator issues, paper-cache problems. |
+| [`astra-typescript` issues](https://github.com/astra-project/astra-typescript/issues) | TypeScript SDK, repository readers and JSON report decoding. |
+| [`MySTRA` issues](https://github.com/astra-project/MySTRA/issues) | MyST plugin, references, live values and report rendering. |
 | [GitHub Discussions](https://github.com/astra-project/astra-spec/discussions) | Open-ended questions, design conversations, "is this the right approach?" threads. |
 | [RFCs](rfc-process.md) | Significant or contested changes — new schema concepts, breaking changes, versioning rules, conventions. |
-| Pull requests | Code, schema, and documentation changes — for both repositories. |
+| Pull requests | Code, schema and documentation changes. |
 
-When in doubt about which repo to file an issue in: schema or specification questions go to `astra-spec`; CLI / validator / paper-tool questions go to [`astra-tools`](https://github.com/astra-project/astra-tools).
+The tutorials live in `astra-spec`. Each package maintains its own reference pages.
+The version link above a reference page takes you to its source on GitHub.
 
 ## What's most useful right now
 
@@ -64,7 +67,7 @@ Open a PR with the schema, generated artefacts, and any doc updates in a single 
 
 A useful issue includes:
 
-- The version of `astra-tools` (run `astra --version`).
+- The relevant versions (`astra --version`, `npm ls @astra-spec/sdk`, or `myst --version` and the plugin URL from `myst.yml`).
 - A minimal `astra.yaml` that reproduces the problem.
 - The full error output, copy-pasted from the terminal.
 - What you expected to happen instead.

@@ -9,7 +9,8 @@ paragraph, which Python-Markdown doesn't read as a table. Pinning the site's ext
 So a test reads the built page and compares the text of the codes table (the table whose first column is Code) with
 `rules.json`, rendered by markdown-it: the same rules, in the same order, word for word, each under the layer row of
 its layer, the table under the Rules heading. Another checks that every link of the page to a fragment of the page
-names an element there.
+names an element there. Links across pages also need a target, especially when a new release of a mounted project
+renames a section that a guide links to.
 
 The field reference's pages are built from `gen-doc`'s Markdown, where a pattern's backtick, `|`, `[^` or `^` would be
 read as Markdown. So another test reads each element's page and compares its Regex Pattern cell with the pattern the
@@ -27,7 +28,7 @@ import re
 from collections import defaultdict
 from html.parser import HTMLParser
 from typing import Any
-from urllib.parse import unquote
+from urllib.parse import unquote, urljoin, urlsplit
 
 import pytest
 from linkml_runtime.utils.formatutils import camelcase
@@ -208,6 +209,33 @@ def test_every_in_page_link_resolves():
     fragments = [href[1:] for href in links.hrefs if href.startswith("#")]
     assert fragments
     assert sorted({f for f in fragments if unquote(f) not in links.ids}) == []
+
+
+def test_links_between_pages_resolve():
+    """Check links such as ../typescript/api/#node-workflows against the rendered heading IDs."""
+    pages = {}
+    for path in SITE.rglob("index.html"):
+        page = _Links()
+        page.feed(path.read_text(encoding="utf-8"))
+        page.close()
+        url = "/" + path.relative_to(SITE).as_posix().removesuffix("index.html")
+        pages[url] = page
+
+    assert "/" in pages
+    broken = []
+    for url, page in pages.items():
+        for href in page.hrefs:
+            target = urlsplit(urljoin(url, href))
+            if target.scheme or target.netloc or target.path == url:
+                continue
+            if not target.path.endswith("/"):  # A download or other asset
+                continue
+            other = pages.get(target.path)
+            if other is None or (
+                target.fragment and unquote(target.fragment) not in other.ids
+            ):
+                broken.append((url, href))
+    assert broken == []
 
 
 class _Rows(HTMLParser):

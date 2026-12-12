@@ -18,6 +18,7 @@ nav = [
       { "Home" = "index.md" },
       { "Installation" = "installation.md" },
       { "Getting started" = "getting-started.md" },
+      { "Write a report" = "write-a-report.md" },
       { "Going further" = "going-further.md" },
       { "About" = "about.md" },
   ] },
@@ -30,6 +31,30 @@ nav = [
       { "CLI reference" = "tools/cli.md" },
       { "Python API" = "tools/api.md" },
       { "Data model" = "tools/data-model.md" },
+  ] },
+  { "TypeScript" = [
+      { "Overview" = "typescript/index.md" },
+      { "Validation" = "typescript/validation.md" },
+      { "Resolution and status" = "typescript/resolution.md" },
+      { "Report contract" = "typescript/reports.md" },
+      { "Repository sources" = "typescript/project-readers.md" },
+      { "API reference" = "typescript/api.md" },
+  ] },
+  { "MySTRA" = [
+      { "Overview" = "mystra/index.md" },
+      { "Project setup" = "mystra/getting-started.md" },
+      { "Authoring" = [
+          { "Overview" = "mystra/authoring/index.md" },
+          { "Paths" = "mystra/authoring/paths.md" },
+          { "Inline references" = "mystra/authoring/inline-references.md" },
+          { "Block embeds" = "mystra/authoring/block-embeds.md" },
+          { "Live values" = "mystra/authoring/live-values.md" },
+          { "Multi-page reports" = "mystra/authoring/multi-page.md" },
+      ] },
+      { "Reference" = [
+          { "Configuration" = "mystra/reference/configuration.md" },
+          { "Theming" = "mystra/reference/theming.md" },
+      ] },
   ] },
   { "Community" = [
       { "Overview" = "community.md" },
@@ -48,10 +73,25 @@ provider = "mike"
 # reference in the docs/ folder of its own repository: `just docs` mounts that
 # folder, as it is at the tag `ref`, under docs/<name>/ (tools/docs_projects.py),
 # and the nav above lists its pages under a tab. To show a new release of a
-# project, move its `ref`.
+# project, move its `ref`. The installation and tutorial links point back to
+# the guides on this site from each reference page (overrides/main.html).
 [project.extra.projects.tools]
 repo = "https://github.com/astra-project/astra-tools"
 ref = "v0.3.0rc5"
+installation = "installation/#command-line"
+tutorial = "getting-started/"
+
+[project.extra.projects.typescript]
+repo = "https://github.com/astra-project/astra-typescript"
+ref = "v0.2.0rc3"
+installation = "installation/#typescript"
+tutorial = "getting-started/#read-the-plan-in-code"
+
+[project.extra.projects.mystra]
+repo = "https://github.com/astra-project/MySTRA"
+ref = "v0.1.0rc2"
+installation = "installation/#myst-and-mystra"
+tutorial = "write-a-report/"
 
 [project.theme]
 

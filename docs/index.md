@@ -20,6 +20,7 @@ Any result can be traced back to how it was made, and running the analysis under
 </video>
 
 [:lucide-rocket: **Get started**](getting-started.md){ .md-button .md-button--primary }
+[:lucide-code: Try the tools](#try-it){ .md-button }
 [:lucide-book-open: Read the specification](specification.md){ .md-button }
 
 !!! warning "Alpha development"
@@ -232,15 +233,63 @@ An input can also name a universe: `fit_comparison` reads `fit_params#baseline` 
 
 ## Try it
 
-[astra-tools](https://github.com/astra-project/astra-tools) provides the `astra` command, which checks an analysis like this one and shows it in each universe:
+Where will the figure for the robust fit go?
+The CLI, Python and TypeScript all give the same answer for `pl_plot#robust` — `results/robust/pl_plot.png`.
+Once the file exists, MySTRA can put it in a report.
 
-```bash
-uv tool install astra-tools
+[Choose a tool](installation.md) and work from the root of your analysis. Replace `robust` and the element names with your own.
 
-astra validate        # check astra.yaml against the specification
-astra info            # summarise the analysis
-astra view robust     # show the analysis in the universe robust
-```
+=== "CLI"
+
+    ```bash
+    astra validate
+    astra info
+    astra view robust
+    ```
+
+    Check the analysis with [`astra validate`](tools/cli.md#astra-validate), list its contents with [`astra info`](tools/cli.md#astra-info), then inspect the paths and commands with [`astra view`](tools/cli.md#astra-view).
+    [Getting started](getting-started.md) walks through the commands in a new repository.
+
+=== "Python"
+
+    ```python
+    from astra import api
+
+    analysis = api.resolve()
+    for result in analysis.results:
+        print(result.id, result.places[0].file_path)
+    ```
+
+    [`api.resolve()`](tools/api.md#resolve) lists the planned results across all universes.
+    Each [result](tools/data-model.md#result) tells you where its file belongs, even before you build it.
+
+=== "TypeScript"
+
+    ```ts
+    import { resolve } from "@astra-spec/sdk/node";
+
+    const analysis = await resolve();
+    for (const result of analysis.results) {
+      console.log(result.id, result.places[0].file_path);
+    }
+    ```
+
+    Save this as `inspect.mjs` and run `node inspect.mjs`.
+    The [TypeScript SDK](typescript/index.md) returns the same [report](typescript/reports.md) as Python.
+    Use [`readResult`](typescript/resolution.md#resource-reads) to read a file once it exists.
+
+=== "MySTRA"
+
+    ```markdown
+    We chose {astra:value universe=universes.robust}`decisions.fit_method`.
+
+    :::{astra} outputs.pl_plot
+    :universe: universes.robust
+    :::
+    ```
+
+    In a [MyST report](write-a-report.md), MySTRA inserts the selected option's label and embeds the figure from `results/robust/pl_plot.png`.
+    The [authoring reference](mystra/authoring/index.md) covers paths, citations and live values.
 
 ## Building and checking results
 
@@ -255,7 +304,10 @@ A larger analysis can be split into **sub-analyses**, folders with their own `as
 
 ## Where to go next
 
-[Installation](installation.md) sets up the `astra` command, and [Getting started](getting-started.md) uses it to build an analysis step by step, from an empty folder to checked results and findings.
+- [Getting started](getting-started.md) takes you from an empty folder to checked results and findings.
+- [Write a report](write-a-report.md) compares two results in a single paragraph of MyST Markdown.
+- [Going further](going-further.md) covers sub-analyses, switches and results from other repositories.
+
 The [specification](specification.md) has the rules every analysis and record must follow, and the [field reference](elements/index.md) describes each field.
 The [community](community.md) page says where to ask questions, report problems or propose changes, and [About](about.md) covers who develops ASTRA, its licences and how to cite it.
 

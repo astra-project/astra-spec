@@ -117,10 +117,10 @@ docs-versions:
 docs-delete-version version:
   uv run mike delete --push {{version}}
 
-# Build docs in strict mode
+# Check all pages from a clean cache, including replaced project trees
 [group('documentation')]
 docs-strict: _docs-prep
-  uv run zensical build --strict
+  uv run zensical build --clean --strict
 
 # Serve docs with live reload at http://127.0.0.1:8000
 [group('documentation')]

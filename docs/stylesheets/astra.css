@@ -397,6 +397,15 @@
   font-weight: 500;
 }
 
+/* Keep all four example tabs in view on phones. */
+@media screen and (max-width: 30em) {
+  .md-typeset #try-it ~ .tabbed-set .tabbed-labels > label {
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+    padding-inline: 0.45rem;
+  }
+}
+
 .md-typeset table:not([class]) {
   border: 1px solid var(--astra-rule);
   border-radius: 3px;
@@ -467,20 +476,23 @@
 
 /* ---------- Pages of another project ---------- */
 
-/* The eyebrow above the title of a page mounted from another project: the
-   project and its release (overrides/main.html). */
+/* Release and links back to the guides on each reference page. */
 .md-typeset .astra-project {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.8rem;
   margin-bottom: -0.2rem;
   font-family: var(--astra-ui);
   font-variant-caps: all-small-caps;
   letter-spacing: 0.08em;
   font-weight: 500;
   font-size: 0.82rem;
+}
+.md-typeset .astra-project a {
   color: var(--astra-eyebrow);
   text-decoration: none;
 }
-.md-typeset .astra-project:is(:hover, :focus) {
+.md-typeset .astra-project a:is(:hover, :focus) {
   color: var(--md-accent-fg-color);
 }
 /* The release keeps its case and figures: in small caps `0rc2` reads `ORC2`. */

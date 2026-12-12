@@ -22,9 +22,13 @@
 {% block content %}
   {% set mounted = config.extra.projects[page.url | split("/") | first] %}
   {% if mounted %}
-    <a class="astra-project" href="{{ mounted.repo }}/tree/{{ mounted.ref }}/docs">
-      {{- mounted.repo | split("/") | last }} <span>{{ mounted.ref }}</span>
-    </a>
+    <div class="astra-project">
+      <a href="{{ mounted.repo }}/tree/{{ mounted.ref }}/docs">
+        {{- mounted.repo | split("/") | last }} <span>{{ mounted.ref }}</span>
+      </a>
+      <a href="{{ mounted.installation | url }}">Installation</a>
+      <a href="{{ mounted.tutorial | url }}">Tutorial</a>
+    </div>
   {% endif %}
   {{ super() }}
 {% endblock %}
