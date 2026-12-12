@@ -427,10 +427,6 @@
   color: var(--md-default-fg-color--light);
 }
 
-/* Keep the compact mark and header controls in place on the landing page. */
-body:has(.astra-home) .md-header__topic {
-  visibility: hidden;
-}
 .astra-home > video {
   display: block;
   aspect-ratio: auto 16 / 9;
