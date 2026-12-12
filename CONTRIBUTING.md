@@ -15,6 +15,8 @@ in a pull request.
   * [Proposing significant changes (RFCs)](#rfcs)
   * [Adding new elements yourself](#adding-elements)
   * [Signing off your contribution (DCO)](#dco)
+* [Repository layout](#repository-layout)
+* [Development](#development)
 * [Best Practices](#best-practices)
   * [How to write a great issue](#great-issues)
   * [How to create a great pull/merge request](#great-pulls)
@@ -66,6 +68,63 @@ Contributions are accepted under the [Developer Certificate of Origin](https://d
 Once a pull request is approved, each of its authors signs it by posting the comment the DCO check asks for:
 "I have read the Developer Certificate of Origin and I hereby sign the DCO for this PR".
 A commit pushed after the approval needs a new approval and new sign-offs.
+
+## Repository layout
+
+This repository (`astra-spec`) holds the LinkML schema and the documentation site.
+
+```
+src/astra/
+  schema/       # LinkML schema source (edit these)
+  datamodel/    # Generated Python datamodel (do not edit directly)
+docs/           # Documentation source (Zensical → astra-spec.org)
+conformance/    # Conformance suite: analysis cases with their verdicts (documents: tests/data/)
+project/        # Generated: JSON Schemas, JSON-LD context and rules.json (committed); TS, OWL, Java and more
+tools/          # Generators and checks of the schema files and the docs
+linkml-templates/  # Templates for the generated field reference and Pydantic models
+```
+
+The Python CLI and SDK (`astra-tools`) live in a separate repository: [`astra-project/astra-tools`](https://github.com/astra-project/astra-tools). Both packages share the `astra.*` Python namespace via [PEP 420](https://peps.python.org/pep-0420/). The `astra-spec` package ships the LinkML sources and the generated JSON Schemas, JSON-LD context and `rules.json` under `astra.schema` (read them through `importlib.resources`), and the generated Python datamodels under `astra.datamodel`.
+
+The datamodels of the two documents are LinkML's dataclasses (`analysis`, `provenance`) and Pydantic models (`astra_pydantic`, `provenance_pydantic`). They are a typed view of a document the JSON Schema accepted, not a validator: they don't check the patterns of the named types, the class rules or the maps' keys.
+
+```python
+from astra.datamodel.astra_pydantic import Analysis
+
+analysis = Analysis.model_validate(document)  # `document`: an astra.yaml the JSON Schema accepted
+analysis.outputs["result"].id                # "result": each entry takes its key as its id
+```
+
+## Development
+
+```bash
+git clone https://github.com/astra-project/astra-spec.git
+cd astra-spec
+uv sync --dev
+```
+
+Requires Python 3.10+, [uv](https://docs.astral.sh/uv/), and [just](https://github.com/casey/just/).
+
+```bash
+just test         # Schema generation, Python datamodels, pytest, schema lint
+just lint         # LinkML schema lint
+just gen-schema   # Regenerate the JSON Schemas, JSON-LD context and rules.json
+just gen-python   # Regenerate Python datamodels
+just gen-doc      # Regenerate the field reference docs
+just docs-serve   # Live-reload local preview of the docs site
+just --list       # Everything else
+```
+
+The site mounts the reference pages from [astra-tools](https://github.com/astra-project/astra-tools), [astra-typescript](https://github.com/astra-project/astra-typescript) and [MySTRA](https://github.com/astra-project/MySTRA).
+Edit those pages in their source repositories. To preview local changes alongside the guides here, run
+
+```bash
+just docs_local="typescript=../astra-typescript mystra=../MySTRA" docs-serve
+```
+
+Restart the preview after editing a mounted page. Projects omitted from `docs_local` use the tags or full commit IDs pinned in [zensical.toml](zensical.toml).
+
+The release recipe (`just release X.Y.Z`) regenerates the generated files with the version, updates `CITATION.cff`, commits both and creates an annotated tag. Pushing the tag triggers the `Deploy versioned docs on tag` workflow, which publishes the versioned docs to `gh-pages` via mike.
 
 <a id="best-practices"></a>
 
