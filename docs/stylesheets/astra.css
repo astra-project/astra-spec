@@ -431,8 +431,9 @@
 body:has(.astra-home) .md-header__topic {
   visibility: hidden;
 }
-.astra-home > p:first-child {
-  margin-top: 0;
+.astra-home > video {
+  display: block;
+  aspect-ratio: auto 16 / 9;
 }
 
 /* ---------- Pages of another project ---------- */

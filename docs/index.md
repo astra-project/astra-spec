@@ -4,13 +4,13 @@ hide:
   - toc
 ---
 
-ASTRA (Agentic Schema for Transparent Research Artifacts) describes a research analysis in a YAML file, `astra.yaml`: the data that is read, the code that produces each result, and the choices made along the way, along with the alternatives that were considered.
-Any result can be traced back to how it was made, and running the analysis under each alternative shows how much a choice matters.
-
 <video autoplay muted loop playsinline preload="metadata" width="100%">
   <source src="assets/astraspecdemo.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
+
+ASTRA (Agentic Schema for Transparent Research Artifacts) describes a research analysis in a YAML file, `astra.yaml`: the data that is read, the code that produces each result, and the choices made along the way, along with the alternatives that were considered.
+Any result can be traced back to how it was made, and running the analysis under each alternative shows how much a choice matters.
 
 [:lucide-rocket: **Get started**](getting-started.md){ .md-button .md-button--primary }
 [:lucide-book-open: Read the specification](specification.md){ .md-button }
