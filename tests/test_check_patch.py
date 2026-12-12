@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-from check_patch import RULES, SCHEMAS, differences, location, unversioned
+from check_patch import RULES, SCHEMAS, SERIES_SEGMENT, differences, location, unversioned
 
 from .conftest import PROJECT, REPO_ROOT
 
@@ -21,7 +21,7 @@ NAMESPACE = "https://w3id.org/astra/"
 """Where the contract is published, before each file's series."""
 
 
-def contract(series: str = "0.1", version: str = "0.1.0") -> dict[str, Any]:
+def contract(series: str = "0.1.0", version: str = "0.1.0") -> dict[str, Any]:
     """The committed JSON Schemas and `rules.json`, parsed, with their ids under `series` and stamped `version`."""
     files = {}
     for name in (*SCHEMAS, RULES):
@@ -40,8 +40,7 @@ def contract(series: str = "0.1", version: str = "0.1.0") -> dict[str, Any]:
 def _restamp(uri: str, series: str) -> str:
     """`uri`, an `$id` or a location under one, with its series replaced by `series`."""
     base, hash_, pointer = uri.partition("#")
-    namespace, _, name = base.rpartition("/")
-    return namespace.rpartition("/")[0] + "/" + series + "/" + name + hash_ + pointer
+    return SERIES_SEGMENT.sub("/" + series + "/", base, count=1) + hash_ + pointer
 
 
 def texts(files: dict[str, Any]) -> dict[str, str]:
@@ -51,6 +50,11 @@ def texts(files: dict[str, Any]) -> dict[str, str]:
 
 
 def test_unversioned_drops_the_series():
+    assert (
+        unversioned(NAMESPACE + "0.1.0/schema/analysis.schema.json#/properties/a/b")
+        == NAMESPACE + "schema/analysis.schema.json#/properties/a/b"
+    )
+    assert unversioned(NAMESPACE + "0.1.1rc1/schema/rules.json") == NAMESPACE + "schema/rules.json"
     assert (
         unversioned(NAMESPACE + "0.1/analysis.schema.json#/properties/a/b")
         == NAMESPACE + "analysis.schema.json#/properties/a/b"

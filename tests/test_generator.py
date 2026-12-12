@@ -100,9 +100,9 @@ def test_schema_id_sets_the_id():
 @pytest.mark.parametrize(
     ("version", "expected"),
     [
-        ("0.1.3", "0.1"),
-        ("0.1.0", "0.1"),
-        ("10.20.30", "10.20"),
+        ("0.1.3", "0.1.3"),
+        ("0.1.0", "0.1.0"),
+        ("10.20.30", "10.20.30"),
         ("0.1.0rc1", "0.1.0rc1"),
         ("0.2.0a1", "0.2.0a1"),
         ("1.0.0b2", "1.0.0b2"),
@@ -110,7 +110,7 @@ def test_schema_id_sets_the_id():
     ],
 )
 def test_the_series_of_a_version(version, expected):
-    """`X.Y` for a release `X.Y.Z` (Schema files), the whole version for a pre-release, and `dev` (CLAUDE.md)."""
+    """The whole version for a release `X.Y.Z` or a pre-release (Schema files), and `dev` (CLAUDE.md)."""
     assert series(version) == expected
 
 
@@ -136,7 +136,7 @@ def staged(tmp_path: Path, version: str) -> Path:
 
 @pytest.mark.parametrize(
     ("version", "expected"),
-    [("0.1.3", "0.1"), ("0.1.0rc1", "0.1.0rc1"), ("dev", "dev")],
+    [("0.1.3", "0.1.3"), ("0.1.0rc1", "0.1.0rc1"), ("dev", "dev")],
 )
 def test_the_id_takes_the_series_of_the_schemas_version(tmp_path, version, expected):
     schema = generate(staged(tmp_path, version), schema_id=SERIES_ID)

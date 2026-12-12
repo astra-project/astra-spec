@@ -47,9 +47,9 @@ keys step 2 drops from the entries' definitions, in ``after_generate_schema``.
 Through :func:`generate`, optional fields also reject null (``include_null=False``),
 and the schema's ``$id`` can be set, so that each generated file is identified
 by its own URI. In that ``$id``, ``{series}`` stands for the series of the
-schema's version (:func:`series`): ``X.Y`` for a release ``X.Y.Z``, so that
-every patch of a minor version shares its URIs, the whole version for a
-pre-release such as ``0.1.0rc1``, and ``dev`` between releases.
+schema's version (:func:`series`): the whole version for a release ``X.Y.Z``
+or a pre-release such as ``0.1.0rc1``, which the w3id redirects pass through
+to that version's site, and ``dev`` between releases.
 """
 
 import argparse
@@ -69,7 +69,7 @@ SERIES = "{series}"
 """The placeholder in a schema's `$id` for the series of its version."""
 
 RELEASE = re.compile(r"([0-9]+\.[0-9]+)\.[0-9]+")
-"""A release's version, `X.Y.Z`, whose series is `X.Y`."""
+"""A release's version, `X.Y.Z`, its own series."""
 
 PRE_RELEASE = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+(?:a|b|rc)[0-9]+")
 """A pre-release's version, `X.Y.Z` then `aN`, `bN` or `rcN` (PEP 440's normal form), its own series."""
@@ -367,13 +367,10 @@ def _reachable_defs(schema: dict) -> set[str]:
 
 
 def series(version: str) -> str:
-    """The series of `version`, which a schema's `$id` carries: `X.Y` for a release `X.Y.Z`, the whole version for a
+    """The series of `version`, which a schema's `$id` carries: the whole version for a release `X.Y.Z` or a
     pre-release (`0.1.0rc1`), and `dev` for `dev`. Any other version raises `ValueError`."""
-    if version == DEV or PRE_RELEASE.fullmatch(version):
+    if version == DEV or RELEASE.fullmatch(version) or PRE_RELEASE.fullmatch(version):
         return version
-    release = RELEASE.fullmatch(version)
-    if release:
-        return release[1]
     raise ValueError(
         f"version {version!r} has no series: it isn't X.Y.Z, X.Y.Z followed by aN, bN or rcN, or {DEV!r}"
     )
@@ -412,8 +409,8 @@ def main(argv: list[str] | None = None) -> None:
         "--id",
         metavar="URI",
         dest="schema_id",
-        help="the `$id` of the JSON Schema, in which `{series}` stands for the series of the schema's version: X.Y "
-        "for a release X.Y.Z, the whole version for a pre-release, `dev` for `dev` (default: the schema's id)",
+        help="the `$id` of the JSON Schema, in which `{series}` stands for the series of the schema's version: the "
+        "whole version for a release or a pre-release, `dev` for `dev` (default: the schema's id)",
     )
     args = parser.parse_args(argv)
     print(

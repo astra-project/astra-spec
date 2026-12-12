@@ -35,7 +35,7 @@ Release flow:
 
 For a manual deploy (e.g. backfilling a tag), `just docs-deploy X.Y.Z X.Y latest`, at a checkout of the tag, runs the same `mike deploy` locally.
 
-Schema artifacts (`docs/schema/`) are versioned with the site: machine consumers should resolve them via `https://w3id.org/astra/X.Y/...`, or pin to `astra-spec.org/X.Y.Z/schema/...`.
+Schema artifacts (`docs/schema/`) are versioned with the site: each JSON Schema's `$id` is `https://w3id.org/astra/X.Y.Z/schema/<file>`, which w3id redirects to `astra-spec.org/X.Y.Z/schema/<file>`. The `X.Y` alias also serves the latest patch's files at `astra-spec.org/X.Y/schema/...`, but w3id has no `X.Y/` rule yet.
 
 ## Key Commands
 

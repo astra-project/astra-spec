@@ -468,8 +468,8 @@ Recommendations and a permission that no tool checks:
 
 The schema is written in [LinkML](https://linkml.io/); its descriptions of
 the fields are published as the field reference. These files are generated
-from it, each at `https://w3id.org/astra/<minor version>/<file>`, shared by
-every patch of that minor version:
+from it, each at `https://w3id.org/astra/<version>/schema/<file>`, where
+`<version>` is the release's whole version (`0.1.0`):
 
 | File | What it is |
 |---|---|

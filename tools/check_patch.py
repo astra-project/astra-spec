@@ -16,10 +16,14 @@ and check layers rest on review.
 import argparse
 import difflib
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+
+SERIES_SEGMENT = re.compile(r"/[^/]+/(?=(?:schema/)?[^/]+$)")
+"""The series in a schema's `$id`: the segment before its file name, or before `schema/` and its file name."""
 
 SCHEMAS = (
     "analysis.schema.json",
@@ -43,14 +47,14 @@ def location(name: str) -> Path:
 
 
 def unversioned(uri: str) -> str:
-    """`uri`, a schema's `$id` or a location under it, with the series in front of its file name left out.
+    """`uri`, a schema's `$id` or a location under it, with the series in front of its file name (and of `schema/`,
+    if the file is under it) left out.
 
-    `https://w3id.org/astra/0.1/analysis.schema.json#/properties` becomes
-    `https://w3id.org/astra/analysis.schema.json#/properties`.
+    `https://w3id.org/astra/0.1.0/schema/analysis.schema.json#/properties` becomes
+    `https://w3id.org/astra/schema/analysis.schema.json#/properties`.
     """
     base, hash_, pointer = uri.partition("#")
-    namespace, _, name = base.rpartition("/")
-    return namespace.rpartition("/")[0] + "/" + name + hash_ + pointer
+    return SERIES_SEGMENT.sub("/", base, count=1) + hash_ + pointer
 
 
 def constraints(node: Any) -> Any:
