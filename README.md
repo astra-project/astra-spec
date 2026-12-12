@@ -1,10 +1,22 @@
-# <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/astra-project/astra-spec/main/docs/assets/brand/astra-compact-dark.svg"><img src="https://raw.githubusercontent.com/astra-project/astra-spec/main/docs/assets/brand/astra-compact.svg" width="28" height="28" alt=""></picture> ASTRA
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/astra-project/astra-spec/main/docs/assets/brand/astra-lockup-descriptor-dark.svg">
+    <img alt="ASTRA — Agentic Schema for Transparent Research Artifacts" src="https://raw.githubusercontent.com/astra-project/astra-spec/main/docs/assets/brand/astra-lockup-descriptor.svg" width="560">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/astra-project/astra-spec/actions/workflows/main.yaml"><img alt="Build and test" src="https://github.com/astra-project/astra-spec/actions/workflows/main.yaml/badge.svg"></a>
+  <a href="https://astra-spec.org"><img alt="Docs" src="https://img.shields.io/badge/docs-astra--spec.org-334155.svg"></a>
+  <a href="https://creativecommons.org/licenses/by/4.0/"><img alt="Schema license: CC BY 4.0" src="https://img.shields.io/badge/schema-CC_BY_4.0-lightgrey.svg"></a>
+  <a href="https://opensource.org/license/bsd-3-clause"><img alt="Code license: BSD 3-Clause" src="https://img.shields.io/badge/code-BSD_3--Clause-blue.svg"></a>
+</p>
 
 **Would your conclusions change if you made a different analysis choice?**
 
 ASTRA is a YAML format for reproducible research. An `astra.yaml` file connects each finding to the data, code and decisions behind it. A colleague or an AI agent can follow the same steps or explore a different choice.
 
-[Watch the 55-second demo](https://astra-spec.org/0.1.0rc3/assets/astraspecdemo.mp4) · [Quick start](#quick-start) · [Documentation](https://astra-spec.org/) · [Specification](https://github.com/astra-project/astra-spec/blob/main/docs/specification.md)
+[Quick start](#quick-start) · [Examples](https://github.com/astra-project/astra-spec/tree/main/examples) · [Specification](https://github.com/astra-project/astra-spec/blob/main/docs/specification.md)
 
 The [Iris example](https://github.com/astra-project/astra-spec/blob/main/examples/iris/astra.yaml) asks what happens when you switch classifiers but keep the training data, scaling, test split and random seed fixed. Each set of choices is called a **universe**.
 
@@ -59,6 +71,6 @@ If ASTRA helps your research, **star this repository** to help other researchers
 
 ## Citation and license
 
-ASTRA stands for *Agentic Schema for Transparent Research Artifacts*. Please [cite ASTRA](https://github.com/astra-project/astra-spec/blob/main/CITATION.cff) and include the schema version you used.
+Please [cite ASTRA](https://github.com/astra-project/astra-spec/blob/main/CITATION.cff) and include the schema version you used.
 
 [Lightcone Research](https://github.com/LightconeResearch) · [Schema under CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Code under BSD 3-Clause](https://github.com/astra-project/astra-spec/blob/main/LICENSE)
