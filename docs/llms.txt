@@ -1,8 +1,8 @@
 # ASTRA
 
-> ASTRA (Agentic Schema for Transparent Research Artifacts) is a YAML specification for scientific analyses. An `astra.yaml` file records an experiment's inputs, outputs, methodological decisions, and evidence, so that agents and humans can validate, reproduce, and extend the work. This file is a self-contained briefing for AI agents: it explains the philosophy of the format and how to author and read ASTRA analyses.
+> ASTRA (Agentic Schema for Transparent Research Artifacts) is an open standard for reproducible and inspectable research. Record the decisions, alternatives and evidence behind an analysis so a researcher can judge whether its conclusions follow. When reviewing a finding, follow its evidence to the results, inspect their provenance and check which assumptions the conclusion depends on.
 
-ASTRA is execution- and tooling-agnostic: the spec describes *what* an analysis does and *why*, not how to run it. An analysis is a git repository with an `astra.yaml` at its top, plain YAML authored with any editor, and its working tree can also hold sub-analyses, each in its own folder with its own `astra.yaml`. Recipes declare shell commands that a runner — an agent, a workflow tool, or a human — expands and runs from a commit, writing a record of how each result was made; nothing in the format depends on any particular tool.
+An analysis is a Git repository with an `astra.yaml` at its top. Its working tree can also hold sub-analyses, each in its own folder with its own `astra.yaml`. ASTRA defines the record independently of the tools that produce it. Recipes declare shell commands. A runner expands and runs them from a commit and writes a provenance record for each result.
 
 Core concepts:
 
@@ -35,6 +35,7 @@ outputs:
 decisions:
   fit_method:
     label: Fitting method
+    rationale: Test how sensitive the fitted slope is to influential observations.
     options:
       ordinary_least_squares: { label: Ordinary least squares }
       robust_linear: { label: Robust linear fit }
@@ -92,27 +93,26 @@ Adding evidence — the auditable chain is option → insight → evidence → D
 2. Record post-hoc claims as `findings` with `evidence.artifact` naming an output, pinned (`fit_params#robust`) to say which universe's result the claim is about; optionally quote the exact text or value the artifact should contain.
 3. Evidence is designed for mechanical verification, which is why quotes must be verbatim: a literature quote can be checked to exist in the cited source, and artifact evidence becomes checkable once the artifact is materialised. Write every quote as if a machine will look for it — because one will.
 
-Evidence added to the minimal example above (the `robust_linear` option gains literature support; a finding cites the produced artifact):
+In this example, a study motivates the robust fit. The illustrative finding compares two fits, so it cites both tables. In a real analysis inspect both results before making the claim.
 
 ```yaml
 prior_insights:
-  robust_fitting_reference:
-    claim: Robust estimators reduce the influence of outliers on fitted relations.
+  influential_stars:
+    claim: Individual stars can strongly influence a least-squares fit.
     evidence:
-      - doi: "10.1051/0004-6361/202244775"
+      - doi: "10.3847/0004-637X/824/2/74"
         quote:
-          exact: "robust estimators reduce the influence of outliers"
-        location: { value: page=6 }
+          exact: "robust techniques to deal with influential points and/or outliers"
 
 findings:
-  scatter_reduced:
-    claim: The robust-linear universe reduced the fit scatter.
+  slope_direction:
+    claim: The fitted slope is negative with both methods.
     evidence:
+      - artifact: fit_params#baseline
       - artifact: fit_params#robust
-        quote: { exact: "scatter = 0.18 mag" }
 ```
 
-and the option links back to the insight: `robust_linear: { label: Robust linear fit, insights: [robust_fitting_reference] }`.
+Link the option back to the insight with `robust_linear: { label: Robust linear fit, insights: [influential_stars] }`.
 
 Format rules (what any conforming validator enforces):
 

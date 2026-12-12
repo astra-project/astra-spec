@@ -1,5 +1,15 @@
 # About ASTRA
 
+## A shared scientific record
+
+A paper explains a scientific argument. The code shows how the authors computed a result.
+To assess a claim, a reader needs to know which results support it, what choices shaped those results and why the authors made them.
+
+ASTRA gives that information a common format. A researcher can review a choice made by an AI agent, a collaborator can test an alternative, and another group can [build on a specific version of the result](going-further.md#analyses-at-a-commit).
+Each can use different software while referring to the same analysis.
+
+François Lanusse and Liam Parker describe the motivation in [*Science that Compounds*](https://doi.org/10.5281/zenodo.20181269).
+
 ## Who builds it
 
 [Lightcone Research](https://github.com/LightconeResearch) develops ASTRA with the
