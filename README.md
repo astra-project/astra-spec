@@ -12,11 +12,11 @@
   <a href="https://opensource.org/license/bsd-3-clause"><img alt="Code license: BSD 3-Clause" src="https://img.shields.io/badge/code-BSD_3--Clause-blue.svg"></a>
 </p>
 
-ASTRA is an **open standard for reproducible and inspectable research**. A single YAML file, `astra.yaml`, connects each finding to the data, code and decisions behind it. A colleague or an AI agent can follow the same steps or explore a different choice.
+ASTRA is an **open standard for reproducible and inspectable research**. It defines how to record a scientific analysis so that others can judge whether the evidence supports its conclusions. Researchers and AI agents can trace a claim to a specific figure or measurement, inspect the data and code that produced it, and examine the reasoning behind key decisions.
 
 [Quick start](#quick-start) · [Examples](https://github.com/astra-project/astra-spec/tree/main/examples) · [Specification](https://github.com/astra-project/astra-spec/blob/main/docs/specification.md) · [Contribute](#help-shape-the-standard)
 
-The [Iris example](https://github.com/astra-project/astra-spec/blob/main/examples/iris/astra.yaml) asks what happens when you switch classifiers but keep the training data, scaling, test split and random seed fixed. Each set of choices is called a **universe**.
+Before comparing two accuracy scores, a reviewer might ask whether the classifiers used the same test data. In the [Iris example](https://github.com/astra-project/astra-spec/blob/main/examples/iris/astra.yaml), `astra.yaml` specifies the same dataset, scaling, test split and random seed for both models. Each set of choices is called a **universe**.
 
 | Universe | Model | Accuracy file |
 | --- | --- | --- |
