@@ -1,0 +1,10 @@
+<a class="astra-repo" data-md-component="source" href="{{ config.repo_url }}"
+   target="_blank" rel="noopener noreferrer"
+   aria-label="{{ config.repo_name }} — Star us on GitHub (opens in a new tab)">
+  <span class="md-icon" aria-hidden="true">{% include ".icons/simple/github.svg" %}</span>
+  {# Zensical appends the cached repository facts to the last child of the link. #}
+  <div class="astra-repo__details">
+    <span class="astra-repo__name">{{ config.repo_name }}</span>
+    <span class="astra-repo__invite">Star us on GitHub ↗</span>
+  </div>
+</a>

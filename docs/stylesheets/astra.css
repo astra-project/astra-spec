@@ -293,6 +293,62 @@
   background-color: var(--astra-surface);
 }
 
+/* The same repository link appears in the header and the mobile drawer. */
+.astra-repo,
+.astra-repo__details {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.astra-repo {
+  min-height: 2.4rem;
+  padding-inline: 0.3rem;
+  white-space: nowrap;
+  font: 500 0.68rem/1.2 var(--astra-ui);
+  color: var(--astra-ink);
+}
+.astra-repo__details {
+  min-width: 0;
+  flex: 1;
+}
+.astra-repo__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.astra-repo .md-icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+.astra-repo .md-source__facts {
+  width: auto;
+  margin: 0;
+  margin-inline-start: auto;
+  opacity: 1;
+  font-size: inherit;
+  font-variant-numeric: lining-nums;
+}
+.astra-repo .md-source__fact--stars::before {
+  background-color: var(--astra-gold);
+  width: 1em;
+  height: 1em;
+}
+.astra-repo .md-source__fact:not(.md-source__fact--stars),
+.astra-repo__invite,
+.astra-repo:is(:hover, :focus-visible) .astra-repo__name {
+  display: none;
+}
+.astra-repo:is(:hover, :focus-visible) .astra-repo__invite {
+  display: inline;
+}
+@media (hover: none) {
+  .astra-repo__name {
+    display: none;
+  }
+  .astra-repo__invite {
+    display: inline;
+  }
+}
+
 /* ---------- Navigation ---------- */
 
 .md-tabs__item--active {
