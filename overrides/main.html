@@ -4,8 +4,7 @@
   {{ super() }}
   <link rel="icon" href="{{ 'assets/favicon.ico' | url }}" sizes="48x48">
   <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
-  <meta name="theme-color" content="#F8F7F3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#221F20" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ config.site_name }}">
   <meta property="og:title" content="{% if page and page.title and not page.is_homepage %}{{ page.title | striptags }} - {% endif %}{{ config.site_name }}">
@@ -17,14 +16,14 @@
 {% endblock %}
 
 {#- A page of another project (zensical.toml's [project.extra.projects], mounted
-    under the folder of its name) says, above its title, which release of the
-    project it describes, and links to the pages' source at that release. -#}
+    under the folder of its name) says, above its title, which revision of the
+    project it describes. Show the version when a release tag is available. -#}
 {% block content %}
   {% set mounted = config.extra.projects[page.url | split("/") | first] %}
   {% if mounted %}
     <div class="astra-project">
-      <a href="{{ mounted.repo }}/tree/{{ mounted.ref }}/docs">
-        {{- mounted.repo | split("/") | last }} <span>{{ mounted.ref }}</span>
+      <a href="{{ mounted.repo }}/tree/{{ mounted.ref }}/docs" title="{{ mounted.repo | split("/") | last }} @ {{ mounted.ref }}">
+        Source{% if mounted.ref | length != 40 %} <span>{{ mounted.ref }}</span>{% endif %}
       </a>
       <a href="{{ mounted.installation | url }}">Installation</a>
       <a href="{{ mounted.tutorial | url }}">Tutorial</a>

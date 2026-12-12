@@ -261,7 +261,8 @@ If you only need the JSON, run [`astra info --json`](tools/cli.md#astra-info).
 
 ## Results and records
 
-So far nothing has been built, and ASTRA itself doesn't build anything.
+The rest of this walkthrough illustrates what a runner would produce with your own `compute.py` and `plot.py`.
+For a complete example with a script you can run, see [Write a report](write-a-report.md).
 Results are built by a **runner**, which runs each recipe in a clean checkout of a commit, then writes the result and a **record** of how it was made.
 A runner might be a tool built for ASTRA such as [lightcone-cli](https://github.com/LightconeResearch/lightcone-cli), a notebook, or a person.
 astra-tools' [Python API](tools/api.md) gives a runner what it needs to read an analysis and write records.

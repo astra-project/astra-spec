@@ -23,12 +23,6 @@ Any result can be traced back to how it was made, and running the analysis under
 [:lucide-code: Try the tools](#try-it){ .md-button }
 [:lucide-book-open: Read the specification](specification.md){ .md-button }
 
-!!! warning "Alpha development"
-    ASTRA is in early alpha, so a new minor version may still break analyses written for the previous one.
-    Each `astra.yaml` gives the version it was written for in `spec_version`.
-    If you try ASTRA on a real analysis, please [open an issue](https://github.com/astra-project/astra-spec/issues) and tell us how it went.
-    The [community](community.md) page lists other ways to get in touch.
-
 ## Why ASTRA?
 
 Scientific results depend on methodological choices: which data to include, how to handle outliers, which prior to assume.
@@ -260,7 +254,7 @@ Once the file exists, MySTRA can put it in a report.
         print(result.id, result.places[0].file_path)
     ```
 
-    [`api.resolve()`](tools/api.md#resolve) lists the planned results across all universes.
+    The [Python SDK](tools/index.md) function [`api.resolve()`](tools/api.md#resolve) lists the planned results across all universes.
     Each [result](tools/data-model.md#result) tells you where its file belongs, even before you build it.
 
 === "TypeScript"
@@ -275,7 +269,7 @@ Once the file exists, MySTRA can put it in a report.
     ```
 
     Save this as `inspect.mjs` and run `node inspect.mjs`.
-    The [TypeScript SDK](typescript/index.md) returns the same [report](typescript/reports.md) as Python.
+    The [TypeScript SDK](typescript/index.md) uses the same [report format](typescript/reports.md) as Python.
     Use [`readResult`](typescript/resolution.md#resource-reads) to read a file once it exists.
 
 === "MySTRA"

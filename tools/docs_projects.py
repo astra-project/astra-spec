@@ -1,13 +1,11 @@
 """Mount the documentation of the other ASTRA projects in this site.
 
-Each project keeps its reference beside the code it describes, in the `docs/` folder of its own repository.
-`zensical.toml` names the ones this site shows, under `[project.extra.projects]`: `<name>` gives a repository (`repo`)
-and a tag of it (`ref`), and that tag's `docs/` becomes `docs/<name>/` here. Its pages are then pages of this site like
-any other: `zensical.toml`'s nav lists them under a tab, the search finds them, and a page here links to one by its
-path.
+Each project keeps its reference beside the code it describes, in its own `docs/` folder. Under
+`[project.extra.projects]`, `zensical.toml` pins each repository to a tag or a full commit ID. Its
+`docs/` becomes `docs/<name>/` here, so its pages are part of the navigation, search and link checks.
 
-`just docs` runs this before it builds (`_docs-prep`). A tag is fetched once, into `tmp/docs-projects/`, so only a new
-`ref` needs the network. Only a tag is fetched, never a branch: what a build shows is what `zensical.toml` says.
+`just docs` runs this before it builds (`_docs-prep`). Each revision is fetched once into `tmp/docs-projects/`.
+Use a commit ID to preview changes across projects before they have release tags. Branch names are never followed.
 
 `<name>=<checkout>` as an argument mounts the `docs/` of a local checkout instead, to see pages that no tag holds yet:
 `just docs_local=tools=../astra-tools docs-serve`. The checkout's `docs/` is copied when the command starts, and
@@ -18,6 +16,7 @@ a page, the commit that moves `ref` adds it to the nav.
 """
 
 import argparse
+import re
 import shutil
 import subprocess
 import sys
@@ -34,25 +33,26 @@ DOCS = Path("docs")
 """The site's pages, where each project is mounted, relative to the repository's working tree."""
 
 FETCHED = Path("tmp/docs-projects")
-"""Where each fetched tag is kept, in a folder `<name>@<ref>`."""
+"""Where each fetched revision is kept, in a folder `<name>@<ref>`."""
 
 
 def fetch(name: str, repo: str, ref: str) -> Path:
-    """A checkout of `repo` at its tag `ref`, fetched unless an earlier run did."""
+    """A checkout of `repo` at `ref`, fetched unless an earlier run did."""
     checkout = FETCHED / f"{name}@{ref}"
     if not checkout.exists():
         part = checkout.with_name(checkout.name + ".part")
         shutil.rmtree(part, ignore_errors=True)
         try:
             subprocess.run(["git", "init", "--quiet", part], check=True)
+            source = ref if re.fullmatch(r"[0-9a-f]{40}", ref) else f"refs/tags/{ref}"
             for arguments in (
-                ["fetch", "--quiet", "--depth", "1", repo, f"refs/tags/{ref}"],
+                ["fetch", "--quiet", "--depth", "1", repo, source],
                 ["checkout", "--quiet", "FETCH_HEAD"],
             ):
                 subprocess.run(["git", *arguments], cwd=part, check=True)
         except subprocess.CalledProcessError:
             shutil.rmtree(part, ignore_errors=True)
-            sys.exit(f"Error: can't fetch the tag {ref} of {repo}")
+            sys.exit(f"Error: can't fetch {ref} of {repo}")
         part.rename(checkout)
     return checkout
 
@@ -78,7 +78,7 @@ def main() -> int:
         "local",
         nargs="*",
         metavar="NAME=CHECKOUT",
-        help="mount the docs/ of a local checkout, not of the project's tag",
+        help="mount the docs/ of a local checkout, in place of the pinned revision",
     )
     arguments = parser.parse_args().local
     if malformed := [item for item in arguments if "=" not in item]:

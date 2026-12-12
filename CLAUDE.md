@@ -16,13 +16,13 @@ After any schema change, run `just gen-schema gen-python gen-doc` and commit `pr
 
 The site documents the whole ASTRA ecosystem. Its prose is written here: installation (`docs/installation.md`), getting started, and any guide. Each other project keeps its reference in the `docs/` folder of its own repository, beside the code it describes, and the site shows it under a tab:
 
-- `zensical.toml` names the project and a tag of it under `[project.extra.projects.<name>]` (`repo`, `ref`) and lists its pages in the nav. The `installation` and `tutorial` fields give the site-relative URLs of the guides linked above each reference page.
-- `just docs` mounts that tag's `docs/` under `docs/<name>/` (`tools/docs_projects.py`). The folder is git-ignored: never edit a page there, change it in its project.
-- `tools` (astra-tools) supplies the CLI reference, Python API and data model under "Python & CLI".
-- `typescript` (astra-typescript) supplies the SDK, report contract and repository readers under "TypeScript".
+- `zensical.toml` pins each project to a tag or a full commit ID under `[project.extra.projects.<name>]` (`repo`, `ref`) and lists its pages in the nav. The `installation` and `tutorial` fields give the site-relative URLs of the guides linked above each reference page.
+- `just docs` mounts that revision's `docs/` under `docs/<name>/` (`tools/docs_projects.py`). The folder is git-ignored: never edit a page there, change it in its project.
+- `tools` (astra-tools) supplies the CLI reference, Python API and data model under "Python SDK".
+- `typescript` (astra-typescript) supplies the SDK, report contract and repository readers under "TypeScript SDK".
 - `mystra` (MySTRA) supplies the authoring, configuration and theming references under "MySTRA".
 
-To show a new release of a project, move its `ref`, and add to the nav any page it adds (the mount fails on a page the nav leaves out). To preview pages that no tag holds yet, mount local checkouts with `just docs_local="tools=../astra-tools typescript=../astra-typescript mystra=../MySTRA" docs-serve`. Omit a checkout to keep its pinned tag.
+To show a new release of a project, move its `ref`, and add to the nav any page it adds (the mount fails on a page the nav leaves out). To preview pages that no tag holds yet, mount local checkouts with `just docs_local="tools=../astra-tools typescript=../astra-typescript mystra=../MySTRA" docs-serve`. Omit a checkout to keep its pinned revision.
 
 A page here links to a mounted page by its path (`tools/cli.md#astra-validate`), so the strict build checks it. When moving a tag, check the pinned package versions in `docs/installation.md`, the examples in `docs/index.md` and `docs/getting-started.md`, and the plugin URL and tutorial in `docs/write-a-report.md`.
 

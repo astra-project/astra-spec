@@ -3,12 +3,8 @@
  *
  * Colours, type and logos come from the ASTRA brand repository
  * (https://github.com/astra-project/brand): tokens/colors.css and the web
- * guide's palette. Brand gold is kept for accents (hover, selection, marks):
- * on parchment it is too light for body links, which use Blue Ink.
+ * guide's palette. Gold marks the current selection. Links use Blue Ink.
  */
-
-/* IBM Plex Mono is the brand's code face; the brand loads it from Google Fonts. */
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 
 /* ---------- Fonts (bundled in assets/fonts, SIL OFL 1.1) ---------- */
 
@@ -57,104 +53,83 @@
   --md-code-font: "IBM Plex Mono";
 }
 
+/* Core colours come from assets/brand/colors.css. The brand guide also
+   defines surfaces, fine rules, labels and warning colours for the web. */
 [data-md-color-scheme="default"] {
-  --astra-ink: #221F20;
-  --astra-link: #4E5A70;
-  --astra-gold: #A67C3C;
-  --astra-ground: #F8F7F3;
+  --astra-ink: var(--astra-brand-light-ink);
+  --astra-link: var(--astra-brand-light-link);
+  --astra-gold: var(--astra-brand-light-gold);
+  --astra-ground: var(--astra-brand-light-ground);
+  --astra-rule-strong: var(--astra-brand-light-rule);
   --astra-surface: #F1EFE9;
   --astra-rule: #E4E1D7;
-  --astra-rule-strong: #D2CCBF;
   --astra-eyebrow: #3F7280;
   --astra-subtle: #7A6E63;
   --astra-terracotta: #A45A43;
+  color-scheme: light;
+
+  /* Zensical search expects RGB channels. */
+  --color-foreground: 34 31 32;
+  --color-background: 248 247 243;
+  --color-background-subtle: 241 239 233;
+  --color-backdrop: 248 247 243;
 }
 
 [data-md-color-scheme="slate"] {
-  --astra-ink: #F1EFE9;
-  --astra-link: #B4BDCD;
-  --astra-gold: #C2924A;
-  --astra-ground: #221F20;
+  --astra-ink: var(--astra-brand-dark-ink);
+  --astra-link: var(--astra-brand-dark-link);
+  --astra-gold: var(--astra-brand-dark-gold);
+  --astra-ground: var(--astra-brand-dark-ground);
+  --astra-rule-strong: var(--astra-brand-dark-rule);
   --astra-surface: #2A2728;
   --astra-rule: #3B3738;
-  --astra-rule-strong: #4C4747;
   --astra-eyebrow: #7FA8B5;
   --astra-subtle: #9C9085;
   --astra-terracotta: #C97F66;
+  color-scheme: dark;
+  --color-foreground: 241 239 233;
+  --color-background: 34 31 32;
+  --color-background-subtle: 42 39 40;
+  --color-backdrop: 34 31 32;
 }
 
 /* ---------- Map the tokens onto the theme ---------- */
 
-[data-md-color-scheme="default"] {
-  --md-default-fg-color: #221F20;
-  --md-default-fg-color--light: rgb(34 31 32 / 0.68);
-  --md-default-fg-color--lighter: rgb(34 31 32 / 0.36);
-  --md-default-fg-color--lightest: rgb(34 31 32 / 0.08);
-  --md-default-bg-color: #F8F7F3;
-  --md-default-bg-color--light: rgb(248 247 243 / 0.7);
-  --md-default-bg-color--lighter: rgb(248 247 243 / 0.3);
-  --md-default-bg-color--lightest: rgb(248 247 243 / 0.12);
+[data-md-color-scheme] {
+  --md-default-fg-color: var(--astra-ink);
+  --md-default-fg-color--light: color-mix(in srgb, var(--astra-ink) 70%, transparent);
+  --md-default-fg-color--lighter: color-mix(in srgb, var(--astra-ink) 36%, transparent);
+  --md-default-fg-color--lightest: color-mix(in srgb, var(--astra-ink) 9%, transparent);
+  --md-default-bg-color: var(--astra-ground);
+  --md-default-bg-color--light: color-mix(in srgb, var(--astra-ground) 70%, transparent);
+  --md-default-bg-color--lighter: color-mix(in srgb, var(--astra-ground) 30%, transparent);
+  --md-default-bg-color--lightest: color-mix(in srgb, var(--astra-ground) 12%, transparent);
 
-  --md-code-fg-color: #221F20;
-  --md-code-bg-color: #F1EFE9;
-  --md-code-bg-color--light: rgb(241 239 233 / 0.9);
-  --md-code-bg-color--lighter: rgb(241 239 233 / 0.54);
-  --md-code-hl-color: #A67C3C;
-  --md-code-hl-color--light: rgb(166 124 60 / 0.14);
-  --md-code-hl-keyword-color: #4E5A70;
-  --md-code-hl-string-color: #7D5A26;
-  --md-code-hl-number-color: #A45A43;
-  --md-code-hl-constant-color: #3F7280;
-  --md-code-hl-special-color: #A45A43;
-  --md-code-hl-function-color: #3F7280;
-  --md-code-hl-comment-color: #7A6E63;
-  --md-code-hl-generic-color: #7A6E63;
-  --md-code-hl-variable-color: #4E5A70;
-  --md-code-hl-operator-color: #7A6E63;
-  --md-code-hl-punctuation-color: #7A6E63;
+  --md-code-fg-color: var(--astra-ink);
+  --md-code-bg-color: var(--astra-surface);
+  --md-code-bg-color--light: color-mix(in srgb, var(--astra-surface) 90%, transparent);
+  --md-code-bg-color--lighter: color-mix(in srgb, var(--astra-surface) 54%, transparent);
+  --md-code-hl-color: var(--astra-gold);
+  --md-code-hl-color--light: color-mix(in srgb, var(--astra-gold) 15%, transparent);
+  --md-code-hl-keyword-color: var(--astra-link);
+  --md-code-hl-string-color: var(--astra-eyebrow);
+  --md-code-hl-number-color: color-mix(in srgb, var(--astra-terracotta) 90%, var(--astra-ink));
+  --md-code-hl-constant-color: var(--astra-eyebrow);
+  --md-code-hl-special-color: var(--md-code-hl-number-color);
+  --md-code-hl-function-color: var(--astra-eyebrow);
+  --md-code-hl-comment-color: color-mix(in srgb, var(--astra-subtle) 90%, var(--astra-ink));
+  --md-code-hl-generic-color: var(--md-code-hl-comment-color);
+  --md-code-hl-variable-color: var(--astra-link);
+  --md-code-hl-operator-color: var(--md-code-hl-comment-color);
+  --md-code-hl-punctuation-color: var(--md-code-hl-comment-color);
 
-  --md-typeset-a-color: #4E5A70;
-  --md-typeset-mark-color: rgb(166 124 60 / 0.22);
-  --md-typeset-table-color: rgb(34 31 32 / 0.1);
-  --md-typeset-table-color--light: rgb(34 31 32 / 0.035);
+  --md-typeset-a-color: var(--astra-link);
+  --md-typeset-mark-color: color-mix(in srgb, var(--astra-gold) 24%, transparent);
+  --md-typeset-table-color: var(--astra-rule);
+  --md-typeset-table-color--light: color-mix(in srgb, var(--astra-ink) 4%, transparent);
 }
 
-[data-md-color-scheme="slate"] {
-  --md-hue: 345;
-  --md-default-fg-color: #F1EFE9;
-  --md-default-fg-color--light: rgb(241 239 233 / 0.7);
-  --md-default-fg-color--lighter: rgb(241 239 233 / 0.38);
-  --md-default-fg-color--lightest: rgb(241 239 233 / 0.1);
-  --md-default-bg-color: #221F20;
-  --md-default-bg-color--light: rgb(34 31 32 / 0.7);
-  --md-default-bg-color--lighter: rgb(34 31 32 / 0.3);
-  --md-default-bg-color--lightest: rgb(34 31 32 / 0.12);
-
-  --md-code-fg-color: #F1EFE9;
-  --md-code-bg-color: #2A2728;
-  --md-code-bg-color--light: rgb(42 39 40 / 0.9);
-  --md-code-bg-color--lighter: rgb(42 39 40 / 0.54);
-  --md-code-hl-color: #C2924A;
-  --md-code-hl-color--light: rgb(194 146 74 / 0.16);
-  --md-code-hl-keyword-color: #B4BDCD;
-  --md-code-hl-string-color: #D4A867;
-  --md-code-hl-number-color: #C97F66;
-  --md-code-hl-constant-color: #7FA8B5;
-  --md-code-hl-special-color: #C97F66;
-  --md-code-hl-function-color: #7FA8B5;
-  --md-code-hl-comment-color: #9C9085;
-  --md-code-hl-generic-color: #9C9085;
-  --md-code-hl-variable-color: #B4BDCD;
-  --md-code-hl-operator-color: #9C9085;
-  --md-code-hl-punctuation-color: #9C9085;
-
-  --md-typeset-a-color: #B4BDCD;
-  --md-typeset-mark-color: rgb(194 146 74 / 0.3);
-  --md-typeset-table-color: rgb(241 239 233 / 0.12);
-  --md-typeset-table-color--light: rgb(241 239 233 / 0.04);
-}
-
-/* Primary: Blue Ink for links, active navigation and the primary button. */
+/* Blue Ink for links, full ink for hover text. */
 [data-md-color-primary="custom"] {
   --md-primary-fg-color: var(--astra-link);
   --md-primary-fg-color--light: var(--astra-link);
@@ -163,19 +138,21 @@
   --md-primary-bg-color--light: var(--astra-ground);
 }
 
-/* Accent: Antique Gold for hover and focus. */
 [data-md-color-accent="custom"] {
-  --md-accent-fg-color: var(--astra-gold);
-  --md-accent-fg-color--transparent: rgb(166 124 60 / 0.12);
+  --md-accent-fg-color: var(--astra-ink);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--astra-link) 12%, transparent);
   --md-accent-bg-color: var(--astra-ground);
   --md-accent-bg-color--light: var(--astra-ground);
 }
-[data-md-color-scheme="slate"][data-md-color-accent="custom"] {
-  --md-accent-fg-color--transparent: rgb(194 146 74 / 0.14);
-}
 
 ::selection {
-  background-color: rgb(166 124 60 / 0.28);
+  color: var(--astra-ink);
+  background-color: var(--md-typeset-mark-color);
+}
+
+:focus-visible {
+  outline: 2px solid var(--astra-eyebrow);
+  outline-offset: 2px;
 }
 
 /* ---------- Type ---------- */
@@ -224,7 +201,7 @@
 }
 .md-typeset a:hover,
 .md-typeset a:focus {
-  color: var(--astra-gold);
+  color: var(--astra-ink);
   text-decoration-color: currentColor;
 }
 .md-typeset a.headerlink,
@@ -275,7 +252,7 @@
 .md-typeset table:not([class]) th {
   font-weight: 600;
   font-size: 0.95em;
-  color: var(--astra-subtle);
+  color: var(--md-code-hl-comment-color);
 }
 
 /* ---------- Header and logo ---------- */
@@ -286,7 +263,8 @@
   border-bottom: 1px solid var(--astra-rule-strong);
   box-shadow: none;
 }
-.md-header__title {
+.md-header .md-header__title {
+  color: var(--astra-ink);
   font-family: var(--astra-head);
   font-weight: 400;
 }
@@ -317,18 +295,29 @@
 
 /* ---------- Navigation ---------- */
 
-/* The current page: ink on a gold tint, gold being the selected option. */
-.md-nav--primary .md-nav__item .md-nav__link--active,
-.md-nav--primary .md-nav__item .md-nav__link--active:hover {
-  color: var(--astra-ink);
+.md-tabs__item--active {
+  border-bottom: 2px solid var(--astra-gold);
+}
+.js .md-typeset .tabbed-labels::before {
+  background: var(--astra-gold);
+}
+
+/* A straight rule marks the current page without shifting the text. */
+.md-nav--primary .md-nav__link {
+  border-radius: 0;
+}
+.md-nav--primary .md-nav__item .md-nav__link--active {
+  background: none;
   box-shadow: inset 2px 0 0 var(--astra-gold);
+  color: var(--astra-ink);
+  font-weight: 600;
 }
 .md-nav--secondary .md-nav__link--active {
   color: var(--astra-ink);
 }
 .md-nav__link:hover,
 .md-nav__link:focus {
-  color: var(--astra-gold);
+  color: var(--astra-link);
 }
 
 /* ---------- Components ---------- */
@@ -351,8 +340,8 @@
 .md-typeset .md-button:focus,
 .md-typeset .md-button--primary:hover,
 .md-typeset .md-button--primary:focus {
-  background-color: var(--astra-gold);
-  border-color: var(--astra-gold);
+  background-color: var(--astra-link);
+  border-color: var(--astra-link);
   color: var(--astra-ground);
   opacity: 1;
 }
@@ -378,9 +367,7 @@
 .md-typeset :is(.admonition, details):is(.tip, .hint, .important, .success, .check, .done, .example) {
   --astra-kind: var(--astra-eyebrow);
 }
-.md-typeset :is(.admonition, details):is(.warning, .caution, .attention) {
-  --astra-kind: var(--astra-gold);
-}
+.md-typeset :is(.admonition, details):is(.warning, .caution, .attention),
 .md-typeset :is(.admonition, details):is(.danger, .error, .failure, .fail, .missing, .bug) {
   --astra-kind: var(--astra-terracotta);
 }
@@ -402,7 +389,10 @@
   .md-typeset #try-it ~ .tabbed-set .tabbed-labels > label {
     font-size: 0.78rem;
     letter-spacing: 0.03em;
-    padding-inline: 0.45rem;
+  }
+  .md-typeset .tabbed-labels:not(.tabbed-labels--linked) > label,
+  .md-typeset .tabbed-labels--linked > label > a {
+    padding-inline: clamp(0.25rem, 2vw, 0.55rem);
   }
 }
 
@@ -410,6 +400,11 @@
   border: 1px solid var(--astra-rule);
   border-radius: 3px;
   font-size: 0.8rem;
+}
+/* Give short identifiers their natural width before wrapping long cells. */
+.md-typeset table:not([class]) code {
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .md-typeset hr {
@@ -425,7 +420,7 @@
 }
 .md-footer__link:hover,
 .md-footer__link:focus {
-  color: var(--astra-gold);
+  color: var(--astra-link);
 }
 .md-footer-meta {
   background-color: var(--md-default-bg-color);
@@ -450,11 +445,7 @@
 .astra-hero .astra-hero--narrow {
   width: min(100%, 16rem);
 }
-/*
- * One of four logos shows: the lockup with its descriptor where it can be
- * 400px wide (the brand's minimum), else the plain lockup; each in the
- * version for the colour scheme.
- */
+/* Match the lockup to the viewport and colour scheme. */
 .astra-hero img,
 [data-md-color-scheme="default"] .astra-hero .astra-hero--dark,
 [data-md-color-scheme="slate"] .astra-hero .astra-hero--light {

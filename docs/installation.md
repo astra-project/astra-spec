@@ -1,13 +1,13 @@
 # Installation
 
 Choose how you want to work with an `astra.yaml`. All four tools read the same Git repository.
-The examples pin release candidates that support ASTRA 0.1. An unversioned install can still give you a release for ASTRA 0.0.
+The commands below pin compatible versions for ASTRA 0.1.
 
 | Task | Setup |
 | --- | --- |
 | Check an analysis in a terminal | [CLI](#command-line) |
-| Write a runner or inspect results in a notebook | [Python](#python) |
-| Read an analysis from Node.js | [TypeScript](#typescript) |
+| Write a runner or inspect results in a notebook | [Python SDK](#python) |
+| Read an analysis from Node.js | [TypeScript SDK](#typescript) |
 | Build a report in Markdown | [MyST and MySTRA](#myst-and-mystra) |
 
 ## Command line

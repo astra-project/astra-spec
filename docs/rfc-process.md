@@ -6,14 +6,6 @@ decisions transparent, to invite participation without requiring deep prior
 context, and to leave a durable, citable record of *what* changed and *why* —
 the same values ASTRA asks of the analyses it describes.
 
-!!! warning "Draft process — alpha"
-    ASTRA is in **alpha**, and this process is published as a *full-featured
-    draft*. Until ASTRA reaches **v0.1**, decisions rest with the **Lightcone
-    Research core team**, with all discussion in public issues and pull requests.
-    The time-boxed review window and multi-approver acceptance bar described
-    below become **binding at v0.1**, when the [Steering Council](governance.md)
-    expands beyond the core team. See [Governance](governance.md).
-
 The process is modeled on [MyST Enhancement Proposals](https://mep.mystmd.org),
 and the PEP/Jupyter lineage behind it.
 
@@ -88,10 +80,10 @@ stay in sync.
 
 ## Acceptance criteria
 
-!!! note "Becomes binding at v0.1"
-    During alpha, the Lightcone Research core team accepts or rejects an RFC
-    after open discussion; there is no fixed quorum. From **v0.1**, an RFC may be accepted
-    when **all** of the following hold:
+!!! note "Review and approval"
+    Before v0.1, the [core team](governance.md#stewardship) decides after public discussion
+    without a fixed quorum. From **v0.1**, an RFC may be accepted when **all** of the
+    following hold:
 
     - it has been **Active** for a minimum open review window (proposed: at
       least five weekdays),

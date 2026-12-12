@@ -211,8 +211,8 @@ def test_every_in_page_link_resolves():
     assert sorted({f for f in fragments if unquote(f) not in links.ids}) == []
 
 
-def test_links_between_pages_resolve():
-    """Check links such as ../typescript/api/#node-workflows against the rendered heading IDs."""
+def test_internal_page_links_resolve():
+    """Check both local anchors and links such as ../typescript/api/#node-workflows against the rendered IDs."""
     pages = {}
     for path in SITE.rglob("index.html"):
         page = _Links()
@@ -226,7 +226,7 @@ def test_links_between_pages_resolve():
     for url, page in pages.items():
         for href in page.hrefs:
             target = urlsplit(urljoin(url, href))
-            if target.scheme or target.netloc or target.path == url:
+            if target.scheme or target.netloc:
                 continue
             if not target.path.endswith("/"):  # A download or other asset
                 continue

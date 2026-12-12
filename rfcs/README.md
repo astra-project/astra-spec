@@ -17,11 +17,6 @@ the site:
 - **[RFC process](https://astra-spec.org/latest/rfc-process/)** — how a proposal moves from idea to accepted.
 - **[Governance](https://astra-spec.org/latest/governance/)** — who decides, and how that evolves toward v0.1.
 
-> **ASTRA is in alpha.** The process below is published as a *full-featured
-> draft*. Until ASTRA reaches **v0.1**, decisions rest with the Lightcone
-> Research core team, with discussion in issues and pull requests; the formal
-> review window and multi-approver acceptance bar become binding at v0.1.
-
 ## How to propose an RFC
 
 1. **Open an issue** describing the idea, so others can react before you invest
