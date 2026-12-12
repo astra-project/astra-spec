@@ -1,8 +1,7 @@
 # Community
 
-ASTRA is an open project, intentionally early. The schema, tooling, and documentation are all developed in the open on GitHub, and the most valuable thing the project can have right now — while it is still in alpha — is contact with people who are actually trying to use it.
-
-If you find ASTRA useful, awkward, surprising, missing something, or just adjacent to a problem you care about, the project wants to hear from you.
+The ASTRA community develops the specification, tools and documentation on GitHub.
+Share an analysis, ask a question or propose a change using the channels below.
 
 ## Where to find us
 
@@ -10,21 +9,19 @@ If you find ASTRA useful, awkward, surprising, missing something, or just adjace
 |---------|-----------|
 | [`astra-spec` issues](https://github.com/astra-project/astra-spec/issues) | Schema bugs, proposed schema changes, doc issues. |
 | [`astra-tools` issues](https://github.com/astra-project/astra-tools/issues) | CLI bugs, validator issues, paper-cache problems. |
+| [`astra-typescript` issues](https://github.com/astra-project/astra-typescript/issues) | TypeScript SDK, repository readers and JSON report decoding. |
+| [`MySTRA` issues](https://github.com/astra-project/MySTRA/issues) | MyST plugin, references, live values and report rendering. |
 | [GitHub Discussions](https://github.com/astra-project/astra-spec/discussions) | Open-ended questions, design conversations, "is this the right approach?" threads. |
 | [RFCs](rfc-process.md) | Significant or contested changes — new schema concepts, breaking changes, versioning rules, conventions. |
-| Pull requests | Code, schema, and documentation changes — for both repositories. |
+| Pull requests | Code, schema and documentation changes. |
 
-When in doubt about which repo to file an issue in: schema or specification questions go to `astra-spec`; CLI / validator / paper-tool questions go to [`astra-tools`](https://github.com/astra-project/astra-tools).
+The tutorials live in `astra-spec`. Each package maintains its own reference pages.
 
-## What's most useful right now
-
-In alpha, three kinds of contribution are worth more than they will be later:
+## How to help
 
 - **Real-analysis attempts.** Take an analysis you actually ran and try to express it in ASTRA. Report what fits, what doesn't, and where the spec forced you to invent a workaround. These reports are the single best signal for what to fix at the schema level.
 - **Schema review.** Read the [specification](specification.md) and the [field reference](elements/index.md) with an adversarial eye. Ambiguity, missing constraints, and clashing names are easier to fix now than after the format has consumers.
 - **Downstream tooling experiments.** Build something that consumes an ASTRA spec — a runner, a renderer, a retrieval index, a JSON-Schema-based editor. Even a prototype tells the project what is awkward to consume, which is information the spec authors otherwise don't have.
-
-Documentation fixes, typo PRs, and tightening of error messages are also welcome and small enough to ship the same day.
 
 ## Contributing
 
@@ -64,7 +61,7 @@ Open a PR with the schema, generated artefacts, and any doc updates in a single 
 
 A useful issue includes:
 
-- The version of `astra-tools` (run `astra --version`).
+- The relevant versions (`astra --version`, `npm ls @astra-spec/sdk`, or `myst --version` and the plugin URL from `myst.yml`).
 - A minimal `astra.yaml` that reproduces the problem.
 - The full error output, copy-pasted from the terminal.
 - What you expected to happen instead.

@@ -6,30 +6,19 @@ made, and how that structure is expected to evolve. It is the companion to the
 [RFC process](rfc-process.md), which is the mechanism through which most
 decisions are actually made and recorded.
 
-!!! warning "Draft governance — alpha"
-    ASTRA is in **alpha**. This page describes the governance model as a
-    *full-featured draft*: the structure below is what the project commits to at
-    **v0.1**. Until then, ASTRA is stewarded by **Lightcone Research**, and
-    decisions rest with the **Lightcone Research core team**, with all discussion
-    in public issues and pull requests. There is no formal voting process during
-    alpha — the [RFC acceptance bar](rfc-process.md#acceptance-criteria) becomes
-    binding at v0.1.
-
 ## Stewardship
 
-ASTRA is currently stewarded by [**Lightcone Research**](https://github.com/LightconeResearch),
-which writes most of the code and documentation today. This stewardship is a *starting point, not the
-long-term home*: as ASTRA stabilizes beyond alpha, the project will move into a
-community-governed structure.
+[Lightcone Research](https://github.com/LightconeResearch) stewards ASTRA.
+Until v0.1, the core team decides RFCs after public discussion in issues and pull requests.
+From v0.1, the [review window and approval criteria](rfc-process.md#acceptance-criteria) apply.
 
 ## Roles
 
 **Steering Council.** Provides high-level technical and strategic direction,
 safeguards the project's principles, oversees the RFC process, and acts as final
-approver for RFCs. During alpha this role is held by the **Lightcone Research
-core team**; it is expected to **expand at v0.1** into a dedicated council as
-outside contributors join, drawing on the models used by the Python Software
-Foundation and Project Jupyter.
+approver for RFCs. The **Lightcone Research core team** initially
+fills this role. The council is expected to expand at v0.1 as outside contributors join,
+drawing on the models of the Python Software Foundation and Project Jupyter.
 
 **Maintainers.** Actively design, implement, and maintain the schema, tooling,
 and documentation; review and approve pull requests. Maintainer status emerges
@@ -38,10 +27,7 @@ organizations and tool ecosystems.
 
 **Contributors and community.** Anyone may open an issue, propose an RFC, or
 submit code and documentation, provided they follow the
-[Code of Conduct](#code-of-conduct). The governance structure exists to enable
-progress and stewardship — not to restrict contribution. In alpha, the most
-valuable contributions are real-analysis attempts, adversarial schema review,
-and downstream tooling experiments; see the [Community](community.md) page.
+[Code of Conduct](#code-of-conduct). See [Community](community.md) for ways to participate.
 
 ## How decisions are made
 

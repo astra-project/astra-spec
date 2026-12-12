@@ -4,29 +4,16 @@ hide:
   - toc
 ---
 
-<h1 class="astra-hero">
-  <img class="astra-hero--light astra-hero--wide" src="assets/brand/astra-lockup.svg" alt="ASTRA">
-  <img class="astra-hero--dark astra-hero--wide" src="assets/brand/astra-lockup-dark.svg" alt="ASTRA">
-  <img class="astra-hero--light astra-hero--narrow" src="assets/brand/astra-lockup.svg" alt="ASTRA">
-  <img class="astra-hero--dark astra-hero--narrow" src="assets/brand/astra-lockup-dark.svg" alt="ASTRA">
-</h1>
-
-ASTRA (Agentic Schema for Transparent Research Artifacts) describes a research analysis in a YAML file, `astra.yaml`: the data that is read, the code that produces each result, and the choices made along the way, along with the alternatives that were considered.
-Any result can be traced back to how it was made, and running the analysis under each alternative shows how much a choice matters.
-
 <video autoplay muted loop playsinline preload="metadata" width="100%">
   <source src="assets/astraspecdemo.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
 
+ASTRA (Agentic Schema for Transparent Research Artifacts) describes a research analysis in a YAML file, `astra.yaml`: the data that is read, the code that produces each result, and the choices made along the way, along with the alternatives that were considered.
+Any result can be traced back to how it was made, and running the analysis under each alternative shows how much a choice matters.
+
 [:lucide-rocket: **Get started**](getting-started.md){ .md-button .md-button--primary }
 [:lucide-book-open: Read the specification](specification.md){ .md-button }
-
-!!! warning "Alpha development"
-    ASTRA is in early alpha, so a new minor version may still break analyses written for the previous one.
-    Each `astra.yaml` gives the version it was written for in `spec_version`.
-    If you try ASTRA on a real analysis, please [open an issue](https://github.com/astra-project/astra-spec/issues) and tell us how it went.
-    The [community](community.md) page lists other ways to get in touch.
 
 ## Why ASTRA?
 
@@ -230,18 +217,6 @@ An input can also name a universe: `fit_comparison` reads `fit_params#baseline` 
 
 </div>
 
-## Try it
-
-[astra-tools](https://github.com/astra-project/astra-tools) provides the `astra` command, which checks an analysis like this one and shows it in each universe:
-
-```bash
-uv tool install astra-tools
-
-astra validate        # check astra.yaml against the specification
-astra info            # summarise the analysis
-astra view robust     # show the analysis in the universe robust
-```
-
 ## Building and checking results
 
 ASTRA itself doesn't run anything.
@@ -255,7 +230,10 @@ A larger analysis can be split into **sub-analyses**, folders with their own `as
 
 ## Where to go next
 
-[Installation](installation.md) sets up the `astra` command, and [Getting started](getting-started.md) uses it to build an analysis step by step, from an empty folder to checked results and findings.
+- [Getting started](getting-started.md) takes you from an empty folder to checked results and findings.
+- [Write a report](write-a-report.md) compares two results in a single paragraph of MyST Markdown.
+- [Going further](going-further.md) covers sub-analyses, switches and results from other repositories.
+
 The [specification](specification.md) has the rules every analysis and record must follow, and the [field reference](elements/index.md) describes each field.
 The [community](community.md) page says where to ask questions, report problems or propose changes, and [About](about.md) covers who develops ASTRA, its licences and how to cite it.
 

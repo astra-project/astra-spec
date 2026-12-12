@@ -1,7 +1,7 @@
 # Getting started
 
 This page builds an ASTRA analysis one piece at a time, with the commands that check each piece and what they print.
-It assumes you have astra-tools [installed](installation.md), and git.
+You need Git and the [`astra` command](installation.md#command-line).
 
 ## A new analysis
 
@@ -61,6 +61,13 @@ inputs:
 ```
 
 The label has also changed, to `My analysis`.
+Create the file before checking it.
+
+```bash
+mkdir -p data
+printf 'measurement\n2.0\n4.0\n18.0\n' > data/measurements.csv
+```
+
 Until the file is added to git, `astra validate` reports an error:
 
 ```console
@@ -216,9 +223,46 @@ my_figure#with_b  results/with_b/my_figure.png
 
 In `with_b`, `my_figure` reads `my_result#with_b`.
 
+## Read the plan in code
+
+You can inspect the same plan from [Python](installation.md#python) or [TypeScript](installation.md#typescript).
+Run either example from `my-analysis/`. Both libraries validate the analysis and resolve the choices in **all** universes without running the recipes.
+
+=== "Python"
+
+    ```python
+    from astra import api
+
+    for result in api.resolve().results:
+        if result.id == "my_figure#with_b":
+            print(result.command)
+    ```
+
+=== "TypeScript"
+
+    ```ts
+    import { resolve } from "@astra-spec/sdk/node";
+
+    const { results } = await resolve();
+    const figure = results.find(r => r.id === "my_figure#with_b");
+    console.log(figure?.command);
+    ```
+
+    Save as `inspect.mjs` and run `node inspect.mjs`.
+
+Both print the command from `astra view with_b`.
+
+```text
+python plot.py results/with_b/my_result.json results/with_b/my_figure.png
+```
+
+The [Python API](tools/api.md#resolve) and [TypeScript SDK](typescript/resolution.md#resolved-data) return the same [result fields](tools/data-model.md#result).
+If you only need the JSON, run [`astra info --json`](tools/cli.md#astra-info).
+
 ## Results and records
 
-So far nothing has been built, and ASTRA itself doesn't build anything.
+The rest of this walkthrough illustrates what a runner would produce with your own `compute.py` and `plot.py`.
+For a complete example with a script you can run, see [Write a report](write-a-report.md).
 Results are built by a **runner**, which runs each recipe in a clean checkout of a commit, then writes the result and a **record** of how it was made.
 A runner might be a tool built for ASTRA such as [lightcone-cli](https://github.com/LightconeResearch/lightcone-cli), a notebook, or a person.
 astra-tools' [Python API](tools/api.md) gives a runner what it needs to read an analysis and write records.
@@ -477,8 +521,16 @@ findings.example evidence 1  unchanged
 
 ## Viewing an analysis
 
-A fuller write-up, with figures, citations and several pages, can live alongside the analysis and refer to its elements rather than repeat them.
-[MySTRA](https://github.com/astra-project/MySTRA) is one framework for this: a plugin for [MyST](https://mystmd.org/) Markdown that fills in the analysis's decisions, figures and values when the document is built.
+[MySTRA](mystra/index.md) lets a [MyST](https://mystmd.org/) Markdown report refer to the analysis by name.
+Once the figure exists, this block in a report displays the result we inspected above.
+
+```markdown
+:::{astra} outputs.my_figure
+:universe: universes.with_b
+:::
+```
+
+[Write a report](write-a-report.md) shows how to set up `myst.yml`, add a page and preview it locally.
 If the analysis is in a GitHub repository with a `myst.yml`, [mystviewer.org](https://mystviewer.org) builds the document and shows it at `mystviewer.org/<owner>/<repository>`, from the latest commit of the default branch.
 
 ## Next steps
