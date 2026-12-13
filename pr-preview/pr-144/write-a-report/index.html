@@ -1991,7 +1991,7 @@ The recipe passes the option selected in each <a href="../getting-started/#a-dec
 <p>MySTRA can now display the two files. These commands leave no provenance records, so <code>astra status --all</code> will still report missing records.
 For a publication, use a <a href="../getting-started/#results-and-records">runner and check the records</a> before sharing the numbers.</p>
 <h2 id="set-up-myst">Set up MyST<a class="headerlink" href="#set-up-myst" title="Permanent link">&para;</a></h2>
-<p>Create <code>myst.yml</code> beside <code>astra.yaml</code>. It tells MyST which plugin to load, which page to build and which theme to use.</p>
+<p>Create <code>myst.yml</code> beside <code>astra.yaml</code>. It tells MyST which plugin to load, which page to build and which theme to use: the <a href="https://github.com/astra-project/astra-theme">ASTRA theme</a>, MyST's book theme with the ASTRA components.</p>
 <div class="language-yaml highlight"><span class="filename">myst.yml</span><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="nt">project</span><span class="p">:</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">  </span><span class="nt">plugins</span><span class="p">:</span>
@@ -1999,7 +1999,7 @@ For a publication, use a <a href="../getting-started/#results-and-records">runne
 </span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">  </span><span class="nt">toc</span><span class="p">:</span>
 </span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">index.md</span>
 </span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="nt">site</span><span class="p">:</span>
-</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%402.1.1/book-theme.zip</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">  </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">https://github.com/astra-project/astra-theme/releases/download/v0.1.0/astra-book-theme.zip</span>
 </span></code></pre></div>
 <h2 id="write-the-page">Write the page<a class="headerlink" href="#write-the-page" title="Permanent link">&para;</a></h2>
 <p>Create <code>index.md</code> in the same folder. A <strong>role</strong> inserts a value into a sentence. A <strong>directive</strong> places a whole block on the page.</p>
