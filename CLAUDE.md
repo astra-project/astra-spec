@@ -28,6 +28,8 @@ A page here links to a mounted page by its path (`tools/cli.md#astra-validate`),
 
 User-facing documentation, here and in every other ASTRA project, names no specific package version: it installs the latest release (`pip install astra-tools`, `npm install @astra-spec/sdk`) and fetches examples from `main`. The exception is a `myst.yml`: it pins the MySTRA plugin and the ASTRA theme (astra-theme) to a release (`releases/download/v0.1.0/mystra.mjs`, `releases/download/v0.1.0/astra-book-theme.zip`), so that the report's content stays compatible with them; move those pins with each release. A compatible range stated as a fact, or how to pin a release for a reproducible build (with a `vX.Y.Z` placeholder), is fine.
 
+The Python packages are installed with uv only (`uv tool install`, `uvx`, `uv add`, `uv run --with`): no documentation, here or in another ASTRA project, shows `pip`. How to install uv is explained once, in `docs/installation.md#install-uv`; other pages link there.
+
 ## Documentation versioning (mike)
 
 The whole docs site is versioned with [mike](https://github.com/squidfunk/mike) (squidfunk's fork, which Zensical's versioning needs). Each release deploys a full copy of the site to a folder of the `gh-pages` branch (`/0.0.14/`, `/latest/`).
