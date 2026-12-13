@@ -84,7 +84,7 @@ ref = "cc0ba21645ccc714371d087d2c871138d6d3e3ce"
 
 [project.extra.projects.mystra]
 repo = "https://github.com/astra-project/MySTRA"
-ref = "27f237cb39a16eb44e790c49412ef82823d257de"
+ref = "8f2406e06a39d8fc55d971b1a1250ce751d290e3"
 
 [project.theme]
 

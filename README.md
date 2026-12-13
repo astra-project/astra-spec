@@ -30,7 +30,7 @@ Use Python 3.11+, Git, curl and [uv](https://docs.astral.sh/uv/). In a new, empt
 ```bash
 uv tool install 'astra-tools'
 git init
-curl -fsSLo astra.yaml https://raw.githubusercontent.com/astra-project/astra-spec/v0.1.0/examples/iris/astra.yaml
+curl -fsSLo astra.yaml https://raw.githubusercontent.com/astra-project/astra-spec/main/examples/iris/astra.yaml
 astra validate
 astra view baseline
 astra view svm_focused

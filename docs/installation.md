@@ -1,7 +1,7 @@
 # Installation
 
 Choose how you want to work with an `astra.yaml`. All four tools read the same Git repository.
-The commands below pin compatible versions for ASTRA 0.1.
+The commands below install the latest release of each package, which reads ASTRA 0.1.
 
 | Task | Setup |
 | --- | --- |
@@ -16,12 +16,12 @@ You need Python 3.11 or later and Git.
 [uv](https://docs.astral.sh/uv/) installs the `astra` command in an isolated environment.
 
 ```bash
-uv tool install 'astra-tools==0.3.0'
+uv tool install astra-tools
 astra --version
 astra --help
 ```
 
-To run a single command without installing the tool permanently, use `uvx astra-tools@0.3.0 validate` in an analysis repository.
+To run a single command without installing the tool permanently, use `uvx astra-tools validate` in an analysis repository.
 To start a new one, follow [Getting started](getting-started.md). See the [CLI reference](tools/cli.md) for all commands.
 
 ## Python
@@ -30,7 +30,7 @@ For a script or notebook, install astra-tools in the environment that runs your 
 This also installs the CLI, so you can skip the separate `uv tool install` step.
 
 ```bash
-python -m pip install 'astra-tools==0.3.0'
+python -m pip install astra-tools
 ```
 
 From inside the analysis repository, try this in Python. A valid analysis prints `True`.
@@ -49,7 +49,7 @@ For a local repository, use Node.js 20 or later and Git.
 Install the SDK in your project.
 
 ```bash
-npm install --save-exact @astra-spec/sdk@0.2.0
+npm install @astra-spec/sdk
 ```
 
 Save this as `check.mjs` in the analysis root and run `node check.mjs`. A valid analysis prints `true`.
@@ -70,7 +70,7 @@ For a browser or another host, you can [supply a repository reader](typescript/p
 Use Node.js 22 or later, npm 10 or later and Git for the MyST CLI shown here.
 
 ```bash
-npm install -g mystmd@1.15.0
+npm install -g mystmd
 myst --version
 ```
 
@@ -82,7 +82,7 @@ MyST downloads the plugin on the first build. MySTRA bundles the SDK, so the rep
 Installing astra-tools also installs astra-spec. If you only need the schema and generated models, install astra-spec on its own with Python 3.10 or later.
 
 ```bash
-python -m pip install 'astra-spec==0.1.0'
+python -m pip install astra-spec
 ```
 
 The two packages share the `astra` namespace. The LinkML sources, JSON Schemas, JSON-LD context and `rules.json` are in `astra.schema`.

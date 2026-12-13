@@ -24,7 +24,9 @@ The site documents the whole ASTRA ecosystem. Its prose is written here: install
 
 To show a new release of a project, move its `ref`, and add to the nav any page it adds (the mount fails on a page the nav leaves out). To preview pages that no tag holds yet, mount local checkouts with `just docs_local="tools=../astra-tools typescript=../astra-typescript mystra=../MySTRA" docs-serve`. Omit a checkout to keep its pinned revision.
 
-A page here links to a mounted page by its path (`tools/cli.md#astra-validate`), so the strict build checks it. When moving a tag, check the pinned package versions in `docs/installation.md`, the examples in `docs/index.md` and `docs/getting-started.md`, and the plugin URL and tutorial in `docs/write-a-report.md`.
+A page here links to a mounted page by its path (`tools/cli.md#astra-validate`), so the strict build checks it. When moving a tag, check the examples in `docs/index.md` and `docs/getting-started.md` and the tutorial in `docs/write-a-report.md` against that release.
+
+User-facing documentation, here and in every other ASTRA project, names no specific package version: it installs the latest release (`pip install astra-tools`, `npm install @astra-spec/sdk`), loads `releases/latest/download/...` URLs and fetches examples from `main`. A compatible range stated as a fact, or how to pin a release for a reproducible build (with a `vX.Y.Z` placeholder), is fine.
 
 ## Documentation versioning (mike)
 
