@@ -1934,7 +1934,7 @@
 
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
 <p>Choose how you want to work with an <code>astra.yaml</code>. All four tools read the same Git repository.
-The commands below pin compatible versions for ASTRA 0.1.</p>
+The commands below install the latest release of each package, which reads ASTRA 0.1.</p>
 <table>
 <thead>
 <tr>
@@ -1964,16 +1964,16 @@ The commands below pin compatible versions for ASTRA 0.1.</p>
 <h2 id="command-line">Command line<a class="headerlink" href="#command-line" title="Permanent link">&para;</a></h2>
 <p>You need Python 3.11 or later and Git.
 <a href="https://docs.astral.sh/uv/">uv</a> installs the <code>astra</code> command in an isolated environment.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;astra-tools==0.3.0&#39;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>astra-tools
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>astra<span class="w"> </span>--version
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>astra<span class="w"> </span>--help
 </span></code></pre></div>
-<p>To run a single command without installing the tool permanently, use <code>uvx astra-tools@0.3.0 validate</code> in an analysis repository.
+<p>To run a single command without installing the tool permanently, use <code>uvx astra-tools validate</code> in an analysis repository.
 To start a new one, follow <a href="../getting-started/">Getting started</a>. See the <a href="../tools/cli/">CLI reference</a> for all commands.</p>
 <h2 id="python">Python<a class="headerlink" href="#python" title="Permanent link">&para;</a></h2>
 <p>For a script or notebook, install astra-tools in the environment that runs your code.
 This also installs the CLI, so you can skip the separate <code>uv tool install</code> step.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;astra-tools==0.3.0&#39;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>astra-tools
 </span></code></pre></div>
 <p>From inside the analysis repository, try this in Python. A valid analysis prints <code>True</code>.</p>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">astra</span><span class="w"> </span><span class="kn">import</span> <span class="n">api</span>
@@ -1984,7 +1984,7 @@ This also installs the CLI, so you can skip the separate <code>uv tool install</
 <h2 id="typescript">TypeScript<a class="headerlink" href="#typescript" title="Permanent link">&para;</a></h2>
 <p>For a local repository, use Node.js 20 or later and Git.
 Install the SDK in your project.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>npm<span class="w"> </span>install<span class="w"> </span>--save-exact<span class="w"> </span>@astra-spec/sdk@0.2.0
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>npm<span class="w"> </span>install<span class="w"> </span>@astra-spec/sdk
 </span></code></pre></div>
 <p>Save this as <code>check.mjs</code> in the analysis root and run <code>node check.mjs</code>. A valid analysis prints <code>true</code>.</p>
 <div class="language-ts highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">validate</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@astra-spec/sdk/node&quot;</span><span class="p">;</span>
@@ -1997,14 +1997,14 @@ If you already have JSON from Python or the CLI, use <a href="../typescript/repo
 For a browser or another host, you can <a href="../typescript/project-readers/">supply a repository reader</a>.</p>
 <h2 id="myst-and-mystra">MyST and MySTRA<a class="headerlink" href="#myst-and-mystra" title="Permanent link">&para;</a></h2>
 <p>Use Node.js 22 or later, npm 10 or later and Git for the MyST CLI shown here.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>mystmd@1.15.0
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>mystmd
 </span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>myst<span class="w"> </span>--version
 </span></code></pre></div>
 <p><a href="../write-a-report/">Write a report</a> shows how to register MySTRA in <code>myst.yml</code> and preview a page.
 MyST downloads the plugin on the first build. MySTRA bundles the SDK, so the report needs no separate SDK installation.</p>
 <h2 id="astra-spec">astra-spec<a class="headerlink" href="#astra-spec" title="Permanent link">&para;</a></h2>
 <p>Installing astra-tools also installs astra-spec. If you only need the schema and generated models, install astra-spec on its own with Python 3.10 or later.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;astra-spec==0.1.0&#39;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>astra-spec
 </span></code></pre></div>
 <p>The two packages share the <code>astra</code> namespace. The LinkML sources, JSON Schemas, JSON-LD context and <code>rules.json</code> are in <code>astra.schema</code>.
 The generated classes in <code>astra.datamodel</code> represent analysis documents and records.
