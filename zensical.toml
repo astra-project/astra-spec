@@ -76,15 +76,15 @@ provider = "mike"
 # project, move its `ref`.
 [project.extra.projects.tools]
 repo = "https://github.com/astra-project/astra-tools"
-ref = "ab868bd8f0a7cd85c00fc9f278a53cee80c541ca"
+ref = "744a1f3e38e5d6eabb8e270ea46e7bebb8b0069e"
 
 [project.extra.projects.typescript]
 repo = "https://github.com/astra-project/astra-typescript"
-ref = "3ad7344abfdef1aa9a24bb83572ce4f2c9c938cc"
+ref = "cc0ba21645ccc714371d087d2c871138d6d3e3ce"
 
 [project.extra.projects.mystra]
 repo = "https://github.com/astra-project/MySTRA"
-ref = "6df0262f8f9583f8b1dc82a37335456207084f0b"
+ref = "27f237cb39a16eb44e790c49412ef82823d257de"
 
 [project.theme]
 

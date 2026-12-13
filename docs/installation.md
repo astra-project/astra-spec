@@ -16,12 +16,12 @@ You need Python 3.11 or later and Git.
 [uv](https://docs.astral.sh/uv/) installs the `astra` command in an isolated environment.
 
 ```bash
-uv tool install 'astra-tools==0.3.0rc5'
+uv tool install 'astra-tools==0.3.0'
 astra --version
 astra --help
 ```
 
-To run a single command without installing the tool permanently, use `uvx astra-tools@0.3.0rc5 validate` in an analysis repository.
+To run a single command without installing the tool permanently, use `uvx astra-tools@0.3.0 validate` in an analysis repository.
 To start a new one, follow [Getting started](getting-started.md). See the [CLI reference](tools/cli.md) for all commands.
 
 ## Python
@@ -30,7 +30,7 @@ For a script or notebook, install astra-tools in the environment that runs your 
 This also installs the CLI, so you can skip the separate `uv tool install` step.
 
 ```bash
-python -m pip install 'astra-tools==0.3.0rc5'
+python -m pip install 'astra-tools==0.3.0'
 ```
 
 From inside the analysis repository, try this in Python. A valid analysis prints `True`.
@@ -49,7 +49,7 @@ For a local repository, use Node.js 20 or later and Git.
 Install the SDK in your project.
 
 ```bash
-npm install --save-exact @astra-spec/sdk@0.2.0-rc3
+npm install --save-exact @astra-spec/sdk@0.2.0
 ```
 
 Save this as `check.mjs` in the analysis root and run `node check.mjs`. A valid analysis prints `true`.
@@ -82,7 +82,7 @@ MyST downloads the plugin on the first build. MySTRA bundles the SDK, so the rep
 Installing astra-tools also installs astra-spec. If you only need the schema and generated models, install astra-spec on its own with Python 3.10 or later.
 
 ```bash
-python -m pip install 'astra-spec==0.1.0rc3'
+python -m pip install 'astra-spec==0.1.0'
 ```
 
 The two packages share the `astra` namespace. The LinkML sources, JSON Schemas, JSON-LD context and `rules.json` are in `astra.schema`.

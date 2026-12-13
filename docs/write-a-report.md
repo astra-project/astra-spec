@@ -85,7 +85,7 @@ Create `myst.yml` beside `astra.yaml`. It tells MyST which plugin to load, which
 version: 1
 project:
   plugins:
-    - https://github.com/astra-project/MySTRA/releases/download/v0.1.0rc2/mystra.mjs
+    - https://github.com/astra-project/MySTRA/releases/download/v0.1.0/mystra.mjs
   toc:
     - file: index.md
 site:
