@@ -85,11 +85,11 @@ Create `myst.yml` beside `astra.yaml`. It tells MyST which plugin to load, which
 version: 1
 project:
   plugins:
-    - https://github.com/astra-project/MySTRA/releases/latest/download/mystra.mjs
+    - https://github.com/astra-project/MySTRA/releases/download/v0.1.0/mystra.mjs
   toc:
     - file: index.md
 site:
-  template: https://github.com/jupyter-book/myst-theme/releases/latest/download/book-theme.zip
+  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%402.1.1/book-theme.zip
 ```
 
 ## Write the page
