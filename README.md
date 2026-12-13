@@ -25,12 +25,12 @@ Before comparing two accuracy scores, a reviewer might ask whether the classifie
 
 ## Quick start
 
-Use Python 3.11+, Git, curl and [uv](https://docs.astral.sh/uv/). In a new, empty directory, download the analysis and compare the two training plans.
+Use Git, curl and [uv](https://github.com/astra-project/astra-spec/blob/main/docs/installation.md#install-uv). In a new, empty directory, download the analysis and compare the two training plans.
 
 ```bash
-uv tool install 'astra-tools'
+uv tool install astra-tools
 git init
-curl -fsSLo astra.yaml https://raw.githubusercontent.com/astra-project/astra-spec/v0.1.0rc3/examples/iris/astra.yaml
+curl -fsSLo astra.yaml https://raw.githubusercontent.com/astra-project/astra-spec/main/examples/iris/astra.yaml
 astra validate
 astra view baseline
 astra view svm_focused

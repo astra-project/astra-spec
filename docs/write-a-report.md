@@ -79,17 +79,17 @@ For a publication, use a [runner and check the records](getting-started.md#resul
 
 ## Set up MyST
 
-Create `myst.yml` beside `astra.yaml`. It tells MyST which plugin to load, which page to build and which theme to use.
+Create `myst.yml` beside `astra.yaml`. It tells MyST which plugin to load, which page to build and which theme to use: the [ASTRA theme](https://github.com/astra-project/astra-theme), MyST's book theme with the ASTRA components.
 
 ```yaml title="myst.yml"
 version: 1
 project:
   plugins:
-    - https://github.com/astra-project/MySTRA/releases/download/v0.1.0rc2/mystra.mjs
+    - https://github.com/astra-project/MySTRA/releases/download/v0.1.0/mystra.mjs
   toc:
     - file: index.md
 site:
-  template: https://github.com/jupyter-book/myst-theme/releases/download/myst-to-react%402.1.1/book-theme.zip
+  template: https://github.com/astra-project/astra-theme/releases/download/v0.1.0/astra-book-theme.zip
 ```
 
 ## Write the page
