@@ -535,6 +535,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#install-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install uv
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#command-line" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1841,6 +1852,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#install-uv" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Install uv
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#command-line" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1961,50 +1983,56 @@ The commands below install the latest release of each package, which reads ASTRA
 </tr>
 </tbody>
 </table>
+<h2 id="install-uv">Install uv<a class="headerlink" href="#install-uv" title="Permanent link">&para;</a></h2>
+<p>The Python packages install with <a href="https://docs.astral.sh/uv/">uv</a>, which also fetches a suitable Python if you have none.
+On macOS and Linux:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>curl<span class="w"> </span>-LsSf<span class="w"> </span>https://astral.sh/uv/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh
+</span></code></pre></div>
+<p>On Windows, and for other ways to install it, see <a href="https://docs.astral.sh/uv/getting-started/installation/">Installing uv</a>.</p>
 <h2 id="command-line">Command line<a class="headerlink" href="#command-line" title="Permanent link">&para;</a></h2>
-<p>You need Python 3.11 or later and Git.
-<a href="https://docs.astral.sh/uv/">uv</a> installs the <code>astra</code> command in an isolated environment.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>astra-tools
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>astra<span class="w"> </span>--version
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>astra<span class="w"> </span>--help
+<p>You need <a href="#install-uv">uv</a> and Git. uv installs the <code>astra</code> command in an isolated environment.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>astra-tools
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>astra<span class="w"> </span>--version
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>astra<span class="w"> </span>--help
 </span></code></pre></div>
 <p>To run a single command without installing the tool permanently, use <code>uvx astra-tools validate</code> in an analysis repository.
 To start a new one, follow <a href="../getting-started/">Getting started</a>. See the <a href="../tools/cli/">CLI reference</a> for all commands.</p>
 <h2 id="python">Python<a class="headerlink" href="#python" title="Permanent link">&para;</a></h2>
-<p>For a script or notebook, install astra-tools in the environment that runs your code.
-This also installs the CLI, so you can skip the separate <code>uv tool install</code> step.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>astra-tools
+<p>For a script or notebook, add astra-tools to the uv project that runs your code.
+This also installs the CLI in the project, as <code>uv run astra</code>, so you can skip the separate <code>uv tool install</code> step.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uv<span class="w"> </span>add<span class="w"> </span>astra-tools
 </span></code></pre></div>
-<p>From inside the analysis repository, try this in Python. A valid analysis prints <code>True</code>.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">astra</span><span class="w"> </span><span class="kn">import</span> <span class="n">api</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">api</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span><span class="o">.</span><span class="n">valid</span><span class="p">)</span>
+<p>To run a single script without a project, use <code>uv run --with astra-tools script.py</code>.</p>
+<p>From inside the analysis repository, try this in Python (<code>uv run python</code>). A valid analysis prints <code>True</code>.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">astra</span><span class="w"> </span><span class="kn">import</span> <span class="n">api</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">api</span><span class="o">.</span><span class="n">validate</span><span class="p">()</span><span class="o">.</span><span class="n">valid</span><span class="p">)</span>
 </span></code></pre></div>
 <p>See <a href="../tools/api/#reading-an-analysis">Reading an analysis</a> for path and offline options.</p>
 <h2 id="typescript">TypeScript<a class="headerlink" href="#typescript" title="Permanent link">&para;</a></h2>
 <p>For a local repository, use Node.js 20 or later and Git.
 Install the SDK in your project.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>npm<span class="w"> </span>install<span class="w"> </span>@astra-spec/sdk
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>npm<span class="w"> </span>install<span class="w"> </span>@astra-spec/sdk
 </span></code></pre></div>
 <p>Save this as <code>check.mjs</code> in the analysis root and run <code>node check.mjs</code>. A valid analysis prints <code>true</code>.</p>
-<div class="language-ts highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">validate</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@astra-spec/sdk/node&quot;</span><span class="p">;</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kd">const</span><span class="w"> </span><span class="nx">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">validate</span><span class="p">();</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">report</span><span class="p">.</span><span class="nx">valid</span><span class="p">);</span>
+<div class="language-ts highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">validate</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@astra-spec/sdk/node&quot;</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kd">const</span><span class="w"> </span><span class="nx">report</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">validate</span><span class="p">();</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">report</span><span class="p">.</span><span class="nx">valid</span><span class="p">);</span>
 </span></code></pre></div>
 <p>The <a href="../typescript/api/#node-workflows">Node API</a> reads the repository directly.
 If you already have JSON from Python or the CLI, use <a href="../typescript/reports/"><code>@astra-spec/sdk/reports</code></a> to decode it without Git.
 For a browser or another host, you can <a href="../typescript/project-readers/">supply a repository reader</a>.</p>
 <h2 id="myst-and-mystra">MyST and MySTRA<a class="headerlink" href="#myst-and-mystra" title="Permanent link">&para;</a></h2>
 <p>Use Node.js 22 or later, npm 10 or later and Git for the MyST CLI shown here.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>mystmd
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>myst<span class="w"> </span>--version
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>mystmd
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>myst<span class="w"> </span>--version
 </span></code></pre></div>
 <p><a href="../write-a-report/">Write a report</a> shows how to register MySTRA in <code>myst.yml</code> and preview a page.
 MyST downloads the plugin on the first build. MySTRA bundles the SDK, so the report needs no separate SDK installation.</p>
 <h2 id="astra-spec">astra-spec<a class="headerlink" href="#astra-spec" title="Permanent link">&para;</a></h2>
-<p>Installing astra-tools also installs astra-spec. If you only need the schema and generated models, install astra-spec on its own with Python 3.10 or later.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>astra-spec
+<p>Installing astra-tools also installs astra-spec. If you only need the schema and generated models, add astra-spec on its own to a project on Python 3.10 or later.</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uv<span class="w"> </span>add<span class="w"> </span>astra-spec
 </span></code></pre></div>
 <p>The two packages share the <code>astra</code> namespace. The LinkML sources, JSON Schemas, JSON-LD context and <code>rules.json</code> are in <code>astra.schema</code>.
 The generated classes in <code>astra.datamodel</code> represent analysis documents and records.
@@ -2013,9 +2041,9 @@ Use <a href="../tools/api/#validate"><code>astra.api.validate</code></a> to chec
 <p>These examples use <code>spec_version: "0.1.0"</code>. The tools accept the 0.1 series.
 Older ASTRA 0.0 files use <code>version</code> in place of <code>spec_version</code>, which triggers <code>MISSING_FIELD</code> and <code>UNKNOWN_FIELD</code> errors with the current validator.
 To read those files, use the 0.2 series of astra-tools and the 0.0 schema.</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;astra-tools&lt;0.3&#39;</span><span class="w"> </span>--with<span class="w"> </span><span class="s1">&#39;astra-spec&lt;0.1&#39;</span>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span><span class="s1">&#39;astra-tools&lt;0.3&#39;</span><span class="w"> </span>--with<span class="w"> </span><span class="s1">&#39;astra-spec&lt;0.1&#39;</span>
 </span></code></pre></div>
-<p>With pip in a separate environment, use <code>python -m pip install 'astra-tools&lt;0.3' 'astra-spec&lt;0.1'</code>.</p>
+<p>To use them from Python, add them to a project of their own with <code>uv add 'astra-tools&lt;0.3' 'astra-spec&lt;0.1'</code>.</p>
 
 
 
