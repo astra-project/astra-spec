@@ -244,7 +244,7 @@ Another group can [refer to the fit at a specific commit](going-further.md#analy
 
 ## See ASTRA in the wild
 
-- **Trans-Neptunian object `2010 WD81`** ([ASTRA repository](https://github.com/NolanKoblischke/dwarf-planet-archival-search)) — Nolan Koblischke's AI-assisted archival discovery reconstructed in ASTRA v0.1, tracing a fitted 14.4-year orbit across three telescope surveys, twelve analytical decisions, and ruled-out false positives.
+- **Trans-Neptunian object `2010 WD81`** ([Live MySTRA view](https://mystviewer.org/NolanKoblischke/dwarf-planet-archival-search) · [GitHub](https://github.com/NolanKoblischke/dwarf-planet-archival-search)) — Nolan Koblischke's AI-assisted archival discovery reconstructed in ASTRA v0.1, tracing a fitted 14.4-year orbit across three telescope surveys, twelve analytical decisions, and ruled-out false positives.
 - **UNIONS-3500 weak lensing B-mode validation** ([Live MySTRA paper](https://cailmdaley.github.io/unions-bmodes-mystra/)) — Cail Daley's full published study backed directly by an ASTRA record.
 
 ## Where to go next

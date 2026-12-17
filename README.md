@@ -65,7 +65,7 @@ Try changing `model: svm` to `model: logistic` and running `astra view svm_focus
 - Inspect the Iris example with the [Python SDK and CLI](https://github.com/astra-project/astra-tools) (`astra-tools` on PyPI) or the [TypeScript SDK](https://github.com/astra-project/astra-typescript) (`@astra-spec/sdk` on npm).
 - [Compute two measurements and publish them](https://github.com/astra-project/astra-spec/blob/main/docs/write-a-report.md) in MyST Markdown with [MySTRA](https://github.com/astra-project/MySTRA).
 - [Install the schema package](https://github.com/astra-project/astra-spec/blob/main/docs/installation.md#astra-spec) for the LinkML sources, JSON Schemas and Python models.
-- Explore real ASTRA v0.1 studies: Nolan Koblischke's [`2010 WD81` dwarf-planet archival search](https://github.com/NolanKoblischke/dwarf-planet-archival-search) and Cail Daley's [UNIONS-3500 live MySTRA paper](https://cailmdaley.github.io/unions-bmodes-mystra/).
+- Explore real ASTRA v0.1 studies: Nolan Koblischke's `2010 WD81` dwarf-planet archival search ([live MySTRA view](https://mystviewer.org/NolanKoblischke/dwarf-planet-archival-search) · [GitHub](https://github.com/NolanKoblischke/dwarf-planet-archival-search)) and Cail Daley's [UNIONS-3500 live MySTRA paper](https://cailmdaley.github.io/unions-bmodes-mystra/).
 - Try building an ASTRA analysis with your coding agent using the early-preview [Lightcone CLI and agent plugin](https://docs.lightconeresearch.org/).
 
 ## Help shape the standard
