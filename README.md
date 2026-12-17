@@ -8,6 +8,7 @@
 <p align="center">
   <a href="https://github.com/astra-project/astra-spec/actions/workflows/main.yaml"><img alt="Build and test" src="https://github.com/astra-project/astra-spec/actions/workflows/main.yaml/badge.svg"></a>
   <a href="https://astra-spec.org"><img alt="Docs" src="https://img.shields.io/badge/docs-astra--spec.org-334155.svg"></a>
+  <a href="https://discord.gg/EbG6JKuyAx"><img alt="Discord #astra" src="https://img.shields.io/badge/discord-%23astra-5865F2.svg"></a>
   <a href="https://creativecommons.org/licenses/by/4.0/"><img alt="Schema license: CC BY 4.0" src="https://img.shields.io/badge/schema-CC_BY_4.0-lightgrey.svg"></a>
   <a href="https://opensource.org/license/bsd-3-clause"><img alt="Code license: BSD 3-Clause" src="https://img.shields.io/badge/code-BSD_3--Clause-blue.svg"></a>
 </p>
@@ -61,13 +62,15 @@ Try changing `model: svm` to `model: logistic` and running `astra view svm_focus
 ## Next steps
 
 - [Start your own analysis](https://github.com/astra-project/astra-spec/blob/main/docs/getting-started.md) and check which results need updating when an input changes.
-- Inspect the Iris example with the [Python SDK and CLI](https://github.com/astra-project/astra-tools) or the [TypeScript SDK](https://github.com/astra-project/astra-typescript).
+- Inspect the Iris example with the [Python SDK and CLI](https://github.com/astra-project/astra-tools) (`astra-tools` on PyPI) or the [TypeScript SDK](https://github.com/astra-project/astra-typescript) (`@astra-spec/sdk` on npm).
 - [Compute two measurements and publish them](https://github.com/astra-project/astra-spec/blob/main/docs/write-a-report.md) in MyST Markdown with [MySTRA](https://github.com/astra-project/MySTRA).
 - [Install the schema package](https://github.com/astra-project/astra-spec/blob/main/docs/installation.md#astra-spec) for the LinkML sources, JSON Schemas and Python models.
+- Explore real ASTRA v0.1 studies: Nolan Koblischke's `2010 WD81` dwarf-planet archival search ([live MySTRA view](https://mystviewer.org/NolanKoblischke/dwarf-planet-archival-search) · [GitHub](https://github.com/NolanKoblischke/dwarf-planet-archival-search)) and Cail Daley's [UNIONS-3500 live MySTRA paper](https://cailmdaley.github.io/unions-bmodes-mystra/).
+- Try building an ASTRA analysis with your coding agent using the early-preview [Lightcone CLI and agent plugin](https://docs.lightconeresearch.org/).
 
 ## Help shape the standard
 
-Anyone can propose a change to ASTRA. If a step in your analysis is hard to describe in `astra.yaml`, share a small example and explain what you wanted to express.
+Anyone can propose a change to ASTRA. If a step in your analysis is hard to describe in `astra.yaml`, share a small example and explain what you wanted to express — open an issue or join `#astra` on the [Lightcone Research Discord](https://discord.gg/EbG6JKuyAx).
 
 The [community guide](https://astra-spec.org/latest/community/#contributing) explains where to open an issue and how to contribute. Significant or contested changes go through a public [request for comments (RFC)](https://astra-spec.org/latest/rfc-process/).
 
@@ -77,4 +80,4 @@ If ASTRA helps your research, **star this repository** to help other researchers
 
 Please [cite ASTRA](https://github.com/astra-project/astra-spec/blob/main/CITATION.cff) and include the schema version you used.
 
-[Lightcone Research](https://github.com/LightconeResearch) · [Schema under CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Code under BSD 3-Clause](https://github.com/astra-project/astra-spec/blob/main/LICENSE)
+[Lightcone Research](https://lightconeresearch.org) · [Discord (`#astra`)](https://discord.gg/EbG6JKuyAx) · [Schema under CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Code under BSD 3-Clause](https://github.com/astra-project/astra-spec/blob/main/LICENSE)
