@@ -8,16 +8,18 @@ decisions are actually made and recorded.
 
 ## Stewardship
 
-[Lightcone Research](https://github.com/LightconeResearch) stewards ASTRA.
-Until v0.1, the core team decides RFCs after public discussion in issues and pull requests.
-From v0.1, the [review window and approval criteria](rfc-process.md#acceptance-criteria) apply.
+[Lightcone Research](https://lightconeresearch.org) stewards ASTRA, anchored in the
+[Berkeley Institute for Data Science (BIDS)](https://bids.berkeley.edu/) at UC Berkeley
+and the [CNRS AI for Science and Science for AI (AISSAI) Center](https://aissai.cnrs.fr/).
+With the v0.1 release, RFCs follow the [review window and approval criteria](rfc-process.md#acceptance-criteria)
+described in the RFC process.
 
 ## Roles
 
 **Steering Council.** Provides high-level technical and strategic direction,
 safeguards the project's principles, oversees the RFC process, and acts as final
 approver for RFCs. The **Lightcone Research core team** initially
-fills this role. The council is expected to expand at v0.1 as outside contributors join,
+fills this role, and the council is open to expanding as outside contributors join,
 drawing on the models of the Python Software Foundation and Project Jupyter.
 
 **Maintainers.** Actively design, implement, and maintain the schema, tooling,
@@ -36,9 +38,10 @@ are recorded durably as accepted (and rejected) RFCs, so the project's evolution
 
 ## Code of Conduct
 
-All participation in ASTRA's spaces — issues, pull requests, and discussions —
+All participation in ASTRA's spaces — issues, pull requests, and the `#astra`
+channel on the [Lightcone Research Discord](https://discord.gg/EbG6JKuyAx) —
 is governed by the organization-wide
-[**Contributor Covenant 3.0 Code of Conduct**](https://github.com/LightconeResearch/.github/blob/master/CODE_OF_CONDUCT.md).
+[**Contributor Covenant 3.0 Code of Conduct**](https://github.com/astra-project/.github/blob/main/CODE_OF_CONDUCT.md).
 Conduct concerns can be raised privately with the project leads at the addresses
 listed there. Treat other contributors the way you would want to be treated;
 assume good faith; disagree with the idea, not the person.

@@ -43,7 +43,8 @@ record of where it ended up.
 
 1. **Open an issue.** Describe the idea using the *RFC proposal* issue template
    (which carries the `RFC` label), so others can react and you get an early
-   signal before investing in a full draft.
+   signal before investing in a full draft. For informal early sounding, you can
+   also bring the idea to `#astra` on the [Lightcone Research Discord](https://discord.gg/EbG6JKuyAx).
 2. **Open a draft pull request.** Add `rfcs/NNNN-short-slug.md`, copied from
    [`0000-template.md`](https://github.com/astra-project/astra-spec/blob/main/rfcs/0000-template.md),
    with `status: Draft`, and open the PR as a **GitHub draft**. The template's
@@ -80,21 +81,18 @@ stay in sync.
 
 ## Acceptance criteria
 
-!!! note "Review and approval"
-    Before v0.1, the [core team](governance.md#stewardship) decides after public discussion
-    without a fixed quorum. From **v0.1**, an RFC may be accepted when **all** of the
-    following hold:
+!!! note "Review and approval (v0.1+)"
+    An RFC may be accepted when **all** of the following hold:
 
-    - it has been **Active** for a minimum open review window (proposed: at
-      least five weekdays),
-    - it has the required **Steering Council approvals** (proposed: at least
-      two), and
+    - it has been **Active** for a minimum open review window of at least
+      five weekdays,
+    - it has at least two **Steering Council approvals**, and
     - there are **no outstanding requests for changes** from a Steering Council
       member.
 
     If a blocking objection is raised, the author may revise and restart the
-    decision once the objection is addressed. The exact numbers are themselves
-    subject to refinement by RFC as the Steering Council grows.
+    decision once the objection is addressed. These thresholds may themselves
+    be refined by RFC as the [Steering Council](governance.md#roles) grows.
 
 ## Relationship to versioning
 
