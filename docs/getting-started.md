@@ -112,7 +112,7 @@ That file is a **result**, and for now `my_result` has just one.
 ## A decision and its universes
 
 A **decision** is a choice that could affect the result. For example, the [report tutorial](write-a-report.md) compares the mean and median of a sample with one unusually large measurement.
-Here we call the alternatives A and B. Record each as an **option** and use `rationale` to explain why the choice matters.
+Here we call the alternatives A and B, and also record a ruled-out option C with `excluded` so dead ends stay inspectable rather than disappearing. Use `rationale` to explain why the choice matters.
 
 ```yaml
 decisions:
@@ -122,7 +122,12 @@ decisions:
     options:
       a: { label: Method A }
       b: { label: Method B }
+      c:
+        label: Method C
+        excluded: Needs more measurements than this sample contains.
 ```
+
+An `excluded` option stays in the record for reviewers, and `astra validate` rejects any universe that tries to select it.
 
 An output that depends on the choice lists it in its `decisions`, and its command passes the chosen option on:
 
@@ -264,11 +269,10 @@ If you only need the JSON, run [`astra info --json`](tools/cli.md#astra-info).
 
 ## Results and records
 
-The rest of this walkthrough illustrates what a runner would produce with your own `compute.py` and `plot.py`.
-For a complete example with a script you can run, see [Write a report](write-a-report.md).
-Results are built by a **runner**, which runs each recipe in a clean checkout of a commit, then writes the result and a **record** of how it was made.
-A runner might be a tool built for ASTRA such as [lightcone-cli](https://github.com/LightconeResearch/lightcone-cli), a notebook, or a person.
-astra-tools' [Python API](tools/api.md) gives a runner what it needs to read an analysis and write records.
+`astra-tools` validates analyses and audits provenance records, while execution is handled separately by a **runner** — any tool that runs each recipe in a clean checkout of a commit and writes the result alongside a **record** of how it was made.
+A runner might be a dedicated tool such as the early-preview [Lightcone CLI and agent plugin](https://docs.lightconeresearch.org/), a small script built on `astra-tools`' [Python API](tools/api.md#a-runner-in-brief), or a notebook.
+The rest of this walkthrough illustrates what a runner produces with your own `compute.py` and `plot.py`.
+For a complete runnable example you can execute step by step right now, see [Write a report](write-a-report.md).
 
 Because a runner builds from a commit, commit the scripts and `astra.yaml` first:
 

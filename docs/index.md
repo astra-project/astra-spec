@@ -17,14 +17,15 @@ It connects scientific claims to their evidence so that researchers and AI agent
 
 ## Why ASTRA?
 
-AI agents can produce analyses faster than researchers can review them.
-When a colleague or an agent hands you a plot, you need to know which observations went into it, why a particular model was chosen and whether a different choice would change the conclusion.
+AI agents can produce analyses faster than researchers can review them, yet science still packages results into static PDFs and disconnected scripts.
+When a colleague or an agent hands you a plot, you need to know which data went into it, why a particular method was chosen, which alternatives failed, and whether another choice would change the conclusion.
 
-An ASTRA analysis keeps those choices and their rationale in a [shared scientific record](about.md#a-shared-scientific-record) alongside the code.
-You can start with a finding, follow it to a specific result and inspect the steps that produced it.
-To test how much one assumption matters, you can rerun the analysis with that choice changed and the others held fixed.
+An ASTRA analysis keeps inputs, recipes, analytical choices — including ruled-out dead ends — and evidence in a [shared scientific record](about.md#a-shared-scientific-record) alongside the code.
+Every analysis is a standard Git repository identified permanently by its commit ID, making it easy to share on platforms like GitHub or GitLab without a centralized database, and pairs with `git-annex` or Git LFS for large datasets.
+You can trace a finding back to the exact steps that produced it, rerun an analysis with one assumption changed, or import a verified result from another repository into new work.
 
-The [standard](specification.md) defines what to record. Different tools can run the analysis, check its results or [use them in a paper](write-a-report.md).
+The [standard](specification.md) defines the open record, not a single workflow engine.
+`astra-tools` and `@astra-spec/sdk` validate and audit records; any runner — a coding agent using [Lightcone](https://docs.lightconeresearch.org/) *(early development)*, a custom script, or an existing pipeline — can execute recipes and write provenance records, and [MySTRA](write-a-report.md) turns them into living papers.
 
 ## At a glance
 
@@ -72,7 +73,7 @@ label: Period-luminosity fit
 <div class="astra-glance__text" markdown>
 
 **Decisions** name the choices that could change the results.
-Here, a few unusual stars might influence the fit. We record why we want to compare two methods and link the robust option to the study that motivated it.
+Here, a few unusual stars might influence the fit. We record why we want to compare two methods, link the robust option to the study that motivated it, and mark a ruled-out option as `excluded` so dead ends stay part of the record.
 
 </div>
 
@@ -100,6 +101,9 @@ Here, a few unusual stars might influence the fit. We record why we want to comp
         label: Clip points more than 3 sigma off the line
       keep_all:
         label: Keep every point
+      drop_faintest:
+        label: Drop faintest 10% of stars
+        excluded: Biases the period-luminosity slope toward bright stars.
 ```
 
 </details>
@@ -230,22 +234,29 @@ The **finding** in this example cites both tables. A reviewer can check the sign
 
 ## Building and checking results
 
-The example above describes a plan. A **runner**, such as [lightcone-cli](https://github.com/LightconeResearch/lightcone-cli), executes each recipe in a clean checkout and writes a **provenance record** alongside the result.
+The example above describes a plan. A **runner** — such as the early-preview [Lightcone CLI and agent plugin](https://docs.lightconeresearch.org/), or your own script — executes each recipe in a clean checkout and writes a **provenance record** alongside the result.
 That record identifies the commit, the hash of each input and the environment used for the run.
 
 [`astra status`](tools/cli.md#astra-status) checks those records against the current analysis.
-It can flag a fit as **stale** after the catalogue changes. Judging whether the stars in that catalogue are representative remains a scientific question.
+It can flag a fit as **stale** after the catalog changes. Judging whether the stars in that catalog are representative remains a scientific question.
 
 Another group can [refer to the fit at a specific commit](going-further.md#analyses-at-a-commit) and use it in a new analysis while preserving the link to the original work.
+
+## See ASTRA in the wild
+
+- **Trans-Neptunian object `2010 WD81`** ([ASTRA repository](https://github.com/NolanKoblischke/dwarf-planet-archival-search)) — Nolan Koblischke's AI-assisted archival discovery reconstructed in ASTRA v0.1, tracing a fitted 14.4-year orbit across three telescope surveys, twelve analytical decisions, and ruled-out false positives.
+- **UNIONS-3500 weak lensing B-mode validation** ([Live MySTRA paper](https://cailmdaley.github.io/unions-bmodes-mystra/)) — Cail Daley's full published study backed directly by an ASTRA record.
 
 ## Where to go next
 
 - [Getting started](getting-started.md) takes you from an empty folder to checked results and findings.
 - [Write a report](write-a-report.md) compares two results in a single paragraph of MyST Markdown.
-- [Going further](going-further.md) covers sub-analyses, switches and results from other repositories.
+- [Going further](going-further.md) covers sub-analyses, switches, results from other repositories, and `git-annex` stand-ins for large files.
 
 The [specification](specification.md) has the rules every analysis and record must follow, and the [field reference](elements/index.md) describes each field.
-The [community](community.md) page says where to ask questions, report problems or propose changes, and [About](about.md) covers who develops ASTRA, its licences and how to cite it.
+The [community](community.md) page says where to ask questions on Discord, report problems or propose changes, and [About](about.md) covers who stewards ASTRA, its licenses and how to cite it.
 
-[:simple-github: GitHub](https://github.com/astra-project/astra-spec){ .md-button }
+[:simple-github: GitHub](https://github.com/astra-project){ .md-button }
 [:lucide-package: PyPI (`astra-tools`)](https://pypi.org/project/astra-tools/){ .md-button }
+[:lucide-package: npm (`@astra-spec/sdk`)](https://www.npmjs.com/package/@astra-spec/sdk){ .md-button }
+[:simple-discord: Discord (`#astra`)](https://discord.gg/EbG6JKuyAx){ .md-button }
