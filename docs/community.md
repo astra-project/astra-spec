@@ -1,6 +1,6 @@
 # Community
 
-The ASTRA community develops the specification, tools and documentation on GitHub.
+The ASTRA community develops the specification, tools and documentation under the [ASTRA project GitHub organization](https://github.com/astra-project) and coordinates in the `#astra` channel of the [Lightcone Research Discord](https://discord.gg/EbG6JKuyAx).
 Share an analysis, ask a question or propose a change using the channels below.
 
 ## Where to find us
@@ -11,7 +11,7 @@ Share an analysis, ask a question or propose a change using the channels below.
 | [`astra-tools` issues](https://github.com/astra-project/astra-tools/issues) | CLI bugs, validator issues, paper-cache problems. |
 | [`astra-typescript` issues](https://github.com/astra-project/astra-typescript/issues) | TypeScript SDK, repository readers and JSON report decoding. |
 | [`MySTRA` issues](https://github.com/astra-project/MySTRA/issues) | MyST plugin, references, live values and report rendering. |
-| [GitHub Discussions](https://github.com/astra-project/astra-spec/discussions) | Open-ended questions, design conversations, "is this the right approach?" threads. |
+| [`#astra` on Discord](https://discord.gg/EbG6JKuyAx) | Open-ended questions, design conversations, sharing analyses, and "is this the right approach?" threads on the Lightcone Research Discord. |
 | [RFCs](rfc-process.md) | Significant or contested changes — new schema concepts, breaking changes, versioning rules, conventions. |
 | Pull requests | Code, schema and documentation changes. |
 
@@ -20,7 +20,7 @@ The tutorials live in `astra-spec`. Each package maintains its own reference pag
 ## How to help
 
 - **Real-analysis attempts.** Take an analysis you actually ran and try to express it in ASTRA. Report what fits, what doesn't, and where the spec forced you to invent a workaround. These reports are the single best signal for what to fix at the schema level.
-- **Schema review.** Read the [specification](specification.md) and the [field reference](elements/index.md) with an adversarial eye. Ambiguity, missing constraints, and clashing names are easier to fix now than after the format has consumers.
+- **Schema review.** Read the [specification](specification.md) and the [field reference](elements/index.md) with an adversarial eye. Ambiguity, missing constraints, and clashing names are much easier to resolve early in the v0.1 cycle as adoption grows.
 - **Downstream tooling experiments.** Build something that consumes an ASTRA spec — a runner, a renderer, a retrieval index, a JSON-Schema-based editor. Even a prototype tells the project what is awkward to consume, which is information the spec authors otherwise don't have.
 
 ## Contributing
@@ -70,7 +70,7 @@ Validation issues are easier to triage when accompanied by a fixture small enoug
 
 ## Code of Conduct
 
-We expect respectful, thoughtful collaboration in all project spaces — issues, pull requests, and discussions. Treat other contributors the way you would want to be treated; assume good faith; disagree with the idea, not the person. Conduct issues can be raised privately with the maintainers via GitHub.
+All participation in ASTRA's spaces — issues, pull requests, and the `#astra` channel on Discord — is governed by our organization-wide [**Contributor Covenant 3.0 Code of Conduct**](https://github.com/astra-project/.github/blob/main/CODE_OF_CONDUCT.md). Treat other contributors the way you would want to be treated; assume good faith; disagree with the idea, not the person. Conduct concerns can be raised privately with the project leads at [lhparker@berkeley.edu](mailto:lhparker@berkeley.edu) and [francois.lanusse@cnrs.fr](mailto:francois.lanusse@cnrs.fr).
 
 ## Citing and license
 

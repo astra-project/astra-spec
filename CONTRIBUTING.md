@@ -43,6 +43,8 @@ Please use our [Issue Tracker][issues] for any of the following:
 - Reporting problems
 - Requesting new schema elements
 
+For open-ended questions, sharing analyses, or informal design discussions before opening an issue, join `#astra` on the [Lightcone Research Discord](https://discord.gg/EbG6JKuyAx).
+
 <a id="rfcs"></a>
 
 ### Proposing significant changes (RFCs)
@@ -132,65 +134,27 @@ The release recipe (`just release X.Y.Z`) regenerates the generated files with t
 
 <a id="great-issues"></a>
 
-### GitHub Best Practice
+### GitHub Best Practices
 
-- Creating and curating issues
-    - Read ["About Issues"][about-issues]
-    - Issues should be focused and actionable
-    - Complex issues should be broken down into simpler issues where possible
-- Pull Requests
-    - Read ["About Pull Requests"][about-pulls]
-    - Read [GitHub Pull Requests: 10 Tips to Know](https://blog.mergify.com/github-pull-requests-10-tips-to-know/)
-    - Pull Requests (PRs) should be atomic and aim to close a single issue
-    - Long running PRs should be avoided where possible
-    - PRs should reference issues following standard conventions (e.g. “fixes #123”)
-    - Schema developers should always be working on a single issue at any one time
-    - Never work on the main branch, always work on an issue/feature branch
-    - Core developers can work on branches off origin rather than forks
-    - Always create a PR on a branch to maximize transparency of what you are doing
-    - PRs should be reviewed and merged in a timely fashion by the ASTRA technical leads
-    - PRs that do not pass GitHub actions should never be merged
-    - In the case of git conflicts, the contributor should try and resolve the conflict
-    - If a PR fails a GitHub action check, the contributor should try and resolve the issue in a timely fashion
+- **Issues** ([GitHub guide][about-issues])
+    - Keep issues focused and actionable; break complex proposals down into smaller issues where possible.
+    - Include a minimal `astra.yaml` fixture and exact tool versions when reporting validation bugs.
+- **Pull Requests** ([GitHub guide][about-pulls])
+    - Keep pull requests atomic and focused on a single issue or RFC, referencing it with standard keywords (e.g., `Fixes #123`).
+    - Always work on a feature branch off `main` rather than pushing directly to `main`.
+    - Ensure CI checks (`just test`, `just lint`, and the docs build) pass before requesting review.
 
-### Understanding LinkML
+### Schema Modeling Best Practices
 
-Core developers should read the material on the [LinkML site](https://linkml.io/linkml), in particular:
+The schema is authored in [LinkML](https://linkml.io/linkml) (see the [LinkML overview](https://linkml.io/linkml/intro/overview.html) and [schemas guide](https://linkml.io/linkml/schemas/index.html)):
 
-- [Overview](https://linkml.io/linkml/intro/overview.html)
-- [Tutorial](https://linkml.io/linkml/intro/tutorial.html)
-- [Schemas](https://linkml.io/linkml/schemas/index.html)
-- [FAQ](https://linkml.io/linkml/faq/index.html)
+- **Naming conventions:** Use `UpperCamelCase` for classes and enums, `snake_case` for slots, and plural names for multivalued slots.
+- **Documentation:** Give every class, slot, and enum value clear descriptions in plain language without typos.
+- **Examples and negative tests:** Every new schema constraint needs valid and invalid fixtures in `tests/data/` and a corresponding entry in `tests/test_constraints.py` (with each invalid fixture failing for a single clear reason).
+- **Constrained values:** Use LinkML enums for closed sets of categorical values rather than open-ended strings.
+- **Regenerate artifacts:** After editing `src/astra/schema/*.yaml`, run `just gen-schema`, `just gen-python`, and `just gen-doc` and commit the regenerated files alongside your schema and documentation changes.
 
-### Modeling Best Practice
-
-- Follow Naming conventions
-    - Standard LinkML naming conventions should be followed (UpperCamelCase for classes and enums, snake_case for slots)
-    - Know how to use the LinkML linter to check style and conventions
-    - The names for classes should be nouns or noun-phrases: Person, GenomeAnnotation, Address, Sample
-    - Spell out abbreviations and short forms, except where this goes against convention (e.g. do not spell out DNA)
-    - Elements that are imported from outside (e.g. schema.org) need not follow the same naming conventions
-    - Multivalued slots should be named as plurals
-- Document model elements
-    - All model elements should have documentation (descriptions) and other textual annotations (e.g. comments, notes)
-    - Textual annotations on classes, slots and enumerations should be written with minimal jargon, clear grammar and no misspellings
-- Include examples and counter-examples (intentionally invalid examples)
-    - Rationale: these serve as documentation and unit tests
-    - These will be used by the automated test suite
-    - All elements of the schema must be illustrated with valid and invalid data examples in tests/data/. New schema elements will not be merged into the main branch until examples are provided
-    - Invalid example data files should be invalid for one single reason, which should be reflected in the filename. It should be possible to render the invalid example files valid by addressing that single fault.
-- Use enums for categorical values
-    - Rationale: Open-ended string ranges encourage multiple values to represent the same entity, like “water”, “H2O” and “HOH”
-    - Any slot whose values could be constrained to a finite set should use an Enum
-    - Non-categorical values, e.g. descriptive fields like `label` or `description` fall outside of this.
-- Reuse
-    - Existing schema elements should be reused where appropriate, rather than making duplicative elements
-    - More specific classes can be created by refining classes using inheritance (`is_a`)
-
-[about-branches]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-branches
 [about-issues]: https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues
 [about-pulls]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
 [issues]: https://github.com/astra-project/astra-spec/issues/
 [pulls]: https://github.com/astra-project/astra-spec/pulls/
-
-We recommend also reading [GitHub Pull Requests: 10 Tips to Know](https://blog.mergify.com/github-pull-requests-10-tips-to-know/)

@@ -12,9 +12,13 @@ François Lanusse and Liam Parker describe the motivation in [*Science that Comp
 
 ## Who builds it
 
-[Lightcone Research](https://github.com/LightconeResearch) develops ASTRA with the
-[community](community.md). The [governance model](governance.md) describes who
-makes decisions. Significant changes go through the public [RFC process](rfc-process.md).
+[Lightcone Research](https://lightconeresearch.org) stewards ASTRA with the
+[community](community.md), anchored in the [Berkeley Institute for Data Science (BIDS)](https://bids.berkeley.edu/)
+at UC Berkeley and the [CNRS AI for Science and Science for AI (AISSAI) Center](https://aissai.cnrs.fr/).
+The specification and reference tooling live under the [ASTRA project GitHub organization](https://github.com/astra-project),
+and community conversation happens in `#astra` on the [Lightcone Research Discord](https://discord.gg/EbG6JKuyAx).
+The [governance model](governance.md) describes who makes decisions, and significant
+changes go through the public [RFC process](rfc-process.md).
 
 ## License
 
