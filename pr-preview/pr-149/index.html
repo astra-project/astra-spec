@@ -1925,31 +1925,13 @@
 </div>
 </div>
 <h2 id="why-astra">Why ASTRA?<a class="headerlink" href="#why-astra" title="Permanent link">&para;</a></h2>
-<p>AI agents can produce analyses faster than researchers can review them, yet science still packages results into static PDFs and disconnected scripts. ASTRA gives computational studies a <a href="about/#a-shared-scientific-record">shared scientific record</a> alongside the code:</p>
-<div class="grid cards">
-<ul>
-<li>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-git-branch" viewBox="0 0 24 24"><path d="M15 6a9 9 0 0 0-9 9V3"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg></span> <strong>Choices &amp; dead ends out in the open</strong></p>
-<hr />
-<p>Record every methodological choice, rationale, and ruled-out <code>excluded</code> alternative explicitly, and rerun with one assumption changed while holding the rest fixed.</p>
-</li>
-<li>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-file-check-2" viewBox="0 0 24 24"><path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6"/><path d="M14 2v5a1 1 0 0 0 1 1h5M14 20l2 2 4-4"/></svg></span> <strong>Claims bound to traceable evidence</strong></p>
-<hr />
-<p>Anchor prior insights to literature DOIs and verbatim quotes coming in, and pin new findings directly to the exact figures, tables, and numerical outputs going out.</p>
-</li>
-<li>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span> <strong>Federated on Git &amp; <code>git-annex</code></strong></p>
-<hr />
-<p>Every analysis is a standard Git repository identified by its commit ID — shareable on GitHub or GitLab with no central database, and paired with <code>git-annex</code> or Git LFS for large data.</p>
-</li>
-<li>
-<p><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg></span> <strong>Open record, any runner</strong></p>
-<hr />
-<p>ASTRA defines the <a href="specification/">format</a>, not a single workflow engine. <code>astra-tools</code> and <code>@astra-spec/sdk</code> validate records; any agent, script, or runner (such as <a href="https://docs.lightconeresearch.org/">Lightcone</a>, <em>early development</em>) executes recipes, and <a href="write-a-report/">MySTRA</a> renders living papers.</p>
-</li>
-</ul>
-</div>
+<p>AI agents can produce analyses faster than researchers can review them, yet science still packages results into static PDFs and disconnected scripts.
+When a colleague or an agent hands you a plot, you need to know which data went into it, why a particular method was chosen, which alternatives failed, and whether another choice would change the conclusion.</p>
+<p>An ASTRA analysis keeps inputs, recipes, analytical choices — including ruled-out dead ends — and evidence in a <a href="about/#a-shared-scientific-record">shared scientific record</a> alongside the code.
+Every analysis is a standard Git repository identified permanently by its commit ID, making it easy to share on platforms like GitHub or GitLab without a centralized database, and pairs with <code>git-annex</code> or Git LFS for large datasets.
+You can trace a finding back to the exact steps that produced it, rerun an analysis with one assumption changed, or import a verified result from another repository into new work.</p>
+<p>The <a href="specification/">standard</a> defines the open record, not a single workflow engine.
+<code>astra-tools</code> and <code>@astra-spec/sdk</code> validate and audit records; any runner — a coding agent using <a href="https://docs.lightconeresearch.org/">Lightcone</a> <em>(early development)</em>, a custom script, or an existing pipeline — can execute recipes and write provenance records, and <a href="write-a-report/">MySTRA</a> turns them into living papers.</p>
 <h2 id="at-a-glance">At a glance<a class="headerlink" href="#at-a-glance" title="Permanent link">&para;</a></h2>
 <p>An ASTRA analysis is a Git repository with an <code>astra.yaml</code> file at the top.
 In this illustrative example we fit a line relating the pulsation period of Cepheid stars to their brightness. How sensitive is the slope to the fitting method?</p>
