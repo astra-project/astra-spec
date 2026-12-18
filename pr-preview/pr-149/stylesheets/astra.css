@@ -1,0 +1,874 @@
+/*
+ * ASTRA brand theme for the documentation site.
+ *
+ * Colours and logos come from the ASTRA brand repository
+ * (https://github.com/astra-project/brand): tokens/colors.css.
+ * Editorial Quattrocento headings paired with crisp IBM Plex Sans UI/body
+ * and IBM Plex Mono code for high-legibility technical documentation.
+ */
+
+/* ---------- Display Font (bundled in assets/fonts, SIL OFL 1.1) ---------- */
+
+@font-face {
+  font-family: "Quattrocento";
+  src: url("../assets/fonts/Quattrocento-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Quattrocento";
+  src: url("../assets/fonts/Quattrocento-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------- Brand tokens ---------- */
+
+:root {
+  --astra-head: "Quattrocento", Georgia, "Times New Roman", serif;
+  --astra-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --md-text-font: "IBM Plex Sans";
+  --md-code-font: "IBM Plex Mono";
+}
+
+/* Core colours come from assets/brand/colors.css. Elevated card surfaces and
+   soft borders match lightconeresearch.org's editorial depth. */
+[data-md-color-scheme="default"] {
+  --astra-ink: var(--astra-brand-light-ink);
+  --astra-link: var(--astra-brand-light-link);
+  --astra-gold: var(--astra-brand-light-gold);
+  --astra-ground: var(--astra-brand-light-ground);
+  --astra-rule-strong: var(--astra-brand-light-rule);
+  --astra-card: #FFFFFF;
+  --astra-surface: #F1EFE9;
+  --astra-surface-hover: #EAE6DC;
+  --astra-rule: rgba(78, 90, 112, 0.14);
+  --astra-border: rgba(78, 90, 112, 0.18);
+  --astra-eyebrow: #3F7280;
+  --astra-subtle: #6F655B;
+  --astra-terracotta: #A45A43;
+  --astra-shadow-sm: 0 1px 2px rgba(34, 31, 32, 0.04), 0 4px 12px rgba(34, 31, 32, 0.04);
+  --astra-shadow-md: 0 2px 6px rgba(34, 31, 32, 0.05), 0 14px 36px rgba(34, 31, 32, 0.08);
+  --astra-shadow-lg: 0 8px 24px rgba(34, 31, 32, 0.08), 0 24px 60px rgba(34, 31, 32, 0.12);
+  color-scheme: light;
+
+  /* Zensical search expects RGB channels. */
+  --color-foreground: 34 31 32;
+  --color-background: 248 247 243;
+  --color-background-subtle: 241 239 233;
+  --color-backdrop: 248 247 243;
+}
+
+[data-md-color-scheme="slate"] {
+  --astra-ink: var(--astra-brand-dark-ink);
+  --astra-link: var(--astra-brand-dark-link);
+  --astra-gold: var(--astra-brand-dark-gold);
+  --astra-ground: var(--astra-brand-dark-ground);
+  --astra-rule-strong: var(--astra-brand-dark-rule);
+  --astra-card: #2B2829;
+  --astra-surface: #272425;
+  --astra-surface-hover: #332F30;
+  --astra-rule: rgba(241, 239, 233, 0.1);
+  --astra-border: rgba(241, 239, 233, 0.14);
+  --astra-eyebrow: #7FA8B5;
+  --astra-subtle: #A4988D;
+  --astra-terracotta: #C97F66;
+  --astra-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.18);
+  --astra-shadow-md: 0 4px 14px rgba(0, 0, 0, 0.25), 0 14px 36px rgba(0, 0, 0, 0.28);
+  --astra-shadow-lg: 0 10px 28px rgba(0, 0, 0, 0.35), 0 24px 60px rgba(0, 0, 0, 0.42);
+  color-scheme: dark;
+  --color-foreground: 241 239 233;
+  --color-background: 34 31 32;
+  --color-background-subtle: 43 40 41;
+  --color-backdrop: 34 31 32;
+}
+
+/* ---------- Map the tokens onto the theme ---------- */
+
+[data-md-color-scheme] {
+  --md-default-fg-color: var(--astra-ink);
+  --md-default-fg-color--light: color-mix(in srgb, var(--astra-ink) 74%, transparent);
+  --md-default-fg-color--lighter: color-mix(in srgb, var(--astra-ink) 38%, transparent);
+  --md-default-fg-color--lightest: color-mix(in srgb, var(--astra-ink) 8%, transparent);
+  --md-default-bg-color: var(--astra-ground);
+  --md-default-bg-color--light: color-mix(in srgb, var(--astra-ground) 72%, transparent);
+  --md-default-bg-color--lighter: color-mix(in srgb, var(--astra-ground) 32%, transparent);
+  --md-default-bg-color--lightest: color-mix(in srgb, var(--astra-ground) 12%, transparent);
+
+  --md-code-fg-color: var(--astra-ink);
+  --md-code-bg-color: var(--astra-card);
+  --md-code-bg-color--light: color-mix(in srgb, var(--astra-card) 92%, transparent);
+  --md-code-bg-color--lighter: color-mix(in srgb, var(--astra-card) 60%, transparent);
+  --md-code-hl-color: var(--astra-gold);
+  --md-code-hl-color--light: color-mix(in srgb, var(--astra-gold) 15%, transparent);
+  --md-code-hl-keyword-color: var(--astra-link);
+  --md-code-hl-string-color: var(--astra-eyebrow);
+  --md-code-hl-number-color: color-mix(in srgb, var(--astra-terracotta) 90%, var(--astra-ink));
+  --md-code-hl-constant-color: var(--astra-eyebrow);
+  --md-code-hl-special-color: var(--md-code-hl-number-color);
+  --md-code-hl-function-color: var(--astra-eyebrow);
+  --md-code-hl-comment-color: var(--astra-subtle);
+  --md-code-hl-generic-color: var(--md-code-hl-comment-color);
+  --md-code-hl-variable-color: var(--astra-link);
+  --md-code-hl-operator-color: var(--md-code-hl-comment-color);
+  --md-code-hl-punctuation-color: var(--md-code-hl-comment-color);
+
+  --md-typeset-a-color: var(--astra-link);
+  --md-typeset-mark-color: color-mix(in srgb, var(--astra-gold) 24%, transparent);
+  --md-typeset-table-color: var(--astra-rule);
+  --md-typeset-table-color--light: color-mix(in srgb, var(--astra-ink) 3%, transparent);
+}
+
+[data-md-color-primary="custom"] {
+  --md-primary-fg-color: var(--astra-link);
+  --md-primary-fg-color--light: var(--astra-link);
+  --md-primary-fg-color--dark: var(--astra-ink);
+  --md-primary-bg-color: var(--astra-ground);
+  --md-primary-bg-color--light: var(--astra-ground);
+}
+
+[data-md-color-accent="custom"] {
+  --md-accent-fg-color: var(--astra-gold);
+  --md-accent-fg-color--transparent: color-mix(in srgb, var(--astra-gold) 12%, transparent);
+  --md-accent-bg-color: var(--astra-ground);
+  --md-accent-bg-color--light: var(--astra-ground);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  color: var(--astra-ink);
+  background-color: var(--md-typeset-mark-color);
+}
+
+:focus-visible {
+  outline: 2px solid var(--astra-eyebrow);
+  outline-offset: 2px;
+}
+
+/* ---------- Type ---------- */
+
+.md-typeset {
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.md-typeset h1,
+.md-typeset h2 {
+  font-family: var(--astra-head);
+  color: var(--astra-ink);
+  text-wrap: balance;
+}
+.md-typeset h1 {
+  font-weight: 700;
+  font-size: 2.15em;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  margin-bottom: 0.75em;
+}
+[data-md-color-scheme="default"] .md-typeset h1 {
+  color: #2E3746;
+}
+.md-typeset h2 {
+  font-weight: 700;
+  font-size: 1.48em;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin-top: 2.1em;
+  padding-top: 1.15em;
+  border-top: 1px solid var(--astra-rule);
+}
+.md-typeset h1 + h2,
+.md-typeset h1 + p + h2,
+.md-typeset .astra-hero + h2 {
+  border-top: 0;
+  padding-top: 0;
+}
+.md-typeset h3,
+.md-typeset h4 {
+  font-family: var(--astra-sans);
+  color: var(--astra-ink);
+  letter-spacing: -0.01em;
+}
+.md-typeset h3 {
+  font-weight: 600;
+  font-size: 1.14em;
+  margin-top: 1.75em;
+}
+.md-typeset h4 {
+  font-weight: 600;
+  font-size: 1em;
+}
+
+.md-typeset a {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--astra-link) 36%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 140ms ease, text-decoration-color 140ms ease;
+}
+.md-typeset a:hover,
+.md-typeset a:focus {
+  color: var(--astra-gold);
+  text-decoration-color: var(--astra-gold);
+}
+.md-typeset a.headerlink,
+.md-typeset a.md-button,
+.md-typeset .tabbed-labels a,
+.md-typeset .grid.cards a {
+  text-decoration: none;
+}
+
+.md-typeset code,
+.md-typeset kbd,
+.md-typeset pre {
+  font-feature-settings: normal;
+}
+.md-typeset code {
+  font-size: 0.84em;
+}
+.md-typeset :not(pre) > code {
+  background-color: color-mix(in srgb, var(--astra-link) 9%, transparent);
+  border: 1px solid color-mix(in srgb, var(--astra-link) 14%, transparent);
+  border-radius: 5px;
+  padding: 0.12em 0.36em;
+  box-shadow: none;
+}
+.md-typeset pre > code {
+  background-color: var(--astra-card);
+  border: 1px solid var(--astra-border);
+  border-radius: 8px;
+  box-shadow: var(--astra-shadow-sm);
+}
+.md-typeset .highlight > .filename {
+  background-color: var(--astra-surface);
+  border: 1px solid var(--astra-border);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  font-family: var(--md-code-font);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--astra-subtle);
+}
+.md-typeset .highlight:has(> .filename) pre > code {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+/* Crisp uppercase eyebrows reserved strictly for micro-labels. */
+.md-nav__item--section > .md-nav__link,
+.md-nav--secondary .md-nav__title,
+.md-typeset table:not([class]) th {
+  font-family: var(--astra-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.md-nav__item--section > .md-nav__link,
+.md-nav--secondary .md-nav__title {
+  color: var(--astra-eyebrow);
+}
+.md-typeset table:not([class]) th {
+  color: var(--astra-subtle);
+  background-color: var(--astra-surface);
+}
+
+/* ---------- Header and logo ---------- */
+
+.md-header {
+  background-color: color-mix(in srgb, var(--astra-ground) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--astra-ink);
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+}
+.md-header--shadow {
+  box-shadow: none;
+  border-bottom-color: var(--astra-rule);
+}
+.md-header .md-header__title {
+  color: var(--astra-ink);
+  font-family: var(--astra-head);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+/* The site name is set like the wordmark; the page title isn't. */
+.md-header__topic:first-child {
+  letter-spacing: 0.16em;
+}
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg,
+.md-nav__button.md-logo img {
+  height: 1.55rem;
+  width: auto;
+}
+/* The compact mark has a dark variant for dark grounds. */
+[data-md-color-scheme="slate"] .md-logo img {
+  content: url("../assets/brand/astra-compact-dark.svg");
+}
+
+.md-tabs {
+  background-color: color-mix(in srgb, var(--astra-ground) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--astra-ink);
+  border-bottom: 1px solid var(--astra-border);
+}
+.md-tabs__link {
+  font-family: var(--astra-sans);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  opacity: 0.78;
+  transition: opacity 140ms ease, color 140ms ease;
+}
+.md-tabs__link:hover,
+.md-tabs__link--active {
+  opacity: 1;
+  color: var(--astra-ink);
+}
+.md-tabs__link--active {
+  font-weight: 600;
+}
+
+.md-search__form {
+  background-color: var(--astra-card);
+  border: 1px solid var(--astra-border);
+  border-radius: 8px;
+  height: 1.9rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.md-search__form:hover {
+  border-color: color-mix(in srgb, var(--astra-link) 45%, transparent);
+}
+.md-search__input {
+  font-family: var(--astra-sans);
+  font-size: 0.78rem;
+}
+
+/* Reserve room for the count while Zensical loads it from GitHub. */
+.md-header__source {
+  width: 10.5rem;
+}
+[dir] .md-header__source {
+  margin-inline-start: 0.6rem;
+}
+.astra-repo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 1.85rem;
+  padding-inline: 0.65rem;
+  gap: 0.4rem;
+  background-color: var(--astra-card);
+  border: 1px solid var(--astra-border);
+  border-radius: 8px;
+  white-space: nowrap;
+  font: 500 0.72rem/1 var(--astra-sans);
+  color: var(--astra-ink);
+  transition: background-color 150ms, border-color 150ms, box-shadow 150ms;
+}
+.astra-repo > .md-icon svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+.astra-repo:is(:hover, :focus-visible) {
+  border-color: var(--astra-gold);
+  box-shadow: var(--astra-shadow-sm);
+}
+
+/* Both labels occupy the same space so the button stays still on hover. */
+.astra-repo__label {
+  display: grid;
+  place-items: center;
+}
+.astra-repo__label > span {
+  grid-area: 1 / 1;
+}
+.astra-repo__label > :last-child,
+.astra-repo:is(:hover, :focus-visible) .astra-repo__label > :first-child {
+  visibility: hidden;
+}
+.astra-repo:is(:hover, :focus-visible) .astra-repo__label > :last-child {
+  visibility: visible;
+}
+
+/* Show the divider and star only when Zensical has a count. */
+.astra-repo__count {
+  display: none;
+}
+.astra-repo__count:has(.md-source__fact--stars) {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-inline-start: 0.1rem;
+  padding-inline-start: 0.45rem;
+  border-inline-start: 1px solid var(--astra-border);
+}
+.astra-repo__count .md-icon svg {
+  color: var(--astra-gold);
+  width: 0.72rem;
+  height: 0.72rem;
+}
+.astra-repo .md-source__facts {
+  margin: 0;
+  opacity: 1;
+  font: 600 0.68rem/1 var(--astra-sans);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.astra-repo .md-source__fact:not(.md-source__fact--stars),
+.astra-repo .md-source__fact--stars::before {
+  display: none;
+}
+.md-nav__source {
+  border: 0;
+}
+.md-nav__source .astra-repo {
+  width: 100%;
+  min-height: 2.2rem;
+}
+
+/* ---------- Navigation ---------- */
+
+.md-tabs__item--active {
+  border-bottom: 2px solid var(--astra-gold);
+}
+.js .md-typeset .tabbed-labels::before {
+  background: var(--astra-gold);
+}
+
+.md-nav {
+  font-family: var(--astra-sans);
+  font-size: 0.76rem;
+}
+.md-nav__title {
+  font-family: var(--astra-sans);
+  font-weight: 600;
+}
+.md-nav--primary .md-nav__link {
+  border-radius: 6px;
+  padding: 0.34rem 0.55rem;
+  margin-inline: -0.35rem;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.md-nav--primary .md-nav__item .md-nav__link--active {
+  background-color: color-mix(in srgb, var(--astra-gold) 11%, transparent);
+  box-shadow: inset 2.5px 0 0 var(--astra-gold);
+  color: var(--astra-ink);
+  font-weight: 600;
+}
+.md-nav--secondary .md-nav__link--active {
+  color: var(--astra-ink);
+  font-weight: 600;
+}
+.md-nav__link:hover,
+.md-nav__link:focus {
+  color: var(--astra-link);
+}
+.md-nav--primary .md-nav__link:hover:not(.md-nav__link--active) {
+  background-color: color-mix(in srgb, var(--astra-ink) 4%, transparent);
+}
+
+.md-version__current {
+  font-family: var(--astra-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--astra-subtle);
+}
+
+/* ---------- Components ---------- */
+
+.md-typeset .md-button {
+  background-color: var(--astra-card);
+  border: 1px solid var(--astra-border);
+  border-radius: 8px;
+  color: var(--astra-ink);
+  font-family: var(--astra-sans);
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.005em;
+  padding: 0.58em 1.2em;
+  box-shadow: var(--astra-shadow-sm);
+  opacity: 1;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+}
+.md-typeset .md-button--primary {
+  background-color: var(--astra-ink);
+  border-color: var(--astra-ink);
+  color: var(--astra-ground);
+}
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  background-color: var(--astra-card);
+  border-color: var(--astra-link);
+  color: var(--astra-link);
+  transform: translateY(-1px);
+  box-shadow: var(--astra-shadow-md);
+  opacity: 1;
+}
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  background-color: var(--astra-link);
+  border-color: var(--astra-link);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: var(--astra-shadow-md);
+  opacity: 1;
+}
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary:hover,
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary:focus {
+  color: var(--astra-ground);
+}
+
+/* Admonitions: elevated card with subtle semantic accent bar. */
+.md-typeset :is(.admonition, details)[class] {
+  --astra-kind: var(--astra-link);
+  background-color: var(--astra-card);
+  border: 1px solid var(--astra-border);
+  border-left: 3.5px solid var(--astra-kind);
+  border-radius: 8px;
+  font-size: 0.84rem;
+  box-shadow: var(--astra-shadow-sm);
+}
+.md-typeset .admonition-title,
+.md-typeset summary {
+  font-family: var(--astra-sans);
+  font-weight: 600;
+  background-color: color-mix(in srgb, var(--astra-kind) 7%, var(--astra-card));
+}
+.md-typeset .admonition > .admonition-title::before,
+.md-typeset details > summary::before {
+  background-color: var(--astra-kind);
+}
+.md-typeset .admonition > .admonition-title::after,
+.md-typeset details > summary::after {
+  color: var(--astra-kind);
+}
+.md-typeset :is(.admonition, details):is(.tip, .hint, .important, .success, .check, .done, .example) {
+  --astra-kind: var(--astra-eyebrow);
+}
+.md-typeset :is(.admonition, details):is(.warning, .caution, .attention),
+.md-typeset :is(.admonition, details):is(.danger, .error, .failure, .fail, .missing, .bug) {
+  --astra-kind: var(--astra-terracotta);
+}
+
+.md-typeset .tabbed-set {
+  border-radius: 8px;
+}
+.md-typeset .tabbed-labels > label {
+  font-family: var(--astra-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+@media screen and (max-width: 30em) {
+  .md-typeset .tabbed-labels:not(.tabbed-labels--linked) > label,
+  .md-typeset .tabbed-labels--linked > label > a {
+    padding-inline: clamp(0.25rem, 2vw, 0.55rem);
+  }
+}
+
+.md-typeset table:not([class]) {
+  background-color: var(--astra-card);
+  border: 1px solid var(--astra-border);
+  border-radius: 8px;
+  box-shadow: var(--astra-shadow-sm);
+  font-size: 0.82rem;
+}
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--astra-rule);
+}
+/* Give short identifiers their natural width before wrapping long cells. */
+.md-typeset table:not([class]) code {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.md-typeset hr {
+  border-bottom-color: var(--astra-rule);
+}
+
+/* ---------- Zensical Grid Cards ---------- */
+
+.md-typeset .grid.cards {
+  gap: 0.95rem;
+  margin: 1.25em 0 1.6em;
+}
+.md-typeset .grid.cards > ul > li {
+  background-color: var(--astra-card);
+  border: 1px solid var(--astra-border);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  box-shadow: var(--astra-shadow-sm);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.md-typeset .grid.cards > ul > li:hover {
+  border-color: color-mix(in srgb, var(--astra-gold) 65%, var(--astra-border));
+  box-shadow: var(--astra-shadow-md);
+  transform: translateY(-2px);
+}
+.md-typeset .grid.cards > ul > li > p:first-child {
+  font-weight: 600;
+  color: var(--astra-ink);
+  margin-bottom: 0.45rem;
+}
+.md-typeset .grid.cards > ul > li > p:first-child .twemoji,
+.md-typeset .grid.cards > ul > li > p:first-child svg {
+  color: var(--astra-eyebrow);
+  margin-right: 0.25rem;
+}
+.md-typeset .grid.cards > ul > li hr {
+  margin: 0.55rem 0 0.7rem;
+  border-bottom-color: var(--astra-rule);
+}
+.md-typeset .grid.cards > ul > li a {
+  font-weight: 500;
+}
+
+/* ---------- Footer ---------- */
+
+.md-footer {
+  background-color: var(--astra-surface);
+  color: var(--astra-ink);
+  border-top: 1px solid var(--astra-border);
+}
+.md-footer__direction {
+  font-family: var(--astra-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--astra-subtle);
+}
+.md-footer__link:hover,
+.md-footer__link:focus {
+  color: var(--astra-link);
+}
+.md-footer-meta {
+  background-color: var(--md-default-bg-color);
+  border-top: 1px solid var(--astra-rule);
+}
+.md-footer-meta,
+.md-footer-meta__inner a,
+.md-copyright {
+  color: var(--md-default-fg-color--light);
+}
+
+/* ---------- Home page Hero ---------- */
+
+.md-typeset .astra-hero {
+  padding: 0.6rem 0 1.4rem;
+}
+.md-typeset .astra-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--astra-gold) 45%, transparent);
+  background-color: color-mix(in srgb, var(--astra-gold) 10%, var(--astra-card));
+  color: var(--astra-gold);
+  font-family: var(--astra-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+.md-typeset .astra-hero h1 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.12;
+  margin: 0 0 0.55rem;
+  max-width: 24ch;
+}
+.md-typeset .astra-hero__lead {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--md-default-fg-color--light);
+  max-width: 60ch;
+  margin: 0 0 1.3rem;
+}
+.md-typeset .astra-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 0 0 1.8rem;
+}
+.md-typeset .astra-hero__actions p {
+  display: contents;
+  margin: 0;
+}
+.md-typeset .astra-hero__media {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--astra-border);
+  background-color: var(--astra-card);
+  box-shadow: var(--astra-shadow-lg);
+}
+.md-typeset .astra-hero__media video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.md-typeset .astra-cta-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.4rem;
+}
+.md-typeset .astra-cta-bar p {
+  display: contents;
+  margin: 0;
+}
+
+/* ---------- Details ---------- */
+
+/* YAML keys in Blue Ink, as in the brand guide's specimen. */
+.md-typeset .highlight .nt {
+  color: var(--md-code-hl-keyword-color);
+}
+
+/* ---------- The home page's At a glance ---------- */
+
+.md-typeset .astra-glance {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: 1.5rem;
+  margin: 1.4em 0 1.8em;
+}
+.md-typeset .astra-glance__text {
+  padding: 0.45em 0 1em;
+}
+.md-typeset .astra-glance__text > p {
+  margin: 0 0 0.55em;
+}
+.md-typeset .astra-glance__file {
+  background-color: var(--astra-card);
+  border: 1px solid var(--astra-border);
+  border-width: 0 1px;
+  padding: 0.18em 0;
+  box-shadow: var(--astra-shadow-sm);
+}
+.md-typeset .astra-glance > .astra-glance__file:nth-child(2) {
+  border-top-width: 1px;
+  border-radius: 10px 10px 0 0;
+  padding-top: 0.65em;
+}
+.md-typeset .astra-glance > .astra-glance__file:last-child {
+  border-bottom-width: 1px;
+  border-radius: 0 0 10px 10px;
+  padding-bottom: 0.65em;
+}
+.md-typeset .astra-glance__file pre {
+  margin: 0;
+}
+.md-typeset .astra-glance__file pre > code {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding-top: 0.1em;
+  padding-bottom: 0.1em;
+}
+.md-typeset .astra-glance__file .md-code__nav {
+  display: none;
+}
+
+/* A folded part: the theme's collapsible box, undone into a line of code. */
+.md-typeset .astra-glance details {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: inherit;
+  display: block;
+  font-size: inherit;
+  margin: 0;
+  padding: 0;
+}
+.md-typeset .astra-glance details > :last-child {
+  margin-bottom: 0;
+}
+.md-typeset .astra-glance summary {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  color: var(--md-code-fg-color);
+  font-family: var(--md-code-font-family);
+  font-size: 0.85em;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+  list-style: none;
+  margin: 0;
+  min-height: 0;
+  padding: 0.12em 1.25em;
+}
+.md-typeset .astra-glance summary::-webkit-details-marker {
+  display: none;
+}
+.md-typeset .astra-glance summary::before {
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  color: var(--md-code-hl-comment-color);
+  content: "▸";
+  height: auto;
+  left: 0.4em;
+  position: absolute;
+  top: 0.12em;
+  transition: transform 0.15s;
+  width: auto;
+}
+.md-typeset .astra-glance details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.md-typeset .astra-glance summary::after {
+  background: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  color: var(--md-code-hl-comment-color);
+  content: "";
+  height: auto;
+  position: static;
+  transform: none;
+  width: auto;
+}
+.md-typeset .astra-glance details:not([open]) > summary::after {
+  content: " …";
+}
+.md-typeset .astra-glance summary:hover .nt {
+  text-decoration: underline;
+  text-decoration-color: var(--md-code-hl-comment-color);
+  text-underline-offset: 0.2em;
+}
+.md-typeset .astra-glance summary .nt {
+  color: var(--md-code-hl-keyword-color);
+}
+.md-typeset .astra-glance summary .p {
+  color: var(--md-code-hl-punctuation-color);
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .astra-glance {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .md-typeset .astra-glance__text {
+    padding-bottom: 0.4em;
+  }
+  .md-typeset .astra-glance .astra-glance__file {
+    border-width: 1px;
+    border-radius: 10px;
+    margin-bottom: 1em;
+    padding: 0.55em 0;
+  }
+}
