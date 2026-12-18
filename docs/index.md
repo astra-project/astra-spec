@@ -4,28 +4,62 @@ hide:
   - toc
 ---
 
-<video autoplay muted loop playsinline preload="metadata" width="100%">
-  <source src="assets/astraspecdemo.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+<div class="astra-hero" markdown>
 
-ASTRA (Agentic Schema for Transparent Research Artifacts) is an **open standard for reproducible and inspectable research**.
-It connects scientific claims to their evidence so that researchers and AI agents can trace a result back to the data, code and decisions behind it.
+<div class="astra-hero__eyebrow">ASTRA v0.1 &middot; Open Standard</div>
 
-[:lucide-rocket: **Get started**](getting-started.md){ .md-button .md-button--primary }
+# An open substrate for inspectable, reproducible science.
+
+<p class="astra-hero__lead">
+  <strong>ASTRA</strong> (Agentic Schema for Transparent Research Artifacts) connects scientific claims to their data, code, and analytical choices — so humans and AI agents can verify, audit, and build on prior work.
+</p>
+
+<div class="astra-hero__actions" markdown>
+[:lucide-rocket: Get started](getting-started.md){ .md-button .md-button--primary }
 [:lucide-book-open: Read the specification](specification.md){ .md-button }
+[:simple-discord: Discord (`#astra`)](https://discord.gg/EbG6JKuyAx){ .md-button }
+</div>
+
+<div class="astra-hero__media">
+  <video autoplay muted loop playsinline preload="metadata" width="100%">
+    <source src="assets/astraspecdemo.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+</div>
 
 ## Why ASTRA?
 
-AI agents can produce analyses faster than researchers can review them, yet science still packages results into static PDFs and disconnected scripts.
-When a colleague or an agent hands you a plot, you need to know which data went into it, why a particular method was chosen, which alternatives failed, and whether another choice would change the conclusion.
+AI agents can produce analyses faster than researchers can review them, yet science still packages results into static PDFs and disconnected scripts. ASTRA gives computational studies a [shared scientific record](about.md#a-shared-scientific-record) alongside the code:
 
-An ASTRA analysis keeps inputs, recipes, analytical choices — including ruled-out dead ends — and evidence in a [shared scientific record](about.md#a-shared-scientific-record) alongside the code.
-Every analysis is a standard Git repository identified permanently by its commit ID, making it easy to share on platforms like GitHub or GitLab without a centralized database, and pairs with `git-annex` or Git LFS for large datasets.
-You can trace a finding back to the exact steps that produced it, rerun an analysis with one assumption changed, or import a verified result from another repository into new work.
+<div class="grid cards" markdown>
 
-The [standard](specification.md) defines the open record, not a single workflow engine.
-`astra-tools` and `@astra-spec/sdk` validate and audit records; any runner — a coding agent using [Lightcone](https://docs.lightconeresearch.org/) *(early development)*, a custom script, or an existing pipeline — can execute recipes and write provenance records, and [MySTRA](write-a-report.md) turns them into living papers.
+-   :lucide-git-branch: **Choices & dead ends out in the open**
+
+    ---
+
+    Record every methodological choice, rationale, and ruled-out `excluded` alternative explicitly, and rerun with one assumption changed while holding the rest fixed.
+
+-   :lucide-file-check-2: **Claims bound to traceable evidence**
+
+    ---
+
+    Anchor prior insights to literature DOIs and verbatim quotes coming in, and pin new findings directly to the exact figures, tables, and numerical outputs going out.
+
+-   :lucide-database: **Federated on Git & `git-annex`**
+
+    ---
+
+    Every analysis is a standard Git repository identified by its commit ID — shareable on GitHub or GitLab with no central database, and paired with `git-annex` or Git LFS for large data.
+
+-   :lucide-layers: **Open record, any runner**
+
+    ---
+
+    ASTRA defines the [format](specification.md), not a single workflow engine. `astra-tools` and `@astra-spec/sdk` validate records; any agent, script, or runner (such as [Lightcone](https://docs.lightconeresearch.org/), *early development*) executes recipes, and [MySTRA](write-a-report.md) renders living papers.
+
+</div>
 
 ## At a glance
 
@@ -244,19 +278,67 @@ Another group can [refer to the fit at a specific commit](going-further.md#analy
 
 ## See ASTRA in the wild
 
-- **Trans-Neptunian object `2010 WD81`** ([Live MySTRA view](https://mystviewer.org/NolanKoblischke/dwarf-planet-archival-search) · [GitHub](https://github.com/NolanKoblischke/dwarf-planet-archival-search)) — Nolan Koblischke's AI-assisted archival discovery reconstructed in ASTRA v0.1, tracing a fitted 14.4-year orbit across three telescope surveys, twelve analytical decisions, and ruled-out false positives.
-- **UNIONS-3500 weak lensing B-mode validation** ([Live MySTRA paper](https://cailmdaley.github.io/unions-bmodes-mystra/)) — Cail Daley's full published study backed directly by an ASTRA record.
+<div class="grid cards" markdown>
+
+-   :lucide-orbit: **Trans-Neptunian object `2010 WD81`**
+
+    ---
+
+    Nolan Koblischke's AI-assisted archival discovery reconstructed in ASTRA v0.1, tracing a fitted 14.4-year orbit across three telescope surveys, twelve analytical decisions, and ruled-out false positives.
+
+    [:lucide-external-link: Live MySTRA view](https://mystviewer.org/NolanKoblischke/dwarf-planet-archival-search) &middot; [:simple-github: GitHub](https://github.com/NolanKoblischke/dwarf-planet-archival-search)
+
+-   :lucide-sparkles: **UNIONS-3500 weak lensing B-modes**
+
+    ---
+
+    Cail Daley's full published cosmology validation study rendered as an interactive living paper backed directly by an ASTRA record.
+
+    [:lucide-external-link: Live MySTRA paper](https://cailmdaley.github.io/unions-bmodes-mystra/)
+
+</div>
 
 ## Where to go next
 
-- [Getting started](getting-started.md) takes you from an empty folder to checked results and findings.
-- [Write a report](write-a-report.md) compares two results in a single paragraph of MyST Markdown.
-- [Going further](going-further.md) covers sub-analyses, switches, results from other repositories, and `git-annex` stand-ins for large files.
+<div class="grid cards" markdown>
 
-The [specification](specification.md) has the rules every analysis and record must follow, and the [field reference](elements/index.md) describes each field.
-The [community](community.md) page says where to ask questions on Discord, report problems or propose changes, and [About](about.md) covers who stewards ASTRA, its licenses and how to cite it.
+-   :lucide-rocket: **Getting started**
 
+    ---
+
+    Walk from an empty folder to validated decisions, provenance records, and checked findings.
+
+    [Start the tutorial :lucide-arrow-right:](getting-started.md)
+
+-   :lucide-file-text: **Write a living report**
+
+    ---
+
+    Pull live values, figures, and decision trails straight into MyST Markdown with MySTRA.
+
+    [Try MySTRA :lucide-arrow-right:](write-a-report.md)
+
+-   :lucide-network: **Going further**
+
+    ---
+
+    Split studies into sub-analyses, use switches, import results at a commit, and track large files with `git-annex`.
+
+    [Explore advanced patterns :lucide-arrow-right:](going-further.md)
+
+-   :lucide-book-open: **Specification & reference**
+
+    ---
+
+    Read the formal [format specification](specification.md), browse the [field reference](elements/index.md), or learn about [community & governance](community.md).
+
+    [Read the spec :lucide-arrow-right:](specification.md)
+
+</div>
+
+<div class="astra-cta-bar" markdown>
 [:simple-github: GitHub](https://github.com/astra-project){ .md-button }
 [:lucide-package: PyPI (`astra-tools`)](https://pypi.org/project/astra-tools/){ .md-button }
 [:lucide-package: npm (`@astra-spec/sdk`)](https://www.npmjs.com/package/@astra-spec/sdk){ .md-button }
 [:simple-discord: Discord (`#astra`)](https://discord.gg/EbG6JKuyAx){ .md-button }
+</div>
