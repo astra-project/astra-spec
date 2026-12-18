@@ -29,7 +29,7 @@
   <a href="#help-shape-the-standard">Contribute</a>
 </p>
 
-AI agents can run dozens of pipelines, sensitivity checks, and follow-up analyses in a single afternoon — yet science still ships findings as static PDFs and disconnected scripts. **ASTRA** (*Agentic Schema for Transparent Research Artifacts*) is an open standard that gives computational results a permanent, inspectable identity of their own, so humans and agents can audit every analytical choice, verify claims against data and code, and import prior findings into new work like software packages.
+**ASTRA** (*Agentic Schema for Transparent Research Artifacts*) is an open standard that gives computational results a permanent, inspectable identity of their own, so humans and agents can audit every analytical choice, verify claims against data and code, and import prior findings into new work like software packages.
 
 <p align="center">
   <a href="https://astra-spec.org/latest/assets/astraspecdemo.mp4">
