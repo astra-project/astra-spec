@@ -29,35 +29,15 @@ hide:
 
 ## Why ASTRA?
 
-AI agents can produce analyses faster than researchers can review them, yet science still packages results into static PDFs and disconnected scripts. ASTRA gives computational studies a [shared scientific record](about.md#a-shared-scientific-record) alongside the code:
+AI agents can produce analyses faster than researchers can review them, yet science still packages results into static PDFs and disconnected scripts.
+When a colleague or an agent hands you a plot, you need to know which data went into it, why a particular method was chosen, which alternatives failed, and whether another choice would change the conclusion.
 
-<div class="grid cards" markdown>
+An ASTRA analysis keeps inputs, recipes, analytical choices — including ruled-out dead ends — and evidence in a [shared scientific record](about.md#a-shared-scientific-record) alongside the code.
+Every analysis is a standard Git repository identified permanently by its commit ID, making it easy to share on platforms like GitHub or GitLab without a centralized database, and pairs with `git-annex` or Git LFS for large datasets.
+You can trace a finding back to the exact steps that produced it, rerun an analysis with one assumption changed, or import a verified result from another repository into new work.
 
--   :lucide-git-branch: **Choices & dead ends out in the open**
-
-    ---
-
-    Record every methodological choice, rationale, and ruled-out `excluded` alternative explicitly, and rerun with one assumption changed while holding the rest fixed.
-
--   :lucide-file-check-2: **Claims bound to traceable evidence**
-
-    ---
-
-    Anchor prior insights to literature DOIs and verbatim quotes coming in, and pin new findings directly to the exact figures, tables, and numerical outputs going out.
-
--   :lucide-database: **Federated on Git & `git-annex`**
-
-    ---
-
-    Every analysis is a standard Git repository identified by its commit ID — shareable on GitHub or GitLab with no central database, and paired with `git-annex` or Git LFS for large data.
-
--   :lucide-layers: **Open record, any runner**
-
-    ---
-
-    ASTRA defines the [format](specification.md), not a single workflow engine. `astra-tools` and `@astra-spec/sdk` validate records; any agent, script, or runner (such as [Lightcone](https://docs.lightconeresearch.org/), *early development*) executes recipes, and [MySTRA](write-a-report.md) renders living papers.
-
-</div>
+The [standard](specification.md) defines the open record, not a single workflow engine.
+`astra-tools` and `@astra-spec/sdk` validate and audit records; any runner — a coding agent using [Lightcone](https://docs.lightconeresearch.org/) *(early development)*, a custom script, or an existing pipeline — can execute recipes and write provenance records, and [MySTRA](write-a-report.md) turns them into living papers.
 
 ## At a glance
 
