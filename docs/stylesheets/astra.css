@@ -669,22 +669,6 @@ body {
 .md-typeset .astra-hero {
   padding: 0.4rem 0 1.1rem;
 }
-.md-typeset .astra-hero__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.18rem 0.6rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--astra-gold) 45%, transparent);
-  background-color: color-mix(in srgb, var(--astra-gold) 10%, var(--astra-card));
-  color: var(--astra-gold);
-  font-family: var(--astra-sans);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  margin-bottom: 0.75rem;
-}
 .md-typeset .astra-hero h1 {
   font-size: clamp(1.65rem, 2.8vw, 2.15rem);
   line-height: 1.14;

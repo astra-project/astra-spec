@@ -6,8 +6,6 @@ hide:
 
 <div class="astra-hero" markdown>
 
-<div class="astra-hero__eyebrow">ASTRA v0.1 &middot; Open Standard</div>
-
 # An open substrate for inspectable, reproducible science.
 
 <p class="astra-hero__lead">
