@@ -32,7 +32,7 @@ hide:
 AI agents can produce analyses faster than researchers can review them, yet science still packages results into static PDFs and disconnected scripts.
 When a colleague or an agent hands you a plot, you need to know which data went into it, why a particular method was chosen, which alternatives failed, and whether another choice would change the conclusion.
 
-An ASTRA analysis keeps inputs, recipes, analytical choices — including ruled-out dead ends — and evidence in a [shared scientific record](about.md#a-shared-scientific-record) alongside the code.
+An ASTRA analysis keeps inputs, recipes, analytical choices and evidence in a [shared scientific record](about.md#a-shared-scientific-record) alongside the code.
 Every analysis is a standard Git repository identified permanently by its commit ID, making it easy to share on platforms like GitHub or GitLab without a centralized database, and pairs with `git-annex` or Git LFS for large datasets.
 You can trace a finding back to the exact steps that produced it, rerun an analysis with one assumption changed, or import a verified result from another repository into new work.
 
