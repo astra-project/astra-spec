@@ -15,18 +15,17 @@
 
 ASTRA is an **open standard for reproducible and inspectable research**. It defines how to record a scientific analysis so that others can judge whether the evidence supports its conclusions. Researchers and AI agents can trace a claim to a specific figure or measurement, inspect the data and code that produced it, and examine the reasoning behind key decisions.
 
-[Quick start](#quick-start) · [Examples](https://github.com/astra-project/astra-spec/tree/main/examples) · [Specification](https://github.com/astra-project/astra-spec/blob/main/docs/specification.md) · [Contribute](#help-shape-the-standard)
+[Quick start](#quick-start) · [Live examples](#see-astra-in-the-wild) · [Specification](https://github.com/astra-project/astra-spec/blob/main/docs/specification.md) · [Contribute](#help-shape-the-standard)
 
-Before comparing two accuracy scores, a reviewer might ask whether the classifiers used the same test data. In the [Iris example](https://github.com/astra-project/astra-spec/blob/main/examples/iris/astra.yaml), `astra.yaml` specifies the same dataset, scaling, test split and random seed for both models. Each set of choices is called a **universe**.
-
-| Universe | Model | Accuracy file |
-| --- | --- | --- |
-| `baseline` | Random forest | `results/baseline/accuracy.json` |
-| `svm_focused` | Support vector machine | `results/svm_focused/accuracy.json` |
+<p align="center">
+  <a href="https://astra-spec.org/latest/assets/astraspecdemo.mp4">
+    <img alt="Watch how astra.yaml connects inputs, fitting choices and evidence to a result, then see astra validate check the analysis." src="https://raw.githubusercontent.com/astra-project/astra-spec/main/docs/assets/astraspecdemo.gif" width="100%">
+  </a>
+</p>
 
 ## Quick start
 
-Use Git, curl and [uv](https://github.com/astra-project/astra-spec/blob/main/docs/installation.md#install-uv). In a new, empty directory, download the analysis and compare the two training plans.
+Use Git, curl and [uv](https://github.com/astra-project/astra-spec/blob/main/docs/installation.md#install-uv). In a new, empty directory, download the [Iris example](https://github.com/astra-project/astra-spec/blob/main/examples/iris/astra.yaml) and compare its two training plans.
 
 ```bash
 uv tool install astra-tools
@@ -39,25 +38,10 @@ astra view svm_focused
 
 Look for `--model random_forest` and `--model svm` in the training commands. `astra view` previews commands without running them. The Iris example contains the plan only.
 
-## One dataset, two classifiers
+## See ASTRA in the wild
 
-In this excerpt from `astra.yaml`, the second universe inherits every choice from the first except the model.
-
-```yaml
-universes:
-  baseline:
-    decisions:
-      scaling: standard
-      model: random_forest
-      test_size: small
-      random_seed: seed_42
-  svm_focused:
-    derived_from: baseline
-    decisions:
-      model: svm
-```
-
-Try changing `model: svm` to `model: logistic` and running `astra view svm_focused` again. The training command changes. The baseline still uses a random forest.
+- **[Trans-Neptunian object 2010 WD81](https://mystviewer.org/NolanKoblischke/dwarf-planet-archival-search)** — Follow Nolan Koblischke's search through telescope archives and see how 14.4 years of observations constrain the object's orbit. [Explore the analysis on GitHub](https://github.com/NolanKoblischke/dwarf-planet-archival-search).
+- **[UNIONS-3500 weak lensing B-modes](https://cailmdaley.github.io/unions-bmodes-mystra/)** — Explore Cail Daley's interactive paper and trace its cosmic shear validation results back to the ASTRA record.
 
 ## Next steps
 
@@ -65,7 +49,6 @@ Try changing `model: svm` to `model: logistic` and running `astra view svm_focus
 - Inspect the Iris example with the [Python SDK and CLI](https://github.com/astra-project/astra-tools) (`astra-tools` on PyPI) or the [TypeScript SDK](https://github.com/astra-project/astra-typescript) (`@astra-spec/sdk` on npm).
 - [Compute two measurements and publish them](https://github.com/astra-project/astra-spec/blob/main/docs/write-a-report.md) in MyST Markdown with [MySTRA](https://github.com/astra-project/MySTRA).
 - [Install the schema package](https://github.com/astra-project/astra-spec/blob/main/docs/installation.md#astra-spec) for the LinkML sources, JSON Schemas and Python models.
-- Explore real ASTRA v0.1 studies: Nolan Koblischke's `2010 WD81` dwarf-planet archival search ([live MySTRA view](https://mystviewer.org/NolanKoblischke/dwarf-planet-archival-search) · [GitHub](https://github.com/NolanKoblischke/dwarf-planet-archival-search)) and Cail Daley's [UNIONS-3500 live MySTRA paper](https://cailmdaley.github.io/unions-bmodes-mystra/).
 - Try building an ASTRA analysis with your coding agent using the early-preview [Lightcone CLI and agent plugin](https://docs.lightconeresearch.org/).
 
 ## Help shape the standard
